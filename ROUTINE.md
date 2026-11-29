@@ -26,13 +26,18 @@ resumes, hiring or recruiters anywhere.
    - `url` (the article, or the HN link for text posts), `hnUrl`, `points`, `id`,
      and the HN `title` unchanged.
 
-3. **Lesson.** Day = `state.json.nextDay` (if over 60, start a review cycle at
-   day 60 with "Review" lessons that revisit weak spots). Use that day's title
-   from `curriculum.md`. Write 4 cards (title ≤ 60 chars, body 60–90 words each),
-   plain English for a strong frontend engineer, practical, no maths unless
-   essential. Add `quiz` (2–4 options, `answer` is the 0-based index) and `tryIt`
-   (one task of 15 minutes or less, ideally in Claude or the browser). Then set
-   `nextDay` to day + 1 in `state.json`.
+3. **Lessons (kept 3 days ahead).** Lessons live in `lessons/all.json` (an array,
+   one object per day, same shape as `feed/latest.json`'s `lesson`). The
+   curriculum is 30 days; each day combines the two topics listed for it in
+   `profile/curriculum.json` (`topics`). Each run, write exactly one new lesson:
+   day = `profile/state.json` `nextLessonDay` (skip if over 30). Write 8 cards
+   (4 per topic, title ≤ 60 chars, body 60–90 words), plain English for a strong
+   frontend engineer, practical, current (use this week's news when it fits). Add
+   one `quiz` (2–4 options, `answer` is the 0-based index), a `tryIt` (one task
+   of 15 minutes or less) and `readMore`: 2–4 `{title, url}` links (an explainer
+   plus primary sources; check each loads). Append it to `lessons/all.json`,
+   put the same object in the feed's `lesson`, and increment `nextLessonDay`.
+   If nothing is left to write, set the feed's `lesson` to day 30.
 
 4. **Ideas.** Write 12 idea cards (title ≤ 60 chars, body 60–80 words), each an
    original paraphrase of one idea from a real, well-known book, essay or talk,
@@ -81,5 +86,5 @@ resumes, hiring or recruiters anywhere.
 7. Run `python3 -I scripts/validate.py feed/latest.json`. If it prints anything
    but `OK`, fix the content and run it again until it passes.
 
-8. Commit `feed/`, `profile/state.json` with message
+8. Commit `feed/`, `lessons/`, `profile/state.json` with message
    `feed: <today> (day <N>)` and push to `main`.

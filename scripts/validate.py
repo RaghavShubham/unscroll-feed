@@ -24,7 +24,7 @@ def main(path):
     l = need(f, "lesson", dict, "feed")
     need(l, "day", int, "lesson"); need(l, "title", str, "lesson"); need(l, "tryIt", str, "lesson")
     cards = need(l, "cards", list, "lesson")
-    if len(cards) != 4: fail("lesson needs exactly 4 cards")
+    if not 4 <= len(cards) <= 8: fail("lesson needs 4-8 cards")
     for i, c in enumerate(cards): need(c, "title", str, f"lesson.cards[{i}]"); need(c, "body", str, f"lesson.cards[{i}]")
     q = need(l, "quiz", dict, "lesson"); need(q, "q", str, "quiz")
     opts = need(q, "options", list, "quiz")
