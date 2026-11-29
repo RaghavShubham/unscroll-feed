@@ -49,7 +49,15 @@ def main(path):
             fail(f"unlock[{i}] reads like a reflective prompt; unlock cards must teach a fact")
         if len(u["title"]) > 40: fail(f"unlock[{i}].title over 40 chars")
         if len(u["subtitle"]) > 110: fail(f"unlock[{i}].subtitle over 110 chars")
-    ids = [x["id"] for x in ideas] + [u["id"] for u in un]
+    facts = f.get("facts", [])
+    if not isinstance(facts, list) or len(facts) < 30: fail("facts needs at least 30 cards")
+    cats = set()
+    for i, x in enumerate(facts):
+        for k in ("id", "category", "title", "body", "source"): need(x, k, str, f"facts[{i}]")
+        if len(x["title"]) > 60: fail(f"facts[{i}].title over 60 chars")
+        cats.add(x["category"])
+    if len(cats) < 8: fail(f"facts must span at least 8 categories, got {len(cats)}")
+    ids = [x["id"] for x in ideas] + [u["id"] for u in un] + [x["id"] for x in facts]
     if len(ids) != len(set(ids)): fail("idea/unlock ids must be unique")
     m = BANNED.search(json.dumps(f, ensure_ascii=False))
     if m: fail(f"banned topic word found: {m.group(0)!r}")

@@ -34,12 +34,25 @@ resumes, hiring or recruiters anywhere.
    (one task of 15 minutes or less, ideally in Claude or the browser). Then set
    `nextDay` to day + 1 in `state.json`.
 
-4. **Ideas.** Write 12 idea cards (title ≤ 60 chars, body 60–80 words). Mix:
-   habits and focus (4), learning and thinking (3), startups and building (3),
-   creativity and craft (2). Each is an original paraphrase of one idea from a
-   real, well-known book, essay or talk, credited in `source` ("Author, Title").
-   Never quote more than a few words. Don't repeat any idea `id` used in the last
-   14 days of `feed/` (ids are kebab-case slugs prefixed `idea-`).
+4. **Ideas.** Write 12 idea cards (title ≤ 60 chars, body 60–80 words), each an
+   original paraphrase of one idea from a real, well-known book, essay or talk,
+   credited in `source` ("Author, Title"). Spread them wide: at most 2 on
+   habits/productivity; the rest from science, history, psychology, business,
+   philosophy, design and great fiction. Never quote more than a few words. Don't
+   repeat any idea `id` used in the last 14 days of `feed/` (ids are kebab-case
+   slugs prefixed `idea-`).
+
+4b. **Facts.** Write 40 fact cards in `facts` (`id` prefixed `fact-`,
+   `category`, `title` ≤ 60 chars and is the fact itself, `body` 60–90 words,
+   `source` naming a real, specific source). Cover at least 10 of these
+   categories, at most 5 per category: Tech, AI, Space, Science, World leaders,
+   Countries, History, Anime & manga, Movies & TV, Business & startups, Human
+   body & mind, Language & culture, Sports, Food, Art & music, Nature & animals,
+   Economics, India. World-leader facts are factual and non-partisan (no
+   opinions, no current controversies). Only include facts you are highly
+   confident are true; skip myths and shaky statistics; give a year when a number
+   can change. Don't repeat any fact `id` from the last 30 days of `feed/`.
+   The reader reads fast and wants more and more, so variety beats depth.
 
 5. **Unlock cards.** Write 8 cards that appear on the app's block screen. Each
    one teaches **one concrete, true fact** the reader will be glad to know:

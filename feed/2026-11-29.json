@@ -203,5 +203,427 @@
    "body": "First Input Delay only measured the very first tap on a page. In March 2024, Google replaced it with Interaction to Next Paint (INP). INP looks at clicks, taps and key presses across the whole visit and reports one of the slowest. Under 200 ms is good, and over 500 ms is poor. Long JavaScript tasks are the usual cause, so breaking up work and yielding to the main thread helps the most.",
    "source": "web.dev, Interaction to Next Paint"
   }
+ ],
+ "facts": [
+  {
+   "id": "fact-first-computer-bug-moth",
+   "category": "Tech",
+   "title": "The first logged computer bug was a real moth",
+   "body": "On 9 September 1947, operators of the Harvard Mark II computer found a moth trapped in one of its relays. They taped it into the logbook with a note joking that this was the first actual case of a bug being found. Engineers had already called faults 'bugs' since Thomas Edison's time in the 1870s. Grace Hopper, who worked on the machine, loved telling the story. The page with the moth is now held by the Smithsonian.",
+   "source": "Smithsonian National Museum of American History: Log Book With Computer Bug"
+  },
+  {
+   "id": "fact-javascript-ten-days",
+   "category": "Tech",
+   "title": "JavaScript was built in 10 days and had two other names",
+   "body": "Brendan Eich wrote the first version of JavaScript at Netscape in about 10 days in May 1995. It was first called Mocha, then LiveScript, and was renamed JavaScript in December 1995 as a marketing tie-in with Sun's popular Java language. The two languages are otherwise unrelated. The standard version is called ECMAScript, first published by Ecma International as ECMA-262 in 1997. The 'JavaScript' trademark is now owned by Oracle, which acquired Sun.",
+   "source": "Britannica: JavaScript; Ecma International: ECMA-262"
+  },
+  {
+   "id": "fact-first-website-cern",
+   "category": "Tech",
+   "title": "The first website still exists at info.cern.ch",
+   "body": "Tim Berners-Lee proposed the World Wide Web at CERN, the physics lab near Geneva, in March 1989. The first website explained the web project itself and ran on his NeXT computer. In April 1993, CERN released the web software into the public domain, so anyone could use it without paying royalties. That decision helped the web spread fast. In 2013, CERN restored the original site, and you can still visit it at info.cern.ch.",
+   "source": "CERN: The birth of the Web"
+  },
+  {
+   "id": "fact-intel-4004-calculator",
+   "category": "Tech",
+   "title": "The first microprocessor was made for a calculator",
+   "body": "Intel's 4004, released in November 1971, is widely recognised as the first commercial single-chip microprocessor. It was designed for a printing calculator ordered by Busicom, a Japanese company. The chip had about 2,300 transistors and ran at 740 kHz. Its designers included Federico Faggin, Ted Hoff, Stanley Mazor and Masatoshi Shima. Intel later bought back the rights from Busicom so it could sell the chip to other customers, starting its path to dominating processors.",
+   "source": "Computer History Museum: Intel 4004; Intel: The Story of the Intel 4004"
+  },
+  {
+   "id": "fact-year-2038-problem",
+   "category": "Tech",
+   "title": "Many clocks will overflow on 19 January 2038",
+   "body": "Unix systems count time as seconds since 1 January 1970 UTC. When that count is stored as a signed 32-bit integer, it maxes out at 03:14:07 UTC on 19 January 2038 and wraps around to a date in December 1901. This is the Year 2038 problem. Linux 5.6, released in 2020, added 64-bit time support for 32-bit systems. JavaScript's Date avoids this limit: it stores milliseconds in a 64-bit float and works until the year 275760.",
+   "source": "Wikipedia: Year 2038 problem; MDN Web Docs: Date"
+  },
+  {
+   "id": "fact-ai-term-dartmouth-1955",
+   "category": "AI",
+   "title": "The term 'artificial intelligence' began in a grant proposal",
+   "body": "The phrase 'artificial intelligence' first appeared in a 1955 funding proposal for a summer workshop at Dartmouth College. It was written by John McCarthy, Marvin Minsky, Nathaniel Rochester of IBM and Claude Shannon of Bell Labs. The workshop ran in the summer of 1956. The proposal suggested that a small group of about ten researchers could make real progress on machine intelligence in two months. The field has needed rather longer than that.",
+   "source": "McCarthy et al., A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence (1955)"
+  },
+  {
+   "id": "fact-eliza-chatbot-1966",
+   "category": "AI",
+   "title": "A 1960s chatbot charmed its creator's own secretary",
+   "body": "Joseph Weizenbaum built ELIZA at MIT and described it in a 1966 paper. Its most famous script, DOCTOR, imitated a therapist by turning a user's statements back into questions, using simple pattern matching with no real understanding. Weizenbaum later wrote that his secretary, who knew how it worked, asked him to leave the room so she could talk to it privately. The tendency to read understanding into simple programs is now called the ELIZA effect.",
+   "source": "Weizenbaum, 'ELIZA', Communications of the ACM (1966); Weizenbaum, Computer Power and Human Reason (1976)"
+  },
+  {
+   "id": "fact-deep-blue-kasparov",
+   "category": "AI",
+   "title": "Kasparov beat Deep Blue first, then lost the rematch",
+   "body": "IBM's Deep Blue first played world chess champion Garry Kasparov in February 1996. It won the opening game, the first time a reigning champion lost a game to a computer under standard tournament conditions, but Kasparov won the match 4 to 2. In the May 1997 rematch in New York, an upgraded Deep Blue won 3.5 to 2.5. It could evaluate around 200 million chess positions per second, relying mostly on raw search rather than learning.",
+   "source": "IBM: Deep Blue"
+  },
+  {
+   "id": "fact-transformer-paper-translation",
+   "category": "AI",
+   "title": "The 'T' in GPT came from a translation paper",
+   "body": "In 2017, eight researchers, mostly at Google, published 'Attention Is All You Need'. It introduced the Transformer, a neural network that relies on a mechanism called attention to relate every word in a sentence to every other word at once. The paper tested it on English-to-German and English-to-French translation, and its largest model trained in 3.5 days on eight GPUs. GPT stands for Generative Pre-trained Transformer, and most large language models today build on this design.",
+   "source": "Vaswani et al., 'Attention Is All You Need', NeurIPS 2017"
+  },
+  {
+   "id": "fact-alphago-move-37",
+   "category": "AI",
+   "title": "AlphaGo's 'Move 37' stunned professional Go players",
+   "body": "In March 2016 in Seoul, DeepMind's AlphaGo beat Lee Sedol, one of the world's top Go players, 4 games to 1. In game two it played Move 37, a stone placement that commentators first thought was a mistake but which proved decisive. Lee won game four with his own surprising Move 78. Go was considered hard for computers because the number of legal board positions, about 10 to the power 170, is vastly larger than the number of atoms in the observable universe.",
+   "source": "Google DeepMind: AlphaGo; Silver et al., Nature (2016)"
+  },
+  {
+   "id": "fact-voyager-1-interstellar",
+   "category": "Space",
+   "title": "Voyager 1 left the solar bubble in 2012",
+   "body": "NASA launched Voyager 1 in September 1977 to fly past Jupiter and Saturn. On 25 August 2012 it crossed the heliopause, the edge of the Sun's bubble of charged particles, becoming the first human-made object in interstellar space. As of 2024 it was more than 24 billion kilometres from Earth, and its radio signals took over 22 hours to reach us. It carries the Golden Record, a gold-plated disc of sounds and images from Earth.",
+   "source": "NASA: Voyager 1"
+  },
+  {
+   "id": "fact-venus-day-longer-than-year",
+   "category": "Space",
+   "title": "Venus spins slower than it circles the Sun",
+   "body": "Venus takes about 243 Earth days to rotate once on its axis, but only about 225 Earth days to orbit the Sun. So one full spin takes longer than its year. It also rotates backwards compared with most planets, which means the Sun would rise in the west and set in the east. Its thick carbon dioxide atmosphere traps so much heat that its surface is hotter than Mercury's, at around 465 degrees Celsius.",
+   "source": "NASA: Venus Facts"
+  },
+  {
+   "id": "fact-chandrayaan-3-south-pole",
+   "category": "Space",
+   "title": "India was first to land near the Moon's south pole",
+   "body": "ISRO's Chandrayaan-3 lander, Vikram, touched down near the Moon's south pole on 23 August 2023. India became the fourth country to soft-land on the Moon, after the Soviet Union, the United States and China, and the first to land in the south polar region. Its rover, Pragyan, confirmed sulphur in the lunar soil. India now marks 23 August as National Space Day, and the landing point was named Shiv Shakti.",
+   "source": "ISRO: Chandrayaan-3"
+  },
+  {
+   "id": "fact-neutron-star-teaspoon",
+   "category": "Space",
+   "title": "A teaspoon of neutron star would weigh a billion tonnes",
+   "body": "A neutron star forms when a massive star collapses after a supernova. It can pack more mass than the Sun into a sphere only about 20 kilometres across, roughly the size of a city. The matter is so dense that, according to NASA, a teaspoon of it would weigh about a billion tonnes on Earth. Some neutron stars, called pulsars, spin hundreds of times per second and sweep beams of radio waves across space like lighthouses.",
+   "source": "NASA Goddard: Neutron Stars (Imagine the Universe)"
+  },
+  {
+   "id": "fact-iss-16-sunrises",
+   "category": "Space",
+   "title": "Astronauts on the ISS see about 16 sunrises a day",
+   "body": "The International Space Station orbits roughly 400 kilometres above Earth at about 28,000 kilometres per hour. At that speed it circles the planet about every 90 minutes, or around 16 times a day. Crew members therefore pass through about 16 sunrises and 16 sunsets every 24 hours. To keep sleep regular, the station runs on Coordinated Universal Time (UTC). It has been continuously occupied by astronauts since November 2000.",
+   "source": "NASA: International Space Station Facts and Figures"
+  },
+  {
+   "id": "fact-banana-is-berry",
+   "category": "Science",
+   "title": "Bananas are berries. Strawberries are not",
+   "body": "In botany, a berry is a fleshy fruit that grows from a single flower ovary and usually holds its seeds inside. By that definition, bananas, tomatoes, grapes and aubergines are berries. Strawberries are not: their flesh grows from the swollen base of the flower, and the tiny 'seeds' on the outside are actually separate small fruits called achenes. Everyday kitchen names for fruit often have little to do with how botanists classify them.",
+   "source": "Britannica: Berry (plant reproductive body)"
+  },
+  {
+   "id": "fact-ice-floats-expands",
+   "category": "Science",
+   "title": "Water expands when it freezes, which saves lake life",
+   "body": "Most substances shrink as they solidify, but water expands by about 9 percent when it turns to ice. Hydrogen bonds lock the molecules into an open crystal pattern, making ice less dense than liquid water, so it floats. Liquid water is densest at about 4 degrees Celsius. In winter, lakes freeze from the top down, and the ice layer insulates the water beneath, letting fish survive. Expanding ice is also why frozen pipes burst.",
+   "source": "Britannica: Ice; USGS Water Science School: Ice, Snow, and Glaciers"
+  },
+  {
+   "id": "fact-tardigrades-space-vacuum",
+   "category": "Science",
+   "title": "Tiny tardigrades survived the vacuum of space",
+   "body": "Tardigrades, also called water bears, are animals about half a millimetre long. In 2007, the European FOTON-M3 mission exposed dried tardigrades to open space in low Earth orbit for about 10 days. Many survived the vacuum, and some even survived the added harsh ultraviolet radiation from the Sun. They endure by drying out into a dormant state called a tun, slowing their metabolism to almost nothing until water returns. Results were published in 2008.",
+   "source": "Jonsson et al., 'Tardigrades survive exposure to space in low Earth orbit', Current Biology (2008)"
+  },
+  {
+   "id": "fact-helium-found-in-sun-india",
+   "category": "Science",
+   "title": "Helium was found in the Sun before it was found on Earth",
+   "body": "During a total solar eclipse on 18 August 1868, French astronomer Pierre Janssen observed the Sun from Guntur, in present-day Andhra Pradesh. He saw a bright yellow line in the Sun's spectrum that did not match any known element. Norman Lockyer studied the same line and named the new element helium, after the Greek word for the Sun, helios. Chemist William Ramsay first isolated helium on Earth in 1895, from a uranium mineral.",
+   "source": "Britannica: Helium; Royal Society of Chemistry: Helium"
+  },
+  {
+   "id": "fact-raman-effect-nobel",
+   "category": "Science",
+   "title": "C.V. Raman's discovery is why India has Science Day",
+   "body": "On 28 February 1928, C.V. Raman and K.S. Krishnan in Calcutta announced that light scattered by a material shifts slightly in colour, revealing details about its molecules. This became known as the Raman effect. Raman won the 1930 Nobel Prize in Physics, the first Asian to win a Nobel in any science. India celebrates National Science Day on 28 February. Raman spectroscopy is now used to identify substances, including by NASA's Perseverance rover on Mars.",
+   "source": "NobelPrize.org: Sir C.V. Raman, Facts; American Chemical Society: The Raman Effect"
+  },
+  {
+   "id": "fact-lincoln-patent",
+   "category": "World leaders",
+   "title": "Abraham Lincoln is the only US president with a patent",
+   "body": "In 1849, years before he became president, Abraham Lincoln received US Patent No. 6,469 for a device to lift boats over shallow water. It used inflatable chambers attached to a vessel's sides to raise it off sandbars. The idea came from his experience as a young man when a boat he was on got stuck. The device was never manufactured, but a model of it is held by the Smithsonian Institution.",
+   "source": "Smithsonian National Museum of American History: Lincoln's Patent Model; US Patent 6,469"
+  },
+  {
+   "id": "fact-sirimavo-first-woman-pm",
+   "category": "World leaders",
+   "title": "The world's first woman prime minister was Sri Lankan",
+   "body": "In July 1960, Sirimavo Bandaranaike became prime minister of Ceylon, now Sri Lanka, making her the first woman in the modern world to lead a government as prime minister. She entered politics after her husband, Prime Minister S.W.R.D. Bandaranaike, was assassinated in 1959. She served three terms, the last ending in 2000. During that last term, her daughter Chandrika Kumaratunga was the country's president, the one who had appointed her.",
+   "source": "Britannica: Sirimavo Bandaranaike"
+  },
+  {
+   "id": "fact-ardern-baby-in-office",
+   "category": "World leaders",
+   "title": "Two prime ministers have given birth in office",
+   "body": "Benazir Bhutto, prime minister of Pakistan, gave birth to her daughter in January 1990 while in office. The next elected head of government to do so was Jacinda Ardern, prime minister of New Zealand, whose daughter was born in June 2018. Ardern took six weeks of leave while her deputy served as acting prime minister. A few months later, she brought her baby to the United Nations General Assembly in New York.",
+   "source": "Britannica: Jacinda Ardern; Britannica: Benazir Bhutto"
+  },
+  {
+   "id": "fact-manmohan-singh-rupee-signature",
+   "category": "World leaders",
+   "title": "One Indian prime minister signed the rupee notes",
+   "body": "Before entering politics, Manmohan Singh was Governor of the Reserve Bank of India from 1982 to 1985. Since most Indian banknotes carry the RBI Governor's signature, notes from that period bear his name. He later became Finance Minister in 1991, when he led major economic reforms, and was Prime Minister from 2004 to 2014. He is the only Indian prime minister to have also headed the central bank. He died in December 2024.",
+   "source": "Reserve Bank of India: Governors list; Britannica: Manmohan Singh"
+  },
+  {
+   "id": "fact-louis-xiv-longest-reign",
+   "category": "World leaders",
+   "title": "France's Louis XIV became king at age four",
+   "body": "Louis XIV became King of France in May 1643, at the age of four, and reigned until his death in September 1715. That is about 72 years, the longest documented reign of any monarch of a major sovereign state. He moved the royal court to the Palace of Versailles. He outlived both his son and his grandson, so the crown passed to his five-year-old great-grandson, who became Louis XV.",
+   "source": "Britannica: Louis XIV"
+  },
+  {
+   "id": "fact-bhutan-gross-national-happiness",
+   "category": "Countries",
+   "title": "Bhutan's constitution asks the state to pursue happiness",
+   "body": "Bhutan's 2008 constitution directs the state to promote conditions that allow the pursuit of Gross National Happiness. The idea is credited to the fourth king, Jigme Singye Wangchuck, in the 1970s, who argued that happiness mattered more than economic output alone. The government runs surveys measuring wellbeing across nine areas, including health, culture and ecology. The same constitution requires that at least 60 percent of the country remain under forest cover for all time.",
+   "source": "Constitution of the Kingdom of Bhutan (2008), Articles 5 and 9; Britannica: Bhutan"
+  },
+  {
+   "id": "fact-china-single-time-zone",
+   "category": "Countries",
+   "title": "China spans five time zones but uses only one",
+   "body": "China stretches about 5,000 kilometres from east to west, wide enough to cover five geographic time zones. Yet since 1949 the whole country has officially used a single time, Beijing Time, which is UTC plus 8 hours. In the far western region of Xinjiang, this means the Sun can rise around 10 a.m. in winter. Many people there unofficially follow a local Xinjiang time, two hours behind Beijing, for daily life.",
+   "source": "Britannica: China; Wikipedia: Time in China"
+  },
+  {
+   "id": "fact-india-bangladesh-enclaves",
+   "category": "Countries",
+   "title": "India once had land inside Bangladesh inside India",
+   "body": "Until 2015, the India-Bangladesh border near Cooch Behar held about 160 enclaves: pockets of one country surrounded by the other. One, Dahala Khagrabari, was an Indian plot inside a Bangladeshi enclave, which sat inside an Indian enclave, which sat inside Bangladesh. It was the world's only third-order enclave. Under the Land Boundary Agreement, the two countries swapped the enclaves on 31 July 2015, and residents could choose which citizenship to take.",
+   "source": "Ministry of External Affairs, India: India-Bangladesh Land Boundary Agreement (2015)"
+  },
+  {
+   "id": "fact-nepal-flag-shape",
+   "category": "Countries",
+   "title": "Nepal has the only non-rectangular national flag",
+   "body": "Every national flag in the world is a rectangle or square except Nepal's. It is made of two stacked triangular pennants, crimson with a blue border, showing a white moon on top and a white sun below. The two triangles are linked to the Himalayas and to the two branches of a religious tradition. Nepal's constitution includes exact step-by-step geometric instructions for drawing the flag, with precise measurements and angles.",
+   "source": "Constitution of Nepal (2015), Schedule 1; Britannica: Flag of Nepal"
+  },
+  {
+   "id": "fact-australia-wider-than-moon",
+   "category": "Countries",
+   "title": "Mainland Australia is wider than the Moon",
+   "body": "The Moon has a diameter of about 3,474 kilometres. Mainland Australia measures about 4,000 kilometres from its westernmost point to its easternmost point. So if you could lay the Moon on a map of Australia, the continent would stick out on both sides. Australia is the sixth-largest country by area, yet most of its roughly 27 million people, as of 2024, live within a short distance of the coast.",
+   "source": "Geoscience Australia: Dimensions; NASA: Moon Facts; Australian Bureau of Statistics (2024)"
+  },
+  {
+   "id": "fact-cleopatra-closer-to-moon-landing",
+   "category": "History",
+   "title": "Cleopatra is closer in time to us than to the pyramids",
+   "body": "The Great Pyramid of Giza was completed around 2560 BCE. Cleopatra VII died in 30 BCE, about 2,500 years later. The Apollo 11 Moon landing happened in 1969, about 2,000 years after her death. So she was closer in time to us than to the pyramid's builders. She was from a Greek-speaking Macedonian dynasty, and according to the historian Plutarch, she was the first ruler of that family to learn Egyptian.",
+   "source": "Britannica: Cleopatra; Britannica: Pyramids of Giza"
+  },
+  {
+   "id": "fact-brahmagupta-zero",
+   "category": "History",
+   "title": "An Indian mathematician wrote the first rules for zero",
+   "body": "In 628 CE, the mathematician Brahmagupta wrote the Brahmasphutasiddhanta, which gave rules for adding, subtracting and multiplying with zero, treating it as a number rather than just a placeholder. The Sanskrit word for zero, shunya, meaning empty, passed into Arabic as sifr, then into Latin and Italian, giving us both 'zero' and 'cipher'. Indian numerals reached Europe through Arabic scholars, helped by Fibonacci's book Liber Abaci in 1202.",
+   "source": "Britannica: Brahmagupta; Britannica: Zero"
+  },
+  {
+   "id": "fact-anglo-zanzibar-war",
+   "category": "History",
+   "title": "The shortest recorded war lasted under an hour",
+   "body": "On 27 August 1896, Britain fought the Sultanate of Zanzibar in what is usually called the shortest war in recorded history. It lasted somewhere between 38 and 45 minutes. The conflict began after Sultan Khalid bin Barghash took power without British approval. British warships shelled the palace until his forces surrendered, and Khalid fled to the German consulate. A sultan favoured by Britain was installed the same day.",
+   "source": "Britannica: Zanzibar; Guinness World Records: Shortest war"
+  },
+  {
+   "id": "fact-nalanda-ancient-university",
+   "category": "History",
+   "title": "Nalanda drew students from China 1,400 years ago",
+   "body": "Nalanda Mahavihara in present-day Bihar was a Buddhist centre of learning founded in the 5th century CE. It ran for about 800 years and attracted scholars from across Asia. The Chinese monk Xuanzang studied and taught there in the 7th century and wrote detailed accounts of it. Nalanda declined after attacks around the end of the 12th century. Its ruins became a UNESCO World Heritage Site in 2016.",
+   "source": "UNESCO World Heritage Centre: Archaeological Site of Nalanda Mahavihara"
+  },
+  {
+   "id": "fact-rosetta-stone-three-scripts",
+   "category": "History",
+   "title": "The Rosetta Stone says the same thing three ways",
+   "body": "French soldiers found the Rosetta Stone in 1799 near the town of Rashid, or Rosetta, in Egypt. It carries a decree from 196 BCE written in three scripts: hieroglyphs, Demotic and ancient Greek. Because scholars could read the Greek, it became the key to cracking hieroglyphs. Jean-Francois Champollion announced his breakthrough in 1822. Britain took the stone under a 1801 treaty, and it has been in the British Museum since 1802.",
+   "source": "British Museum: The Rosetta Stone"
+  },
+  {
+   "id": "fact-one-piece-500-million",
+   "category": "Anime & manga",
+   "title": "One Piece has sold over 500 million copies",
+   "body": "Eiichiro Oda began One Piece in Weekly Shonen Jump in July 1997, and he still writes and draws it. In 2015, Guinness World Records recognised it for the most copies published of a single comic series by one author. In 2022, its publisher Shueisha announced that global circulation had passed 500 million copies. The story follows Monkey D. Luffy, a pirate whose body stretches like rubber, searching for a legendary treasure.",
+   "source": "Guinness World Records: Most copies published for the same comic book series by a single author; Shueisha (2022)"
+  },
+  {
+   "id": "fact-ghibli-two-oscars",
+   "category": "Anime & manga",
+   "title": "Spirited Away was the first anime to win an Oscar",
+   "body": "Hayao Miyazaki's Spirited Away, released in 2001, won the Academy Award for Best Animated Feature in 2003. It was the first anime and the first non-English-language film to win that award, which had only been introduced the year before. It also shared the Golden Bear at the 2002 Berlin Film Festival. Over two decades later, Miyazaki's The Boy and the Heron won the same Oscar in 2024, making Studio Ghibli's second win.",
+   "source": "Academy of Motion Picture Arts and Sciences: Oscars database; Britannica: Miyazaki Hayao"
+  },
+  {
+   "id": "fact-tezuka-astro-boy-limited-animation",
+   "category": "Anime & manga",
+   "title": "A doctor shaped how TV anime is made",
+   "body": "Osamu Tezuka, often called the god of manga, also earned a medical degree. In 1963, his studio launched Astro Boy, among the first Japanese weekly TV cartoon series with half-hour episodes. To meet a tight budget and schedule, Tezuka used limited animation: fewer drawings per second, reused cels and still shots with moving mouths. The series ran for 193 episodes, and these cost-saving techniques became a defining part of the TV anime style.",
+   "source": "Britannica: Tezuka Osamu; Tezuka Productions: Astro Boy"
+  },
+  {
+   "id": "fact-ramayana-anime-film",
+   "category": "Anime & manga",
+   "title": "Japan and India made an anime film of the Ramayana",
+   "body": "Ramayana: The Legend of Prince Rama is an animated feature made as an Indo-Japanese co-production and released in 1992. It was directed by Japanese filmmaker Yugo Sako, with veteran Indian animator Ram Mohan as co-director. Hundreds of Japanese and Indian artists worked on it, using traditional hand-drawn animation. It later aired on Indian television, including in a Hindi version, and has become a cult favourite for many viewers who grew up with it.",
+   "source": "Wikipedia: Ramayana: The Legend of Prince Rama"
+  },
+  {
+   "id": "fact-pokemon-porygon-episode",
+   "category": "Anime & manga",
+   "title": "One Pokemon episode sent hundreds to hospital",
+   "body": "On 16 December 1997, Japanese TV aired a Pokemon episode featuring the character Porygon. One scene used rapid flashing red and blue lights. Hundreds of viewers, mostly children, felt ill, and about 685 were taken to hospital, many with seizures linked to photosensitivity. Most recovered quickly. The show went off air for about four months. Japanese broadcasters then adopted guidelines limiting flashing images, which still influence how anime is made today.",
+   "source": "Wikipedia: Denno Senshi Porygon"
+  },
+  {
+   "id": "fact-raja-harishchandra-phalke",
+   "category": "Movies & TV",
+   "title": "India's first feature film had men playing women",
+   "body": "Raja Harishchandra, released in Bombay in May 1913, is regarded as India's first full-length feature film. It was a silent film made by Dhundiraj Govind Phalke, known as Dadasaheb Phalke, who was inspired after watching a film on the life of Christ. He could not find women willing to act, so men played the female roles, including Anna Salunke as the queen. India's highest film honour, set up in 1969, is named after Phalke.",
+   "source": "Britannica: Dadasaheb Phalke; Press Information Bureau, Government of India: Dadasaheb Phalke Award"
+  },
+  {
+   "id": "fact-toy-story-2-deleted",
+   "category": "Movies & TV",
+   "title": "Toy Story 2 was nearly erased by one command",
+   "body": "In 1998, someone at Pixar ran a command that began deleting the files for Toy Story 2 from the company's servers. Much of the film's work vanished, and the backups turned out not to be working. The film was saved because technical director Galyn Susman had been working from home after having a baby and kept a recent copy on her computer. The team carefully drove that machine to the studio to restore the files.",
+   "source": "Ed Catmull, Creativity, Inc. (2014)"
+  },
+  {
+   "id": "fact-lucas-star-wars-merchandise",
+   "category": "Movies & TV",
+   "title": "George Lucas kept the Star Wars toy rights",
+   "body": "When negotiating Star Wars with 20th Century Fox in the 1970s, George Lucas chose to keep the merchandising and sequel rights rather than push for a much larger directing fee. Few studios then saw toys as serious money. After the film's 1977 release, demand was so high that toy maker Kenner sold gift certificates for figures that were not yet ready. Disney later bought Lucasfilm in 2012 for about 4 billion US dollars.",
+   "source": "Britannica: George Lucas; The Walt Disney Company: Disney to Acquire Lucasfilm (2012)"
+  },
+  {
+   "id": "fact-lotr-filmed-at-once",
+   "category": "Movies & TV",
+   "title": "All three Lord of the Rings films were shot at once",
+   "body": "Peter Jackson filmed The Fellowship of the Ring, The Two Towers and The Return of the King together in New Zealand. Principal photography ran from October 1999 to December 2000, about 274 shooting days, across many locations. The films were released a year apart from 2001 to 2003. The Return of the King won all 11 Oscars it was nominated for, tying the record held by Ben-Hur and Titanic.",
+   "source": "Britannica: The Lord of the Rings (film series); Academy of Motion Picture Arts and Sciences: 76th Academy Awards"
+  },
+  {
+   "id": "fact-first-oscars-15-minutes",
+   "category": "Movies & TV",
+   "title": "The first Oscars ceremony lasted about 15 minutes",
+   "body": "The first Academy Awards were handed out on 16 May 1929 at a private dinner at the Hollywood Roosevelt Hotel, with about 270 guests. The presentation took around 15 minutes. The winners had been announced three months earlier, so there was no suspense. The war film Wings won the top prize, and Emil Jannings was named Best Actor. The ceremony was not broadcast on radio until 1930 or on television until 1953.",
+   "source": "Academy of Motion Picture Arts and Sciences: The 1st Academy Awards"
+  },
+  {
+   "id": "fact-nintendo-playing-cards",
+   "category": "Business & startups",
+   "title": "Nintendo started in 1889 making playing cards",
+   "body": "Fusajiro Yamauchi founded Nintendo in Kyoto in 1889 to make hanafuda, traditional Japanese playing cards decorated with flowers. In the 1950s it licensed Disney characters for its cards. In the 1960s, under Hiroshi Yamauchi, it tried other ventures, including a taxi company and instant rice. A toy called the Ultra Hand, an extending grabber designed by engineer Gunpei Yokoi in 1966, helped push Nintendo toward toys and, later, video games.",
+   "source": "Britannica: Nintendo Company, Ltd.; Nintendo: Company History"
+  },
+  {
+   "id": "fact-slack-from-failed-game",
+   "category": "Business & startups",
+   "title": "Slack began as a tool for a failed video game",
+   "body": "Stewart Butterfield's company Tiny Speck built an online game called Glitch, which launched in 2011 and shut down in late 2012. While making it, the team had built an internal chat tool for themselves. They turned that tool into Slack, which launched publicly in 2014. Butterfield had pivoted before: Flickr, the photo site he co-founded, also grew out of an online game. Salesforce bought Slack in 2021 for about 27.7 billion US dollars.",
+   "source": "Britannica: Slack Technologies; Salesforce: Salesforce Completes Acquisition of Slack (2021)"
+  },
+  {
+   "id": "fact-youtube-dating-site",
+   "category": "Business & startups",
+   "title": "YouTube was first imagined as a video dating site",
+   "body": "YouTube was founded in 2005 by three former PayPal employees: Chad Hurley, Steve Chen and Jawed Karim. Karim later said an early idea was a site where people uploaded videos to find dates. That idea attracted few users, so they opened it to any video. The first upload, 'Me at the zoo', is a 19-second clip of Karim at San Diego Zoo, posted on 23 April 2005. Google bought YouTube in 2006 for 1.65 billion US dollars.",
+   "source": "Britannica: YouTube; Google: Google To Acquire YouTube (2006)"
+  },
+  {
+   "id": "fact-infosys-10000-rupees",
+   "category": "Business & startups",
+   "title": "Infosys was started with Rs 10,000 from Sudha Murty",
+   "body": "Infosys was founded in Pune in 1981 by N.R. Narayana Murthy and six fellow engineers. The starting capital of 10,000 rupees came from Murthy's wife, Sudha Murty, from her savings. The company later moved to Bengaluru. In 1999, Infosys became the first Indian-registered company to list on the US NASDAQ stock exchange. Sudha Murty went on to become a well-known author and philanthropist, and was nominated to the Rajya Sabha in 2024.",
+   "source": "Infosys: Our History; Britannica: Infosys"
+  },
+  {
+   "id": "fact-samsung-dried-fish",
+   "category": "Business & startups",
+   "title": "Samsung began by selling dried fish and noodles",
+   "body": "Lee Byung-chul founded Samsung in Daegu, Korea, in 1938 as a small trading company. It exported dried fish, vegetables and fruit, and later made its own noodles. The name means 'three stars' in Korean. Samsung moved into sugar refining, textiles, insurance and more before founding Samsung Electronics in 1969. Its first electronics products included black-and-white televisions. Today the group also builds ships, buildings and memory chips.",
+   "source": "Samsung: History; Britannica: Samsung"
+  },
+  {
+   "id": "fact-brain-uses-20-percent-energy",
+   "category": "Human body & mind",
+   "title": "Your brain is 2% of your weight but uses 20% of energy",
+   "body": "The adult human brain weighs about 1.4 kilograms, roughly 2 percent of body mass. Yet at rest it uses about 20 percent of the body's oxygen and energy. Much of that energy goes into keeping neurons ready to fire, by pumping charged particles across their membranes, rather than into conscious thinking. The brain's energy use changes only slightly between resting and solving a hard problem, because the baseline cost is already so high.",
+   "source": "Raichle and Gusnard, 'Appraising the brain's energy budget', PNAS (2002)"
+  },
+  {
+   "id": "fact-dna-two-metres-per-cell",
+   "category": "Human body & mind",
+   "title": "Each of your cells holds about 2 metres of DNA",
+   "body": "If you unwound the DNA inside a single human cell nucleus and laid it end to end, it would stretch about 2 metres. That DNA fits inside a nucleus only a few millionths of a metre wide. It manages this by wrapping around proteins called histones, like thread on spools, which then coil and fold again and again. This packing also controls which genes can be read, so it shapes what each cell does.",
+   "source": "National Human Genome Research Institute: Chromosomes Fact Sheet; Britannica: Chromatin"
+  },
+  {
+   "id": "fact-babies-more-bones",
+   "category": "Human body & mind",
+   "title": "Babies are born with more bones than adults",
+   "body": "A newborn has around 270 to 300 bones and bone-forming pieces, many of them partly cartilage. As children grow, many of these fuse together, leaving the 206 bones of a typical adult. The skull is a clear example: a baby's skull plates are separated by soft spots called fontanelles, which let the head pass through the birth canal and allow the brain to grow. The largest soft spot usually closes by about two years of age.",
+   "source": "Nemours KidsHealth: Bones, Muscles, and Joints; Britannica: Human skeleton"
+  },
+  {
+   "id": "fact-ramachandran-mirror-box",
+   "category": "Human body & mind",
+   "title": "A simple mirror can ease pain in a missing limb",
+   "body": "Many people who lose a limb still feel it, sometimes painfully. This is called a phantom limb. In the 1990s, neuroscientist V.S. Ramachandran, born in Tamil Nadu and working at the University of California, San Diego, used a mirror box to help. A patient placed their intact arm beside a mirror so its reflection appeared where the missing arm should be. Moving the real arm eased cramping sensations in the phantom one for some patients.",
+   "source": "Ramachandran and Rogers-Ramachandran, Proceedings of the Royal Society B (1996); Britannica: Phantom limb syndrome"
+  },
+  {
+   "id": "fact-cannot-tickle-yourself",
+   "category": "Human body & mind",
+   "title": "Your brain cancels your own tickles",
+   "body": "Most people cannot tickle themselves. In 1998, researchers at University College London showed why: when you move, your cerebellum predicts the sensation your own touch will cause and dampens the response. A touch from someone else is not predicted, so it feels stronger. In a follow-up experiment, people used a robot to tickle their own palm. When the researchers added a short delay to the robot's movement, the self-tickle felt more ticklish.",
+   "source": "Blakemore, Wolpert and Frith, 'Central cancellation of self-produced tickle sensation', Nature Neuroscience (1998)"
+  },
+  {
+   "id": "fact-panini-grammar-rules",
+   "category": "Language & culture",
+   "title": "A 2,400-year-old grammar reads like code",
+   "body": "Around the 4th century BCE, the scholar Panini wrote the Ashtadhyayi, a grammar of Sanskrit in nearly 4,000 short rules called sutras. The rules use compact symbols, abbreviations and an ordering system that decides which rule wins when two apply. Computer scientists have compared it to formal grammars used to define programming languages. In 1967, Peter Ingerman suggested renaming Backus-Naur Form, the notation used to describe languages like ALGOL, to Panini-Backus Form.",
+   "source": "Britannica: Panini; Ingerman, 'Panini-Backus Form Suggested', Communications of the ACM (1967)"
+  },
+  {
+   "id": "fact-shampoo-from-hindi",
+   "category": "Language & culture",
+   "title": "The word 'shampoo' comes from Hindi",
+   "body": "'Shampoo' comes from the Hindi chapo, from the verb champna, meaning to press or knead. In English it first meant a massage. Sake Dean Mahomed, from Patna, helped make it popular by opening a shampooing bath in Brighton in the 1810s, and became shampooing surgeon to Kings George IV and William IV. In 1810 he also opened the Hindoostane Coffee House in London, the first Indian-owned restaurant in Britain.",
+   "source": "Oxford English Dictionary: shampoo; Britannica: Sake Dean Mahomed"
+  },
+  {
+   "id": "fact-silbo-gomero-whistled",
+   "category": "Language & culture",
+   "title": "On one Spanish island, people speak by whistling",
+   "body": "On La Gomera in Spain's Canary Islands, people use Silbo Gomero, a whistled form of Spanish. It replaces vowels and consonants with whistled tones of different pitch and length. Whistles carry much farther than shouting, which helped shepherds talk across the island's deep ravines. When the language began to fade, the islands made it a required school subject in 1999. UNESCO added it to its list of Intangible Cultural Heritage in 2009.",
+   "source": "UNESCO Intangible Cultural Heritage: Whistled language of the island of La Gomera (Silbo Gomero)"
+  },
+  {
+   "id": "fact-ok-oll-korrect",
+   "category": "Language & culture",
+   "title": "'OK' began as a joke misspelling in 1839",
+   "body": "In the 1830s, Boston newspapers had a fad for jokey abbreviations of deliberately misspelled phrases. On 23 March 1839, the Boston Morning Post used 'o.k.' for 'oll korrect', a playful spelling of 'all correct'. The word was boosted in 1840 by supporters of President Martin Van Buren, nicknamed Old Kinderhook, who formed 'OK Clubs'. Linguist Allen Walker Read traced this history in the 1960s, debunking several competing origin stories.",
+   "source": "Allen Walker Read, American Speech (1963-64); Britannica: OK"
+  },
+  {
+   "id": "fact-papua-new-guinea-languages",
+   "category": "Language & culture",
+   "title": "Papua New Guinea has over 800 languages",
+   "body": "Papua New Guinea, which shares the island of New Guinea with Indonesia, has more living languages than any other country. As of 2024, Ethnologue listed about 840. Steep mountains, dense forests and many separate valleys kept communities apart for thousands of years, so their languages drifted far apart. Many are spoken by only a few thousand people. The country has four official languages: English, Tok Pisin, Hiri Motu and PNG Sign Language.",
+   "source": "Ethnologue: Papua New Guinea (2024); Britannica: Papua New Guinea"
+  }
  ]
 }
