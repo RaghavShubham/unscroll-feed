@@ -1,0 +1,200 @@
+[
+ {
+  "day": 1,
+  "title": "What a language model actually does · Tokens: how models read text",
+  "cards": [
+   {
+    "title": "It guesses the next piece of text",
+    "body": "A language model does one thing: given some text, it predicts what comes next. Not the whole answer at once, just the next small piece. Then it adds that piece to the text and predicts again. A full reply is hundreds of these tiny guesses in a row. Everything else, from chat to coding agents, is built on top of this loop."
+   },
+   {
+    "title": "It learned by reading a huge amount of text",
+    "body": "During training, the model saw a large slice of the internet, books and code, and was scored on how well it predicted the next piece each time. Getting good at that forces it to pick up grammar, facts, styles and patterns of reasoning. Nobody wrote rules into it; the skills fell out of the prediction game."
+   },
+   {
+    "title": "Then it was taught to be an assistant",
+    "body": "A model that only predicts internet text would ramble. So there is a second stage: people show it good assistant answers and rate its replies, and it is trained to prefer the helpful ones. That is why Claude answers your question instead of continuing your message like a forum post."
+   },
+   {
+    "title": "Why this matters when you build",
+    "body": "Because it predicts likely text, a model sounds confident even when it is wrong. It has no memory between requests unless you send the history again. And it only knows what is in front of it plus what it learned in training. Good AI products are designed around these three facts, and the next nine days unpack each one."
+   },
+   {
+    "title": "Models read tokens, not letters or words",
+    "body": "Yesterday we said a model predicts the next piece of text. That piece is called a token. A token is often a whole common word, part of a longer word, a space plus a word, or a single punctuation mark. Before the model sees your prompt, a tokenizer chops it into these pieces and turns each one into a number. The model only ever works with that list of numbers."
+   },
+   {
+    "title": "Why not just use words or characters?",
+    "body": "Characters make sequences very long and slow to process. Whole words fail on typos, names and new slang. Tokenizers sit in between. A common method, byte pair encoding, starts from tiny pieces and repeatedly merges the pairs that appear together most often in training text. Frequent words end up as one token; rare words get split into several familiar chunks. Nothing is ever truly unknown."
+   },
+   {
+    "title": "Tokens are the unit of cost and limits",
+    "body": "APIs count everything in tokens: what you send, what comes back, and the maximum size of a request. In English, a token is very roughly three quarters of a word, but that is only a rule of thumb. Code, other languages and unusual strings often use more tokens per word. Different model families use different tokenizers, so the same text can count differently. Measure instead of guessing."
+   },
+   {
+    "title": "Quirks that come from tokens",
+    "body": "Because the model sees chunks, not letters, tasks like counting letters in a word or reversing a string can trip it up. Numbers may split oddly, which is one reason long arithmetic is shaky without a tool. Whitespace and formatting also cost tokens. When you build, remember that the model's view of your text is not the same as yours."
+   }
+  ],
+  "quiz": {
+   "q": "Roughly how much English text fits in one token?",
+   "options": [
+    "A whole sentence",
+    "About three quarters of a word, on average",
+    "Exactly one letter"
+   ],
+   "answer": 1
+  },
+  "tryIt": "Open Claude and type the first half of a sentence with no question, like \"The best way to learn React in 2026 is\". Watch how it continues. Then ask the same thing as a question and compare the two replies. Then: ask Claude to count the letter r in 'strawberry' and in a made-up word like 'brrrarrgh'. Then ask it to spell each word out letter by letter first, and count again. Notice how splitting the text changes the result.",
+  "readMore": [
+   {
+    "title": "Large language model (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Large_language_model"
+   },
+   {
+    "title": "Attention Is All You Need (the 2017 paper)",
+    "url": "https://arxiv.org/abs/1706.03762"
+   },
+   {
+    "title": "Byte pair encoding (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Byte_pair_encoding"
+   },
+   {
+    "title": "Token counting (Claude docs)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting"
+   }
+  ]
+ },
+ {
+  "day": 2,
+  "title": "The context window is its whole memory · Temperature, sampling and why answers vary",
+  "cards": [
+   {
+    "title": "Everything the model knows right now",
+    "body": "The context window is the total number of tokens a model can look at in one request. Your system prompt, the chat history, any documents, and the reply it is writing all share that space. On Day 1 we said the model has no memory between requests. The context window is the reason: whatever is not inside it, for this request, does not exist for the model."
+   },
+   {
+    "title": "Chat apps resend the history every time",
+    "body": "When you chat with Claude, it feels like it remembers. Under the hood, the app sends the whole conversation again with each new message. That means long chats cost more tokens per turn and slowly fill the window. When they get too long, apps have to drop, trim or summarise older turns. As a builder, that trimming strategy is your job."
+   },
+   {
+    "title": "Bigger is not automatically better",
+    "body": "Modern models accept very long inputs, sometimes whole books. But more context means more cost and slower responses. Research has also found that models can use information at the start and end of a long input more reliably than information buried in the middle. Sending only what is relevant usually beats sending everything you have. Treat a large window as room to spare, not a target to fill."
+   },
+   {
+    "title": "Practical habits",
+    "body": "Put long documents near the top and your actual question at the end. Label sections clearly, for example with XML-style tags, so the model can tell documents from instructions. Count tokens before sending big payloads so you do not hit the limit mid-reply. And keep in mind that the reply itself uses part of the window, so leave room for it."
+   },
+   {
+    "title": "The model gives odds, not one answer",
+    "body": "At each step the model does not output a single next token. It outputs a score for every token in its vocabulary, which is turned into a probability list. Something then has to pick one token from that list. That picking step is called sampling, and it is why the same prompt can give different answers on different runs. Change the picking rule and you change the output."
+   },
+   {
+    "title": "What temperature does",
+    "body": "Temperature reshapes the probability list before picking. Low temperature sharpens it, so the most likely tokens win almost every time and output becomes steadier. Higher temperature flattens it, so less likely tokens get picked more often and output becomes more varied. It does not make the model smarter or more creative in any deep sense; it only changes how adventurous the picking is."
+   },
+   {
+    "title": "Top-p and top-k",
+    "body": "Two other common knobs trim the list before picking. Top-k keeps only the k most likely tokens. Top-p keeps the smallest set of tokens whose probabilities add up to p, so the shortlist grows or shrinks with the model's confidence. Most of the time you should change one knob at most, and many apps leave them all at the defaults."
+   },
+   {
+    "title": "Low temperature is not a guarantee",
+    "body": "Even at temperature zero, outputs can differ slightly between runs, and a confident wrong answer stays wrong. For extraction, classification and code, lower settings usually help consistency. For brainstorming, the defaults or higher can help. If your product needs the same result every time, store the result rather than relying on sampling settings. Some model features also restrict which settings you can change, so check the docs."
+   }
+  ],
+  "quiz": {
+   "q": "What does lowering temperature mainly do?",
+   "options": [
+    "Makes the model more accurate",
+    "Makes token picking favour the most likely options",
+    "Lets the model read more tokens"
+   ],
+   "answer": 1
+  },
+  "tryIt": "Start a new Claude chat and tell it a made-up fact, like your favourite colour is teal. Ask about it two messages later. Then open a fresh chat and ask again. Write down in one sentence why the answers differ. Then: ask Claude the same question three times in fresh chats: 'Give me one name for a habit-tracking app.' Note how much the answers vary. Then ask for 'the single most common name people would suggest' and compare how steady that is.",
+  "readMore": [
+   {
+    "title": "Lost in the Middle (paper)",
+    "url": "https://arxiv.org/abs/2307.03172"
+   },
+   {
+    "title": "Context windows (Claude docs)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+   },
+   {
+    "title": "The Curious Case of Neural Text Degeneration (top-p paper)",
+    "url": "https://arxiv.org/abs/1904.09751"
+   },
+   {
+    "title": "Glossary: temperature and more (Claude docs)",
+    "url": "https://platform.claude.com/docs/en/about-claude/glossary"
+   }
+  ]
+ },
+ {
+  "day": 3,
+  "title": "Embeddings: meaning as numbers · Attention, in plain words",
+  "cards": [
+   {
+    "title": "A list of numbers that captures meaning",
+    "body": "An embedding is a long list of numbers that represents a piece of text. An embedding model is trained so that texts with similar meaning end up with similar lists. 'How do I reset my password' and 'I forgot my login' land close together, even though they share almost no words. Think of each list as a point on a huge map of meaning."
+   },
+   {
+    "title": "Closeness is the whole point",
+    "body": "You rarely look at the numbers themselves. What you use is the distance between two embeddings. A common measure is cosine similarity, which checks whether two lists point in roughly the same direction. Close points mean related meaning. This one idea powers semantic search, recommendations, duplicate detection and clustering of support tickets or feedback. You never need to read the vectors yourself; your code just compares them."
+   },
+   {
+    "title": "Embedding models are separate tools",
+    "body": "Chat models generate text; embedding models only turn text into vectors. They are usually smaller, faster and cheaper per token. Anthropic does not ship its own embedding model and its docs point to third-party providers, but the idea is the same everywhere. One firm rule: compare only vectors made by the same model. Vectors from two different models live on different maps."
+   },
+   {
+    "title": "Where you will meet them next",
+    "body": "Embeddings are the backbone of retrieval, which we cover later in the course. You embed your documents once and store the vectors. At question time you embed the question, find the nearest stored chunks, and pass them to the model in its context window. Embeddings capture topic well but can miss exact details like IDs or numbers, which matters later. Keyword search fills that gap, and we will combine the two later."
+   },
+   {
+    "title": "Every token looks at the others",
+    "body": "Inside a transformer, each token's meaning is updated by looking at the other tokens in the context. In 'The trophy did not fit in the suitcase because it was too big', working out what 'it' refers to needs information from other words. Attention is the mechanism that lets each position decide which other positions to pull information from, and how much."
+   },
+   {
+    "title": "Queries, keys and values, loosely",
+    "body": "Each token produces three things. A query is what it is looking for. A key is what it offers to others. A value is the information it would pass along. A token compares its query with every key, gives higher weight to the best matches, and blends their values. It is like a soft lookup table where many rows can match a little."
+   },
+   {
+    "title": "Many heads, many layers",
+    "body": "A model runs many attention heads side by side, and each can learn to track a different kind of relationship, such as grammar or which name a pronoun refers to. These are stacked in many layers, so later layers work with richer, more combined information. Nobody hand-designs what each head does; it is learned in training, and it is only partly understood."
+   },
+   {
+    "title": "Why builders should care",
+    "body": "In a basic transformer, attention compares every token with every other token, so cost grows fast as the context gets longer. That is a big reason long prompts are slower and pricier, as we saw on Day 3. Attention is also why clear structure helps: well-labelled sections and the question placed near the relevant text make the right connections easier to find."
+   }
+  ],
+  "quiz": {
+   "q": "In plain terms, what does attention let a token do?",
+   "options": [
+    "Look things up on the internet",
+    "Pull in information from other tokens in the context",
+    "Remember earlier conversations"
+   ],
+   "answer": 1
+  },
+  "tryIt": "Ask Claude to list five pairs of sentences that mean the same thing with no shared words, and five pairs that share many words but mean different things. Keep the list: it is a ready-made test set for an embedding model later. Then: ask Claude to explain who 'it' refers to in two sentences: 'The trophy did not fit in the suitcase because it was too big' and the same sentence ending 'too small'. Then ask it to explain why one word flips the answer.",
+  "readMore": [
+   {
+    "title": "Word embedding (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Word_embedding"
+   },
+   {
+    "title": "Embeddings (Claude docs)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/embeddings"
+   },
+   {
+    "title": "The Illustrated Transformer (Jay Alammar)",
+    "url": "https://jalammar.github.io/illustrated-transformer/"
+   },
+   {
+    "title": "Attention Is All You Need (paper)",
+    "url": "https://arxiv.org/abs/1706.03762"
+   }
+  ]
+ }
+]

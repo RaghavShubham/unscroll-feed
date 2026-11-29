@@ -4,7 +4,7 @@
  "generatedAt": "2026-11-29T12:30:00Z",
  "lesson": {
   "day": 1,
-  "title": "What a language model actually does",
+  "title": "What a language model actually does · Tokens: how models read text",
   "cards": [
    {
     "title": "It guesses the next piece of text",
@@ -21,18 +21,34 @@
    {
     "title": "Why this matters when you build",
     "body": "Because it predicts likely text, a model sounds confident even when it is wrong. It has no memory between requests unless you send the history again. And it only knows what is in front of it plus what it learned in training. Good AI products are designed around these three facts, and the next nine days unpack each one."
+   },
+   {
+    "title": "Models read tokens, not letters or words",
+    "body": "Yesterday we said a model predicts the next piece of text. That piece is called a token. A token is often a whole common word, part of a longer word, a space plus a word, or a single punctuation mark. Before the model sees your prompt, a tokenizer chops it into these pieces and turns each one into a number. The model only ever works with that list of numbers."
+   },
+   {
+    "title": "Why not just use words or characters?",
+    "body": "Characters make sequences very long and slow to process. Whole words fail on typos, names and new slang. Tokenizers sit in between. A common method, byte pair encoding, starts from tiny pieces and repeatedly merges the pairs that appear together most often in training text. Frequent words end up as one token; rare words get split into several familiar chunks. Nothing is ever truly unknown."
+   },
+   {
+    "title": "Tokens are the unit of cost and limits",
+    "body": "APIs count everything in tokens: what you send, what comes back, and the maximum size of a request. In English, a token is very roughly three quarters of a word, but that is only a rule of thumb. Code, other languages and unusual strings often use more tokens per word. Different model families use different tokenizers, so the same text can count differently. Measure instead of guessing."
+   },
+   {
+    "title": "Quirks that come from tokens",
+    "body": "Because the model sees chunks, not letters, tasks like counting letters in a word or reversing a string can trip it up. Numbers may split oddly, which is one reason long arithmetic is shaky without a tool. Whitespace and formatting also cost tokens. When you build, remember that the model's view of your text is not the same as yours."
    }
   ],
   "quiz": {
-   "q": "When Claude writes a reply, what is it doing underneath?",
+   "q": "Roughly how much English text fits in one token?",
    "options": [
-    "Looking the answer up in a database",
-    "Predicting the next piece of text, over and over",
-    "Running a rule written by an engineer"
+    "A whole sentence",
+    "About three quarters of a word, on average",
+    "Exactly one letter"
    ],
    "answer": 1
   },
-  "tryIt": "Open Claude and type the first half of a sentence with no question, like \"The best way to learn React in 2026 is\". Watch how it continues. Then ask the same thing as a question and compare the two replies.",
+  "tryIt": "Open Claude and type the first half of a sentence with no question, like \"The best way to learn React in 2026 is\". Watch how it continues. Then ask the same thing as a question and compare the two replies. Then: ask Claude to count the letter r in 'strawberry' and in a made-up word like 'brrrarrgh'. Then ask it to spell each word out letter by letter first, and count again. Notice how splitting the text changes the result.",
   "readMore": [
    {
     "title": "Large language model (Wikipedia)",
@@ -41,6 +57,14 @@
    {
     "title": "Attention Is All You Need (the 2017 paper)",
     "url": "https://arxiv.org/abs/1706.03762"
+   },
+   {
+    "title": "Byte pair encoding (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Byte_pair_encoding"
+   },
+   {
+    "title": "Token counting (Claude docs)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting"
    }
   ]
  },
