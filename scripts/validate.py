@@ -49,12 +49,21 @@ def main(path):
             fail(f"unlock[{i}] reads like a reflective prompt; unlock cards must teach a fact")
         if len(u["title"]) > 40: fail(f"unlock[{i}].title over 40 chars")
         if len(u["subtitle"]) > 110: fail(f"unlock[{i}].subtitle over 110 chars")
+    def need_url(x, where):
+        u = need(x, "url", str, where)
+        if not u.startswith("https://"): fail(f"{where}.url must be https")
+    for i, x in enumerate(ideas): need_url(x, f"ideas[{i}]")
+    for i, u in enumerate(un): need_url(u, f"unlock[{i}]")
+    links = l.get("readMore", [])
+    if not isinstance(links, list) or not 1 <= len(links) <= 4: fail("lesson.readMore needs 1-4 links")
+    for i, x in enumerate(links): need(x, "title", str, f"lesson.readMore[{i}]"); need_url(x, f"lesson.readMore[{i}]")
     facts = f.get("facts", [])
     if not isinstance(facts, list) or len(facts) < 30: fail("facts needs at least 30 cards")
     cats = set()
     for i, x in enumerate(facts):
         for k in ("id", "category", "title", "body", "source"): need(x, k, str, f"facts[{i}]")
         if len(x["title"]) > 60: fail(f"facts[{i}].title over 60 chars")
+        need_url(x, f"facts[{i}]")
         cats.add(x["category"])
     if len(cats) < 8: fail(f"facts must span at least 8 categories, got {len(cats)}")
     ids = [x["id"] for x in ideas] + [u["id"] for u in un] + [x["id"] for x in facts]

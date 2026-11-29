@@ -67,6 +67,13 @@ resumes, hiring or recruiters anywhere.
    `title` ≤ 40 chars and is the fact itself, `subtitle` ≤ 110 chars,
    `body` 60–90 words, `id` prefixed `unlock-`.
 
+5b. **Links.** Every fact, idea and unlock card needs a `url`: the best page for
+   someone who wants to know more — the original paper, official page, the
+   author's own essay, or the specific Wikipedia article (not a search page).
+   The lesson gets `readMore`: 1–4 `{title, url}` links (a clear explainer plus
+   the primary source). Check each link with a quick fetch; if one doesn't load,
+   use the subject's Wikipedia article instead. https only.
+
 6. Assemble the JSON exactly in the shape of `feed/latest.json` (version 1,
    `date` = today, `generatedAt` = now in UTC, exactly like `2026-11-30T00:35:00Z`). Write it to
    `feed/<today>.json` and copy it to `feed/latest.json`.
