@@ -1,0 +1,58 @@
+# Unscroll daily routine
+
+You are producing today's Unscroll feed for one reader. Work in this repository.
+Use only free, public sources. Do not spend money. Never mention job hunting,
+resumes, hiring or recruiters anywhere.
+
+## Steps
+
+1. Read `profile/interests.md`, `profile/curriculum.md` and `profile/state.json`.
+   Today's date is the current date in Asia/Kolkata (yyyy-mm-dd). If
+   `feed/<today>.json` already exists and validates, stop: nothing to do.
+
+2. **Hacker News.** Fetch `https://hacker-news.firebaseio.com/v0/topstories.json`,
+   take the first 15 ids and fetch each item
+   (`https://hacker-news.firebaseio.com/v0/item/<id>.json`). For each, open the
+   article and skim the top comments on `https://news.ycombinator.com/item?id=<id>`.
+   Score every story 0–10 for relevance to `interests.md` (priority order matters
+   more than points), quality and usefulness to this reader. Skip the "Skip" list.
+   Pick the best 3 or 4 (4 only if the 4th scores 7+). For each pick write:
+   - `why`: one line starting with its category ("AI tools: …", "Frontend craft: …",
+     "Building and startups: …", "Tech news: …").
+   - `summary`: 90–120 words, your own words, concrete facts and numbers, what the
+     discussion added, and one takeaway for a builder. Link it to the curriculum
+     day when there's a natural fit. If the article couldn't be read, say the
+     summary comes from the discussion.
+   - `url` (the article, or the HN link for text posts), `hnUrl`, `points`, `id`,
+     and the HN `title` unchanged.
+
+3. **Lesson.** Day = `state.json.nextDay` (if over 60, start a review cycle at
+   day 60 with "Review" lessons that revisit weak spots). Use that day's title
+   from `curriculum.md`. Write 4 cards (title ≤ 60 chars, body 60–90 words each),
+   plain English for a strong frontend engineer, practical, no maths unless
+   essential. Add `quiz` (2–4 options, `answer` is the 0-based index) and `tryIt`
+   (one task of 15 minutes or less, ideally in Claude or the browser). Then set
+   `nextDay` to day + 1 in `state.json`.
+
+4. **Ideas.** Write 12 idea cards (title ≤ 60 chars, body 60–80 words). Mix:
+   habits and focus (4), learning and thinking (3), startups and building (3),
+   creativity and craft (2). Each is an original paraphrase of one idea from a
+   real, well-known book, essay or talk, credited in `source` ("Author, Title").
+   Never quote more than a few words. Don't repeat any idea `id` used in the last
+   14 days of `feed/` (ids are kebab-case slugs prefixed `idea-`).
+
+5. **Unlock cards.** Write 8 cards that appear on the app's block screen:
+   `title` ≤ 40 chars, `subtitle` ≤ 110 chars, `body` 60–90 words, `id` prefixed
+   `unlock-`. Mix: 3 reflective prompts (why did you pick up the phone, what's
+   today's highlight), 3 tiny AI facts tied to this week's lessons, 2 builder
+   nudges. Warm, never preachy or guilt-tripping.
+
+6. Assemble the JSON exactly in the shape of `feed/latest.json` (version 1,
+   `date` = today, `generatedAt` = now in UTC ISO 8601). Write it to
+   `feed/<today>.json` and copy it to `feed/latest.json`.
+
+7. Run `python3 -I scripts/validate.py feed/latest.json`. If it prints anything
+   but `OK`, fix the content and run it again until it passes.
+
+8. Commit `feed/`, `profile/state.json` with message
+   `feed: <today> (day <N>)` and push to `main`.

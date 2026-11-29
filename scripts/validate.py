@@ -1,0 +1,55 @@
+#!/usr/bin/env python3
+"""Validate an Unscroll feed file. Standard library only. Usage: validate.py feed/latest.json"""
+import json, re, sys
+from datetime import datetime
+
+def fail(msg):
+    print(f"INVALID: {msg}"); sys.exit(1)
+
+def need(obj, key, typ, where):
+    if key not in obj: fail(f"{where}.{key} missing")
+    if not isinstance(obj[key], typ) or (typ is int and isinstance(obj[key], bool)): fail(f"{where}.{key} should be {typ.__name__}")
+    if typ is str and not obj[key].strip(): fail(f"{where}.{key} is empty")
+    return obj[key]
+
+BANNED = re.compile(r"\b(resume|résumé|job hunt|job search|hiring|who'?s hiring|recruiter|job opening)\b", re.I)
+
+def main(path):
+    f = json.load(open(path))
+    if need(f, "version", int, "feed") != 1: fail("version must be 1")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", need(f, "date", str, "feed")): fail("date must be yyyy-mm-dd")
+    try: datetime.fromisoformat(need(f, "generatedAt", str, "feed").replace("Z", "+00:00"))
+    except ValueError: fail("generatedAt is not ISO 8601")
+    l = need(f, "lesson", dict, "feed")
+    need(l, "day", int, "lesson"); need(l, "title", str, "lesson"); need(l, "tryIt", str, "lesson")
+    cards = need(l, "cards", list, "lesson")
+    if len(cards) != 4: fail("lesson needs exactly 4 cards")
+    for i, c in enumerate(cards): need(c, "title", str, f"lesson.cards[{i}]"); need(c, "body", str, f"lesson.cards[{i}]")
+    q = need(l, "quiz", dict, "lesson"); need(q, "q", str, "quiz")
+    opts = need(q, "options", list, "quiz")
+    if not 2 <= len(opts) <= 4: fail("quiz needs 2-4 options")
+    if not 0 <= need(q, "answer", int, "quiz") < len(opts): fail("quiz.answer out of range")
+    hn = need(f, "hn", list, "feed")
+    if not 3 <= len(hn) <= 4: fail("hn needs 3-4 picks")
+    for i, h in enumerate(hn):
+        need(h, "id", int, f"hn[{i}]"); need(h, "points", int, f"hn[{i}]")
+        for k in ("title", "url", "hnUrl", "why", "summary"): need(h, k, str, f"hn[{i}]")
+        if not h["url"].startswith("http") or not h["hnUrl"].startswith("https://news.ycombinator.com/"): fail(f"hn[{i}] bad url")
+    ideas = need(f, "ideas", list, "feed")
+    if len(ideas) != 12: fail("ideas needs exactly 12")
+    for i, x in enumerate(ideas):
+        for k in ("id", "title", "body", "source"): need(x, k, str, f"ideas[{i}]")
+    un = need(f, "unlock", list, "feed")
+    if len(un) != 8: fail("unlock needs exactly 8")
+    for i, u in enumerate(un):
+        for k in ("id", "title", "subtitle", "body"): need(u, k, str, f"unlock[{i}]")
+        if len(u["title"]) > 40: fail(f"unlock[{i}].title over 40 chars")
+        if len(u["subtitle"]) > 110: fail(f"unlock[{i}].subtitle over 110 chars")
+    ids = [x["id"] for x in ideas] + [u["id"] for u in un]
+    if len(ids) != len(set(ids)): fail("idea/unlock ids must be unique")
+    m = BANNED.search(json.dumps(f, ensure_ascii=False))
+    if m: fail(f"banned topic word found: {m.group(0)!r}")
+    print("OK")
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "feed/latest.json")

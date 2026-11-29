@@ -1,0 +1,199 @@
+{
+ "version": 1,
+ "date": "2026-11-29",
+ "generatedAt": "2026-11-29T12:30:00Z",
+ "lesson": {
+  "day": 1,
+  "title": "What a language model actually does",
+  "cards": [
+   {
+    "title": "It guesses the next piece of text",
+    "body": "A language model does one thing: given some text, it predicts what comes next. Not the whole answer at once, just the next small piece. Then it adds that piece to the text and predicts again. A full reply is hundreds of these tiny guesses in a row. Everything else, from chat to coding agents, is built on top of this loop."
+   },
+   {
+    "title": "It learned by reading a huge amount of text",
+    "body": "During training, the model saw a large slice of the internet, books and code, and was scored on how well it predicted the next piece each time. Getting good at that forces it to pick up grammar, facts, styles and patterns of reasoning. Nobody wrote rules into it; the skills fell out of the prediction game."
+   },
+   {
+    "title": "Then it was taught to be an assistant",
+    "body": "A model that only predicts internet text would ramble. So there is a second stage: people show it good assistant answers and rate its replies, and it is trained to prefer the helpful ones. That is why Claude answers your question instead of continuing your message like a forum post."
+   },
+   {
+    "title": "Why this matters when you build",
+    "body": "Because it predicts likely text, a model sounds confident even when it is wrong. It has no memory between requests unless you send the history again. And it only knows what is in front of it plus what it learned in training. Good AI products are designed around these three facts, and the next nine days unpack each one."
+   }
+  ],
+  "quiz": {
+   "q": "When Claude writes a reply, what is it doing underneath?",
+   "options": [
+    "Looking the answer up in a database",
+    "Predicting the next piece of text, over and over",
+    "Running a rule written by an engineer"
+   ],
+   "answer": 1
+  },
+  "tryIt": "Open Claude and type the first half of a sentence with no question, like \"The best way to learn React in 2026 is\". Watch how it continues. Then ask the same thing as a question and compare the two replies."
+ },
+ "hn": [
+  {
+   "id": 50678901,
+   "title": "Silently degrading the model's capabilities is sabotage",
+   "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
+   "hnUrl": "https://news.ycombinator.com/item?id=50678901",
+   "points": 878,
+   "why": "AI tools: the trust question behind every app you build on someone else's model.",
+   "summary": "Epic's Tim Sweeney argued that quietly serving users a weaker model than the one they chose amounts to sabotage. The post itself couldn't be read, so this is from the discussion of more than 350 comments. The thread split. Some said a provider swapping models without saying so is the real wrong, and a disclosed cheaper or quantized model would be fine. Others asked for evidence: so far it's mostly people saying the model \"feels dumber\", not benchmarks or traces. Takeaway for a builder: if your product depends on a model, keep a small eval set you can rerun. Then you can tell a real regression from a bad day. (Day 18 of your plan covers exactly this.)"
+  },
+  {
+   "id": 50681616,
+   "title": "Show HN: I made a tiny live replica of SFO",
+   "url": "https://tinysfo.com/",
+   "hnUrl": "https://news.ycombinator.com/item?id=50681616",
+   "points": 489,
+   "why": "Frontend craft: a delightful browser toy that hit the front page.",
+   "summary": "A Bay Area developer spent about 100 hours building a miniature, live San Francisco airport that runs in the browser. It has real planes from flight data, live ATC audio, custom liveries, AirTrain, BART and lots of easter eggs. The site couldn't be read here, so this is from the post and its discussion. Commenters loved the idea. They also noticed it draws with plain 2D canvas calls instead of WebGL, which made the animation jerky on some machines, especially Firefox. The maker was fixing performance live. A long side debate asked whether AI-assisted Show HNs count as effort. Lesson: a small, loving, specific idea can win, and rendering choices decide how it feels."
+  },
+  {
+   "id": 50682659,
+   "title": "PocketBase has moved off GitHub",
+   "url": "https://github.com/pocketbase/pocketbase/issues/7872",
+   "hnUrl": "https://news.ycombinator.com/item?id=50682659",
+   "points": 347,
+   "why": "Building and startups: an indie open-source backend walking away from GitHub.",
+   "summary": "PocketBase is a popular one-file open-source backend used by many indie builders. Its maintainer archived the GitHub repo and moved development to his own self-hosted site, with no official GitHub mirror. Release and security updates now live only there. The notice gave no reason. The discussion weighed the trade-off. Self-hosting gives a solo maintainer control, but the code could vanish if the server shuts down. Git being decentralised only helps people who already cloned it. Others said a maintainer owes nobody a particular platform. If you build on PocketBase, update where you watch for security releases."
+  },
+  {
+   "id": 50685643,
+   "title": "FP64 Is All You Want, INT8 Is All You Need, FP4/6/8 Is All You Have",
+   "url": "https://arxiv.org/abs/2609.37693",
+   "hnUrl": "https://news.ycombinator.com/item?id=50685643",
+   "points": 116,
+   "why": "AI under the hood: why today's GPUs are built for tiny numbers.",
+   "summary": "New AI chips are fast at low-precision maths (8-bit and 4-bit numbers) and comparatively slow at the 64-bit precision science needs. This paper from ETH Zurich researchers builds precise 64-bit matrix maths out of many cheap low-precision ones. It reports up to 83 times faster than native 64-bit on Nvidia's Blackwell B300. Commenters pushed back. Native 64-bit is deliberately weak on those chips, so the 83x ratio flatters the method. Tricky matrices can still lose accuracy. You don't need the maths. The point: AI hardware is shaped around small numbers, which is also why quantized models (Day 44) run so cheaply."
+  }
+ ],
+ "ideas": [
+  {
+   "id": "idea-two-minute-rule",
+   "title": "Make the new habit take two minutes",
+   "body": "When you restart a habit, shrink it until it takes two minutes. \"Read a book\" becomes \"read one page.\" \"Learn AI\" becomes \"read one card.\" The point isn't the two minutes. The point is to keep showing up, because a habit has to exist before it can grow. Once starting is automatic, you can stretch it. Most people fail by starting too big, not too small.",
+   "source": "James Clear, Atomic Habits"
+  },
+  {
+   "id": "idea-identity",
+   "title": "Vote for the person you want to be",
+   "body": "Every small action is a vote for a type of person. Reading one page today is a vote for \"I'm a reader.\" No single vote wins the election, but they add up. Instead of aiming for an outcome (\"finish 20 books\"), decide who you are becoming and look for tiny votes. Identity is what makes habits stick when motivation fades.",
+   "source": "James Clear, Atomic Habits"
+  },
+  {
+   "id": "idea-attention-residue",
+   "title": "Switching tasks leaves residue",
+   "body": "When you jump from work to a quick check of your feed and back, part of your attention stays behind on the feed. Researchers call it attention residue. You return slower and shallower than before, even if the check took ten seconds. Deep, valuable work needs long unbroken stretches, so the cheapest productivity win is fewer switches, not more effort.",
+   "source": "Cal Newport, Deep Work"
+  },
+  {
+   "id": "idea-highlight",
+   "title": "Pick one highlight for the day",
+   "body": "Each morning, choose one thing that would make the day feel worth it. It shouldn't be a whole to-do list, just one highlight that takes 60 to 90 minutes. Protect that block like a meeting. Some days it's urgent work, some days it's something you love. A day with a highlight feels like your own, even if everything else was chaos.",
+   "source": "Jake Knapp & John Zeratsky, Make Time"
+  },
+  {
+   "id": "idea-four-thousand-weeks",
+   "title": "You get about 4,000 weeks",
+   "body": "An average life is around four thousand weeks. You will never clear the to-do list or read everything worth reading, and that's freeing. Once you accept you can't do it all, the question changes from \"how do I fit everything in?\" to \"what deserves my few hours?\" Choosing what to neglect on purpose is a skill.",
+   "source": "Oliver Burkeman, Four Thousand Weeks"
+  },
+  {
+   "id": "idea-internal-triggers",
+   "title": "Distraction starts inside you",
+   "body": "We reach for the phone to escape a feeling: boredom, anxiety, a hard task. Blocking apps helps, but the real lever is noticing the feeling first. Next time your thumb moves toward a feed, name what you felt one second earlier. Just naming it weakens the pull, and it tells you what actually needs fixing.",
+   "source": "Nir Eyal, Indistractable"
+  },
+  {
+   "id": "idea-dont-scale",
+   "title": "Do things that don't scale",
+   "body": "Early startups grow by doing things by hand that would never work at a million users. Founders recruit users one by one, onboard them personally, and fix their problems directly. It feels inefficient, but it's how you learn what people actually want. Automation comes after you know what to automate.",
+   "source": "Paul Graham, \"Do Things That Don't Scale\""
+  },
+  {
+   "id": "idea-makers-schedule",
+   "title": "Makers need half-days, not hours",
+   "body": "Managers live in one-hour slots, so a meeting costs them one hour. Makers, the people who code, write or design, work in half-days. For them, one meeting in the middle of the afternoon can kill the whole afternoon, because nothing big fits on either side. If you build things, batch interruptions together and guard long blocks.",
+   "source": "Paul Graham, \"Maker's Schedule, Manager's Schedule\""
+  },
+  {
+   "id": "idea-mom-test",
+   "title": "Ask about their life, not your idea",
+   "body": "If you ask people whether your startup idea is good, they'll be polite and lie. Instead ask about their past behaviour: when did this problem last happen, what did you do about it, what did it cost you? Facts about the past are hard to fake. If nobody has tried to solve the problem, it may not hurt enough to pay for.",
+   "source": "Rob Fitzpatrick, The Mom Test"
+  },
+  {
+   "id": "idea-show-your-work",
+   "title": "Share something small every day",
+   "body": "You don't need to be an expert to share. Post what you're learning as you learn it: a sketch, a bug you fixed, a note from today's lesson. Being a learner in public builds an audience, and that audience later becomes users, collaborators and opportunities. The work speaks while you sleep.",
+   "source": "Austin Kleon, Show Your Work!"
+  },
+  {
+   "id": "idea-smart-notes",
+   "title": "Write notes in your own words",
+   "body": "Highlighting feels productive but teaches almost nothing. After reading, write one or two sentences in your own words and link them to something you already know. Rewriting forces understanding, and links turn notes into a web of ideas you can build on. Over time the notes start suggesting ideas back to you.",
+   "source": "Sönke Ahrens, How to Take Smart Notes"
+  },
+  {
+   "id": "idea-essentialism",
+   "title": "If it isn't a clear yes, it's a no",
+   "body": "Most of what fills our days is \"sort of useful.\" The few things that matter get squeezed by the many that don't. Raise the bar: when something new asks for your time, score it 0 to 100. Anything under 90 is a no. Saying no to good things is how you make room for great ones.",
+   "source": "Greg McKeown, Essentialism"
+  }
+ ],
+ "unlock": [
+  {
+   "id": "unlock-pause",
+   "title": "What did you open this for?",
+   "subtitle": "Name it in three words. If you can't, the feed can wait.",
+   "body": "Most phone pickups start without a reason. The thumb opens the app before the brain decides. Take one breath and ask: what did I open this for? If there's a real answer, like a message or a quick lookup, do that one thing and close it. If there isn't, notice the feeling underneath: bored, tired or avoiding something. Naming it is often enough to put the phone down."
+  },
+  {
+   "id": "unlock-two-minutes",
+   "title": "Read one page instead",
+   "subtitle": "A habit restarts with something too small to skip.",
+   "body": "You said your reading habit went down the drain. Habits don't come back with big promises; they come back with tiny reps. One page, one card, one paragraph. Each one is a vote for being a reader again. You just read this card, so that's one vote today. Unlock if you need to, but notice how little it took."
+  },
+  {
+   "id": "unlock-tokens",
+   "title": "AI reads in tokens, not words",
+   "subtitle": "A token is about four characters. That's how models count your text.",
+   "body": "Language models don't read words. They read tokens, chunks of about four characters. \"Unscrollable\" might be three tokens. Prices, context limits and speed are all measured in tokens. A rough rule: 1,000 tokens is about 750 English words. Tomorrow's lesson goes deeper, but now you know why your API bill counts tokens, not words."
+  },
+  {
+   "id": "unlock-residue",
+   "title": "Ten seconds costs more than ten",
+   "subtitle": "Every switch leaves part of your attention behind.",
+   "body": "A quick check feels free, but your mind doesn't fully come back. Researchers call it attention residue: after a switch, part of your focus is still on what you left. That's why an afternoon of quick checks feels tiring and unproductive. If you unlock now, decide how long you'll stay before you start."
+  },
+  {
+   "id": "unlock-build",
+   "title": "Scrolling is someone else's build",
+   "subtitle": "Every feed you scroll was made by a builder. You're one too.",
+   "body": "The apps that hold your attention were built by small teams who studied what keeps people hooked. You have the same skills: you ship interfaces for a living. Ten minutes of scrolling is ten minutes of using someone else's product. Ten minutes of building is a step toward your own. Which one do you want right now?"
+  },
+  {
+   "id": "unlock-context",
+   "title": "Models forget between messages",
+   "subtitle": "A chatbot only remembers because the app resends the history.",
+   "body": "Each request to a language model starts from nothing. Chat apps feel like they remember because they send the whole conversation again with every message. That's why long chats get slow and expensive, and why the model can lose track of early details. Designing what goes into that window is one of the most important skills in AI engineering."
+  },
+  {
+   "id": "unlock-highlight",
+   "title": "What's today's highlight?",
+   "subtitle": "One thing that would make today feel worth it.",
+   "body": "Before you unlock, pick one highlight for today: one thing that would make the day feel like yours. It could be one hour on your startup idea, finishing today's AI lesson, or a walk without your phone. Write it down or say it out loud. The feed will still be there afterwards, and your highlight might not be."
+  },
+  {
+   "id": "unlock-weeks",
+   "title": "About 4,000 weeks in a life",
+   "subtitle": "You can't do everything. What gets these minutes?",
+   "body": "An average life is around four thousand weeks. That isn't meant to scare you; it's meant to focus you. Every block of minutes goes somewhere, so choose on purpose. If these next ten minutes are for scrolling, enjoy them fully. If they're not, close the app now and keep the time for what you actually care about."
+  }
+ ]
+}
