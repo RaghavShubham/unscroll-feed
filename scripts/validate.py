@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Validate an Unscroll feed file. Standard library only. Usage: validate.py feed/latest.json"""
 import json, re, sys
-from datetime import datetime
 
 def fail(msg):
     print(f"INVALID: {msg}"); sys.exit(1)
@@ -18,8 +17,9 @@ def main(path):
     f = json.load(open(path))
     if need(f, "version", int, "feed") != 1: fail("version must be 1")
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", need(f, "date", str, "feed")): fail("date must be yyyy-mm-dd")
-    try: datetime.fromisoformat(need(f, "generatedAt", str, "feed").replace("Z", "+00:00"))
-    except ValueError: fail("generatedAt is not ISO 8601")
+    # Must match what the app's decoder accepts: full date-time with a zone, e.g. 2026-11-30T00:35:00Z
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(\.\d+)?(Z|[+-]\d{2}:\d{2})", need(f, "generatedAt", str, "feed")):
+        fail("generatedAt must look like 2026-11-30T00:35:00Z")
     l = need(f, "lesson", dict, "feed")
     need(l, "day", int, "lesson"); need(l, "title", str, "lesson"); need(l, "tryIt", str, "lesson")
     cards = need(l, "cards", list, "lesson")
@@ -28,6 +28,7 @@ def main(path):
     q = need(l, "quiz", dict, "lesson"); need(q, "q", str, "quiz")
     opts = need(q, "options", list, "quiz")
     if not 2 <= len(opts) <= 4: fail("quiz needs 2-4 options")
+    if not all(isinstance(o, str) and o.strip() for o in opts): fail("quiz options must be non-empty strings")
     if not 0 <= need(q, "answer", int, "quiz") < len(opts): fail("quiz.answer out of range")
     hn = need(f, "hn", list, "feed")
     if not 3 <= len(hn) <= 4: fail("hn needs 3-4 picks")

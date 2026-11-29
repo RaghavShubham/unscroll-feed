@@ -48,7 +48,7 @@ resumes, hiring or recruiters anywhere.
    nudges. Warm, never preachy or guilt-tripping.
 
 6. Assemble the JSON exactly in the shape of `feed/latest.json` (version 1,
-   `date` = today, `generatedAt` = now in UTC ISO 8601). Write it to
+   `date` = today, `generatedAt` = now in UTC, exactly like `2026-11-30T00:35:00Z`). Write it to
    `feed/<today>.json` and copy it to `feed/latest.json`.
 
 7. Run `python3 -I scripts/validate.py feed/latest.json`. If it prints anything
