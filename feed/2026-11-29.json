@@ -148,52 +148,60 @@
  ],
  "unlock": [
   {
-   "id": "unlock-pause",
-   "title": "What did you open this for?",
-   "subtitle": "Name it in three words. If you can't, the feed can wait.",
-   "body": "Most phone pickups start without a reason. The thumb opens the app before the brain decides. Take one breath and ask: what did I open this for? If there's a real answer, like a message or a quick lookup, do that one thing and close it. If there isn't, notice the feeling underneath: bored, tired or avoiding something. Naming it is often enough to put the phone down."
-  },
-  {
-   "id": "unlock-two-minutes",
-   "title": "Read one page instead",
-   "subtitle": "A habit restarts with something too small to skip.",
-   "body": "You said your reading habit went down the drain. Habits don't come back with big promises; they come back with tiny reps. One page, one card, one paragraph. Each one is a vote for being a reader again. You just read this card, so that's one vote today. Unlock if you need to, but notice how little it took."
-  },
-  {
    "id": "unlock-tokens",
-   "title": "AI reads in tokens, not words",
-   "subtitle": "A token is about four characters. That's how models count your text.",
-   "body": "Language models don't read words. They read tokens, chunks of about four characters. \"Unscrollable\" might be three tokens. Prices, context limits and speed are all measured in tokens. A rough rule: 1,000 tokens is about 750 English words. Tomorrow's lesson goes deeper, but now you know why your API bill counts tokens, not words."
+   "title": "1,000 tokens ≈ 750 words",
+   "subtitle": "Language models read tokens of about four characters, and everything is priced in them.",
+   "body": "Models don't see words. They see tokens: chunks of roughly four characters of English text. Price, speed and context limits are all counted in tokens. So a 200,000-token context window holds about 150,000 words, around two long novels. Code and non-English text use more tokens per word, which is why the same prompt can cost more in Hindi or Python than in plain English.",
+   "source": "Anthropic and OpenAI tokenizer documentation"
   },
   {
-   "id": "unlock-residue",
-   "title": "Ten seconds costs more than ten",
-   "subtitle": "Every switch leaves part of your attention behind.",
-   "body": "A quick check feels free, but your mind doesn't fully come back. Researchers call it attention residue: after a switch, part of your focus is still on what you left. That's why an afternoon of quick checks feels tiring and unproductive. If you unlock now, decide how long you'll stay before you start."
+   "id": "unlock-brain-drain",
+   "title": "A phone on the desk costs brainpower",
+   "subtitle": "In a study of ~800 people, a silent phone nearby lowered working memory scores.",
+   "body": "Researchers asked about 800 people to do working memory and problem-solving tests. Some left their phone in another room, some in a bag, some face down on the desk, all on silent. The phone-in-another-room group scored best, and the phone-on-desk group worst. Just having the phone in sight used up some attention, even though nobody touched it. The people most dependent on their phones showed the biggest drop.",
+   "source": "Ward, Duke, Gneezy & Bos, \"Brain Drain\", J. Assoc. Consumer Research, 2017"
   },
   {
-   "id": "unlock-build",
-   "title": "Scrolling is someone else's build",
-   "subtitle": "Every feed you scroll was made by a builder. You're one too.",
-   "body": "The apps that hold your attention were built by small teams who studied what keeps people hooked. You have the same skills: you ship interfaces for a living. Ten minutes of scrolling is ten minutes of using someone else's product. Ten minutes of building is a step toward your own. Which one do you want right now?"
+   "id": "unlock-47-seconds",
+   "title": "Screen attention: about 47 seconds",
+   "subtitle": "People now switch screens every ~47 s on average, down from ~2.5 min in 2004.",
+   "body": "Gloria Mark at UC Irvine has logged how long office workers stay on one screen before switching. In 2004 it averaged about two and a half minutes. By 2012 it was 75 seconds, and in studies from 2016 to 2021 it settled around 47 seconds. Her research links more frequent switching to higher stress and more mistakes. Most switches are self-made, not caused by notifications.",
+   "source": "Gloria Mark, Attention Span (2023)"
   },
   {
-   "id": "unlock-context",
-   "title": "Models forget between messages",
-   "subtitle": "A chatbot only remembers because the app resends the history.",
-   "body": "Each request to a language model starts from nothing. Chat apps feel like they remember because they send the whole conversation again with every message. That's why long chats get slow and expensive, and why the model can lose track of early details. Designing what goes into that window is one of the most important skills in AI engineering."
+   "id": "unlock-transformer",
+   "title": "Today's LLMs trace to a 2017 paper",
+   "subtitle": "\"Attention Is All You Need\" introduced the Transformer, the T in GPT.",
+   "body": "In 2017, eight Google researchers published \"Attention Is All You Need\". It introduced the Transformer, an architecture that looks at every word in relation to every other word at once, instead of reading one word at a time. That made training on huge datasets much faster on GPUs. GPT, Claude, Gemini and Llama are all built on Transformers. It is one of the most cited papers in computer science.",
+   "source": "Vaswani et al., NeurIPS 2017"
   },
   {
-   "id": "unlock-highlight",
-   "title": "What's today's highlight?",
-   "subtitle": "One thing that would make today feel worth it.",
-   "body": "Before you unlock, pick one highlight for today: one thing that would make the day feel like yours. It could be one hour on your startup idea, finishing today's AI lesson, or a walk without your phone. Write it down or say it out loud. The feed will still be there afterwards, and your highlight might not be."
+   "id": "unlock-quantization",
+   "title": "4-bit models need 4x less memory",
+   "subtitle": "A 7B model is ~14 GB at 16-bit and ~3.5 GB at 4-bit. That's why it fits on a laptop.",
+   "body": "Each model weight is a number. At 16-bit precision it takes 2 bytes, so a 7-billion-parameter model needs about 14 GB just for its weights. Quantizing to 4-bit cuts that to about 3.5 GB, small enough for a laptop or a recent phone, usually with only a small loss in quality. It's the same idea as today's FP4 paper on Hacker News: AI hardware is built to be fast with small numbers.",
+   "source": "Basic arithmetic; llama.cpp quantization docs"
   },
   {
-   "id": "unlock-weeks",
-   "title": "About 4,000 weeks in a life",
-   "subtitle": "You can't do everything. What gets these minutes?",
-   "body": "An average life is around four thousand weeks. That isn't meant to scare you; it's meant to focus you. Every block of minutes goes somewhere, so choose on purpose. If these next ten minutes are for scrolling, enjoy them fully. If they're not, close the app now and keep the time for what you actually care about."
+   "id": "unlock-mcp",
+   "title": "MCP: one plug for AI tools",
+   "subtitle": "Anthropic open-sourced the Model Context Protocol in November 2024.",
+   "body": "Before MCP, every AI app needed custom code for every tool it used. The Model Context Protocol is an open standard: you write one MCP server for a tool or data source, like GitHub, a database or your notes, and any MCP-compatible client can use it. That includes Claude, Claude Code and many editors. People often compare it to USB-C for AI. You'll build your own MCP server on Day 34.",
+   "source": "Anthropic, \"Introducing the Model Context Protocol\", Nov 2024"
+  },
+  {
+   "id": "unlock-rag",
+   "title": "RAG got its name in 2020",
+   "subtitle": "Retrieve relevant documents first, then let the model answer from them.",
+   "body": "Retrieval-augmented generation was named in a 2020 paper from Facebook AI Research. The idea: before the model answers, search a collection of documents and put the most relevant pieces into the prompt. The model can then answer from data it never saw in training, like your company docs, and cite where the answer came from. Most \"chat with your docs\" products are RAG under the hood. Day 21 covers how to build one.",
+   "source": "Lewis et al., NeurIPS 2020"
+  },
+  {
+   "id": "unlock-inp",
+   "title": "INP replaced FID in Core Web Vitals",
+   "subtitle": "Since March 2024, Google measures every interaction's delay. Good is under 200 ms.",
+   "body": "First Input Delay only measured the very first tap on a page. In March 2024, Google replaced it with Interaction to Next Paint (INP). INP looks at clicks, taps and key presses across the whole visit and reports one of the slowest. Under 200 ms is good, and over 500 ms is poor. Long JavaScript tasks are the usual cause, so breaking up work and yielding to the main thread helps the most.",
+   "source": "web.dev, Interaction to Next Paint"
   }
  ]
 }

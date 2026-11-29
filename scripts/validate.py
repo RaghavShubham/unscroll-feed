@@ -11,6 +11,7 @@ def need(obj, key, typ, where):
     if typ is str and not obj[key].strip(): fail(f"{where}.{key} is empty")
     return obj[key]
 
+SOFT = re.compile(r"(take (a|one) (deep )?breath|what did you open|how do you feel|name (it|the feeling)|before you unlock|ask yourself)", re.I)
 BANNED = re.compile(r"\b(resume|résumé|job hunt|job search|hiring|who'?s hiring|recruiter|job opening)\b", re.I)
 
 def main(path):
@@ -43,7 +44,9 @@ def main(path):
     un = need(f, "unlock", list, "feed")
     if len(un) != 8: fail("unlock needs exactly 8")
     for i, u in enumerate(un):
-        for k in ("id", "title", "subtitle", "body"): need(u, k, str, f"unlock[{i}]")
+        for k in ("id", "title", "subtitle", "body", "source"): need(u, k, str, f"unlock[{i}]")
+        if SOFT.search(u["title"] + " " + u["subtitle"] + " " + u["body"]):
+            fail(f"unlock[{i}] reads like a reflective prompt; unlock cards must teach a fact")
         if len(u["title"]) > 40: fail(f"unlock[{i}].title over 40 chars")
         if len(u["subtitle"]) > 110: fail(f"unlock[{i}].subtitle over 110 chars")
     ids = [x["id"] for x in ideas] + [u["id"] for u in un]

@@ -41,11 +41,18 @@ resumes, hiring or recruiters anywhere.
    Never quote more than a few words. Don't repeat any idea `id` used in the last
    14 days of `feed/` (ids are kebab-case slugs prefixed `idea-`).
 
-5. **Unlock cards.** Write 8 cards that appear on the app's block screen:
-   `title` ≤ 40 chars, `subtitle` ≤ 110 chars, `body` 60–90 words, `id` prefixed
-   `unlock-`. Mix: 3 reflective prompts (why did you pick up the phone, what's
-   today's highlight), 3 tiny AI facts tied to this week's lessons, 2 builder
-   nudges. Warm, never preachy or guilt-tripping.
+5. **Unlock cards.** Write 8 cards that appear on the app's block screen. Each
+   one teaches **one concrete, true fact** the reader will be glad to know:
+   - 4 AI facts (tie them to this week's lessons and HN picks),
+   - 2 frontend or web platform facts,
+   - 2 evidence-based facts about attention, phones or focus, with real
+     numbers from a named study.
+   No reflective prompts, no "take a breath", no "what did you open this
+   for?", no guilt, no motivational filler: the reader finds those a waste of
+   time. Every card needs numbers or specifics, and a `source` naming the
+   paper, study, docs or book. Only use facts you're confident are true.
+   `title` ≤ 40 chars and is the fact itself, `subtitle` ≤ 110 chars,
+   `body` 60–90 words, `id` prefixed `unlock-`.
 
 6. Assemble the JSON exactly in the shape of `feed/latest.json` (version 1,
    `date` = today, `generatedAt` = now in UTC, exactly like `2026-11-30T00:35:00Z`). Write it to
