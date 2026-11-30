@@ -4,13 +4,31 @@ You are producing today's Unscroll feed for one reader. Work in this repository.
 Use only free, public sources. Do not spend money. Never mention job hunting,
 resumes, hiring or recruiters anywhere.
 
+## Network (read first)
+
+The cloud sandbox's network policy blocks ordinary web requests from the shell:
+`curl`, `wget`, Python `urllib`/`requests` and similar get a 403 or no connection
+(this is why the 30 Nov run produced nothing). So:
+
+- Fetch every web page and API with the **WebFetch** tool, and find sources
+  with the **WebSearch** tool. Never use the shell for web requests.
+- The Hacker News API works through WebFetch:
+  `https://hacker-news.firebaseio.com/v0/topstories.json` and
+  `https://hacker-news.firebaseio.com/v0/item/<id>.json`. If it fails, try
+  `https://hn.algolia.com/api/v1/search?tags=front_page`, then the front page
+  `https://news.ycombinator.com/`.
+- **Never give up on the whole feed.** If Hacker News can't be reached any way,
+  set `"hn": []` and still write the lesson, ideas, unlock cards and facts. Say
+  so in the commit message. Do not invent Hacker News stories.
+- `git push` works (GitHub is allowed); only web fetches need the tools above.
+
 ## Steps
 
 1. Read `profile/interests.md`, `profile/curriculum.md` and `profile/state.json`.
    Today's date is the current date in Asia/Kolkata (yyyy-mm-dd). If
    `feed/<today>.json` already exists and validates, stop: nothing to do.
 
-2. **Hacker News.** Fetch `https://hacker-news.firebaseio.com/v0/topstories.json`,
+2. **Hacker News.** With WebFetch, fetch `https://hacker-news.firebaseio.com/v0/topstories.json`,
    take the first 15 ids and fetch each item
    (`https://hacker-news.firebaseio.com/v0/item/<id>.json`). For each, open the
    article and skim the top comments on `https://news.ycombinator.com/item?id=<id>`.
@@ -76,7 +94,7 @@ resumes, hiring or recruiters anywhere.
    someone who wants to know more — the original paper, official page, the
    author's own essay, or the specific Wikipedia article (not a search page).
    The lesson gets `readMore`: 1–4 `{title, url}` links (a clear explainer plus
-   the primary source). Check each link with a quick fetch; if one doesn't load,
+   the primary source). Check each link with a quick WebFetch; if one doesn't load,
    use the subject's Wikipedia article instead. https only.
 
 6. Assemble the JSON exactly in the shape of `feed/latest.json` (version 1,

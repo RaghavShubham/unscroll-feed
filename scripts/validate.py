@@ -32,7 +32,8 @@ def main(path):
     if not all(isinstance(o, str) and o.strip() for o in opts): fail("quiz options must be non-empty strings")
     if not 0 <= need(q, "answer", int, "quiz") < len(opts): fail("quiz.answer out of range")
     hn = need(f, "hn", list, "feed")
-    if not 3 <= len(hn) <= 4: fail("hn needs 3-4 picks")
+    # 3-4 picks; 0 only when Hacker News could not be reached (ROUTINE.md, Network)
+    if len(hn) not in (0, 3, 4): fail("hn needs 3-4 picks (or 0 if HN was unreachable)")
     for i, h in enumerate(hn):
         need(h, "id", int, f"hn[{i}]"); need(h, "points", int, f"hn[{i}]")
         for k in ("title", "url", "hnUrl", "why", "summary"): need(h, k, str, f"hn[{i}]")
