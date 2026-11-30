@@ -1,6 +1,7 @@
 # Unscroll daily routine
 
-You are producing today's Unscroll feed for one reader. Work in this repository.
+You are producing today's Crumb feed for everyone who uses the app (a general,
+curious reader, not one person). Work in this repository.
 Use only free, public sources. Do not spend money. Never mention job hunting,
 resumes, hiring or recruiters anywhere.
 
@@ -25,28 +26,35 @@ fix is setting the environment's network access to Full. So:
 
 ## Steps
 
-1. Read `profile/interests.md`, `profile/curriculum.md` and `profile/state.json`.
+1. Read `profile/curriculum.md` and `profile/state.json`. (`profile/interests.md` is
+   the owner's personal list and is NOT used for ranking anymore.)
    Today's date is the current date in Asia/Kolkata (yyyy-mm-dd). If
    `feed/<today>.json` already exists and validates: if its `hn` has picks,
    stop, nothing to do; if `hn` is empty (an earlier run couldn't reach
    Hacker News), do only step 2, put the picks into `feed/<today>.json` and
    `feed/latest.json`, validate, and commit `feed: <today> HN picks added`.
 
-2. **Hacker News.** With WebFetch, fetch `https://hacker-news.firebaseio.com/v0/topstories.json`,
-   take the first 15 ids and fetch each item
-   (`https://hacker-news.firebaseio.com/v0/item/<id>.json`). For each, open the
-   article and skim the top comments on `https://news.ycombinator.com/item?id=<id>`.
-   Score every story 0–10 for relevance to `interests.md` (priority order matters
-   more than points), quality and usefulness to this reader. Skip the "Skip" list.
-   Pick the best 3 or 4 (4 only if the 4th scores 7+). For each pick write:
-   - `why`: one line starting with its category ("AI tools: …", "Frontend craft: …",
-     "Building and startups: …", "Tech news: …").
-   - `summary`: 90–120 words, your own words, concrete facts and numbers, what the
-     discussion added, and one takeaway for a builder. Link it to the curriculum
-     day when there's a natural fit. If the article couldn't be read, say the
-     summary comes from the discussion.
+2. **Hacker News (general ranking, decided 1 Dec 2026).** With WebFetch, fetch
+   `https://hacker-news.firebaseio.com/v0/topstories.json` and walk the ids in
+   that order, fetching each item (`https://hacker-news.firebaseio.com/v0/item/<id>.json`).
+   Hacker News's own ranking is the ranking: take the first 4 stories in
+   topstories order that pass these checks, without re-ranking by taste or
+   by any personal interest list:
+   - it's a story (not a job post, poll or "Who is hiring"),
+   - it can be explained to a general curious reader (skip pure flamewars,
+     obituaries without context, NSFW, and "Show HN" items with nothing to
+     explain),
+   - the article or the discussion can be read.
+   For each pick write:
+   - `why`: one line starting with its category ("AI: …", "Tech: …",
+     "Startups: …", "Science: …"), saying why it's on the front page today.
+   - `summary`: 90–120 words, your own words, concrete facts and numbers, and
+     what the discussion added, written for someone who doesn't work in tech.
+     If the article couldn't be read, say the summary comes from the discussion.
    - `url` (the article, or the HN link for text posts), `hnUrl`, `points`, `id`,
      and the HN `title` unchanged.
+   The app shows these cards only to people who picked a tech, AI or startup
+   topic, so there's no need to make them fit everyone.
 
 3. **Lessons (kept 3 days ahead).** Lessons live in `lessons/all.json` (an array,
    one object per day, same shape as `feed/latest.json`'s `lesson`). The
