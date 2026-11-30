@@ -6,21 +6,22 @@ resumes, hiring or recruiters anywhere.
 
 ## Network (read first)
 
-The cloud sandbox's network policy blocks ordinary web requests from the shell:
-`curl`, `wget`, Python `urllib`/`requests` and similar get a 403 or no connection
-(this is why the 30 Nov run produced nothing). So:
+The cloud environment's network setting decides which sites this run can reach,
+for the shell (`curl`, Python) and for WebFetch alike. On 30 Nov it allowed
+almost nothing (Hacker News, its API and Wikipedia all failed to resolve); the
+fix is setting the environment's network access to Full. So:
 
-- Fetch every web page and API with the **WebFetch** tool, and find sources
-  with the **WebSearch** tool. Never use the shell for web requests.
-- The Hacker News API works through WebFetch:
-  `https://hacker-news.firebaseio.com/v0/topstories.json` and
-  `https://hacker-news.firebaseio.com/v0/item/<id>.json`. If it fails, try
-  `https://hn.algolia.com/api/v1/search?tags=front_page`, then the front page
-  `https://news.ycombinator.com/`.
-- **Never give up on the whole feed.** If Hacker News can't be reached any way,
-  set `"hn": []` and still write the lesson, ideas, unlock cards and facts. Say
-  so in the commit message. Do not invent Hacker News stories.
-- `git push` works (GitHub is allowed); only web fetches need the tools above.
+- Prefer the **WebFetch** and **WebSearch** tools for web pages and APIs.
+- Hacker News: `https://hacker-news.firebaseio.com/v0/topstories.json` and
+  `/v0/item/<id>.json`; if that fails, `https://hn.algolia.com/api/v1/search?tags=front_page`,
+  then `https://news.ycombinator.com/`. If one host fails to resolve, others
+  usually do too: don't keep trying.
+- **Never give up on the whole feed.** If Hacker News can't be reached, set
+  `"hn": []` and still write the lesson, ideas, unlock cards and facts. Do not
+  invent Hacker News stories. If links can't be checked, use only well-known
+  stable URLs (official pages, the specific Wikipedia article) and say in the
+  commit message that links were not checked.
+- `git push` works (GitHub is allowed).
 
 ## Steps
 
