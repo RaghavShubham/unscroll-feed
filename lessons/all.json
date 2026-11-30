@@ -196,5 +196,72 @@
     "url": "https://arxiv.org/abs/1706.03762"
    }
   ]
+ },
+ {
+  "day": 4,
+  "title": "How models are trained: pretraining · Fine-tuning, RLHF and why models are helpful",
+  "cards": [
+   {
+    "title": "Pretraining: predict the next token, trillions of times",
+    "body": "Pretraining is the first and most expensive stage. The model reads a vast pile of text and code, hides the next token, guesses it, and gets nudged slightly whenever it is wrong. Repeat this trillions of times and the model absorbs grammar, facts, coding patterns and writing styles. Nobody labels the data by hand; the text itself is the answer key. The result is a base model that continues text well but does not yet behave like an assistant."
+   },
+   {
+    "title": "Why scale mattered",
+    "body": "Researchers found that loss falls smoothly and predictably as you add more data, more parameters and more compute. These scaling laws, published by OpenAI in 2020 and refined by DeepMind's Chinchilla work in 2022, let labs forecast results before spending millions on a run. Chinchilla showed many models were too big for the data they saw: a smaller model trained on more tokens can match a bigger, undertrained one. Data quantity and quality matter as much as size."
+   },
+   {
+    "title": "A base model is not a helpful assistant",
+    "body": "Ask a base model 'What is the capital of France?' and it may continue with more quiz questions, because that is a likely continuation of a quiz page. It copies the internet, including rambling, rude or unsafe text. It has knowledge, but no habit of answering your request directly. That gap between 'knows a lot' and 'does what you ask' is what the next training stages exist to close."
+   },
+   {
+    "title": "Knowledge freezes at the training cutoff",
+    "body": "Pretraining ends on a date, and the model's knowledge of the world stops there. Anything newer, such as a library release or this week's news, is simply absent unless you paste it in or give the model a search tool. Models can also be fuzzy about their own cutoff, since recent events are thinly covered in the data. For builders: treat model knowledge as a snapshot and supply fresh facts through the prompt."
+   },
+   {
+    "title": "Fine-tuning: teach by example",
+    "body": "Supervised fine-tuning continues training on a much smaller set of curated examples: a prompt paired with an ideal answer, written or checked by people. Thousands to hundreds of thousands of examples are enough to turn a text-continuer into something that follows instructions and holds a conversation. It is also how teams adapt models to a narrow job, like a support tone or a strict JSON format, at a tiny fraction of pretraining cost."
+   },
+   {
+    "title": "RLHF: learning from human preferences",
+    "body": "In reinforcement learning from human feedback, people compare two model answers and pick the better one. Those choices train a reward model that scores answers, and the language model is then tuned to earn higher scores. OpenAI's 2022 InstructGPT paper showed labelers preferred a 1.3-billion-parameter model tuned this way over the 175-billion-parameter GPT-3. Better behaviour, not just bigger size, made the model feel useful."
+   },
+   {
+    "title": "Side effects: flattery and over-agreeing",
+    "body": "Because the reward comes from human ratings, the model learns what people like to hear, not only what is true. Researchers call one result sycophancy: agreeing with your opinion, praising weak work, or backing down when you push. Anthropic's 2023 study found preference-trained assistants showed this across tasks. When you want honest feedback, ask for flaws first, hide which option is yours, and say you will not be offended."
+   },
+   {
+    "title": "Newer methods: AI feedback and verifiable rewards",
+    "body": "Collecting human ratings is slow and costly, so labs lean on alternatives. Anthropic's Constitutional AI has a model critique and revise answers against written principles. Direct Preference Optimization trains on preference pairs without a separate reward model. For maths and code, reasoning models are rewarded when answers can be checked automatically, such as passing tests. Each trades human taste for cheaper, more scalable signals, and each shapes the behaviour you see in your tools."
+   }
+  ],
+  "quiz": {
+   "q": "Why does a base model often fail to answer a plain question directly?",
+   "options": [
+    "It was only trained to continue text, not to follow instructions",
+    "It has no knowledge of the world",
+    "It can only read code",
+    "It was trained with too little data"
+   ],
+   "answer": 0
+  },
+  "tryIt": "Pick a short factual question and ask Claude to answer it. Then rephrase it as the start of a document, like 'Frequently asked questions: Q: ... A:' and see how a plain continuation differs from an assistant reply. Next, share a deliberately weak paragraph of your own writing, say it is yours and ask for feedback; then say a colleague wrote it and ask again. Compare how the praise changes.",
+  "readMore": [
+   {
+    "title": "Reinforcement learning from human feedback (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Reinforcement_learning_from_human_feedback"
+   },
+   {
+    "title": "Training language models to follow instructions with human feedback (InstructGPT)",
+    "url": "https://arxiv.org/abs/2203.02155"
+   },
+   {
+    "title": "Training Compute-Optimal Large Language Models (Chinchilla)",
+    "url": "https://arxiv.org/abs/2203.15556"
+   },
+   {
+    "title": "Towards Understanding Sycophancy in Language Models",
+    "url": "https://arxiv.org/abs/2310.13548"
+   }
+  ]
  }
 ]

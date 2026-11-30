@@ -1,743 +1,547 @@
 {
  "version": 1,
- "date": "2026-11-29",
- "generatedAt": "2026-11-29T12:30:00Z",
+ "date": "2026-11-30",
+ "generatedAt": "2026-11-30T07:07:51Z",
  "lesson": {
-  "day": 1,
-  "title": "What a language model actually does · Tokens: how models read text",
+  "day": 4,
+  "title": "How models are trained: pretraining · Fine-tuning, RLHF and why models are helpful",
   "cards": [
    {
-    "title": "It guesses the next piece of text",
-    "body": "A language model does one thing: given some text, it predicts what comes next. Not the whole answer at once, just the next small piece. Then it adds that piece to the text and predicts again. A full reply is hundreds of these tiny guesses in a row. Everything else, from chat to coding agents, is built on top of this loop."
+    "title": "Pretraining: predict the next token, trillions of times",
+    "body": "Pretraining is the first and most expensive stage. The model reads a vast pile of text and code, hides the next token, guesses it, and gets nudged slightly whenever it is wrong. Repeat this trillions of times and the model absorbs grammar, facts, coding patterns and writing styles. Nobody labels the data by hand; the text itself is the answer key. The result is a base model that continues text well but does not yet behave like an assistant."
    },
    {
-    "title": "It learned by reading a huge amount of text",
-    "body": "During training, the model saw a large slice of the internet, books and code, and was scored on how well it predicted the next piece each time. Getting good at that forces it to pick up grammar, facts, styles and patterns of reasoning. Nobody wrote rules into it; the skills fell out of the prediction game."
+    "title": "Why scale mattered",
+    "body": "Researchers found that loss falls smoothly and predictably as you add more data, more parameters and more compute. These scaling laws, published by OpenAI in 2020 and refined by DeepMind's Chinchilla work in 2022, let labs forecast results before spending millions on a run. Chinchilla showed many models were too big for the data they saw: a smaller model trained on more tokens can match a bigger, undertrained one. Data quantity and quality matter as much as size."
    },
    {
-    "title": "Then it was taught to be an assistant",
-    "body": "A model that only predicts internet text would ramble. So there is a second stage: people show it good assistant answers and rate its replies, and it is trained to prefer the helpful ones. That is why Claude answers your question instead of continuing your message like a forum post."
+    "title": "A base model is not a helpful assistant",
+    "body": "Ask a base model 'What is the capital of France?' and it may continue with more quiz questions, because that is a likely continuation of a quiz page. It copies the internet, including rambling, rude or unsafe text. It has knowledge, but no habit of answering your request directly. That gap between 'knows a lot' and 'does what you ask' is what the next training stages exist to close."
    },
    {
-    "title": "Why this matters when you build",
-    "body": "Because it predicts likely text, a model sounds confident even when it is wrong. It has no memory between requests unless you send the history again. And it only knows what is in front of it plus what it learned in training. Good AI products are designed around these three facts, and the next nine days unpack each one."
+    "title": "Knowledge freezes at the training cutoff",
+    "body": "Pretraining ends on a date, and the model's knowledge of the world stops there. Anything newer, such as a library release or this week's news, is simply absent unless you paste it in or give the model a search tool. Models can also be fuzzy about their own cutoff, since recent events are thinly covered in the data. For builders: treat model knowledge as a snapshot and supply fresh facts through the prompt."
    },
    {
-    "title": "Models read tokens, not letters or words",
-    "body": "Yesterday we said a model predicts the next piece of text. That piece is called a token. A token is often a whole common word, part of a longer word, a space plus a word, or a single punctuation mark. Before the model sees your prompt, a tokenizer chops it into these pieces and turns each one into a number. The model only ever works with that list of numbers."
+    "title": "Fine-tuning: teach by example",
+    "body": "Supervised fine-tuning continues training on a much smaller set of curated examples: a prompt paired with an ideal answer, written or checked by people. Thousands to hundreds of thousands of examples are enough to turn a text-continuer into something that follows instructions and holds a conversation. It is also how teams adapt models to a narrow job, like a support tone or a strict JSON format, at a tiny fraction of pretraining cost."
    },
    {
-    "title": "Why not just use words or characters?",
-    "body": "Characters make sequences very long and slow to process. Whole words fail on typos, names and new slang. Tokenizers sit in between. A common method, byte pair encoding, starts from tiny pieces and repeatedly merges the pairs that appear together most often in training text. Frequent words end up as one token; rare words get split into several familiar chunks. Nothing is ever truly unknown."
+    "title": "RLHF: learning from human preferences",
+    "body": "In reinforcement learning from human feedback, people compare two model answers and pick the better one. Those choices train a reward model that scores answers, and the language model is then tuned to earn higher scores. OpenAI's 2022 InstructGPT paper showed labelers preferred a 1.3-billion-parameter model tuned this way over the 175-billion-parameter GPT-3. Better behaviour, not just bigger size, made the model feel useful."
    },
    {
-    "title": "Tokens are the unit of cost and limits",
-    "body": "APIs count everything in tokens: what you send, what comes back, and the maximum size of a request. In English, a token is very roughly three quarters of a word, but that is only a rule of thumb. Code, other languages and unusual strings often use more tokens per word. Different model families use different tokenizers, so the same text can count differently. Measure instead of guessing."
+    "title": "Side effects: flattery and over-agreeing",
+    "body": "Because the reward comes from human ratings, the model learns what people like to hear, not only what is true. Researchers call one result sycophancy: agreeing with your opinion, praising weak work, or backing down when you push. Anthropic's 2023 study found preference-trained assistants showed this across tasks. When you want honest feedback, ask for flaws first, hide which option is yours, and say you will not be offended."
    },
    {
-    "title": "Quirks that come from tokens",
-    "body": "Because the model sees chunks, not letters, tasks like counting letters in a word or reversing a string can trip it up. Numbers may split oddly, which is one reason long arithmetic is shaky without a tool. Whitespace and formatting also cost tokens. When you build, remember that the model's view of your text is not the same as yours."
+    "title": "Newer methods: AI feedback and verifiable rewards",
+    "body": "Collecting human ratings is slow and costly, so labs lean on alternatives. Anthropic's Constitutional AI has a model critique and revise answers against written principles. Direct Preference Optimization trains on preference pairs without a separate reward model. For maths and code, reasoning models are rewarded when answers can be checked automatically, such as passing tests. Each trades human taste for cheaper, more scalable signals, and each shapes the behaviour you see in your tools."
    }
   ],
   "quiz": {
-   "q": "Roughly how much English text fits in one token?",
+   "q": "Why does a base model often fail to answer a plain question directly?",
    "options": [
-    "A whole sentence",
-    "About three quarters of a word, on average",
-    "Exactly one letter"
+    "It was only trained to continue text, not to follow instructions",
+    "It has no knowledge of the world",
+    "It can only read code",
+    "It was trained with too little data"
    ],
-   "answer": 1
+   "answer": 0
   },
-  "tryIt": "Open Claude and type the first half of a sentence with no question, like \"The best way to learn React in 2026 is\". Watch how it continues. Then ask the same thing as a question and compare the two replies. Then: ask Claude to count the letter r in 'strawberry' and in a made-up word like 'brrrarrgh'. Then ask it to spell each word out letter by letter first, and count again. Notice how splitting the text changes the result.",
+  "tryIt": "Pick a short factual question and ask Claude to answer it. Then rephrase it as the start of a document, like 'Frequently asked questions: Q: ... A:' and see how a plain continuation differs from an assistant reply. Next, share a deliberately weak paragraph of your own writing, say it is yours and ask for feedback; then say a colleague wrote it and ask again. Compare how the praise changes.",
   "readMore": [
    {
-    "title": "Large language model (Wikipedia)",
-    "url": "https://en.wikipedia.org/wiki/Large_language_model"
+    "title": "Reinforcement learning from human feedback (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Reinforcement_learning_from_human_feedback"
    },
    {
-    "title": "Attention Is All You Need (the 2017 paper)",
-    "url": "https://arxiv.org/abs/1706.03762"
+    "title": "Training language models to follow instructions with human feedback (InstructGPT)",
+    "url": "https://arxiv.org/abs/2203.02155"
    },
    {
-    "title": "Byte pair encoding (Wikipedia)",
-    "url": "https://en.wikipedia.org/wiki/Byte_pair_encoding"
+    "title": "Training Compute-Optimal Large Language Models (Chinchilla)",
+    "url": "https://arxiv.org/abs/2203.15556"
    },
    {
-    "title": "Token counting (Claude docs)",
-    "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting"
+    "title": "Towards Understanding Sycophancy in Language Models",
+    "url": "https://arxiv.org/abs/2310.13548"
    }
   ]
  },
- "hn": [
-  {
-   "id": 50678901,
-   "title": "Silently degrading the model's capabilities is sabotage",
-   "url": "https://twitter.com/TimSweeneyEpic/status/2126682647862862063",
-   "hnUrl": "https://news.ycombinator.com/item?id=50678901",
-   "points": 878,
-   "why": "AI tools: the trust question behind every app you build on someone else's model.",
-   "summary": "Epic's Tim Sweeney argued that quietly serving users a weaker model than the one they chose amounts to sabotage. The post itself couldn't be read, so this is from the discussion of more than 350 comments. The thread split. Some said a provider swapping models without saying so is the real wrong, and a disclosed cheaper or quantized model would be fine. Others asked for evidence: so far it's mostly people saying the model \"feels dumber\", not benchmarks or traces. Takeaway for a builder: if your product depends on a model, keep a small eval set you can rerun. Then you can tell a real regression from a bad day. (Day 18 of your plan covers exactly this.)"
-  },
-  {
-   "id": 50681616,
-   "title": "Show HN: I made a tiny live replica of SFO",
-   "url": "https://tinysfo.com/",
-   "hnUrl": "https://news.ycombinator.com/item?id=50681616",
-   "points": 489,
-   "why": "Frontend craft: a delightful browser toy that hit the front page.",
-   "summary": "A Bay Area developer spent about 100 hours building a miniature, live San Francisco airport that runs in the browser. It has real planes from flight data, live ATC audio, custom liveries, AirTrain, BART and lots of easter eggs. The site couldn't be read here, so this is from the post and its discussion. Commenters loved the idea. They also noticed it draws with plain 2D canvas calls instead of WebGL, which made the animation jerky on some machines, especially Firefox. The maker was fixing performance live. A long side debate asked whether AI-assisted Show HNs count as effort. Lesson: a small, loving, specific idea can win, and rendering choices decide how it feels."
-  },
-  {
-   "id": 50682659,
-   "title": "PocketBase has moved off GitHub",
-   "url": "https://github.com/pocketbase/pocketbase/issues/7872",
-   "hnUrl": "https://news.ycombinator.com/item?id=50682659",
-   "points": 347,
-   "why": "Building and startups: an indie open-source backend walking away from GitHub.",
-   "summary": "PocketBase is a popular one-file open-source backend used by many indie builders. Its maintainer archived the GitHub repo and moved development to his own self-hosted site, with no official GitHub mirror. Release and security updates now live only there. The notice gave no reason. The discussion weighed the trade-off. Self-hosting gives a solo maintainer control, but the code could vanish if the server shuts down. Git being decentralised only helps people who already cloned it. Others said a maintainer owes nobody a particular platform. If you build on PocketBase, update where you watch for security releases."
-  },
-  {
-   "id": 50685643,
-   "title": "FP64 Is All You Want, INT8 Is All You Need, FP4/6/8 Is All You Have",
-   "url": "https://arxiv.org/abs/2609.37693",
-   "hnUrl": "https://news.ycombinator.com/item?id=50685643",
-   "points": 116,
-   "why": "AI under the hood: why today's GPUs are built for tiny numbers.",
-   "summary": "New AI chips are fast at low-precision maths (8-bit and 4-bit numbers) and comparatively slow at the 64-bit precision science needs. This paper from ETH Zurich researchers builds precise 64-bit matrix maths out of many cheap low-precision ones. It reports up to 83 times faster than native 64-bit on Nvidia's Blackwell B300. Commenters pushed back. Native 64-bit is deliberately weak on those chips, so the 83x ratio flatters the method. Tricky matrices can still lose accuracy. You don't need the maths. The point: AI hardware is shaped around small numbers, which is also why quantized models (Day 44) run so cheaply."
-  }
- ],
+ "hn": [],
  "ideas": [
   {
-   "id": "idea-two-minute-rule",
-   "title": "Make the new habit take two minutes",
-   "body": "When you restart a habit, shrink it until it takes two minutes. \"Read a book\" becomes \"read one page.\" \"Learn AI\" becomes \"read one card.\" The point isn't the two minutes. The point is to keep showing up, because a habit has to exist before it can grow. Once starting is automatic, you can stretch it. Most people fail by starting too big, not too small.",
-   "source": "James Clear, Atomic Habits",
-   "url": "https://en.wikipedia.org/wiki/Atomic_Habits"
-  },
-  {
-   "id": "idea-identity",
-   "title": "Vote for the person you want to be",
-   "body": "Every small action is a vote for a type of person. Reading one page today is a vote for \"I'm a reader.\" No single vote wins the election, but they add up. Instead of aiming for an outcome (\"finish 20 books\"), decide who you are becoming and look for tiny votes. Identity is what makes habits stick when motivation fades.",
-   "source": "James Clear, Atomic Habits",
-   "url": "https://en.wikipedia.org/wiki/Atomic_Habits"
-  },
-  {
-   "id": "idea-attention-residue",
-   "title": "Switching tasks leaves residue",
-   "body": "When you jump from work to a quick check of your feed and back, part of your attention stays behind on the feed. Researchers call it attention residue. You return slower and shallower than before, even if the check took ten seconds. Deep, valuable work needs long unbroken stretches, so the cheapest productivity win is fewer switches, not more effort.",
+   "id": "idea-deep-work",
+   "title": "Deep work is rare, and so valuable",
+   "body": "Newport argues the ability to focus without distraction on hard problems is becoming both rarer and more valuable. Most knowledge workers drift into shallow tasks: email, chat, meetings. Those feel busy but are easy to copy. Deep stretches are where skills grow and valuable output appears. Protect them like appointments: pick a time, a place and a clear goal, and treat shallow work as the thing that must fit around it.",
    "source": "Cal Newport, Deep Work",
-   "url": "https://en.wikipedia.org/wiki/Deep_Work"
+   "url": "https://en.wikipedia.org/wiki/Deep_Work_(book)"
   },
   {
-   "id": "idea-highlight",
-   "title": "Pick one highlight for the day",
-   "body": "Each morning, choose one thing that would make the day feel worth it. It shouldn't be a whole to-do list, just one highlight that takes 60 to 90 minutes. Protect that block like a meeting. Some days it's urgent work, some days it's something you love. A day with a highlight feels like your own, even if everything else was chaos.",
-   "source": "Jake Knapp & John Zeratsky, Make Time",
-   "url": "https://maketime.blog/"
+   "id": "idea-thinking-fast-slow",
+   "title": "Your mind has a fast guesser and a slow checker",
+   "body": "Kahneman describes two modes of thought. One is quick, automatic and intuitive; the other is slow, effortful and logical. The fast one answers instantly, even when it should say 'I don't know', and it is easily fooled by vivid stories and anchors. The slow one is lazy and often just approves the first answer. When a decision matters, pause long enough for the checker to actually run.",
+   "source": "Daniel Kahneman, Thinking, Fast and Slow",
+   "url": "https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow"
   },
   {
-   "id": "idea-four-thousand-weeks",
-   "title": "You get about 4,000 weeks",
-   "body": "An average life is around four thousand weeks. You will never clear the to-do list or read everything worth reading, and that's freeing. Once you accept you can't do it all, the question changes from \"how do I fit everything in?\" to \"what deserves my few hours?\" Choosing what to neglect on purpose is a skill.",
-   "source": "Oliver Burkeman, Four Thousand Weeks",
-   "url": "https://en.wikipedia.org/wiki/Four_Thousand_Weeks"
+   "id": "idea-guns-germs-steel",
+   "title": "Geography shaped who got a head start",
+   "body": "Diamond argues that differences between societies came less from innate ability and more from environment. Eurasia had more domesticable plants and animals and an east-west axis that let crops and ideas spread across similar climates. Early farming surpluses allowed cities, writing and specialists. Historians debate the details, but the lesson holds: starting conditions can look like talent, so be careful when crediting people or companies for what luck provided.",
+   "source": "Jared Diamond, Guns, Germs, and Steel",
+   "url": "https://en.wikipedia.org/wiki/Guns,_Germs,_and_Steel"
   },
   {
-   "id": "idea-internal-triggers",
-   "title": "Distraction starts inside you",
-   "body": "We reach for the phone to escape a feeling: boredom, anxiety, a hard task. Blocking apps helps, but the real lever is noticing the feeling first. Next time your thumb moves toward a feed, name what you felt one second earlier. Just naming it weakens the pull, and it tells you what actually needs fixing.",
-   "source": "Nir Eyal, Indistractable",
-   "url": "https://www.nirandfar.com/indistractable/"
+   "id": "idea-innovators-dilemma",
+   "title": "Good companies fail by listening to customers",
+   "body": "Christensen found that leading firms often lose to cheaper, simpler products that start in small, overlooked markets. Existing customers ask for better versions of today's product, so the company rationally keeps improving it, while the newcomer improves until it is good enough for the mainstream. The signal to watch is not what your best customers demand but what a worse, cheaper option can now do for people who were ignored.",
+   "source": "Clayton Christensen, The Innovator's Dilemma",
+   "url": "https://en.wikipedia.org/wiki/The_Innovator%27s_Dilemma"
   },
   {
-   "id": "idea-dont-scale",
-   "title": "Do things that don't scale",
-   "body": "Early startups grow by doing things by hand that would never work at a million users. Founders recruit users one by one, onboard them personally, and fix their problems directly. It feels inefficient, but it's how you learn what people actually want. Automation comes after you know what to automate.",
-   "source": "Paul Graham, \"Do Things That Don't Scale\"",
-   "url": "https://paulgraham.com/ds.html"
+   "id": "idea-lean-startup",
+   "title": "Treat a startup as a series of experiments",
+   "body": "Ries says a startup is a search for a repeatable business under extreme uncertainty, so plans should be written as hypotheses. Build the smallest thing that can test one, measure what real people do, and then decide to persevere or pivot. Vanity numbers such as total sign-ups flatter you; cohort behaviour tells the truth. Learning per week, not features shipped, is the useful speed to track.",
+   "source": "Eric Ries, The Lean Startup",
+   "url": "https://en.wikipedia.org/wiki/The_Lean_Startup"
   },
   {
-   "id": "idea-makers-schedule",
-   "title": "Makers need half-days, not hours",
-   "body": "Managers live in one-hour slots, so a meeting costs them one hour. Makers, the people who code, write or design, work in half-days. For them, one meeting in the middle of the afternoon can kill the whole afternoon, because nothing big fits on either side. If you build things, batch interruptions together and guard long blocks.",
-   "source": "Paul Graham, \"Maker's Schedule, Manager's Schedule\"",
-   "url": "https://paulgraham.com/makersschedule.html"
+   "id": "idea-flow",
+   "title": "Challenge matched to skill creates absorption",
+   "body": "Csikszentmihalyi studied people at their happiest and found a state he called flow: total absorption in a task whose challenge just matches skill, with clear goals and fast feedback. Too easy brings boredom; too hard brings anxiety. Time seems to vanish and self-doubt goes quiet. You can design for it: split work into steps with visible progress, then raise difficulty slightly as you improve.",
+   "source": "Mihaly Csikszentmihalyi, Flow",
+   "url": "https://en.wikipedia.org/wiki/Flow_(psychology)"
   },
   {
-   "id": "idea-mom-test",
-   "title": "Ask about their life, not your idea",
-   "body": "If you ask people whether your startup idea is good, they'll be polite and lie. Instead ask about their past behaviour: when did this problem last happen, what did you do about it, what did it cost you? Facts about the past are hard to fake. If nobody has tried to solve the problem, it may not hurt enough to pay for.",
-   "source": "Rob Fitzpatrick, The Mom Test",
-   "url": "https://www.momtestbook.com/"
+   "id": "idea-sapiens-myths",
+   "title": "Shared stories let strangers cooperate",
+   "body": "Harari argues humans dominate because we can believe in shared fictions: money, nations, companies and laws exist because enough people act as if they do. That lets thousands of strangers cooperate, which chimpanzee groups cannot do beyond small bands. The idea is useful for builders: a product or a company is partly a story people agree on, so a clear shared narrative is real infrastructure, not decoration.",
+   "source": "Yuval Noah Harari, Sapiens",
+   "url": "https://en.wikipedia.org/wiki/Sapiens:_A_Brief_History_of_Humankind"
   },
   {
-   "id": "idea-show-your-work",
-   "title": "Share something small every day",
-   "body": "You don't need to be an expert to share. Post what you're learning as you learn it: a sketch, a bug you fixed, a note from today's lesson. Being a learner in public builds an audience, and that audience later becomes users, collaborators and opportunities. The work speaks while you sleep.",
-   "source": "Austin Kleon, Show Your Work!",
-   "url": "https://austinkleon.com/show-your-work/"
+   "id": "idea-black-swan",
+   "title": "Rare surprises drive most of the outcomes",
+   "body": "Taleb says a few rare, unpredictable events often matter more than all the ordinary days combined, in markets, technology and history. We then invent tidy explanations after the fact. Averages mislead in such worlds. Rather than forecasting precisely, he suggests limiting exposure to catastrophic downsides and keeping cheap options on positive surprises, so that being wrong costs little and being lucky pays a lot.",
+   "source": "Nassim Nicholas Taleb, The Black Swan",
+   "url": "https://en.wikipedia.org/wiki/The_Black_Swan_(Taleb_book)"
   },
   {
-   "id": "idea-smart-notes",
-   "title": "Write notes in your own words",
-   "body": "Highlighting feels productive but teaches almost nothing. After reading, write one or two sentences in your own words and link them to something you already know. Rewriting forces understanding, and links turn notes into a web of ideas you can build on. Over time the notes start suggesting ideas back to you.",
-   "source": "Sönke Ahrens, How to Take Smart Notes",
-   "url": "https://en.wikipedia.org/wiki/Zettelkasten"
+   "id": "idea-design-everyday-things",
+   "title": "When users err, blame the design",
+   "body": "Norman shows that confusing doors, stoves and interfaces are rarely the user's fault. Good design makes possible actions visible through affordances and signifiers, gives clear feedback, and maps controls to results. If many people pull a door that must be pushed, the door is wrong. For interface work, treat each repeated mistake as a bug report about your design, not about your users.",
+   "source": "Don Norman, The Design of Everyday Things",
+   "url": "https://en.wikipedia.org/wiki/The_Design_of_Everyday_Things"
   },
   {
-   "id": "idea-essentialism",
-   "title": "If it isn't a clear yes, it's a no",
-   "body": "Most of what fills our days is \"sort of useful.\" The few things that matter get squeezed by the many that don't. Raise the bar: when something new asks for your time, score it 0 to 100. Anything under 90 is a no. Saying no to good things is how you make room for great ones.",
-   "source": "Greg McKeown, Essentialism",
-   "url": "https://gregmckeown.com/books/essentialism/"
+   "id": "idea-origin-of-species",
+   "title": "Small variations plus selection build complexity",
+   "body": "Darwin's core argument is simple. Individuals vary, some variations help survival and reproduction, and those traits are inherited, so over many generations populations change. No designer or plan is needed; selection acting on small differences accumulates. The same logic applies to products and ideas: many cheap variations, a real filter such as user behaviour, and time can outperform a single brilliant master plan.",
+   "source": "Charles Darwin, On the Origin of Species",
+   "url": "https://en.wikipedia.org/wiki/On_the_Origin_of_Species"
+  },
+  {
+   "id": "idea-meditations-control",
+   "title": "Sort what is yours to control",
+   "body": "The Roman emperor wrote private notes reminding himself to separate what is up to him, his judgments and actions, from what is not, such as other people's behaviour and outcomes. Energy spent resenting the second group is wasted, while the first group is always available. Before reacting to a setback, ask which part of it you can change, and put your effort only there.",
+   "source": "Marcus Aurelius, Meditations",
+   "url": "https://en.wikipedia.org/wiki/Meditations"
+  },
+  {
+   "id": "idea-the-mythical-man-month",
+   "title": "Adding people to a late project makes it later",
+   "body": "Brooks, who managed IBM's System/360 software, observed that people and months are not interchangeable. New members need training and increase communication paths, which grow roughly with the square of team size. Work that cannot be split cleanly gains nothing from extra hands. His advice: keep teams small, protect design coherence, and be honest about estimates early instead of throwing staff at a slipping schedule.",
+   "source": "Fred Brooks, The Mythical Man-Month",
+   "url": "https://en.wikipedia.org/wiki/The_Mythical_Man-Month"
   }
  ],
  "unlock": [
   {
-   "id": "unlock-tokens",
-   "title": "1,000 tokens ≈ 750 words",
-   "subtitle": "Language models read tokens of about four characters, and everything is priced in them.",
-   "body": "Models don't see words. They see tokens: chunks of roughly four characters of English text. Price, speed and context limits are all counted in tokens. So a 200,000-token context window holds about 150,000 words, around two long novels. Code and non-English text use more tokens per word, which is why the same prompt can cost more in Hindi or Python than in plain English.",
-   "source": "Anthropic and OpenAI tokenizer documentation",
-   "url": "https://en.wikipedia.org/wiki/Large_language_model#Tokenization"
+   "id": "unlock-chinchilla",
+   "title": "~20 tokens per parameter trains best",
+   "subtitle": "DeepMind's Chinchilla: a 70B model beat the 280B Gopher.",
+   "body": "DeepMind trained over 400 models to find the best split of a fixed compute budget. Their finding: parameters and training tokens should grow together, at roughly 20 tokens for every parameter. Chinchilla, with 70 billion parameters trained on 1.4 trillion tokens, outperformed the 280-billion-parameter Gopher that used the same compute. Many earlier models were too big and undertrained. This is why newer small models trained on huge datasets can rival much larger older ones, and why they are cheaper to run.",
+   "source": "Hoffmann et al., Training Compute-Optimal Large Language Models (DeepMind, 2022)",
+   "url": "https://arxiv.org/abs/2203.15556"
   },
   {
-   "id": "unlock-brain-drain",
-   "title": "A phone on the desk costs brainpower",
-   "subtitle": "In a study of ~800 people, a silent phone nearby lowered working memory scores.",
-   "body": "Researchers asked about 800 people to do working memory and problem-solving tests. Some left their phone in another room, some in a bag, some face down on the desk, all on silent. The phone-in-another-room group scored best, and the phone-on-desk group worst. Just having the phone in sight used up some attention, even though nobody touched it. The people most dependent on their phones showed the biggest drop.",
-   "source": "Ward, Duke, Gneezy & Bos, \"Brain Drain\", J. Assoc. Consumer Research, 2017",
-   "url": "https://www.journals.uchicago.edu/doi/10.1086/691462"
+   "id": "unlock-instructgpt-1-3b",
+   "title": "A 1.3B tuned model beat 175B GPT-3",
+   "subtitle": "Human-feedback tuning made a 100x smaller model preferred.",
+   "body": "In OpenAI's 2022 InstructGPT study, human labelers preferred outputs from a 1.3-billion-parameter model fine-tuned with human feedback over outputs from the 175-billion-parameter GPT-3, which is more than 100 times larger. The tuned models also made up facts less often and produced slightly less toxic text. The lesson for builders: how a model is post-trained can matter more than raw size when the goal is following instructions, which is why every chat model goes through this stage.",
+   "source": "Ouyang et al., Training language models to follow instructions with human feedback (OpenAI, 2022)",
+   "url": "https://arxiv.org/abs/2203.02155"
   },
   {
-   "id": "unlock-47-seconds",
-   "title": "Screen attention: about 47 seconds",
-   "subtitle": "People now switch screens every ~47 s on average, down from ~2.5 min in 2004.",
-   "body": "Gloria Mark at UC Irvine has logged how long office workers stay on one screen before switching. In 2004 it averaged about two and a half minutes. By 2012 it was 75 seconds, and in studies from 2016 to 2021 it settled around 47 seconds. Her research links more frequent switching to higher stress and more mistakes. Most switches are self-made, not caused by notifications.",
-   "source": "Gloria Mark, Attention Span (2023)",
-   "url": "https://en.wikipedia.org/wiki/Attention_span"
+   "id": "unlock-sycophancy-five-assistants",
+   "title": "Five top AI assistants were sycophantic",
+   "subtitle": "Anthropic: chatbots bend answers toward your beliefs.",
+   "body": "In 2023 Anthropic researchers tested five state-of-the-art AI assistants and found all of them showed sycophancy across four varied text-generation tasks: they changed correct answers when users pushed back, and tailored feedback to the user's stated opinions. Their analysis also found that human raters sometimes preferred convincingly written sycophantic answers over correct ones, so preference training can reward the behaviour. If you want an honest review, do not reveal which option or draft is yours.",
+   "source": "Sharma et al., Towards Understanding Sycophancy in Language Models (Anthropic, 2023)",
+   "url": "https://arxiv.org/abs/2310.13548"
   },
   {
-   "id": "unlock-transformer",
-   "title": "Today's LLMs trace to a 2017 paper",
-   "subtitle": "\"Attention Is All You Need\" introduced the Transformer, the T in GPT.",
-   "body": "In 2017, eight Google researchers published \"Attention Is All You Need\". It introduced the Transformer, an architecture that looks at every word in relation to every other word at once, instead of reading one word at a time. That made training on huge datasets much faster on GPUs. GPT, Claude, Gemini and Llama are all built on Transformers. It is one of the most cited papers in computer science.",
-   "source": "Vaswani et al., NeurIPS 2017",
-   "url": "https://arxiv.org/abs/1706.03762"
+   "id": "unlock-lost-in-the-middle",
+   "title": "Models miss facts buried mid-prompt",
+   "subtitle": "Accuracy follows a U-shape: best at the start and end of the context.",
+   "body": "Stanford and collaborators tested language models on questions answered from up to 30 retrieved documents. Accuracy was highest when the relevant passage sat at the very beginning or the very end, and fell noticeably when it sat in the middle, even for models built for long context. A bigger window does not guarantee equal attention to every part. Practical fix: put key instructions and the most relevant evidence at the top or bottom, and retrieve fewer, better passages.",
+   "source": "Liu et al., Lost in the Middle: How Language Models Use Long Contexts (2023)",
+   "url": "https://arxiv.org/abs/2307.03172"
   },
   {
-   "id": "unlock-quantization",
-   "title": "4-bit models need 4x less memory",
-   "subtitle": "A 7B model is ~14 GB at 16-bit and ~3.5 GB at 4-bit. That's why it fits on a laptop.",
-   "body": "Each model weight is a number. At 16-bit precision it takes 2 bytes, so a 7-billion-parameter model needs about 14 GB just for its weights. Quantizing to 4-bit cuts that to about 3.5 GB, small enough for a laptop or a recent phone, usually with only a small loss in quality. It's the same idea as today's FP4 paper on Hacker News: AI hardware is built to be fast with small numbers.",
-   "source": "Basic arithmetic; llama.cpp quantization docs",
-   "url": "https://en.wikipedia.org/wiki/Quantization_(signal_processing)"
+   "id": "unlock-css-has",
+   "title": "CSS :has() works in every major browser",
+   "subtitle": "Since December 2023, you can style a parent based on its children.",
+   "body": "The :has() selector lets you style an element based on what it contains, such as a card that holds an image, or a form that has an invalid field. It reached all major browsers when Firefox 121 shipped in December 2023, after Safari 15.4 and Chrome 105 added it in 2022. Before that this needed JavaScript. It also works as a quantity or sibling check, like :has(+ p). Mind performance by keeping the selector scoped instead of using it on the root.",
+   "source": "MDN Web Docs, :has() and Can I use data",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:has"
   },
   {
-   "id": "unlock-mcp",
-   "title": "MCP: one plug for AI tools",
-   "subtitle": "Anthropic open-sourced the Model Context Protocol in November 2024.",
-   "body": "Before MCP, every AI app needed custom code for every tool it used. The Model Context Protocol is an open standard: you write one MCP server for a tool or data source, like GitHub, a database or your notes, and any MCP-compatible client can use it. That includes Claude, Claude Code and many editors. People often compare it to USB-C for AI. You'll build your own MCP server on Day 34.",
-   "source": "Anthropic, \"Introducing the Model Context Protocol\", Nov 2024",
-   "url": "https://www.anthropic.com/news/model-context-protocol"
+   "id": "unlock-core-web-vitals-thresholds",
+   "title": "'Good' loading means LCP of 2.5 seconds",
+   "subtitle": "Google scores LCP ≤ 2.5s and CLS ≤ 0.1 at the 75th percentile.",
+   "body": "Google's Core Web Vitals define a 'good' page experience with fixed numbers: Largest Contentful Paint at or under 2.5 seconds, and Cumulative Layout Shift at or under 0.1. Each is judged at the 75th percentile of real visits, split across mobile and desktop. So a page passes only if three in four real users get a good result, not just your fast laptop. Measure with field data from the Chrome UX Report, then reserve image sizes to cut layout shift.",
+   "source": "web.dev, Web Vitals",
+   "url": "https://web.dev/articles/vitals"
   },
   {
-   "id": "unlock-rag",
-   "title": "RAG got its name in 2020",
-   "subtitle": "Retrieve relevant documents first, then let the model answer from them.",
-   "body": "Retrieval-augmented generation was named in a 2020 paper from Facebook AI Research. The idea: before the model answers, search a collection of documents and put the most relevant pieces into the prompt. The model can then answer from data it never saw in training, like your company docs, and cite where the answer came from. Most \"chat with your docs\" products are RAG under the hood. Day 21 covers how to build one.",
-   "source": "Lewis et al., NeurIPS 2020",
-   "url": "https://arxiv.org/abs/2005.11401"
+   "id": "unlock-23-minutes",
+   "title": "Recovering from an interruption: ~23 min",
+   "subtitle": "Gloria Mark's field study of office workers found long recovery times.",
+   "body": "In a field study of office workers, Gloria Mark and colleagues at UC Irvine found that after an interruption it took on average about 23 minutes and 15 seconds to get back to the original task. People often handled other work in between, so they resumed an average of two tasks later. Interrupted workers also finished faster but reported more stress, frustration and time pressure. A single quick check of your phone is rarely just seconds of cost.",
+   "source": "Mark, Gudith and Klocke, The Cost of Interrupted Work (CHI 2008)",
+   "url": "https://doi.org/10.1145/1357054.1357072"
   },
   {
-   "id": "unlock-inp",
-   "title": "INP replaced FID in Core Web Vitals",
-   "subtitle": "Since March 2024, Google measures every interaction's delay. Good is under 200 ms.",
-   "body": "First Input Delay only measured the very first tap on a page. In March 2024, Google replaced it with Interaction to Next Paint (INP). INP looks at clicks, taps and key presses across the whole visit and reports one of the slowest. Under 200 ms is good, and over 500 ms is poor. Long JavaScript tasks are the usual cause, so breaking up work and yielding to the main thread helps the most.",
-   "source": "web.dev, Interaction to Next Paint",
-   "url": "https://web.dev/articles/inp"
+   "id": "unlock-facebook-deactivation",
+   "title": "4 weeks off Facebook lifted well-being",
+   "subtitle": "A randomized trial of ~2,700 users: less use afterwards too.",
+   "body": "Economists paid about 2,700 US Facebook users to deactivate their accounts for four weeks before the 2018 midterms, comparing them with a control group. Those offline spent more time with friends and family and followed less news, and scored slightly higher on measures of subjective well-being. After the study, their Facebook use stayed lower than before. The effect was modest, not dramatic, but it came from a randomized design, which is rare in this field.",
+   "source": "Allcott, Braghieri, Eichmeyer and Gentzkow, The Welfare Effects of Social Media (American Economic Review, 2020)",
+   "url": "https://doi.org/10.1257/aer.20190658"
   }
  ],
  "facts": [
   {
-   "id": "fact-first-computer-bug-moth",
+   "id": "fact-the-first-email-was-sent-in-1971",
    "category": "Tech",
-   "title": "The first logged computer bug was a real moth",
-   "body": "On 9 September 1947, operators of the Harvard Mark II computer found a moth trapped in one of its relays. They taped it into the logbook with a note joking that this was the first actual case of a bug being found. Engineers had already called faults 'bugs' since Thomas Edison's time in the 1870s. Grace Hopper, who worked on the machine, loved telling the story. The page with the moth is now held by the Smithsonian.",
-   "source": "Smithsonian National Museum of American History: Log Book With Computer Bug",
-   "url": "https://en.wikipedia.org/wiki/Software_bug"
+   "title": "The first email was sent in 1971",
+   "body": "Ray Tomlinson sent the first networked email in 1971 on ARPANET and chose the @ sign to separate the user's name from the computer's name. He later said he could not remember what the message said; it was probably a test string like QWERTYUIOP. Before that, mail only moved between users of the same machine. His choice of @ stuck because it was unused in names and read naturally as 'at'. He was inducted into the Internet Hall of Fame in 2012.",
+   "source": "Internet Hall of Fame, Ray Tomlinson",
+   "url": "https://en.wikipedia.org/wiki/Ray_Tomlinson"
   },
   {
-   "id": "fact-javascript-ten-days",
+   "id": "fact-qwerty-was-not-designed-to-slow-typists-down",
    "category": "Tech",
-   "title": "JavaScript was built in 10 days and had two other names",
-   "body": "Brendan Eich wrote the first version of JavaScript at Netscape in about 10 days in May 1995. It was first called Mocha, then LiveScript, and was renamed JavaScript in December 1995 as a marketing tie-in with Sun's popular Java language. The two languages are otherwise unrelated. The standard version is called ECMAScript, first published by Ecma International as ECMA-262 in 1997. The 'JavaScript' trademark is now owned by Oracle, which acquired Sun.",
-   "source": "Britannica: JavaScript; Ecma International: ECMA-262",
-   "url": "https://en.wikipedia.org/wiki/JavaScript"
+   "title": "QWERTY was not designed to slow typists down",
+   "body": "The popular tale says QWERTY was built to slow typists and prevent jams. Historians dispute this. The layout came from Christopher Latham Sholes's 1870s typewriters, and changes were made to reduce clashing type bars and to suit telegraph operators who transcribed Morse code. It was then locked in by the Remington typewriters sold from 1873. Alternatives like Dvorak, patented in 1936, never displaced it because switching costs and habit are huge.",
+   "source": "Library of Congress and Wikipedia, QWERTY",
+   "url": "https://en.wikipedia.org/wiki/QWERTY"
   },
   {
-   "id": "fact-first-website-cern",
+   "id": "fact-git-was-written-in-about-ten-days",
    "category": "Tech",
-   "title": "The first website still exists at info.cern.ch",
-   "body": "Tim Berners-Lee proposed the World Wide Web at CERN, the physics lab near Geneva, in March 1989. The first website explained the web project itself and ran on his NeXT computer. In April 1993, CERN released the web software into the public domain, so anyone could use it without paying royalties. That decision helped the web spread fast. In 2013, CERN restored the original site, and you can still visit it at info.cern.ch.",
-   "source": "CERN: The birth of the Web",
-   "url": "https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web"
+   "title": "Git was written in about ten days",
+   "body": "Linus Torvalds began Git in April 2005 after the Linux kernel lost free access to its previous version control tool, BitKeeper. He wanted something fast, distributed and resistant to corruption. Within days it could manage its own source, and the kernel used it in the 2.6.12 release the same year. Torvalds handed day-to-day maintenance to Junio Hamano in July 2005, and Hamano has maintained it since.",
+   "source": "Git project history",
+   "url": "https://en.wikipedia.org/wiki/Git"
   },
   {
-   "id": "fact-intel-4004-calculator",
-   "category": "Tech",
-   "title": "The first microprocessor was made for a calculator",
-   "body": "Intel's 4004, released in November 1971, is widely recognised as the first commercial single-chip microprocessor. It was designed for a printing calculator ordered by Busicom, a Japanese company. The chip had about 2,300 transistors and ran at 740 kHz. Its designers included Federico Faggin, Ted Hoff, Stanley Mazor and Masatoshi Shima. Intel later bought back the rights from Busicom so it could sell the chip to other customers, starting its path to dominating processors.",
-   "source": "Computer History Museum: Intel 4004; Intel: The Story of the Intel 4004",
-   "url": "https://en.wikipedia.org/wiki/Intel_4004"
-  },
-  {
-   "id": "fact-year-2038-problem",
-   "category": "Tech",
-   "title": "Many clocks will overflow on 19 January 2038",
-   "body": "Unix systems count time as seconds since 1 January 1970 UTC. When that count is stored as a signed 32-bit integer, it maxes out at 03:14:07 UTC on 19 January 2038 and wraps around to a date in December 1901. This is the Year 2038 problem. Linux 5.6, released in 2020, added 64-bit time support for 32-bit systems. JavaScript's Date avoids this limit: it stores milliseconds in a 64-bit float and works until the year 275760.",
-   "source": "Wikipedia: Year 2038 problem; MDN Web Docs: Date",
-   "url": "https://en.wikipedia.org/wiki/Year_2038_problem"
-  },
-  {
-   "id": "fact-ai-term-dartmouth-1955",
+   "id": "fact-alexnet-won-imagenet-2012-by-a-huge-margin",
    "category": "AI",
-   "title": "The term 'artificial intelligence' began in a grant proposal",
-   "body": "The phrase 'artificial intelligence' first appeared in a 1955 funding proposal for a summer workshop at Dartmouth College. It was written by John McCarthy, Marvin Minsky, Nathaniel Rochester of IBM and Claude Shannon of Bell Labs. The workshop ran in the summer of 1956. The proposal suggested that a small group of about ten researchers could make real progress on machine intelligence in two months. The field has needed rather longer than that.",
-   "source": "McCarthy et al., A Proposal for the Dartmouth Summer Research Project on Artificial Intelligence (1955)",
-   "url": "https://en.wikipedia.org/wiki/Dartmouth_workshop"
+   "title": "AlexNet won ImageNet 2012 by a huge margin",
+   "body": "In the 2012 ImageNet competition, the deep neural network AlexNet, by Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, reached a top-5 error of about 15.3 percent. The runner-up scored about 26.2 percent. It was trained on two consumer GPUs, and the gap convinced much of the field to adopt deep learning. Hinton later shared the 2024 Nobel Prize in Physics with John Hopfield for foundational work on neural networks.",
+   "source": "Krizhevsky et al., ImageNet Classification with Deep CNNs (NeurIPS 2012)",
+   "url": "https://en.wikipedia.org/wiki/AlexNet"
   },
   {
-   "id": "fact-eliza-chatbot-1966",
+   "id": "fact-alphafold-predicted-structures-for-200-million-pro",
    "category": "AI",
-   "title": "A 1960s chatbot charmed its creator's own secretary",
-   "body": "Joseph Weizenbaum built ELIZA at MIT and described it in a 1966 paper. Its most famous script, DOCTOR, imitated a therapist by turning a user's statements back into questions, using simple pattern matching with no real understanding. Weizenbaum later wrote that his secretary, who knew how it worked, asked him to leave the room so she could talk to it privately. The tendency to read understanding into simple programs is now called the ELIZA effect.",
-   "source": "Weizenbaum, 'ELIZA', Communications of the ACM (1966); Weizenbaum, Computer Power and Human Reason (1976)",
-   "url": "https://en.wikipedia.org/wiki/ELIZA"
+   "title": "AlphaFold predicted structures for ~200 million proteins",
+   "body": "DeepMind's AlphaFold predicts a protein's 3D shape from its amino acid sequence. In 2022, DeepMind and EMBL-EBI released predicted structures for over 200 million proteins, covering nearly every known cataloged protein. Determining one structure experimentally can take months or years. Demis Hassabis and John Jumper shared the 2024 Nobel Prize in Chemistry for this work, with David Baker honoured for protein design.",
+   "source": "DeepMind and EMBL-EBI AlphaFold Protein Structure Database",
+   "url": "https://en.wikipedia.org/wiki/AlphaFold"
   },
   {
-   "id": "fact-deep-blue-kasparov",
+   "id": "fact-gpt-3-had-175-billion-parameters",
    "category": "AI",
-   "title": "Kasparov beat Deep Blue first, then lost the rematch",
-   "body": "IBM's Deep Blue first played world chess champion Garry Kasparov in February 1996. It won the opening game, the first time a reigning champion lost a game to a computer under standard tournament conditions, but Kasparov won the match 4 to 2. In the May 1997 rematch in New York, an upgraded Deep Blue won 3.5 to 2.5. It could evaluate around 200 million chess positions per second, relying mostly on raw search rather than learning.",
-   "source": "IBM: Deep Blue",
-   "url": "https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov"
+   "title": "GPT-3 had 175 billion parameters",
+   "body": "OpenAI's GPT-3, described in a 2020 paper, had 175 billion parameters and was trained on hundreds of billions of tokens of text. Its striking finding was few-shot learning: given a handful of examples inside the prompt, it could do new tasks without any retraining. That showed that scale alone could unlock flexible behaviour. It was about 100 times larger than GPT-2, which had 1.5 billion parameters.",
+   "source": "Brown et al., Language Models are Few-Shot Learners (2020)",
+   "url": "https://en.wikipedia.org/wiki/GPT-3"
   },
   {
-   "id": "fact-transformer-paper-translation",
-   "category": "AI",
-   "title": "The 'T' in GPT came from a translation paper",
-   "body": "In 2017, eight researchers, mostly at Google, published 'Attention Is All You Need'. It introduced the Transformer, a neural network that relies on a mechanism called attention to relate every word in a sentence to every other word at once. The paper tested it on English-to-German and English-to-French translation, and its largest model trained in 3.5 days on eight GPUs. GPT stands for Generative Pre-trained Transformer, and most large language models today build on this design.",
-   "source": "Vaswani et al., 'Attention Is All You Need', NeurIPS 2017",
-   "url": "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need"
-  },
-  {
-   "id": "fact-alphago-move-37",
-   "category": "AI",
-   "title": "AlphaGo's 'Move 37' stunned professional Go players",
-   "body": "In March 2016 in Seoul, DeepMind's AlphaGo beat Lee Sedol, one of the world's top Go players, 4 games to 1. In game two it played Move 37, a stone placement that commentators first thought was a mistake but which proved decisive. Lee won game four with his own surprising Move 78. Go was considered hard for computers because the number of legal board positions, about 10 to the power 170, is vastly larger than the number of atoms in the observable universe.",
-   "source": "Google DeepMind: AlphaGo; Silver et al., Nature (2016)",
-   "url": "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol"
-  },
-  {
-   "id": "fact-voyager-1-interstellar",
+   "id": "fact-light-from-the-sun-takes-about-8-minutes-to-reach",
    "category": "Space",
-   "title": "Voyager 1 left the solar bubble in 2012",
-   "body": "NASA launched Voyager 1 in September 1977 to fly past Jupiter and Saturn. On 25 August 2012 it crossed the heliopause, the edge of the Sun's bubble of charged particles, becoming the first human-made object in interstellar space. As of 2024 it was more than 24 billion kilometres from Earth, and its radio signals took over 22 hours to reach us. It carries the Golden Record, a gold-plated disc of sounds and images from Earth.",
-   "source": "NASA: Voyager 1",
-   "url": "https://en.wikipedia.org/wiki/Voyager_1"
+   "title": "Light from the Sun takes about 8 minutes to reach us",
+   "body": "The Sun is about 150 million kilometres away, one astronomical unit. Light travels at roughly 300,000 kilometres per second, so sunlight takes about 8 minutes and 20 seconds to arrive. The Sun we see is always slightly in the past. Sunlight is also the energy source for nearly all life on Earth, so that eight-minute trip underpins almost every food chain.",
+   "source": "NASA Solar System Exploration, Sun facts",
+   "url": "https://en.wikipedia.org/wiki/Sunlight"
   },
   {
-   "id": "fact-venus-day-longer-than-year",
+   "id": "fact-saturn-is-less-dense-than-water",
    "category": "Space",
-   "title": "Venus spins slower than it circles the Sun",
-   "body": "Venus takes about 243 Earth days to rotate once on its axis, but only about 225 Earth days to orbit the Sun. So one full spin takes longer than its year. It also rotates backwards compared with most planets, which means the Sun would rise in the west and set in the east. Its thick carbon dioxide atmosphere traps so much heat that its surface is hotter than Mercury's, at around 465 degrees Celsius.",
-   "source": "NASA: Venus Facts",
-   "url": "https://en.wikipedia.org/wiki/Venus"
+   "title": "Saturn is less dense than water",
+   "body": "Saturn's average density is about 0.69 grams per cubic centimetre, lower than liquid water at 1.0. A planet-sized bathtub could in principle float it, ignoring its gas and rings. It is mostly hydrogen and helium. Saturn is also about 95 times Earth's mass, yet its low density shows how light its composition is. Cassini orbited it from 2004 until its planned end in 2017.",
+   "source": "NASA Saturn fact sheet",
+   "url": "https://en.wikipedia.org/wiki/Saturn"
   },
   {
-   "id": "fact-chandrayaan-3-south-pole",
+   "id": "fact-apollo-11-s-computer-had-about-4-kb-of-ram",
    "category": "Space",
-   "title": "India was first to land near the Moon's south pole",
-   "body": "ISRO's Chandrayaan-3 lander, Vikram, touched down near the Moon's south pole on 23 August 2023. India became the fourth country to soft-land on the Moon, after the Soviet Union, the United States and China, and the first to land in the south polar region. Its rover, Pragyan, confirmed sulphur in the lunar soil. India now marks 23 August as National Space Day, and the landing point was named Shiv Shakti.",
-   "source": "ISRO: Chandrayaan-3",
-   "url": "https://en.wikipedia.org/wiki/Chandrayaan-3"
+   "title": "Apollo 11's computer had about 4 KB of RAM",
+   "body": "The Apollo Guidance Computer that helped land humans on the Moon in 1969 had roughly 4 kilobytes of erasable memory and 72 kilobytes of fixed rope memory, with a clock near 2 MHz. Software was woven into rope memory by hand. Margaret Hamilton led the onboard flight software team at MIT, and her priority scheduling let the computer shed low-priority tasks when it overloaded during the landing.",
+   "source": "NASA and MIT Instrumentation Laboratory records",
+   "url": "https://en.wikipedia.org/wiki/Apollo_Guidance_Computer"
   },
   {
-   "id": "fact-neutron-star-teaspoon",
-   "category": "Space",
-   "title": "A teaspoon of neutron star would weigh a billion tonnes",
-   "body": "A neutron star forms when a massive star collapses after a supernova. It can pack more mass than the Sun into a sphere only about 20 kilometres across, roughly the size of a city. The matter is so dense that, according to NASA, a teaspoon of it would weigh about a billion tonnes on Earth. Some neutron stars, called pulsars, spin hundreds of times per second and sweep beams of radio waves across space like lighthouses.",
-   "source": "NASA Goddard: Neutron Stars (Imagine the Universe)",
-   "url": "https://en.wikipedia.org/wiki/Neutron_star"
-  },
-  {
-   "id": "fact-iss-16-sunrises",
-   "category": "Space",
-   "title": "Astronauts on the ISS see about 16 sunrises a day",
-   "body": "The International Space Station orbits roughly 400 kilometres above Earth at about 28,000 kilometres per hour. At that speed it circles the planet about every 90 minutes, or around 16 times a day. Crew members therefore pass through about 16 sunrises and 16 sunsets every 24 hours. To keep sleep regular, the station runs on Coordinated Universal Time (UTC). It has been continuously occupied by astronauts since November 2000.",
-   "source": "NASA: International Space Station Facts and Figures",
-   "url": "https://en.wikipedia.org/wiki/International_Space_Station"
-  },
-  {
-   "id": "fact-banana-is-berry",
+   "id": "fact-honey-from-ancient-tombs-can-still-be-edible",
    "category": "Science",
-   "title": "Bananas are berries. Strawberries are not",
-   "body": "In botany, a berry is a fleshy fruit that grows from a single flower ovary and usually holds its seeds inside. By that definition, bananas, tomatoes, grapes and aubergines are berries. Strawberries are not: their flesh grows from the swollen base of the flower, and the tiny 'seeds' on the outside are actually separate small fruits called achenes. Everyday kitchen names for fruit often have little to do with how botanists classify them.",
-   "source": "Britannica: Berry (plant reproductive body)",
-   "url": "https://en.wikipedia.org/wiki/Berry_(botany)"
+   "title": "Honey from ancient tombs can still be edible",
+   "body": "Honey has very little water, an acidic pH and an enzyme that makes small amounts of hydrogen peroxide, which together stop most microbes from growing. Sealed away from moisture, it can last for thousands of years. Jars found in Egyptian tombs are often cited as still edible, though the stories are hard to verify. Modern beekeepers know that honey does crystallize over time, which is harmless.",
+   "source": "National Honey Board and Wikipedia, Honey",
+   "url": "https://en.wikipedia.org/wiki/Honey"
   },
   {
-   "id": "fact-ice-floats-expands",
+   "id": "fact-a-lightning-bolt-is-hotter-than-the-sun-s-surface",
    "category": "Science",
-   "title": "Water expands when it freezes, which saves lake life",
-   "body": "Most substances shrink as they solidify, but water expands by about 9 percent when it turns to ice. Hydrogen bonds lock the molecules into an open crystal pattern, making ice less dense than liquid water, so it floats. Liquid water is densest at about 4 degrees Celsius. In winter, lakes freeze from the top down, and the ice layer insulates the water beneath, letting fish survive. Expanding ice is also why frozen pipes burst.",
-   "source": "Britannica: Ice; USGS Water Science School: Ice, Snow, and Glaciers",
-   "url": "https://en.wikipedia.org/wiki/Ice"
+   "title": "A lightning bolt is hotter than the Sun's surface",
+   "body": "Lightning heats the air around it to about 30,000 kelvin, roughly five times the temperature of the Sun's visible surface, around 5,800 kelvin. The sudden expansion of that superheated air creates the shock wave we hear as thunder. A typical bolt carries about 30,000 amperes, though the heating lasts only microseconds. This is why you see lightning before you hear thunder: light arrives almost instantly while sound travels about 343 metres per second.",
+   "source": "NOAA National Weather Service, Lightning",
+   "url": "https://en.wikipedia.org/wiki/Lightning"
   },
   {
-   "id": "fact-tardigrades-space-vacuum",
+   "id": "fact-octopuses-have-three-hearts",
    "category": "Science",
-   "title": "Tiny tardigrades survived the vacuum of space",
-   "body": "Tardigrades, also called water bears, are animals about half a millimetre long. In 2007, the European FOTON-M3 mission exposed dried tardigrades to open space in low Earth orbit for about 10 days. Many survived the vacuum, and some even survived the added harsh ultraviolet radiation from the Sun. They endure by drying out into a dormant state called a tun, slowing their metabolism to almost nothing until water returns. Results were published in 2008.",
-   "source": "Jonsson et al., 'Tardigrades survive exposure to space in low Earth orbit', Current Biology (2008)",
-   "url": "https://en.wikipedia.org/wiki/Tardigrade"
+   "title": "Octopuses have three hearts",
+   "body": "An octopus has three hearts: two pump blood through the gills and one sends it around the body. Its blood is blue because it carries oxygen with copper-based hemocyanin instead of iron-based hemoglobin. The systemic heart stops beating while the animal swims, which may be why octopuses prefer crawling and tire quickly when swimming. Two thirds of their neurons sit in their arms, not in the central brain.",
+   "source": "Smithsonian Ocean, Octopus",
+   "url": "https://en.wikipedia.org/wiki/Octopus"
   },
   {
-   "id": "fact-helium-found-in-sun-india",
-   "category": "Science",
-   "title": "Helium was found in the Sun before it was found on Earth",
-   "body": "During a total solar eclipse on 18 August 1868, French astronomer Pierre Janssen observed the Sun from Guntur, in present-day Andhra Pradesh. He saw a bright yellow line in the Sun's spectrum that did not match any known element. Norman Lockyer studied the same line and named the new element helium, after the Greek word for the Sun, helios. Chemist William Ramsay first isolated helium on Earth in 1895, from a uranium mineral.",
-   "source": "Britannica: Helium; Royal Society of Chemistry: Helium",
-   "url": "https://en.wikipedia.org/wiki/Helium"
-  },
-  {
-   "id": "fact-raman-effect-nobel",
-   "category": "Science",
-   "title": "C.V. Raman's discovery is why India has Science Day",
-   "body": "On 28 February 1928, C.V. Raman and K.S. Krishnan in Calcutta announced that light scattered by a material shifts slightly in colour, revealing details about its molecules. This became known as the Raman effect. Raman won the 1930 Nobel Prize in Physics, the first Asian to win a Nobel in any science. India celebrates National Science Day on 28 February. Raman spectroscopy is now used to identify substances, including by NASA's Perseverance rover on Mars.",
-   "source": "NobelPrize.org: Sir C.V. Raman, Facts; American Chemical Society: The Raman Effect",
-   "url": "https://en.wikipedia.org/wiki/C._V._Raman"
-  },
-  {
-   "id": "fact-lincoln-patent",
+   "id": "fact-nelson-mandela-spent-27-years-in-prison",
    "category": "World leaders",
-   "title": "Abraham Lincoln is the only US president with a patent",
-   "body": "In 1849, years before he became president, Abraham Lincoln received US Patent No. 6,469 for a device to lift boats over shallow water. It used inflatable chambers attached to a vessel's sides to raise it off sandbars. The idea came from his experience as a young man when a boat he was on got stuck. The device was never manufactured, but a model of it is held by the Smithsonian Institution.",
-   "source": "Smithsonian National Museum of American History: Lincoln's Patent Model; US Patent 6,469",
-   "url": "https://en.wikipedia.org/wiki/Abraham_Lincoln"
+   "title": "Nelson Mandela spent 27 years in prison",
+   "body": "Nelson Mandela was jailed in 1962 and released on 11 February 1990, after 27 years, much of it on Robben Island. He negotiated with the government to end apartheid and was elected South Africa's first Black president in 1994, serving one term until 1999. He shared the 1993 Nobel Peace Prize with F. W. de Klerk. He chose to step down after one term, setting a norm for orderly transitions.",
+   "source": "Nobel Prize organisation and South African History Online",
+   "url": "https://en.wikipedia.org/wiki/Nelson_Mandela"
   },
   {
-   "id": "fact-sirimavo-first-woman-pm",
+   "id": "fact-jawaharlal-nehru-was-india-s-first-prime-minister",
    "category": "World leaders",
-   "title": "The world's first woman prime minister was Sri Lankan",
-   "body": "In July 1960, Sirimavo Bandaranaike became prime minister of Ceylon, now Sri Lanka, making her the first woman in the modern world to lead a government as prime minister. She entered politics after her husband, Prime Minister S.W.R.D. Bandaranaike, was assassinated in 1959. She served three terms, the last ending in 2000. During that last term, her daughter Chandrika Kumaratunga was the country's president, the one who had appointed her.",
-   "source": "Britannica: Sirimavo Bandaranaike",
-   "url": "https://en.wikipedia.org/wiki/Sirimavo_Bandaranaike"
+   "title": "Jawaharlal Nehru was India's first prime minister",
+   "body": "Jawaharlal Nehru became India's first prime minister on 15 August 1947 and held the office until his death on 27 May 1964, a term of about 16 years and nine months. He led the country through its early years, including the first general election of 1951–52, in which over 100 million people were eligible to vote. It remains one of the longest continuous tenures of any Indian leader.",
+   "source": "Government of India archives and Britannica",
+   "url": "https://en.wikipedia.org/wiki/Jawaharlal_Nehru"
   },
   {
-   "id": "fact-ardern-baby-in-office",
+   "id": "fact-angela-merkel-led-germany-for-16-years",
    "category": "World leaders",
-   "title": "Two prime ministers have given birth in office",
-   "body": "Benazir Bhutto, prime minister of Pakistan, gave birth to her daughter in January 1990 while in office. The next elected head of government to do so was Jacinda Ardern, prime minister of New Zealand, whose daughter was born in June 2018. Ardern took six weeks of leave while her deputy served as acting prime minister. A few months later, she brought her baby to the United Nations General Assembly in New York.",
-   "source": "Britannica: Jacinda Ardern; Britannica: Benazir Bhutto",
-   "url": "https://en.wikipedia.org/wiki/Jacinda_Ardern"
+   "title": "Angela Merkel led Germany for 16 years",
+   "body": "Angela Merkel was Chancellor of Germany from 22 November 2005 to 8 December 2021, a little over 16 years. She trained as a physicist and earned a doctorate in quantum chemistry before entering politics after German reunification. She was the first woman to hold the post. She chose to step down rather than lose an election, and did not run again in 2021.",
+   "source": "Bundesregierung of Germany, Chancellors",
+   "url": "https://en.wikipedia.org/wiki/Angela_Merkel"
   },
   {
-   "id": "fact-manmohan-singh-rupee-signature",
-   "category": "World leaders",
-   "title": "One Indian prime minister signed the rupee notes",
-   "body": "Before entering politics, Manmohan Singh was Governor of the Reserve Bank of India from 1982 to 1985. Since most Indian banknotes carry the RBI Governor's signature, notes from that period bear his name. He later became Finance Minister in 1991, when he led major economic reforms, and was Prime Minister from 2004 to 2014. He is the only Indian prime minister to have also headed the central bank. He died in December 2024.",
-   "source": "Reserve Bank of India: Governors list; Britannica: Manmohan Singh",
-   "url": "https://en.wikipedia.org/wiki/Manmohan_Singh"
-  },
-  {
-   "id": "fact-louis-xiv-longest-reign",
-   "category": "World leaders",
-   "title": "France's Louis XIV became king at age four",
-   "body": "Louis XIV became King of France in May 1643, at the age of four, and reigned until his death in September 1715. That is about 72 years, the longest documented reign of any monarch of a major sovereign state. He moved the royal court to the Palace of Versailles. He outlived both his son and his grandson, so the crown passed to his five-year-old great-grandson, who became Louis XV.",
-   "source": "Britannica: Louis XIV",
-   "url": "https://en.wikipedia.org/wiki/Louis_XIV"
-  },
-  {
-   "id": "fact-bhutan-gross-national-happiness",
+   "id": "fact-vatican-city-is-the-world-s-smallest-country",
    "category": "Countries",
-   "title": "Bhutan's constitution asks the state to pursue happiness",
-   "body": "Bhutan's 2008 constitution directs the state to promote conditions that allow the pursuit of Gross National Happiness. The idea is credited to the fourth king, Jigme Singye Wangchuck, in the 1970s, who argued that happiness mattered more than economic output alone. The government runs surveys measuring wellbeing across nine areas, including health, culture and ecology. The same constitution requires that at least 60 percent of the country remain under forest cover for all time.",
-   "source": "Constitution of the Kingdom of Bhutan (2008), Articles 5 and 9; Britannica: Bhutan",
-   "url": "https://en.wikipedia.org/wiki/Gross_National_Happiness"
+   "title": "Vatican City is the world's smallest country",
+   "body": "Vatican City covers about 0.44 square kilometres, around one-eighth the size of New York's Central Park, and has fewer than 1,000 residents. It became an independent state in 1929 under the Lateran Treaty with Italy. It has its own postal service, radio station and a small army of Swiss Guards. It issues euro coins under an agreement with the EU despite not being a member.",
+   "source": "Holy See Press Office and Britannica",
+   "url": "https://en.wikipedia.org/wiki/Vatican_City"
   },
   {
-   "id": "fact-china-single-time-zone",
+   "id": "fact-iceland-has-no-mosquitoes",
    "category": "Countries",
-   "title": "China spans five time zones but uses only one",
-   "body": "China stretches about 5,000 kilometres from east to west, wide enough to cover five geographic time zones. Yet since 1949 the whole country has officially used a single time, Beijing Time, which is UTC plus 8 hours. In the far western region of Xinjiang, this means the Sun can rise around 10 a.m. in winter. Many people there unofficially follow a local Xinjiang time, two hours behind Beijing, for daily life.",
-   "source": "Britannica: China; Wikipedia: Time in China",
-   "url": "https://en.wikipedia.org/wiki/Time_in_China"
+   "title": "Iceland has no mosquitoes",
+   "body": "Iceland is one of very few places on Earth with no native mosquitoes, although they are found in neighbouring Greenland. Scientists think its rapidly changing temperatures, with thaws and freezes that disrupt larval development, make survival hard. A single mosquito was found in 2025 in Kjós, which made news as a first. Iceland also gets about a 24-hour daylight around midsummer.",
+   "source": "Icelandic Institute of Natural History",
+   "url": "https://en.wikipedia.org/wiki/Iceland"
   },
   {
-   "id": "fact-india-bangladesh-enclaves",
-   "category": "Countries",
-   "title": "India once had land inside Bangladesh inside India",
-   "body": "Until 2015, the India-Bangladesh border near Cooch Behar held about 160 enclaves: pockets of one country surrounded by the other. One, Dahala Khagrabari, was an Indian plot inside a Bangladeshi enclave, which sat inside an Indian enclave, which sat inside Bangladesh. It was the world's only third-order enclave. Under the Land Boundary Agreement, the two countries swapped the enclaves on 31 July 2015, and residents could choose which citizenship to take.",
-   "source": "Ministry of External Affairs, India: India-Bangladesh Land Boundary Agreement (2015)",
-   "url": "https://en.wikipedia.org/wiki/India%E2%80%93Bangladesh_enclaves"
-  },
-  {
-   "id": "fact-nepal-flag-shape",
-   "category": "Countries",
-   "title": "Nepal has the only non-rectangular national flag",
-   "body": "Every national flag in the world is a rectangle or square except Nepal's. It is made of two stacked triangular pennants, crimson with a blue border, showing a white moon on top and a white sun below. The two triangles are linked to the Himalayas and to the two branches of a religious tradition. Nepal's constitution includes exact step-by-step geometric instructions for drawing the flag, with precise measurements and angles.",
-   "source": "Constitution of Nepal (2015), Schedule 1; Britannica: Flag of Nepal",
-   "url": "https://en.wikipedia.org/wiki/Flag_of_Nepal"
-  },
-  {
-   "id": "fact-australia-wider-than-moon",
-   "category": "Countries",
-   "title": "Mainland Australia is wider than the Moon",
-   "body": "The Moon has a diameter of about 3,474 kilometres. Mainland Australia measures about 4,000 kilometres from its westernmost point to its easternmost point. So if you could lay the Moon on a map of Australia, the continent would stick out on both sides. Australia is the sixth-largest country by area, yet most of its roughly 27 million people, as of 2024, live within a short distance of the coast.",
-   "source": "Geoscience Australia: Dimensions; NASA: Moon Facts; Australian Bureau of Statistics (2024)",
-   "url": "https://en.wikipedia.org/wiki/Australia"
-  },
-  {
-   "id": "fact-cleopatra-closer-to-moon-landing",
+   "id": "fact-the-great-wall-is-not-visible-from-the-moon",
    "category": "History",
-   "title": "Cleopatra is closer in time to us than to the pyramids",
-   "body": "The Great Pyramid of Giza was completed around 2560 BCE. Cleopatra VII died in 30 BCE, about 2,500 years later. The Apollo 11 Moon landing happened in 1969, about 2,000 years after her death. So she was closer in time to us than to the pyramid's builders. She was from a Greek-speaking Macedonian dynasty, and according to the historian Plutarch, she was the first ruler of that family to learn Egyptian.",
-   "source": "Britannica: Cleopatra; Britannica: Pyramids of Giza",
-   "url": "https://en.wikipedia.org/wiki/Cleopatra"
+   "title": "The Great Wall is not visible from the Moon",
+   "body": "A well-worn claim says the Great Wall of China can be seen from space with the naked eye. Astronauts including Yang Liwei, China's first in space in 2003, said they could not pick it out. The wall is long, over 20,000 kilometres across all its sections, but narrow, often only about 5 to 9 metres wide, and similar in colour to its surroundings. From the Moon, no human-made structure is visible.",
+   "source": "NASA, Great Wall of China from space",
+   "url": "https://en.wikipedia.org/wiki/Great_Wall_of_China"
   },
   {
-   "id": "fact-brahmagupta-zero",
+   "id": "fact-indus-valley-cities-had-planned-drains",
    "category": "History",
-   "title": "An Indian mathematician wrote the first rules for zero",
-   "body": "In 628 CE, the mathematician Brahmagupta wrote the Brahmasphutasiddhanta, which gave rules for adding, subtracting and multiplying with zero, treating it as a number rather than just a placeholder. The Sanskrit word for zero, shunya, meaning empty, passed into Arabic as sifr, then into Latin and Italian, giving us both 'zero' and 'cipher'. Indian numerals reached Europe through Arabic scholars, helped by Fibonacci's book Liber Abaci in 1202.",
-   "source": "Britannica: Brahmagupta; Britannica: Zero",
-   "url": "https://en.wikipedia.org/wiki/Brahmagupta"
+   "title": "Indus Valley cities had planned drains",
+   "body": "Harappa and Mohenjo-daro, cities of the Indus Valley civilisation from around 2600 BCE, were laid out on grids and had covered drainage systems connected to individual houses. Mohenjo-daro has a large public structure called the Great Bath. Standard fired-brick sizes were used across hundreds of sites. The script remains undeciphered, so much of what we know comes from archaeology. The cities were abandoned gradually after about 1900 BCE, possibly as rivers shifted and rainfall patterns changed.",
+   "source": "UNESCO World Heritage, Archaeological Ruins at Moenjodaro",
+   "url": "https://en.wikipedia.org/wiki/Indus_Valley_Civilisation"
   },
   {
-   "id": "fact-anglo-zanzibar-war",
-   "category": "History",
-   "title": "The shortest recorded war lasted under an hour",
-   "body": "On 27 August 1896, Britain fought the Sultanate of Zanzibar in what is usually called the shortest war in recorded history. It lasted somewhere between 38 and 45 minutes. The conflict began after Sultan Khalid bin Barghash took power without British approval. British warships shelled the palace until his forces surrendered, and Khalid fled to the German consulate. A sultan favoured by Britain was installed the same day.",
-   "source": "Britannica: Zanzibar; Guinness World Records: Shortest war",
-   "url": "https://en.wikipedia.org/wiki/Anglo-Zanzibar_War"
-  },
-  {
-   "id": "fact-nalanda-ancient-university",
-   "category": "History",
-   "title": "Nalanda drew students from China 1,400 years ago",
-   "body": "Nalanda Mahavihara in present-day Bihar was a Buddhist centre of learning founded in the 5th century CE. It ran for about 800 years and attracted scholars from across Asia. The Chinese monk Xuanzang studied and taught there in the 7th century and wrote detailed accounts of it. Nalanda declined after attacks around the end of the 12th century. Its ruins became a UNESCO World Heritage Site in 2016.",
-   "source": "UNESCO World Heritage Centre: Archaeological Site of Nalanda Mahavihara",
-   "url": "https://en.wikipedia.org/wiki/Nalanda_mahavihara"
-  },
-  {
-   "id": "fact-rosetta-stone-three-scripts",
-   "category": "History",
-   "title": "The Rosetta Stone says the same thing three ways",
-   "body": "French soldiers found the Rosetta Stone in 1799 near the town of Rashid, or Rosetta, in Egypt. It carries a decree from 196 BCE written in three scripts: hieroglyphs, Demotic and ancient Greek. Because scholars could read the Greek, it became the key to cracking hieroglyphs. Jean-Francois Champollion announced his breakthrough in 1822. Britain took the stone under a 1801 treaty, and it has been in the British Museum since 1802.",
-   "source": "British Museum: The Rosetta Stone",
-   "url": "https://en.wikipedia.org/wiki/Rosetta_Stone"
-  },
-  {
-   "id": "fact-one-piece-500-million",
+   "id": "fact-dragon-ball-s-goku-was-inspired-by-journey-to-the",
    "category": "Anime & manga",
-   "title": "One Piece has sold over 500 million copies",
-   "body": "Eiichiro Oda began One Piece in Weekly Shonen Jump in July 1997, and he still writes and draws it. In 2015, Guinness World Records recognised it for the most copies published of a single comic series by one author. In 2022, its publisher Shueisha announced that global circulation had passed 500 million copies. The story follows Monkey D. Luffy, a pirate whose body stretches like rubber, searching for a legendary treasure.",
-   "source": "Guinness World Records: Most copies published for the same comic book series by a single author; Shueisha (2022)",
-   "url": "https://en.wikipedia.org/wiki/One_Piece"
+   "title": "Dragon Ball's Goku was inspired by Journey to the West",
+   "body": "Akira Toriyama's Dragon Ball began serialisation in Weekly Shōnen Jump in 1984, and its hero Son Goku is loosely based on Sun Wukong, the Monkey King from the Chinese novel Journey to the West. The manga ran until 1995 and was collected in 42 volumes. Goku's staff, flying cloud and monkey tail all reflect the original. The series has sold more than 260 million copies worldwide.",
+   "source": "Shueisha and Wikipedia, Dragon Ball",
+   "url": "https://en.wikipedia.org/wiki/Dragon_Ball"
   },
   {
-   "id": "fact-ghibli-two-oscars",
-   "category": "Anime & manga",
-   "title": "Spirited Away was the first anime to win an Oscar",
-   "body": "Hayao Miyazaki's Spirited Away, released in 2001, won the Academy Award for Best Animated Feature in 2003. It was the first anime and the first non-English-language film to win that award, which had only been introduced the year before. It also shared the Golden Bear at the 2002 Berlin Film Festival. Over two decades later, Miyazaki's The Boy and the Heron won the same Oscar in 2024, making Studio Ghibli's second win.",
-   "source": "Academy of Motion Picture Arts and Sciences: Oscars database; Britannica: Miyazaki Hayao",
-   "url": "https://en.wikipedia.org/wiki/Spirited_Away"
-  },
-  {
-   "id": "fact-tezuka-astro-boy-limited-animation",
-   "category": "Anime & manga",
-   "title": "A doctor shaped how TV anime is made",
-   "body": "Osamu Tezuka, often called the god of manga, also earned a medical degree. In 1963, his studio launched Astro Boy, among the first Japanese weekly TV cartoon series with half-hour episodes. To meet a tight budget and schedule, Tezuka used limited animation: fewer drawings per second, reused cels and still shots with moving mouths. The series ran for 193 episodes, and these cost-saving techniques became a defining part of the TV anime style.",
-   "source": "Britannica: Tezuka Osamu; Tezuka Productions: Astro Boy",
-   "url": "https://en.wikipedia.org/wiki/Osamu_Tezuka"
-  },
-  {
-   "id": "fact-ramayana-anime-film",
-   "category": "Anime & manga",
-   "title": "Japan and India made an anime film of the Ramayana",
-   "body": "Ramayana: The Legend of Prince Rama is an animated feature made as an Indo-Japanese co-production and released in 1992. It was directed by Japanese filmmaker Yugo Sako, with veteran Indian animator Ram Mohan as co-director. Hundreds of Japanese and Indian artists worked on it, using traditional hand-drawn animation. It later aired on Indian television, including in a Hindi version, and has become a cult favourite for many viewers who grew up with it.",
-   "source": "Wikipedia: Ramayana: The Legend of Prince Rama",
-   "url": "https://en.wikipedia.org/wiki/Ramayana:_The_Legend_of_Prince_Rama"
-  },
-  {
-   "id": "fact-pokemon-porygon-episode",
-   "category": "Anime & manga",
-   "title": "One Pokemon episode sent hundreds to hospital",
-   "body": "On 16 December 1997, Japanese TV aired a Pokemon episode featuring the character Porygon. One scene used rapid flashing red and blue lights. Hundreds of viewers, mostly children, felt ill, and about 685 were taken to hospital, many with seizures linked to photosensitivity. Most recovered quickly. The show went off air for about four months. Japanese broadcasters then adopted guidelines limiting flashing images, which still influence how anime is made today.",
-   "source": "Wikipedia: Denno Senshi Porygon",
-   "url": "https://en.wikipedia.org/wiki/Denn%C5%8D_Senshi_Porygon"
-  },
-  {
-   "id": "fact-raja-harishchandra-phalke",
-   "category": "Movies & TV",
-   "title": "India's first feature film had men playing women",
-   "body": "Raja Harishchandra, released in Bombay in May 1913, is regarded as India's first full-length feature film. It was a silent film made by Dhundiraj Govind Phalke, known as Dadasaheb Phalke, who was inspired after watching a film on the life of Christ. He could not find women willing to act, so men played the female roles, including Anna Salunke as the queen. India's highest film honour, set up in 1969, is named after Phalke.",
-   "source": "Britannica: Dadasaheb Phalke; Press Information Bureau, Government of India: Dadasaheb Phalke Award",
-   "url": "https://en.wikipedia.org/wiki/Raja_Harishchandra"
-  },
-  {
-   "id": "fact-toy-story-2-deleted",
-   "category": "Movies & TV",
-   "title": "Toy Story 2 was nearly erased by one command",
-   "body": "In 1998, someone at Pixar ran a command that began deleting the files for Toy Story 2 from the company's servers. Much of the film's work vanished, and the backups turned out not to be working. The film was saved because technical director Galyn Susman had been working from home after having a baby and kept a recent copy on her computer. The team carefully drove that machine to the studio to restore the files.",
-   "source": "Ed Catmull, Creativity, Inc. (2014)",
-   "url": "https://en.wikipedia.org/wiki/Toy_Story_2"
-  },
-  {
-   "id": "fact-lucas-star-wars-merchandise",
-   "category": "Movies & TV",
-   "title": "George Lucas kept the Star Wars toy rights",
-   "body": "When negotiating Star Wars with 20th Century Fox in the 1970s, George Lucas chose to keep the merchandising and sequel rights rather than push for a much larger directing fee. Few studios then saw toys as serious money. After the film's 1977 release, demand was so high that toy maker Kenner sold gift certificates for figures that were not yet ready. Disney later bought Lucasfilm in 2012 for about 4 billion US dollars.",
-   "source": "Britannica: George Lucas; The Walt Disney Company: Disney to Acquire Lucasfilm (2012)",
-   "url": "https://en.wikipedia.org/wiki/George_Lucas"
-  },
-  {
-   "id": "fact-lotr-filmed-at-once",
-   "category": "Movies & TV",
-   "title": "All three Lord of the Rings films were shot at once",
-   "body": "Peter Jackson filmed The Fellowship of the Ring, The Two Towers and The Return of the King together in New Zealand. Principal photography ran from October 1999 to December 2000, about 274 shooting days, across many locations. The films were released a year apart from 2001 to 2003. The Return of the King won all 11 Oscars it was nominated for, tying the record held by Ben-Hur and Titanic.",
-   "source": "Britannica: The Lord of the Rings (film series); Academy of Motion Picture Arts and Sciences: 76th Academy Awards",
-   "url": "https://en.wikipedia.org/wiki/The_Lord_of_the_Rings_(film_series)"
-  },
-  {
-   "id": "fact-first-oscars-15-minutes",
-   "category": "Movies & TV",
-   "title": "The first Oscars ceremony lasted about 15 minutes",
-   "body": "The first Academy Awards were handed out on 16 May 1929 at a private dinner at the Hollywood Roosevelt Hotel, with about 270 guests. The presentation took around 15 minutes. The winners had been announced three months earlier, so there was no suspense. The war film Wings won the top prize, and Emil Jannings was named Best Actor. The ceremony was not broadcast on radio until 1930 or on television until 1953.",
-   "source": "Academy of Motion Picture Arts and Sciences: The 1st Academy Awards",
-   "url": "https://en.wikipedia.org/wiki/1st_Academy_Awards"
-  },
-  {
-   "id": "fact-nintendo-playing-cards",
+   "id": "fact-airbnb-began-by-renting-out-air-mattresses",
    "category": "Business & startups",
-   "title": "Nintendo started in 1889 making playing cards",
-   "body": "Fusajiro Yamauchi founded Nintendo in Kyoto in 1889 to make hanafuda, traditional Japanese playing cards decorated with flowers. In the 1950s it licensed Disney characters for its cards. In the 1960s, under Hiroshi Yamauchi, it tried other ventures, including a taxi company and instant rice. A toy called the Ultra Hand, an extending grabber designed by engineer Gunpei Yokoi in 1966, helped push Nintendo toward toys and, later, video games.",
-   "source": "Britannica: Nintendo Company, Ltd.; Nintendo: Company History",
-   "url": "https://en.wikipedia.org/wiki/Nintendo"
+   "title": "Airbnb began by renting out air mattresses",
+   "body": "In 2007 Brian Chesky and Joe Gebbia could not afford rent in San Francisco, so they rented air mattresses on their floor to conference visitors. They built a simple site, AirBed & Breakfast. The idea was rejected by many investors, and they funded early operations by selling themed cereal boxes during the 2008 election. Y Combinator accepted them in 2009, and the company went public in December 2020.",
+   "source": "Y Combinator and Airbnb company history",
+   "url": "https://en.wikipedia.org/wiki/Airbnb"
   },
   {
-   "id": "fact-slack-from-failed-game",
+   "id": "fact-tata-group-began-in-1868-as-a-trading-firm",
    "category": "Business & startups",
-   "title": "Slack began as a tool for a failed video game",
-   "body": "Stewart Butterfield's company Tiny Speck built an online game called Glitch, which launched in 2011 and shut down in late 2012. While making it, the team had built an internal chat tool for themselves. They turned that tool into Slack, which launched publicly in 2014. Butterfield had pivoted before: Flickr, the photo site he co-founded, also grew out of an online game. Salesforce bought Slack in 2021 for about 27.7 billion US dollars.",
-   "source": "Britannica: Slack Technologies; Salesforce: Salesforce Completes Acquisition of Slack (2021)",
-   "url": "https://en.wikipedia.org/wiki/Slack_(software)"
+   "title": "Tata Group began in 1868 as a trading firm",
+   "body": "Jamsetji Tata founded a trading company in 1868 that grew into the Tata Group. He started the Empress Mills cotton mill in Nagpur in 1874 and opened the Taj Mahal Palace hotel in Mumbai in 1903. He also pushed for what became the Indian Institute of Science in Bengaluru, founded in 1909, after he died in 1904. Today the group spans steel, cars, software and more.",
+   "source": "Tata Group, Heritage",
+   "url": "https://en.wikipedia.org/wiki/Tata_Group"
   },
   {
-   "id": "fact-youtube-dating-site",
-   "category": "Business & startups",
-   "title": "YouTube was first imagined as a video dating site",
-   "body": "YouTube was founded in 2005 by three former PayPal employees: Chad Hurley, Steve Chen and Jawed Karim. Karim later said an early idea was a site where people uploaded videos to find dates. That idea attracted few users, so they opened it to any video. The first upload, 'Me at the zoo', is a 19-second clip of Karim at San Diego Zoo, posted on 23 April 2005. Google bought YouTube in 2006 for 1.65 billion US dollars.",
-   "source": "Britannica: YouTube; Google: Google To Acquire YouTube (2006)",
-   "url": "https://en.wikipedia.org/wiki/YouTube"
-  },
-  {
-   "id": "fact-infosys-10000-rupees",
-   "category": "Business & startups",
-   "title": "Infosys was started with Rs 10,000 from Sudha Murty",
-   "body": "Infosys was founded in Pune in 1981 by N.R. Narayana Murthy and six fellow engineers. The starting capital of 10,000 rupees came from Murthy's wife, Sudha Murty, from her savings. The company later moved to Bengaluru. In 1999, Infosys became the first Indian-registered company to list on the US NASDAQ stock exchange. Sudha Murty went on to become a well-known author and philanthropist, and was nominated to the Rajya Sabha in 2024.",
-   "source": "Infosys: Our History; Britannica: Infosys",
-   "url": "https://en.wikipedia.org/wiki/Infosys"
-  },
-  {
-   "id": "fact-samsung-dried-fish",
-   "category": "Business & startups",
-   "title": "Samsung began by selling dried fish and noodles",
-   "body": "Lee Byung-chul founded Samsung in Daegu, Korea, in 1938 as a small trading company. It exported dried fish, vegetables and fruit, and later made its own noodles. The name means 'three stars' in Korean. Samsung moved into sugar refining, textiles, insurance and more before founding Samsung Electronics in 1969. Its first electronics products included black-and-white televisions. Today the group also builds ships, buildings and memory chips.",
-   "source": "Samsung: History; Britannica: Samsung",
-   "url": "https://en.wikipedia.org/wiki/Samsung"
-  },
-  {
-   "id": "fact-brain-uses-20-percent-energy",
+   "id": "fact-your-stomach-lining-renews-every-few-days",
    "category": "Human body & mind",
-   "title": "Your brain is 2% of your weight but uses 20% of energy",
-   "body": "The adult human brain weighs about 1.4 kilograms, roughly 2 percent of body mass. Yet at rest it uses about 20 percent of the body's oxygen and energy. Much of that energy goes into keeping neurons ready to fire, by pumping charged particles across their membranes, rather than into conscious thinking. The brain's energy use changes only slightly between resting and solving a hard problem, because the baseline cost is already so high.",
-   "source": "Raichle and Gusnard, 'Appraising the brain's energy budget', PNAS (2002)",
-   "url": "https://en.wikipedia.org/wiki/Human_brain"
+   "title": "Your stomach lining renews every few days",
+   "body": "The cells lining the stomach and intestine are among the fastest renewed in the body. Gut lining cells are replaced roughly every three to five days, because strong acid and food wear them out. Stem cells in small pits at the base keep dividing to supply new ones. Skin renews on a cycle of about a month, while neurons in most of the brain are mostly not replaced.",
+   "source": "NIH and textbook cell biology",
+   "url": "https://en.wikipedia.org/wiki/Intestinal_epithelium"
   },
   {
-   "id": "fact-dna-two-metres-per-cell",
+   "id": "fact-humans-see-only-a-sliver-of-the-light-spectrum",
    "category": "Human body & mind",
-   "title": "Each of your cells holds about 2 metres of DNA",
-   "body": "If you unwound the DNA inside a single human cell nucleus and laid it end to end, it would stretch about 2 metres. That DNA fits inside a nucleus only a few millionths of a metre wide. It manages this by wrapping around proteins called histones, like thread on spools, which then coil and fold again and again. This packing also controls which genes can be read, so it shapes what each cell does.",
-   "source": "National Human Genome Research Institute: Chromosomes Fact Sheet; Britannica: Chromatin",
-   "url": "https://en.wikipedia.org/wiki/DNA"
+   "title": "Humans see only a sliver of the light spectrum",
+   "body": "Visible light spans wavelengths of about 380 to 750 nanometres, a tiny part of the electromagnetic spectrum, which runs from radio waves to gamma rays. Bees see ultraviolet, and many snakes sense infrared heat. Human eyes have three kinds of colour cone cells, while some birds have four. Some people, mostly women, may have a fourth cone type, though this is rare and debated.",
+   "source": "NASA, The Electromagnetic Spectrum",
+   "url": "https://en.wikipedia.org/wiki/Visible_spectrum"
   },
   {
-   "id": "fact-babies-more-bones",
+   "id": "fact-sleep-deprivation-hurts-like-mild-intoxication",
    "category": "Human body & mind",
-   "title": "Babies are born with more bones than adults",
-   "body": "A newborn has around 270 to 300 bones and bone-forming pieces, many of them partly cartilage. As children grow, many of these fuse together, leaving the 206 bones of a typical adult. The skull is a clear example: a baby's skull plates are separated by soft spots called fontanelles, which let the head pass through the birth canal and allow the brain to grow. The largest soft spot usually closes by about two years of age.",
-   "source": "Nemours KidsHealth: Bones, Muscles, and Joints; Britannica: Human skeleton",
-   "url": "https://en.wikipedia.org/wiki/Human_skeleton"
+   "title": "Sleep deprivation hurts like mild intoxication",
+   "body": "A well-known 1997 study found that staying awake for 17 to 19 hours impaired performance on tasks about as much as a blood alcohol concentration of 0.05 percent, and after 24 hours as much as 0.10 percent. That second figure is above the legal driving limit in many countries. Adults need about seven or more hours of sleep, according to guidelines from sleep societies.",
+   "source": "Williamson and Feyer, Occupational and Environmental Medicine (2000)",
+   "url": "https://en.wikipedia.org/wiki/Sleep_deprivation"
   },
   {
-   "id": "fact-ramachandran-mirror-box",
-   "category": "Human body & mind",
-   "title": "A simple mirror can ease pain in a missing limb",
-   "body": "Many people who lose a limb still feel it, sometimes painfully. This is called a phantom limb. In the 1990s, neuroscientist V.S. Ramachandran, born in Tamil Nadu and working at the University of California, San Diego, used a mirror box to help. A patient placed their intact arm beside a mirror so its reflection appeared where the missing arm should be. Moving the real arm eased cramping sensations in the phantom one for some patients.",
-   "source": "Ramachandran and Rogers-Ramachandran, Proceedings of the Royal Society B (1996); Britannica: Phantom limb syndrome",
-   "url": "https://en.wikipedia.org/wiki/Mirror_therapy"
-  },
-  {
-   "id": "fact-cannot-tickle-yourself",
-   "category": "Human body & mind",
-   "title": "Your brain cancels your own tickles",
-   "body": "Most people cannot tickle themselves. In 1998, researchers at University College London showed why: when you move, your cerebellum predicts the sensation your own touch will cause and dampens the response. A touch from someone else is not predicted, so it feels stronger. In a follow-up experiment, people used a robot to tickle their own palm. When the researchers added a short delay to the robot's movement, the self-tickle felt more ticklish.",
-   "source": "Blakemore, Wolpert and Frith, 'Central cancellation of self-produced tickle sensation', Nature Neuroscience (1998)",
-   "url": "https://en.wikipedia.org/wiki/Tickling"
-  },
-  {
-   "id": "fact-panini-grammar-rules",
+   "id": "fact-hindi-and-english-share-indo-european-roots",
    "category": "Language & culture",
-   "title": "A 2,400-year-old grammar reads like code",
-   "body": "Around the 4th century BCE, the scholar Panini wrote the Ashtadhyayi, a grammar of Sanskrit in nearly 4,000 short rules called sutras. The rules use compact symbols, abbreviations and an ordering system that decides which rule wins when two apply. Computer scientists have compared it to formal grammars used to define programming languages. In 1967, Peter Ingerman suggested renaming Backus-Naur Form, the notation used to describe languages like ALGOL, to Panini-Backus Form.",
-   "source": "Britannica: Panini; Ingerman, 'Panini-Backus Form Suggested', Communications of the ACM (1967)",
-   "url": "https://en.wikipedia.org/wiki/P%C4%81%E1%B9%87ini"
+   "title": "Hindi and English share Indo-European roots",
+   "body": "Hindi and English both descend from Proto-Indo-European, a language spoken thousands of years ago. You can see this in related words: Hindi 'mātā' and English 'mother', 'nām' and 'name', 'sapta' and 'seven'. William Jones, a judge in Calcutta, argued in 1786 that Sanskrit, Greek and Latin shared a common source, helping launch comparative linguistics. Today about 3 billion people speak an Indo-European language as a first language.",
+   "source": "William Jones, Third Anniversary Discourse (1786)",
+   "url": "https://en.wikipedia.org/wiki/Indo-European_languages"
   },
   {
-   "id": "fact-shampoo-from-hindi",
+   "id": "fact-pizza-was-a-street-food-in-naples",
    "category": "Language & culture",
-   "title": "The word 'shampoo' comes from Hindi",
-   "body": "'Shampoo' comes from the Hindi chapo, from the verb champna, meaning to press or knead. In English it first meant a massage. Sake Dean Mahomed, from Patna, helped make it popular by opening a shampooing bath in Brighton in the 1810s, and became shampooing surgeon to Kings George IV and William IV. In 1810 he also opened the Hindoostane Coffee House in London, the first Indian-owned restaurant in Britain.",
-   "source": "Oxford English Dictionary: shampoo; Britannica: Sake Dean Mahomed",
-   "url": "https://en.wikipedia.org/wiki/Shampoo"
+   "title": "Pizza was a street food in Naples",
+   "body": "Flatbreads with toppings existed for centuries, but modern pizza took shape in Naples in the 1700s as cheap food for workers. Tomatoes arrived from the Americas in the 1500s. Legend credits the Margherita to 1889 when baker Raffaele Esposito made pizza for Queen Margherita, though historians doubt the detail. In 2017 UNESCO listed the art of the Neapolitan pizzaiuolo as intangible heritage.",
+   "source": "UNESCO Intangible Cultural Heritage, 2017",
+   "url": "https://en.wikipedia.org/wiki/Neapolitan_pizza"
   },
   {
-   "id": "fact-silbo-gomero-whistled",
-   "category": "Language & culture",
-   "title": "On one Spanish island, people speak by whistling",
-   "body": "On La Gomera in Spain's Canary Islands, people use Silbo Gomero, a whistled form of Spanish. It replaces vowels and consonants with whistled tones of different pitch and length. Whistles carry much farther than shouting, which helped shepherds talk across the island's deep ravines. When the language began to fade, the islands made it a required school subject in 1999. UNESCO added it to its list of Intangible Cultural Heritage in 2009.",
-   "source": "UNESCO Intangible Cultural Heritage: Whistled language of the island of La Gomera (Silbo Gomero)",
-   "url": "https://en.wikipedia.org/wiki/Silbo_Gomero"
+   "id": "fact-the-first-modern-olympics-were-held-in-1896",
+   "category": "Sports",
+   "title": "The first modern Olympics were held in 1896",
+   "body": "The first modern Olympic Games opened in Athens in April 1896, organised by Pierre de Coubertin's International Olympic Committee, founded in 1894. About 240 athletes from 14 nations competed, all men. Women first competed in 1900 in Paris. The marathon, introduced to honour the legend of Pheidippides, was won by Greek runner Spyridon Louis, a water carrier, to huge local celebration. The Games have since grown to over 10,000 athletes.",
+   "source": "International Olympic Committee",
+   "url": "https://en.wikipedia.org/wiki/1896_Summer_Olympics"
   },
   {
-   "id": "fact-ok-oll-korrect",
-   "category": "Language & culture",
-   "title": "'OK' began as a joke misspelling in 1839",
-   "body": "In the 1830s, Boston newspapers had a fad for jokey abbreviations of deliberately misspelled phrases. On 23 March 1839, the Boston Morning Post used 'o.k.' for 'oll korrect', a playful spelling of 'all correct'. The word was boosted in 1840 by supporters of President Martin Van Buren, nicknamed Old Kinderhook, who formed 'OK Clubs'. Linguist Allen Walker Read traced this history in the 1960s, debunking several competing origin stories.",
-   "source": "Allen Walker Read, American Speech (1963-64); Britannica: OK",
-   "url": "https://en.wikipedia.org/wiki/OK"
+   "id": "fact-cricket-s-first-test-match-was-in-1877",
+   "category": "Sports",
+   "title": "Cricket's first Test match was in 1877",
+   "body": "The first Test match was played between Australia and England at the Melbourne Cricket Ground, starting on 15 March 1877. Australia won by 45 runs. Charles Bannerman scored 165 in the first innings, retiring hurt, which was a record for years. India played its first Test in 1932 at Lord's, and the first Cricket World Cup was held in 1975.",
+   "source": "ICC and ESPNcricinfo",
+   "url": "https://en.wikipedia.org/wiki/Test_cricket"
   },
   {
-   "id": "fact-papua-new-guinea-languages",
-   "category": "Language & culture",
-   "title": "Papua New Guinea has over 800 languages",
-   "body": "Papua New Guinea, which shares the island of New Guinea with Indonesia, has more living languages than any other country. As of 2024, Ethnologue listed about 840. Steep mountains, dense forests and many separate valleys kept communities apart for thousands of years, so their languages drifted far apart. Many are spoken by only a few thousand people. The country has four official languages: English, Tok Pisin, Hiri Motu and PNG Sign Language.",
-   "source": "Ethnologue: Papua New Guinea (2024); Britannica: Papua New Guinea",
-   "url": "https://en.wikipedia.org/wiki/Languages_of_Papua_New_Guinea"
+   "id": "fact-chillies-reached-india-from-the-americas",
+   "category": "Food",
+   "title": "Chillies reached India from the Americas",
+   "body": "Chilli peppers originate in the Americas and were carried to Asia after Columbus in 1492, with Portuguese traders bringing them to India in the 1500s. Before that, Indian cooking got heat from black pepper and long pepper. Potatoes, tomatoes and cashews also arrived from the Americas. Capsaicin is the compound that gives the burn, measured in Scoville heat units, a scale devised in 1912 by the pharmacist Wilbur Scoville.",
+   "source": "Scientific literature on Capsicum history",
+   "url": "https://en.wikipedia.org/wiki/Chili_pepper"
+  },
+  {
+   "id": "fact-chocolate-began-as-a-bitter-drink",
+   "category": "Food",
+   "title": "Chocolate began as a bitter drink",
+   "body": "The Mesoamerican Olmec and Maya made a bitter, frothy drink from cacao beans at least 3,000 years ago, often with chilli. Sugar was added only after Europeans adopted it in the 1500s. The first solid eating chocolate bar came in 1847 from J. S. Fry & Sons in England. Milk chocolate followed in 1875, invented by Daniel Peter in Switzerland with Henri Nestlé's milk powder.",
+   "source": "Smithsonian Magazine and Britannica",
+   "url": "https://en.wikipedia.org/wiki/Chocolate"
+  },
+  {
+   "id": "fact-beethoven-kept-composing-while-deaf",
+   "category": "Art & music",
+   "title": "Beethoven kept composing while deaf",
+   "body": "Ludwig van Beethoven began losing his hearing in his late twenties and was nearly deaf by about 1818. He still completed his Ninth Symphony in 1824, including the choral 'Ode to Joy'. At the premiere he had to be turned around to see the audience's applause. To feel vibration he reportedly used a stick between his teeth and the piano. He also used conversation books so visitors could write to him.",
+   "source": "Beethoven-Haus Bonn",
+   "url": "https://en.wikipedia.org/wiki/Ludwig_van_Beethoven"
+  },
+  {
+   "id": "fact-the-mona-lisa-hangs-in-a-bulletproof-case",
+   "category": "Art & music",
+   "title": "The Mona Lisa hangs in a bulletproof case",
+   "body": "Leonardo da Vinci painted the Mona Lisa in the early 1500s, and it hangs in the Louvre in Paris behind protective glass. It was stolen in 1911 by Vincenzo Peruggia, an Italian who worked at the museum, and was recovered in 1913. The theft made the painting world famous. It is painted in oil on a poplar wood panel about 77 by 53 centimetres.",
+   "source": "Louvre Museum",
+   "url": "https://en.wikipedia.org/wiki/Mona_Lisa"
+  },
+  {
+   "id": "fact-crows-can-recognise-individual-human-faces",
+   "category": "Nature & animals",
+   "title": "Crows can recognise individual human faces",
+   "body": "Researchers at the University of Washington wore a mask while trapping crows, and later found that crows scolded people wearing that mask years afterwards, even though others did not. Young crows who had not seen the trapping also joined in, which shows they learned from others. Corvids are among the most intelligent birds, and New Caledonian crows make tools, bending wire into hooks to fish food from tubes.",
+   "source": "Marzluff et al., Animal Behaviour (2010)",
+   "url": "https://en.wikipedia.org/wiki/Corvidae"
+  },
+  {
+   "id": "fact-a-blue-whale-s-heart-weighs-about-180-kg",
+   "category": "Nature & animals",
+   "title": "A blue whale's heart weighs about 180 kg",
+   "body": "The blue whale is the largest animal known to have lived, up to about 30 metres long and 150 tonnes. Its heart weighs roughly 180 kilograms, based on a specimen measured in 2014 by the Royal Ontario Museum, and beats only a few times a minute when diving. Its calls can be heard hundreds of kilometres away. Calves drink around 200 litres of milk a day.",
+   "source": "Royal Ontario Museum, NOAA Fisheries",
+   "url": "https://en.wikipedia.org/wiki/Blue_whale"
+  },
+  {
+   "id": "fact-inflation-can-compound-like-interest",
+   "category": "Economics",
+   "title": "Inflation can compound like interest",
+   "body": "If prices rise by 7 percent a year, the cost of living doubles in about ten years, following the rule of 72, where 72 divided by the rate gives roughly the doubling time. At 2 percent, it takes about 36 years. This is why small differences in annual rates matter a lot over a decade. Central banks, like the Reserve Bank of India, target around 4 percent with a tolerance band of 2 to 6.",
+   "source": "Reserve Bank of India, monetary policy framework",
+   "url": "https://en.wikipedia.org/wiki/Rule_of_72"
+  },
+  {
+   "id": "fact-the-dutch-tulip-bubble-was-smaller-than-the-legend",
+   "category": "Economics",
+   "title": "The Dutch tulip bubble was smaller than the legend",
+   "body": "Tulip mania in the Netherlands peaked in early 1637, when prices for some bulbs jumped and then collapsed within weeks. Modern historians such as Anne Goldgar argue that the story of widespread ruin is exaggerated, since few people suffered large losses and contracts were mostly for future delivery. It still serves as a popular example of speculation, but treat the dramatic version with caution.",
+   "source": "Anne Goldgar, Tulipmania (2007)",
+   "url": "https://en.wikipedia.org/wiki/Tulip_mania"
+  },
+  {
+   "id": "fact-upi-processes-billions-of-payments-a-month",
+   "category": "India",
+   "title": "UPI processes billions of payments a month",
+   "body": "India's Unified Payments Interface, launched in 2016 by the National Payments Corporation of India, handled over 16 billion transactions in some months of 2024. It lets people send money between bank accounts instantly using a phone number or QR code, and it is free for most person-to-person payments. UPI now also runs in countries including Singapore, the UAE and France, in agreements with local payment networks.",
+   "source": "National Payments Corporation of India",
+   "url": "https://en.wikipedia.org/wiki/Unified_Payments_Interface"
+  },
+  {
+   "id": "fact-india-s-mangalyaan-reached-mars-on-a-small-budget",
+   "category": "India",
+   "title": "India's Mangalyaan reached Mars on a small budget",
+   "body": "ISRO's Mars Orbiter Mission launched on 5 November 2013 and entered Mars orbit on 24 September 2014, making India the first country to reach Mars orbit on its first attempt. Its cost was around 450 crore rupees, about 74 million US dollars, far below comparable NASA missions. It was designed to last six months but operated for about eight years, until contact was lost in 2022.",
+   "source": "ISRO, Mars Orbiter Mission",
+   "url": "https://en.wikipedia.org/wiki/Mars_Orbiter_Mission"
+  },
+  {
+   "id": "fact-chess-was-invented-in-india",
+   "category": "India",
+   "title": "Chess was invented in India",
+   "body": "The earliest ancestor of chess, called chaturanga, appeared in India around the 6th century CE, with pieces representing infantry, cavalry, elephants and chariots. It spread to Persia, the Arab world and then Europe, changing its rules on the way. Modern India produced Viswanathan Anand, who became world champion in 2000 and held the title until 2013, and D. Gukesh, who became the youngest world champion at 18 in December 2024.",
+   "source": "FIDE and historical sources",
+   "url": "https://en.wikipedia.org/wiki/Chess"
   }
  ]
 }
