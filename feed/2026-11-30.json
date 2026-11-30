@@ -69,7 +69,35 @@
    }
   ]
  },
- "hn": [],
+ "hn": [
+  {
+   "id": 50693649,
+   "title": "Claude and I found a dwarf planet candidate",
+   "url": "https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate",
+   "hnUrl": "https://news.ycombinator.com/item?id=50693649",
+   "points": 318,
+   "why": "AI tools: an AI model caught the orbit-code bug that unlocked a dwarf planet candidate hiding in public telescope archives.",
+   "summary": "Joshua Wolk and collaborators found traces of a distant object in 2025 data from the Rubin Observatory, but for a week could not confirm it. Then a Claude model spotted a bug in their orbit code. After the fix, they tested 49.5 billion orbits against old public images and got one hit: the object appears in 13 archive images from 2013 to 2019. It is roughly 590 km wide, orbits every 410 years and has no name yet. Commenters argued the real hero is Rubin's open data, and that bug-spotting is a fair job for an LLM. Takeaway: AI is most useful as a code reviewer for your scientific or data pipeline; this links to Day 4's point that models help by reasoning over what you give them."
+  },
+  {
+   "id": 50693617,
+   "title": "Self-hosted software development factory",
+   "url": "https://kudmitry.com/articles/self-hosted-software-development-factory/",
+   "hnUrl": "https://news.ycombinator.com/item?id=50693617",
+   "points": 150,
+   "why": "AI tools: one developer's always-on home setup for running coding agents, one isolated VM per project.",
+   "summary": "Dmitry Kudryavtsev moved his coding agents off his laptop onto a refurbished Dell micro PC with a 13th-gen Core i5 and 32 GB of RAM, running Proxmox. Each project gets its own virtual machine running agent harnesses such as Claude Code, reachable over VPN. Everything is self-hosted and automated so a broken VM is easy to recreate. Agents write lasting lessons into the project's AGENTS.md, or into a docs folder if longer. Commenters were mixed: some wanted details on the orchestration loop, review steps and acceptance checks, and others asked why not use existing desktop tools. Takeaway: isolate each agent per project and keep its memory in the repo."
+  },
+  {
+   "id": 50689816,
+   "title": "If you want failover to work well, use it often",
+   "url": "https://bencane.com/posts/2026-11-25-failover-often/",
+   "hnUrl": "https://news.ycombinator.com/item?id=50689816",
+   "points": 385,
+   "why": "Building and startups: a short reliability lesson, an untested failover path is a guess, not a plan.",
+   "summary": "Benjamin Cane argues that failover, like backups, is only as good as the last time you tested it. A warm standby can pass health checks while holding stale database connections, changed firewall rules or expired credentials. Active-active setups hide a different risk: when one environment drops, the survivors may not handle the extra load. His fix is to fail over during every normal release, so problems show up early and the architecture improves. Commenters said management rarely funds drills, and one rolls reboots through clusters routinely. Takeaway: for your first product, make deploys exercise the backup path, and give health checks the same dependencies as real traffic."
+  }
+ ],
  "ideas": [
   {
    "id": "idea-deep-work",
