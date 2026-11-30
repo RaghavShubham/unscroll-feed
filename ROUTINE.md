@@ -27,7 +27,10 @@ fix is setting the environment's network access to Full. So:
 
 1. Read `profile/interests.md`, `profile/curriculum.md` and `profile/state.json`.
    Today's date is the current date in Asia/Kolkata (yyyy-mm-dd). If
-   `feed/<today>.json` already exists and validates, stop: nothing to do.
+   `feed/<today>.json` already exists and validates: if its `hn` has picks,
+   stop, nothing to do; if `hn` is empty (an earlier run couldn't reach
+   Hacker News), do only step 2, put the picks into `feed/<today>.json` and
+   `feed/latest.json`, validate, and commit `feed: <today> HN picks added`.
 
 2. **Hacker News.** With WebFetch, fetch `https://hacker-news.firebaseio.com/v0/topstories.json`,
    take the first 15 ids and fetch each item
