@@ -1,0 +1,584 @@
+{
+  "version": 1,
+  "date": "2026-12-01",
+  "generatedAt": "2026-12-01T00:36:21Z",
+  "lesson": {
+    "day": 5,
+    "title": "Hallucinations: why models make things up · Reasoning models and thinking time",
+    "cards": [
+      {
+        "title": "A hallucination is a fluent guess",
+        "body": "A hallucination is output that sounds confident but is false: a citation that does not exist, an API method nobody wrote, a wrong date. The model is not lying, because it has no concept of lying. It generates the most plausible next tokens, and plausible is not the same as true. When the right answer was rare or absent in training, a smooth invention can score higher than an honest 'I don't know'. Fluency is the trap: wrong answers read exactly like right ones."
+      },
+      {
+        "title": "Why training encourages guessing",
+        "body": "Models are rewarded for producing answers, and common benchmarks give no credit for abstaining, so a lucky guess beats saying 'unsure'. Like a student on a multiple-choice exam with no penalty for wrong answers, the model learns to always guess. Research from OpenAI in 2025 argued this incentive is a main driver of hallucination. Rare facts, such as one person's birthday seen once in training, are hit hardest because there is no pattern to lean on."
+      },
+      {
+        "title": "Where hallucinations show up most",
+        "body": "Expect trouble with obscure facts, exact numbers, quotations, URLs, legal or academic citations, and anything after the training cutoff. Also with questions containing a false premise: ask about a feature a product never had and the model may happily describe it. Common, well-documented topics are safer. A useful rule for builders: the more a wrong answer would cost, and the less likely the fact is to be famous, the less you should trust the model's memory alone."
+      },
+      {
+        "title": "Ground the answer in real text",
+        "body": "The most reliable fix is to hand the model the source. Paste the document, or let a tool retrieve it, then instruct: answer only from the text below, and say so if the answer is not there. This shifts the job from recalling to reading, which models do far better. Ask for a short quote supporting each claim so you can verify it. Retrieval-augmented generation, coming in week three of this course, is this idea at scale."
+      },
+      {
+        "title": "Give it permission to say 'I don't know'",
+        "body": "Models rarely volunteer uncertainty, so write it into the prompt: 'If you are not sure, say so. Do not guess.' Anthropic's prompt guidance recommends exactly this, plus asking the model to cite or quote before answering. It will not eliminate errors, but it shifts behaviour toward abstaining. In your UI, make 'not sure' a valid, designed state rather than a failure, and consider showing sources next to claims so users can check."
+      },
+      {
+        "title": "Reasoning models think before answering",
+        "body": "A reasoning model spends extra tokens working through a problem step by step before it gives a final answer. Instead of one quick pass, it can break a task into parts, try an approach, notice a mistake and backtrack. OpenAI's o1 in 2024 popularised the approach, and Anthropic's Claude models offer extended thinking. It is the same next-token machinery, just given room to use it, and trained with reinforcement learning to make that scratch work useful."
+      },
+      {
+        "title": "Thinking time is a dial you pay for",
+        "body": "More thinking tokens usually means better results on maths, coding and multi-step logic, with diminishing returns. It also means higher latency and cost, because thinking tokens are billed as output. Many APIs let you set a thinking budget or effort level. For a quick autocomplete, turn it low or off. For a gnarly bug, planning task or analysis, give it room. Match the budget to how hard and how costly a wrong answer is."
+      },
+      {
+        "title": "Reasoning helps, but is not a lie detector",
+        "body": "Thinking lowers errors on problems with checkable steps, but it does not make a model truthful about facts it never learned. A long chain of reasoning can still build confidently on a wrong premise. Visible reasoning is also not a guaranteed faithful record of how the answer was reached; Anthropic's 2025 research found models sometimes omit what influenced them. So keep the safeguards: grounding, citations, tests, and a human check where mistakes are expensive."
+      }
+    ],
+    "quiz": {
+      "q": "Which change most reliably reduces hallucinations in a product that answers questions about your docs?",
+      "options": [
+        "Give the model the relevant document text and tell it to answer only from it",
+        "Raise the temperature so it explores more answers",
+        "Ask it politely to be accurate",
+        "Switch to the model with the longest name"
+      ],
+      "answer": 0
+    },
+    "tryIt": "Ask Claude about something that does not exist, such as 'Summarise the 2019 paper Quantum Pancake Routing by Hale and Ortiz'. Note whether it invents details. Then repeat with the extra line 'If you are not sure something exists, say so instead of guessing'. Finally, paste a short real paragraph and ask a question answerable only from it, plus one that is not, and compare the behaviour.",
+    "readMore": [
+      {
+        "title": "Hallucination (artificial intelligence) (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)"
+      },
+      {
+        "title": "Why Language Models Hallucinate (OpenAI, 2025)",
+        "url": "https://openai.com/index/why-language-models-hallucinate/"
+      },
+      {
+        "title": "Reduce hallucinations (Anthropic docs)",
+        "url": "https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+      },
+      {
+        "title": "Extended thinking (Anthropic docs)",
+        "url": "https://docs.claude.com/en/docs/build-with-claude/extended-thinking"
+      }
+    ]
+  },
+  "hn": [
+    {
+      "id": 50707834,
+      "title": "Initial Assessment of Anthropic's Findings on Lattice Cryptography (CIRG)",
+      "url": "https://cirg.org/statements/1/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50707834",
+      "points": 213,
+      "why": "Tech: a group of cryptographers says Anthropic's new attack on quantum-safe encryption is real in theory but nowhere near practical.",
+      "summary": "Cryptographers are preparing codes that future quantum computers could not crack, and many of them rely on maths called lattices. On 16 November Anthropic privately shared results with a review group, which published its assessment on 30 November. The headline result is a quantum algorithm that attacks some lattice problems faster than anyone knew in theory. But the group calls it 'galactic': against the real NIST standards it needs vastly more computing than known attacks, plus a large quantum computer that does not exist yet. Its advice is to keep migrating to post-quantum encryption and to combine different schemes. Commenters were split between 'nothing-burger' and praise for responsible disclosure."
+    },
+    {
+      "id": 50707904,
+      "title": "Galactic quasi-polynomial quantum algorithms for integral and module lattices [pdf]",
+      "url": "https://github.com/anthropics/formal-math/blob/main/lattices/papers/01-quasi-polynomial-quantum-algorithms.pdf",
+      "hnUrl": "https://news.ycombinator.com/item?id=50707904",
+      "points": 115,
+      "why": "AI: Anthropic published the technical paper behind this week's quantum-safe encryption scare, alongside machine-checked proofs.",
+      "summary": "This is the technical paper behind the previous story. It describes quantum algorithms whose running time grows much more slowly than expected for certain lattice problems, the kind that underpin new encryption standards. The authors themselves label the algorithms 'galactic': the maths holds as sizes grow, but the numbers are impractical for the real parameter sets of the ML-KEM and ML-DSA standards. A commenter noted the same repository holds four lattice papers formalised in Lean 4, a proof checker that verifies each step by machine. Reactions ranged from calling it a publicity stunt to seeing it as a rehearsal for responsibly handling more serious AI-found discoveries. The summary here comes from the paper's abstract and the discussion."
+    },
+    {
+      "id": 50707866,
+      "title": "Best Buy will officially sell physical media in stores again",
+      "url": "https://media4k.pages.dev/best-buy-will-officially-sell-physical-media-in-stores-again/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50707866",
+      "points": 67,
+      "why": "Business: Best Buy is bringing back 4K discs after dropping DVDs and Blu-rays, helped by the film 'The Odyssey'.",
+      "summary": "Best Buy said in 2023 it would stop selling DVDs and Blu-rays. Now its CEO says growing collector interest is bringing new 4K UHD releases back to most stores, framed as premium collectibles rather than a return of ordinary DVDs. Christopher Nolan's 'The Odyssey' started it with small displays near store entrances, followed by a wider online range for the holidays. US physical media sales fell from $16 billion in 2005 to under $1 billion in 2024. Reasons cited for the comeback are streaming price rises, titles vanishing from catalogues and compressed video quality. Commenters compared it with vinyl's revival and noted that people who want to own things will pay for it."
+    },
+    {
+      "id": 50705136,
+      "title": "CrowdGPT – A Collaboratively Trained AI",
+      "url": "https://www.crowdgpt.net/",
+      "hnUrl": "https://news.ycombinator.com/item?id=50705136",
+      "points": 270,
+      "why": "AI: a project asks volunteers to lend idle gaming GPUs to train one open model together, like a Wikipedia for AI.",
+      "summary": "CrowdGPT wants to train a single open AI model on computers people already own, instead of in a company data centre. Volunteers install a small open-source Python client; it downloads 10 MB chunks of a public dataset, trains locally on the graphics card, and uploads only the model update. Weights are free on Hugging Face. The site shows a live leaderboard of contributors and the model's loss, a score where lower means better predictions. Commenters liked the idea but doubted the claim that it is greener, since spreading work over many machines wastes power on coordination. They also asked how the project would stop bad actors from poisoning updates, and wanted to know who is behind it."
+    }
+  ],
+  "ideas": [
+    {
+      "id": "idea-selfish-gene-memes",
+      "title": "Ideas spread like genes do",
+      "body": "Dawkins proposed that cultural ideas, tunes, catchphrases and fashions, behave like replicators. They copy from mind to mind, vary a little, and the ones that are catchy, easy to repeat and emotionally sticky survive. He called the unit a meme. Useful lens: when something goes viral, ask not whether it is true or good, but why it is so easy to copy and pass on. Dawkins coined the word in 1976 as a deliberate echo of the word gene.",
+      "source": "Richard Dawkins, The Selfish Gene",
+      "url": "https://en.wikipedia.org/wiki/The_Selfish_Gene"
+    },
+    {
+      "id": "idea-structure-scientific-revolutions",
+      "title": "Science advances in sudden shifts",
+      "body": "Kuhn argued that science is not a smooth pile-up of facts. Long calm periods run on a shared framework, a paradigm. Anomalies pile up until the framework cracks and a rival replaces it, as when Copernicus displaced an Earth-centred sky. Practitioners then see the world differently. The lesson: when old answers keep failing, the problem may be the frame, not the effort. Kuhn called this a paradigm shift, a phrase that escaped science and entered everyday speech.",
+      "source": "Thomas Kuhn, The Structure of Scientific Revolutions",
+      "url": "https://en.wikipedia.org/wiki/The_Structure_of_Scientific_Revolutions"
+    },
+    {
+      "id": "idea-wealth-of-nations-pin",
+      "title": "Specialising makes everyone richer",
+      "body": "Smith opened with a pin factory: one worker making pins alone might finish a handful a day, but ten workers each doing one step produced thousands. Splitting a job into focused tasks raises skill, saves switching time and invites better tools. He saw the same logic scaling up to whole economies, where trading with specialists beats making everything yourself. Smith's point was about productivity, not drudgery alone.",
+      "source": "Adam Smith, The Wealth of Nations",
+      "url": "https://en.wikipedia.org/wiki/The_Wealth_of_Nations"
+    },
+    {
+      "id": "idea-republic-cave",
+      "title": "We may mistake shadows for reality",
+      "body": "In Plato's cave, prisoners chained facing a wall see only shadows cast by objects behind them and take the shadows to be everything. One is freed, is dazzled by the sun, and returns to find nobody believes him. It is an image of how limited views feel complete, and why learning can be uncomfortable: it asks us to give up a picture that felt perfectly real. Plato used it to explain why education means turning the whole soul toward the truth.",
+      "source": "Plato, The Republic",
+      "url": "https://en.wikipedia.org/wiki/Allegory_of_the_cave"
+    },
+    {
+      "id": "idea-man-search-for-meaning",
+      "title": "Meaning can survive terrible conditions",
+      "body": "Frankl, a psychiatrist who survived Nazi camps, observed that prisoners with something to live for, a task or a loved one, coped better than those without. He concluded that people can't always choose their circumstances but can choose their stance toward them. His therapy, logotherapy, built on this: finding meaning matters more than chasing pleasure. Small, concrete purposes count as much as grand ones.",
+      "source": "Viktor Frankl, Man's Search for Meaning",
+      "url": "https://en.wikipedia.org/wiki/Man%27s_Search_for_Meaning"
+    },
+    {
+      "id": "idea-influence-reciprocity",
+      "title": "We feel bound to repay favours",
+      "body": "Cialdini describes reciprocity as a near-universal social rule: when someone does something for us, we feel pressure to return it, even if the first favour was unasked and small. Charities enclose free gifts, and shops hand out samples for this reason. Knowing the rule helps you spot when generosity is a lever, and use it honestly yourself by giving first.",
+      "source": "Robert Cialdini, Influence: The Psychology of Persuasion",
+      "url": "https://en.wikipedia.org/wiki/Influence:_The_Psychology_of_Persuasion"
+    },
+    {
+      "id": "idea-antifragile",
+      "title": "Some things get stronger from shocks",
+      "body": "Taleb separates fragile things, which break under stress, from robust ones, which resist it, and antifragile ones, which improve. Muscles grow after strain, and biological evolution thrives on trial and error. Systems shielded from every small shock grow brittle. Design life and work so small failures are cheap and informative, while protecting yourself from the single catastrophic loss.",
+      "source": "Nassim Nicholas Taleb, Antifragile",
+      "url": "https://en.wikipedia.org/wiki/Antifragile_(book)"
+    },
+    {
+      "id": "idea-diamond-collapse",
+      "title": "Societies fail by misreading their limits",
+      "body": "Diamond studied why societies such as Easter Island and Norse Greenland declined. Recurring ingredients included damaging local resources, ignoring climate shifts and clinging to values that no longer fit. Collapse was not inevitable; some societies succeeded through careful management. The takeaway is that long-term survival depends on noticing slow environmental change early rather than reacting only to crises.",
+      "source": "Jared Diamond, Collapse",
+      "url": "https://en.wikipedia.org/wiki/Collapse:_How_Societies_Choose_to_Fail_or_Succeed"
+    },
+    {
+      "id": "idea-pale-blue-dot",
+      "title": "Earth is a small shared home",
+      "body": "Looking at a Voyager 1 photo of Earth from about six billion kilometres away, Sagan described a pale blue dot, a speck in a sunbeam holding every person who ever lived. He argued the image should make us humble about our conflicts and more careful with the only home we know. A scientist's wonder, turned into a case for kindness. The photograph was taken in 1990 at Sagan's urging as Voyager left the planets behind.",
+      "source": "Carl Sagan, Pale Blue Dot",
+      "url": "https://en.wikipedia.org/wiki/Pale_Blue_Dot_(book)"
+    },
+    {
+      "id": "idea-one-hundred-years-solitude",
+      "title": "Fiction can hold a whole century of a family",
+      "body": "Garcia Marquez follows seven generations of the Buendia family in the invented town of Macondo, mixing the ordinary with the miraculous without pause. Names repeat, mistakes repeat, and history loops. By treating the fantastic as routine, the novel shows how memory, politics and family myth blur together, and why those who forget the past rebuild it.",
+      "source": "Gabriel Garcia Marquez, One Hundred Years of Solitude",
+      "url": "https://en.wikipedia.org/wiki/One_Hundred_Years_of_Solitude"
+    },
+    {
+      "id": "idea-art-of-war-win-without-fighting",
+      "title": "The best victory avoids the battle",
+      "body": "Sun Tzu advised that supreme skill is to subdue the enemy without fighting: through preparation, intelligence, position and timing. Battle is costly even when won. Know yourself and your opponent, choose the ground, and make the outcome obvious before it begins. The same logic applies in negotiation and business, where the best deal is often the one that never needs a fight.",
+      "source": "Sun Tzu, The Art of War",
+      "url": "https://en.wikipedia.org/wiki/The_Art_of_War"
+    },
+    {
+      "id": "idea-blue-ocean",
+      "title": "Escape crowded markets entirely",
+      "body": "Kim and Mauborgne contrast red oceans, where rivals fight over the same customers, with blue oceans: new demand nobody is serving. Cirque du Soleil skipped animals and star performers, cutting costs while adding theatre, and attracted adults who never went to circuses. Rather than beating competitors, they suggest changing what you offer and what you drop. Their method is to ask which factors to eliminate, reduce, raise or create, then redraw the value curve.",
+      "source": "W. Chan Kim and Renee Mauborgne, Blue Ocean Strategy",
+      "url": "https://en.wikipedia.org/wiki/Blue_Ocean_Strategy"
+    }
+  ],
+  "unlock": [
+    {
+      "id": "unlock-inference-tokens-cost",
+      "title": "Output tokens cost 3-5x input tokens",
+      "subtitle": "On most APIs, output tokens are priced several times higher than input tokens.",
+      "body": "Language models read your whole prompt in parallel, but write the answer one token at a time, each step requiring another pass through the network. That sequential work is why providers typically charge several times more per output token than per input token, often a ratio of about 3 to 5. For builders, this means a long prompt is cheaper than a long reply: asking for concise output, or capping max tokens, trims the bill more than shrinking the input does.",
+      "source": "Anthropic API pricing documentation",
+      "url": "https://docs.claude.com/en/docs/about-claude/pricing"
+    },
+    {
+      "id": "unlock-prompt-caching-discount",
+      "title": "Cached prompt tokens cost ~10% of normal",
+      "subtitle": "Prompt caching can cut repeated-input cost by up to 90% and lower latency.",
+      "body": "With prompt caching, the part of a prompt that stays the same, such as a long system prompt or a document, can be stored by the provider after the first request. Later requests reading it from cache are billed at about a tenth of the normal input price on Anthropic's API, and respond faster. Cache entries expire after a short time, five minutes by default, unless refreshed. So put stable content first and the changing question last.",
+      "source": "Anthropic docs, Prompt caching",
+      "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-caching"
+    },
+    {
+      "id": "unlock-attention-quadratic",
+      "title": "Attention cost grows with length squared",
+      "subtitle": "Doubling a prompt can roughly quadruple the attention computation.",
+      "body": "In a transformer, every token attends to every other token, so the work in the attention step grows with the square of the sequence length: 10 times more text means about 100 times more attention pairs. That is why long context windows were hard to build and why engineers invented tricks such as FlashAttention, which rearranges the computation to use memory more efficiently. It also helps explain why long prompts are slower and costlier.",
+      "source": "Vaswani et al., Attention Is All You Need (2017)",
+      "url": "https://arxiv.org/abs/1706.03762"
+    },
+    {
+      "id": "unlock-lost-in-the-middle",
+      "title": "Models miss facts buried mid-prompt",
+      "subtitle": "In a 2023 study, accuracy dropped when the answer sat in the middle of a long input.",
+      "body": "Stanford and collaborators tested language models on question answering with 20 retrieved documents, moving the document containing the answer around. Accuracy was highest when it came first or last and fell sharply when it was in the middle, forming a U-shaped curve, even for models built for long contexts. The practical lesson for builders: put the most important instructions and evidence at the start or end of the prompt, and trim irrelevant material rather than stuffing everything in.",
+      "source": "Liu et al., Lost in the Middle (2023)",
+      "url": "https://arxiv.org/abs/2307.03172"
+    },
+    {
+      "id": "unlock-css-has-selector",
+      "title": "CSS :has() selects parents by children",
+      "subtitle": "Supported in all major browsers since December 2023.",
+      "body": "The :has() pseudo-class lets a selector match an element based on what it contains. For example, `form:has(input:invalid)` styles a form that holds an invalid input, and `a:has(img)` targets links wrapping images. For years this 'parent selector' was missing from CSS, forcing JavaScript. It became available in Chrome 105, Safari 15.4 and Firefox 121, so it has worked across all major browsers since December 2023.",
+      "source": "MDN Web Docs, :has()",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:has"
+    },
+    {
+      "id": "unlock-container-queries",
+      "title": "Container queries size by the parent",
+      "subtitle": "Baseline since February 2023 in Chrome, Safari and Firefox.",
+      "body": "Media queries respond to the viewport, but container queries respond to the size of a containing element. After declaring `container-type: inline-size` on a parent, a child can use `@container (min-width: 400px)` to change its layout. That makes components reusable: the same card adapts in a narrow sidebar or a wide main column. Browser support reached Chrome 105, Safari 16 and Firefox 110 in 2022 and early 2023.",
+      "source": "MDN Web Docs, CSS container queries",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries"
+    },
+    {
+      "id": "unlock-phone-presence-study",
+      "title": "A silent phone nearby cut test scores",
+      "subtitle": "University of Texas study, 2017: 520 participants, three phone locations.",
+      "body": "Ward and colleagues asked 520 students to complete attention and memory tasks with their phone on the desk, in a pocket or bag, or in another room. Even though phones were silent and face down, those with the phone in another room scored best on working memory and fluid intelligence, and those with it on the desk worst. Participants did not report being distracted. The authors called it a 'brain drain'. Later replication attempts have shown mixed results.",
+      "source": "Ward et al., Journal of the Association for Consumer Research (2017)",
+      "url": "https://www.journals.uchicago.edu/doi/10.1086/691462"
+    },
+    {
+      "id": "unlock-task-switch-23-minutes",
+      "title": "Refocusing takes ~23 minutes",
+      "subtitle": "Gloria Mark's observations: return to a task took ~23 minutes after an interruption.",
+      "body": "Gloria Mark of the University of California, Irvine and colleagues observed office workers and found that, after an interruption, it took on average about 23 minutes and 15 seconds to return to the original task, often after working on two other tasks in between. People also compensated by working faster, but reported more stress and effort. The figure comes from a small observational study, so treat it as a rough guide.",
+      "source": "Mark, Gudith and Klocke, CHI 2008",
+      "url": "https://dl.acm.org/doi/10.1145/1357054.1357072"
+    }
+  ],
+  "facts": [
+    {
+      "id": "fact-the-first-1-gb-hard-drive-weighed-over-200-kg",
+      "category": "Tech",
+      "title": "The first 1 GB hard drive weighed over 200 kg",
+      "body": "IBM's 3380 disk drive, launched in 1980, was the first to store a gigabyte. It was roughly the size of a refrigerator, weighed more than 200 kilograms and cost about 40,000 dollars at launch. Today a fingernail-sized microSD card can hold a thousand times more for the price of a coffee. The comparison shows how storage density rose by many orders of magnitude in about four decades, turning a data-centre object into something that fits in a pocket.",
+      "source": "IBM Archives, IBM 3380",
+      "url": "https://en.wikipedia.org/wiki/IBM_3380"
+    },
+    {
+      "id": "fact-the-first-webcam-watched-a-coffee-pot",
+      "category": "Tech",
+      "title": "The first webcam watched a coffee pot",
+      "body": "In 1991 researchers at the University of Cambridge's Computer Laboratory pointed a camera at the Trojan Room coffee pot, so people could check from their desks whether coffee was ready before walking down the corridor. The camera image was shared over the local network, and from 1993 on the web. It is widely cited as the first webcam. The pot was later sold at auction in 2001 for about 3,350 pounds.",
+      "source": "Wikipedia, Trojan Room coffee pot",
+      "url": "https://en.wikipedia.org/wiki/Trojan_Room_coffee_pot"
+    },
+    {
+      "id": "fact-qr-codes-were-invented-to-track-car-parts",
+      "category": "Tech",
+      "title": "QR codes were invented to track car parts",
+      "body": "Masahiro Hara, working at Denso Wave in Japan, invented the QR code in 1994 to track components in Toyota's car factories. Ordinary barcodes held little data and had to be scanned from one angle. His square design stores far more and can be read quickly from any direction, using three distinctive corner squares to find its position. Denso chose not to enforce its patent, which helped QR codes spread worldwide.",
+      "source": "Denso Wave, QR code history",
+      "url": "https://en.wikipedia.org/wiki/QR_code"
+    },
+    {
+      "id": "fact-the-mouse-was-demonstrated-in-1968",
+      "category": "Tech",
+      "title": "The mouse was demonstrated in 1968",
+      "body": "Douglas Engelbart showed the first computer mouse in a public demonstration in San Francisco in 1968, since called the Mother of All Demos. His wooden prototype had two wheels and a single button. The same session showed video conferencing, hypertext links and collaborative editing, decades before they became everyday tools. The mouse reached mass use only after Apple's Macintosh in 1984.",
+      "source": "SRI International, Engelbart demo 1968",
+      "url": "https://en.wikipedia.org/wiki/The_Mother_of_All_Demos"
+    },
+    {
+      "id": "fact-the-linux-kernel-began-as-a-hobby-in-1991",
+      "category": "Tech",
+      "title": "The Linux kernel began as a hobby in 1991",
+      "body": "On 25 August 1991, Finnish student Linus Torvalds posted that he was making a free operating system, 'just a hobby, won't be big and professional like gnu'. The first release, version 0.01, was about 10,000 lines of code. Today the Linux kernel runs most web servers, all of the world's top 500 supercomputers and the Android phones in billions of pockets, with contributions from thousands of developers.",
+      "source": "Linus Torvalds, 1991 announcement",
+      "url": "https://en.wikipedia.org/wiki/History_of_Linux"
+    },
+    {
+      "id": "fact-deep-blue-beat-kasparov-using-search-not-learning",
+      "category": "AI",
+      "title": "Deep Blue beat Kasparov using search, not learning",
+      "body": "In May 1997, IBM's Deep Blue beat world chess champion Garry Kasparov 3.5 to 2.5 in a six-game match. It examined around 200 million positions per second using custom chips and hand-tuned evaluation rules written with grandmasters. It did not learn from games the way modern neural networks do. The result showed that brute-force search can beat the best humans at a narrow task.",
+      "source": "IBM, Deep Blue",
+      "url": "https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov"
+    },
+    {
+      "id": "fact-imagenet-has-over-14-million-labelled-images",
+      "category": "AI",
+      "title": "ImageNet has over 14 million labelled images",
+      "body": "Computer scientist Fei-Fei Li and colleagues built ImageNet, released in 2009, collecting more than 14 million images sorted into over 20,000 categories, with the help of crowd workers on Amazon Mechanical Turk. Its yearly competition drove progress in computer vision, and the 2012 win by AlexNet set off the modern deep-learning boom. It is a reminder that big, well-labelled data often matters as much as clever algorithms.",
+      "source": "Deng et al., ImageNet (CVPR 2009)",
+      "url": "https://en.wikipedia.org/wiki/ImageNet"
+    },
+    {
+      "id": "fact-word2vec-showed-that-king-man-woman-is-near-queen",
+      "category": "AI",
+      "title": "Word2vec showed that 'king - man + woman' is near 'queen'",
+      "body": "In 2013, Tomas Mikolov and colleagues at Google released word2vec, which turns words into lists of numbers learned from text. Remarkably, arithmetic on those numbers captured meaning: the vector for king minus man plus woman landed close to queen. It popularised embeddings, the idea that meaning can be represented as position in a space, which underlies search, recommendations and modern language models.",
+      "source": "Mikolov et al., Efficient Estimation of Word Representations (2013)",
+      "url": "https://arxiv.org/abs/1301.3781"
+    },
+    {
+      "id": "fact-alphago-trained-on-30-million-human-moves-first",
+      "category": "AI",
+      "title": "AlphaGo trained on 30 million human moves first",
+      "body": "DeepMind's AlphaGo, which beat Lee Sedol 4 to 1 in March 2016, first learned from about 30 million moves of expert human games, then improved by playing against itself. Its successor AlphaGo Zero in 2017 skipped human data entirely and learned from scratch through self-play, surpassing the earlier version within days. It showed that, for well-defined games, machines can discover strategies that people have never tried.",
+      "source": "Silver et al., Nature (2016, 2017)",
+      "url": "https://en.wikipedia.org/wiki/AlphaGo"
+    },
+    {
+      "id": "fact-a-day-on-mars-lasts-24-hours-39-minutes",
+      "category": "Space",
+      "title": "A day on Mars lasts 24 hours 39 minutes",
+      "body": "A Martian solar day, called a sol, is about 24 hours and 39 minutes. Mars rover teams on Earth live on 'Mars time' during the first months of a mission, with their shifts sliding about 40 minutes later each day, so their clocks drift against the outside world. Some staff wore special watches that ran in sols. A Martian year is about 687 Earth days.",
+      "source": "NASA Mars Exploration Program",
+      "url": "https://en.wikipedia.org/wiki/Mars"
+    },
+    {
+      "id": "fact-the-moon-moves-away-from-earth-by-about-3-8-cm-a-y",
+      "category": "Space",
+      "title": "The Moon moves away from Earth by about 3.8 cm a year",
+      "body": "Laser pulses bounced off reflectors that Apollo astronauts left on the Moon show that it drifts roughly 3.8 centimetres farther from Earth each year, about the speed fingernails grow. Tidal friction transfers energy from Earth's spin to the Moon's orbit. Over billions of years that also slows Earth's rotation, lengthening the day by about 2 milliseconds per century. That is a tiny change, but it has been measured precisely since 1969.",
+      "source": "NASA, Lunar Laser Ranging",
+      "url": "https://en.wikipedia.org/wiki/Lunar_Laser_Ranging_experiment"
+    },
+    {
+      "id": "fact-jupiter-s-great-red-spot-is-a-storm-older-than-150",
+      "category": "Space",
+      "title": "Jupiter's Great Red Spot is a storm older than 150 years",
+      "body": "The Great Red Spot is a giant storm in Jupiter's atmosphere, wider than Earth, that has been observed since at least the 1830s. It has been shrinking, from about 40,000 kilometres across in the 1800s to roughly 14,000 in recent measurements by the Hubble Space Telescope. Winds at its edge reach hundreds of kilometres per hour. Scientists still debate whether the spot seen in the 1600s was the same storm.",
+      "source": "NASA, Hubble observations",
+      "url": "https://en.wikipedia.org/wiki/Great_Red_Spot"
+    },
+    {
+      "id": "fact-neutron-stars-can-spin-hundreds-of-times-a-second",
+      "category": "Space",
+      "title": "Neutron stars can spin hundreds of times a second",
+      "body": "The fastest known pulsar, PSR J1748-2446ad, spins about 716 times every second, found in 2006. It is a neutron star, the collapsed core of a massive star, about 20 kilometres wide yet heavier than the Sun. Its surface moves at around a quarter of the speed of light. Pulsars flash like lighthouses, and some keep time as precisely as atomic clocks.",
+      "source": "Hessels et al., Science (2006)",
+      "url": "https://en.wikipedia.org/wiki/PSR_J1748-2446ad"
+    },
+    {
+      "id": "fact-water-can-be-liquid-solid-and-gas-at-once",
+      "category": "Science",
+      "title": "Water can be liquid, solid and gas at once",
+      "body": "At a very specific temperature and pressure, 0.01 degrees Celsius and about 0.006 atmospheres, water exists as ice, liquid and vapour simultaneously. This is called the triple point. It is so precise that it was used to define the kelvin temperature scale until 2019. Scientists reproduce it in sealed glass cells to calibrate thermometers around the world. The triple point is a handy natural reference because it needs no outside standard.",
+      "source": "International Bureau of Weights and Measures",
+      "url": "https://en.wikipedia.org/wiki/Triple_point"
+    },
+    {
+      "id": "fact-diamond-and-graphite-are-both-pure-carbon",
+      "category": "Science",
+      "title": "Diamond and graphite are both pure carbon",
+      "body": "Diamond and the graphite in a pencil are made of the same element. Only the arrangement differs: in diamond each carbon atom bonds to four neighbours in a rigid three-dimensional lattice, making it the hardest natural material. In graphite, atoms sit in flat sheets that slide over each other, which is why it marks paper. A single sheet of graphite, graphene, won a Nobel Prize in 2010.",
+      "source": "Nobel Prize in Physics 2010",
+      "url": "https://en.wikipedia.org/wiki/Allotropes_of_carbon"
+    },
+    {
+      "id": "fact-penicillin-was-discovered-by-an-untidy-lab",
+      "category": "Science",
+      "title": "Penicillin was discovered by an untidy lab",
+      "body": "In September 1928, Alexander Fleming returned from holiday to find mould on a bacteria dish had cleared the bacteria around it. That mould, Penicillium, made an antibacterial substance he named penicillin. It took until the early 1940s, when Howard Florey and Ernst Chain's team developed methods to purify it, before it became a usable drug. All three shared the 1945 Nobel Prize in Medicine.",
+      "source": "Nobel Prize in Medicine 1945",
+      "url": "https://en.wikipedia.org/wiki/Penicillin"
+    },
+    {
+      "id": "fact-earth-s-magnetic-north-pole-drifts-several-kilomet",
+      "category": "Science",
+      "title": "Earth's magnetic north pole drifts several kilometres a year",
+      "body": "The magnetic north pole is not fixed. It has moved from northern Canada toward Siberia, speeding up to around 50 kilometres per year in the 1990s before slowing again. Its motion comes from changes in the flow of molten iron in Earth's outer core. Navigation models are updated every five years to account for it, which is why aircraft runway numbers sometimes change.",
+      "source": "NOAA, World Magnetic Model",
+      "url": "https://en.wikipedia.org/wiki/North_Magnetic_Pole"
+    },
+    {
+      "id": "fact-lincoln-only-president-with-a-patent",
+      "category": "World leaders",
+      "title": "Lincoln is the only US president with a patent",
+      "body": "Before becoming the 16th US president in 1861, Abraham Lincoln worked as a lawyer in Illinois for about 25 years, riding a circuit of courts across the state. He argued thousands of cases. Entirely self-taught in law, he never attended law school. He also remains the only US president to hold a patent, for a device to lift boats over shoals, granted in 1849.",
+      "source": "Library of Congress, Abraham Lincoln",
+      "url": "https://en.wikipedia.org/wiki/Abraham_Lincoln"
+    },
+    {
+      "id": "fact-gandhi-s-salt-march-covered-about-390-kilometres",
+      "category": "World leaders",
+      "title": "Gandhi's Salt March covered about 390 kilometres",
+      "body": "In March 1930, Mahatma Gandhi led a march of roughly 390 kilometres from Sabarmati Ashram to the coastal village of Dandi to protest the British salt tax. Beginning with about 78 followers, the march grew along the way. On 6 April he picked up natural salt, breaking the law. Thousands were arrested, and the nonviolent protest drew global attention to the Indian independence movement.",
+      "source": "Gandhi Heritage Portal",
+      "url": "https://en.wikipedia.org/wiki/Salt_March"
+    },
+    {
+      "id": "fact-canada-has-more-lakes-than-the-rest-of-the-world-c",
+      "category": "Countries",
+      "title": "Canada has more lakes than the rest of the world combined",
+      "body": "Canada is often said to hold more lakes than all other countries put together, with more than 2 million lakes, around 60% of the world's total by some estimates. Many were carved by glaciers in the last ice age. Lakes and rivers cover about 9% of its area, and Canada has the longest coastline of any country, at over 200,000 kilometres including its islands.",
+      "source": "Natural Resources Canada",
+      "url": "https://en.wikipedia.org/wiki/List_of_lakes_of_Canada"
+    },
+    {
+      "id": "fact-switzerland-has-four-official-languages",
+      "category": "Countries",
+      "title": "Switzerland has four official languages",
+      "body": "Switzerland recognises German, French, Italian and Romansh as national languages. Roughly two-thirds of people speak German at home, about a quarter French, under a tenth Italian, and fewer than 1% Romansh, mostly in the canton of Graubunden. Federal documents are published in several languages. The country's formal Latin name, Confoederatio Helvetica, is why its internet domain is .ch and its car code is CH.",
+      "source": "Federal Statistical Office of Switzerland",
+      "url": "https://en.wikipedia.org/wiki/Languages_of_Switzerland"
+    },
+    {
+      "id": "fact-indonesia-is-made-up-of-more-than-17-000-islands",
+      "category": "Countries",
+      "title": "Indonesia is made up of more than 17,000 islands",
+      "body": "Indonesia is the world's largest island country, with over 17,000 islands, though only about 6,000 are inhabited. It stretches roughly 5,000 kilometres from west to east, wider than the continental United States. With about 280 million people it is the fourth most populous country, and over 700 local languages are spoken, tied together by the national language, Bahasa Indonesia. Its capital is moving from Jakarta to a new city, Nusantara, on Borneo.",
+      "source": "Statistics Indonesia",
+      "url": "https://en.wikipedia.org/wiki/Indonesia"
+    },
+    {
+      "id": "fact-the-great-fire-of-london-killed-few-people-on-reco",
+      "category": "History",
+      "title": "The Great Fire of London killed few people on record",
+      "body": "The Great Fire of London in September 1666 destroyed about 13,200 houses and 87 parish churches, including old St Paul's Cathedral, and left perhaps 70,000 people homeless. Yet the official death toll is only about six verified deaths, although historians suspect more went unrecorded. It began in a baker's shop on Pudding Lane and spread for four days. Afterwards the city was rebuilt largely in brick and stone.",
+      "source": "Museum of London",
+      "url": "https://en.wikipedia.org/wiki/Great_Fire_of_London"
+    },
+    {
+      "id": "fact-the-printing-press-spread-across-europe-within-dec",
+      "category": "History",
+      "title": "The printing press spread across Europe within decades",
+      "body": "Johannes Gutenberg's movable-type press, in use in Mainz by the 1450s, spread fast. By 1500, printing presses operated in more than 250 European towns and had produced an estimated 20 million books. Earlier, copying a book by hand took months. Falling prices helped spread literacy, scientific ideas and, in 1517, Martin Luther's writings, which printers circulated across Germany within weeks.",
+      "source": "Library of Congress, Gutenberg Bible",
+      "url": "https://en.wikipedia.org/wiki/Printing_press"
+    },
+    {
+      "id": "fact-the-berlin-wall-stood-for-28-years",
+      "category": "History",
+      "title": "The Berlin Wall stood for 28 years",
+      "body": "The Berlin Wall was built overnight on 13 August 1961 by East Germany to stop its citizens fleeing to the West. It stood for just over 28 years, around 155 kilometres long including the border fortifications around West Berlin. It fell on 9 November 1989 after a confused press announcement about travel rules. Germany was formally reunified on 3 October 1990.",
+      "source": "German Federal Agency for Civic Education",
+      "url": "https://en.wikipedia.org/wiki/Berlin_Wall"
+    },
+    {
+      "id": "fact-the-silk-road-was-a-network-not-one-road",
+      "category": "History",
+      "title": "The Silk Road was a network, not one road",
+      "body": "The Silk Road was a web of trade routes linking China, Central Asia, India, Persia and the Mediterranean from roughly the 2nd century BCE. Few traders travelled the whole way; goods passed through many hands. The German geographer Ferdinand von Richthofen coined the name 'Seidenstrasse' only in 1877. Besides silk, spices, paper, glass, religions such as Buddhism, and diseases such as the plague travelled along it.",
+      "source": "UNESCO Silk Roads Programme",
+      "url": "https://en.wikipedia.org/wiki/Silk_Road"
+    },
+    {
+      "id": "fact-spirited-away-won-an-oscar-in-2003",
+      "category": "Anime & manga",
+      "title": "Spirited Away won an Oscar in 2003",
+      "body": "Hayao Miyazaki's Spirited Away won the Academy Award for Best Animated Feature in March 2003, the first hand-drawn, non-English-language film to do so. It earned about 395 million dollars worldwide and was Japan's highest-grossing film for almost two decades. It also won the Golden Bear at the 2002 Berlin Film Festival. Miyazaki did not attend the ceremony, reportedly because of his opposition to the Iraq war.",
+      "source": "Academy of Motion Picture Arts and Sciences",
+      "url": "https://en.wikipedia.org/wiki/Spirited_Away"
+    },
+    {
+      "id": "fact-manga-is-read-right-to-left",
+      "category": "Anime & manga",
+      "title": "Manga is read right to left",
+      "body": "Traditional Japanese books are read from right to left, so manga pages and even panels flow that way. When publishers first translated manga for Western readers, many flipped the pages into left-to-right order, which sometimes distorted artwork, such as making right-handed characters left-handed. Since the 2000s most English releases keep the original order, with the book opening from what Western readers call the back.",
+      "source": "Viz Media, publisher notes",
+      "url": "https://en.wikipedia.org/wiki/Manga"
+    },
+    {
+      "id": "fact-amazon-began-as-an-online-bookstore",
+      "category": "Business & startups",
+      "title": "Amazon began as an online bookstore",
+      "body": "Jeff Bezos founded Amazon in 1994 in a garage in Bellevue, Washington, and opened the site in 1995, selling books because they were easy to ship and had millions of titles. He first called the company Cadabra. Amazon went public in 1997 at 18 dollars a share, and did not post an annual profit until 2003. Today it sells almost everything and runs a leading cloud business, AWS.",
+      "source": "Amazon.com, Inc. annual reports",
+      "url": "https://en.wikipedia.org/wiki/History_of_Amazon"
+    },
+    {
+      "id": "fact-nokia-once-made-rubber-boots-and-paper",
+      "category": "Business & startups",
+      "title": "Nokia once made rubber boots and paper",
+      "body": "Nokia began in 1865 as a paper mill in Finland, named after the Nokianvirta river. Over the next century it expanded into rubber boots, tyres and cables before moving into electronics in the 1960s. By 1998 it was the world's largest mobile phone maker. Smartphones then disrupted its business, and in 2014 it sold its phone division to Microsoft, becoming mostly a network equipment company.",
+      "source": "Nokia corporate history",
+      "url": "https://en.wikipedia.org/wiki/Nokia"
+    },
+    {
+      "id": "fact-instagram-sold-for-1-billion-dollars-with-13-emplo",
+      "category": "Business & startups",
+      "title": "Instagram sold for 1 billion dollars with 13 employees",
+      "body": "Instagram launched in October 2010, and by April 2012 it had about 30 million users and only 13 employees. Facebook agreed to buy it that month for about 1 billion dollars in cash and shares. It began as Burbn, a check-in app by Kevin Systrom and Mike Krieger, who noticed users loved the photo feature most and rebuilt the product around it.",
+      "source": "Facebook press release, April 2012",
+      "url": "https://en.wikipedia.org/wiki/Instagram"
+    },
+    {
+      "id": "fact-the-human-eye-has-about-120-million-rods",
+      "category": "Human body & mind",
+      "title": "The human eye has about 120 million rods",
+      "body": "The retina holds about 120 million rod cells for dim light and roughly 6 million cone cells for colour and detail. That is why colours fade at night: rods do not detect colour. Cones cluster at the fovea, a pit about 1.5 millimetres across that gives sharp central vision, which is why you must look straight at small text to read it. Dark adaptation can take 20 to 30 minutes.",
+      "source": "National Eye Institute",
+      "url": "https://en.wikipedia.org/wiki/Retina"
+    },
+    {
+      "id": "fact-muscle-memory-lives-in-the-brain-not-the-muscles",
+      "category": "Human body & mind",
+      "title": "Muscle memory lives in the brain, not the muscles",
+      "body": "Skills such as typing or riding a bike feel stored in your muscles, but the learning happens in the brain. With practice, the cerebellum and basal ganglia help turn deliberate movements into automatic routines, freeing attention for other things. Consolidation also continues during sleep. Researchers use the term 'procedural memory', and it is often preserved in people who have lost other memories, such as in amnesia.",
+      "source": "Squire, Memory systems of the brain (2004)",
+      "url": "https://en.wikipedia.org/wiki/Procedural_memory"
+    },
+    {
+      "id": "fact-almost-half-of-the-world-s-languages-are-endangere",
+      "category": "Language & culture",
+      "title": "Almost half of the world's languages are endangered",
+      "body": "UNESCO's Atlas of the World's Languages in Danger lists about 2,500 languages as endangered, and Ethnologue counts roughly 7,000 languages overall, with around 40% considered endangered. A language dies about every few weeks as the last fluent speaker passes. The vast majority are spoken by small communities, and about 40 languages account for the first language of more than half the world's people.",
+      "source": "UNESCO Atlas of the World's Languages in Danger",
+      "url": "https://en.wikipedia.org/wiki/Endangered_language"
+    },
+    {
+      "id": "fact-the-word-robot-comes-from-a-czech-play",
+      "category": "Language & culture",
+      "title": "The word 'robot' comes from a Czech play",
+      "body": "The word robot was introduced in Karel Capek's 1920 play R.U.R. (Rossum's Universal Robots), first performed in 1921. It comes from the Czech word robota, meaning forced labour. Capek credited his brother Josef with suggesting the word. In the play, artificial workers eventually rebel, an early version of a theme still common in science fiction. English adopted the word by 1923.",
+      "source": "Karel Capek, R.U.R. (1920)",
+      "url": "https://en.wikipedia.org/wiki/R.U.R."
+    },
+    {
+      "id": "fact-the-marathon-distance-was-fixed-in-1908",
+      "category": "Sports",
+      "title": "The marathon distance was fixed in 1908",
+      "body": "The marathon is 42.195 kilometres (26 miles 385 yards), but the figure was not set until the 1921 rule following the 1908 London Olympics. That year the course ran from Windsor Castle to the stadium, so the royal family could watch the finish, and the distance happened to be 26.2 miles. The legend of the Greek messenger Pheidippides is the origin of the race's name, though historians doubt the story.",
+      "source": "World Athletics",
+      "url": "https://en.wikipedia.org/wiki/Marathon"
+    },
+    {
+      "id": "fact-basketball-was-invented-with-peach-baskets",
+      "category": "Sports",
+      "title": "Basketball was invented with peach baskets",
+      "body": "James Naismith, a physical education teacher in Springfield, Massachusetts, invented basketball in December 1891 as an indoor game for winter. The first goals were peach baskets nailed to a balcony, and after each score someone had to climb up and fetch the ball. He wrote 13 original rules. Basketball was added to the Olympics for men in 1936. It spread quickly through YMCAs and colleges across North America.",
+      "source": "Naismith Basketball Hall of Fame",
+      "url": "https://en.wikipedia.org/wiki/James_Naismith"
+    },
+    {
+      "id": "fact-honeybees-can-recognise-human-faces",
+      "category": "Nature & animals",
+      "title": "Honeybees can recognise human faces",
+      "body": "Experiments published in 2005 showed honeybees can learn to tell human faces apart, using a technique of rewarding them with sugar for choosing the correct photograph. They did this despite having brains with fewer than one million neurons, compared with about 86 billion in humans. Bees can also count up to about four, and communicate food locations to hive mates through the waggle dance.",
+      "source": "Dyer et al., Journal of Experimental Biology (2005)",
+      "url": "https://en.wikipedia.org/wiki/Bee_learning_and_communication"
+    },
+    {
+      "id": "fact-sharks-are-older-than-trees",
+      "category": "Nature & animals",
+      "title": "Sharks are older than trees",
+      "body": "Sharks appeared in the fossil record at least 400 million years ago, while the first true trees appeared around 350 to 385 million years ago. The group has survived all five major mass extinctions. Many shark species have skeletons of cartilage, not bone, and the Greenland shark can live for roughly 270 to 500 years, making it the longest-lived known vertebrate.",
+      "source": "Nielsen et al., Science (2016)",
+      "url": "https://en.wikipedia.org/wiki/Greenland_shark"
+    },
+    {
+      "id": "fact-the-first-modern-central-bank-was-founded-in-swede",
+      "category": "Economics",
+      "title": "The first modern central bank was founded in Sweden",
+      "body": "The Sveriges Riksbank, founded in 1668, is considered the world's oldest central bank, with the Bank of England following in 1694. The Swedish bank issued Europe's first banknotes in 1661 through the earlier Stockholms Banco, after copper coins became too heavy to carry: some copper plate coins weighed almost 20 kilograms. Paper money solved a practical problem before it became a symbol of trust.",
+      "source": "Sveriges Riksbank",
+      "url": "https://en.wikipedia.org/wiki/Sveriges_Riksbank"
+    }
+  ]
+}
