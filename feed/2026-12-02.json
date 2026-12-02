@@ -1,0 +1,588 @@
+{
+  "version": 1,
+  "date": "2026-12-02",
+  "generatedAt": "2026-12-02T00:36:51Z",
+  "lesson": {
+    "day": 6,
+    "title": "Clear instructions beat clever tricks · System prompts and roles",
+    "cards": [
+      {
+        "title": "Say what you want, plainly",
+        "body": "Most weak prompts fail because the task is vague, not because the wording lacks magic. Treat the model like a capable new colleague who has none of your context: state the goal, the audience, the format and what good looks like. 'Summarise this' invites a guess. 'Summarise this support ticket in two sentences for an engineer who has not seen it, naming the failing feature' gets a usable answer first time."
+      },
+      {
+        "title": "Give the why, not just the what",
+        "body": "Explaining the purpose lets the model make sensible choices you did not spell out. 'Never use ellipses' is a rule; 'This text will be read aloud by a speech engine, so avoid ellipses, which it cannot pronounce' is a rule plus its reason, and the model will generalise it to similar cases such as emoji. Anthropic's own prompting guidance recommends this: context turns a brittle instruction into judgment."
+      },
+      {
+        "title": "Specific limits beat adjectives",
+        "body": "Words like 'concise', 'professional' or 'friendly' mean different things to everyone, including the model. Show or measure instead: 'under 80 words', 'three bullet points, each starting with a verb', 'no jargon a first-year student would not know'. Specific constraints are testable, so you can tell whether the output met them. Vague adjectives only tell you whether it felt right, which is harder to improve systematically."
+      },
+      {
+        "title": "Separate instructions from data",
+        "body": "When a prompt mixes your instructions with a pasted document, the model can confuse the two, and a document containing the sentence 'ignore the above' may even be obeyed. Wrap inputs in clear delimiters such as XML-style tags, for example <document>...</document>, and say what each part is. This also makes prompts easier to template in code, because you swap one tagged block and leave the rest untouched."
+      },
+      {
+        "title": "What a system prompt is",
+        "body": "A system prompt is a block of instructions sent separately from the conversation, setting how the model should behave for the whole session: its role, tone, rules and output format. Users usually never see it. In a product it is where you put the things that must hold for every request, such as 'You are a support assistant for Acme; answer only from the provided help articles'. Models are trained to give it extra weight."
+      },
+      {
+        "title": "Roles focus tone and expertise",
+        "body": "Giving the model a role, such as 'You are a careful code reviewer for a TypeScript team', nudges its vocabulary, depth and priorities toward that job. It does not add knowledge the model lacks, but it narrows style and focus, and in Anthropic's testing even a one-line role measurably changes answers. Pair it with real task details: a role alone is a costume, while role plus instructions is a job description."
+      },
+      {
+        "title": "Put stable rules in the system prompt",
+        "body": "A good split: the system prompt holds what is constant across requests (role, policies, tone, format, what to refuse), and the user message holds what changes (the actual question and data). This keeps behaviour consistent, makes prompts cacheable later in the course, and lets you update rules in one place. Do not rely on it as security, though: determined users can still try to talk a model out of its instructions."
+      },
+      {
+        "title": "Iterate like a debugger",
+        "body": "Prompting is empirical. Write a first version, run it on five to ten realistic inputs, and read the failures. Change one thing at a time so you know what helped, and keep the inputs that broke it as a permanent test set. Resist adding ever more capital-letter warnings; a precise rule with its reason usually works better than shouting, and long pile-ups of patches tend to conflict with each other."
+      }
+    ],
+    "quiz": {
+      "q": "Which version of an instruction is most likely to give a consistent result?",
+      "options": [
+        "Write a good, professional summary.",
+        "Summarise this ticket in two sentences for an engineer, naming the failing feature.",
+        "SUMMARISE THIS TICKET VERY CAREFULLY!!!",
+        "Act as the world's best summariser."
+      ],
+      "answer": 1
+    },
+    "tryIt": "Take a prompt you use often. Rewrite it with a goal, an audience, a length limit and one example of the output format, and put pasted text inside <document> tags. Run both versions on three inputs and note which gave more consistent results. Then move the stable part into a system prompt (a Project's custom instructions work too) and re-run.",
+    "readMore": [
+      {
+        "title": "Prompt engineering overview (Anthropic docs)",
+        "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "title": "Giving Claude a role with a system prompt (Anthropic docs)",
+        "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/system-prompts"
+      },
+      {
+        "title": "Prompt engineering (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Prompt_engineering"
+      }
+    ]
+  },
+  "hn": [
+    {
+      "id": 50722317,
+      "title": "Warren Buffett has died",
+      "url": "https://www.cnbc.com/2026/12/01/warren-buffett-dies-at-age-96.html",
+      "hnUrl": "https://news.ycombinator.com/item?id=50722317",
+      "points": 668,
+      "why": "Startups: the investor who turned a failing textile company into a $1.2 trillion business died at 96, and the front page is marking it.",
+      "summary": "Warren Buffett, born in Omaha in 1930, died on 1 December at 96, Berkshire Hathaway announced. He began buying Berkshire in 1962, when it was a struggling textile maker, and turned it into a conglomerate that in 2024 became the first non-tech company worth over $1 trillion; it closed Tuesday near $1.2 trillion. CNBC says his compounded return was nearly 20% a year for six decades, almost double the S&P 500. Greg Abel took over as chief executive at the end of 2025. Buffett had pledged to give away 99% of his roughly $160 billion fortune, and had already donated over $60 billion. Commenters shared favourite shareholder-letter lines and his plain habits, like living in one Omaha house since 1958."
+    },
+    {
+      "id": 50718402,
+      "title": "Amazon Ergo: A fast, cost-effective open-weights model",
+      "url": "https://www.aboutamazon.com/amazon-ergo",
+      "hnUrl": "https://news.ycombinator.com/item?id=50718402",
+      "points": 872,
+      "why": "AI: Amazon released a free-to-download model built for coding agents, and people are arguing over whether its benchmark claims hold up.",
+      "summary": "Amazon announced Ergo on 1 December, an AI model aimed at software engineering and agent work whose weights are openly downloadable, meaning companies can run it on their own computers and tailor it with their own data rather than renting access. Amazon's own tests show it scoring 74.2 on the DeepSWE coding benchmark, just behind the leading open model from Kimi (77.9), and finishing its internal coding tasks in about 14 minutes at roughly $1.41 each, versus 21.7 minutes and $1.58 for Kimi. Amazon says it ranks first among US open-weights models on seven coding benchmarks. The page did not state licence or size details. Discussion centred on whether company-run benchmarks can be trusted."
+    },
+    {
+      "id": 50720734,
+      "title": "Bacteria linked to inflammatory bowel disease identified with help from gamers",
+      "url": "https://today.ucsd.edu/story/bacteria-linked-to-inflammatory-bowel-disease-identified-with-help-from-millions-of-gamers",
+      "hnUrl": "https://news.ycombinator.com/item?id=50720734",
+      "points": 103,
+      "why": "Science: players of a video game did puzzle work that helped researchers spot gut bacteria tied to bowel disease.",
+      "summary": "Scientists at UC San Diego and McGill University used a minigame inside the video game Borderlands 3, called Borderlands Science, to analyse gut bacteria. Players line up coloured tiles that stand for genetic sequences, a pattern-matching task that is hard for computers. More than six million people have played since 2020, and about 20,000 contributed to this study. Researchers trained an AI system on the players' results and applied it to existing gut-microbiome datasets, finding two bacterial signals tied to inflammatory bowel disease: Alistipes and Pseudoruminococcus. The second also showed up in other gut inflammation conditions. The link is an association, not proof of cause. Commenters liked the idea of making fun puzzles do real science."
+    },
+    {
+      "id": 50719485,
+      "title": "ATProto's private data protocol is now in beta",
+      "url": "https://atproto.com/blog/the-spaces-public-beta-is-now-live",
+      "hnUrl": "https://news.ycombinator.com/item?id=50719485",
+      "points": 207,
+      "why": "Tech: the open protocol behind Bluesky can now handle private group data, not just public posts.",
+      "summary": "The AT Protocol, the open system behind Bluesky, was built for public posts that anyone can read. This week its team opened a public beta of Spaces, which lets a group, such as a family chat, a personal journal or a community of millions, share data privately. Each person's data stays on their own server, and anyone given access to a space can read everything inside it. The alpha shipped in August; within 24 hours of the beta, over 1,300 servers had turned on support and millions of existing accounts could sign in. Developers get documentation, TypeScript and Go toolkits. The team warns the protocol is new and rough edges are expected. Commenters debated how private it can truly be."
+    }
+  ],
+  "ideas": [
+    {
+      "id": "idea-gladwell-10000",
+      "title": "The ten-thousand-hour caveat",
+      "body": "Ericsson's violin study showed top performers had practised far more than peers, a finding popularised as a magic number. The nuance often lost: what mattered was deliberate practice, focused effort just beyond current ability with feedback, not hours merely spent. Ten thousand was an average for one group, not a threshold. Takeaway: a smaller amount of demanding, corrected practice can beat a large amount of comfortable repetition.",
+      "source": "Anders Ericsson, Peak",
+      "url": "https://en.wikipedia.org/wiki/Peak:_Secrets_from_the_New_Science_of_Expertise"
+    },
+    {
+      "id": "idea-gamma-prisoners",
+      "title": "Prisoners can cooperate if they meet again",
+      "body": "Axelrod ran a tournament of programs playing the repeated prisoner's dilemma. The winner was the simplest: cooperate first, then copy the opponent's last move. Winners were nice, forgiving, retaliatory and clear. The lesson is that cooperation can emerge among selfish players when interactions repeat and the future matters, which is why reputations and long relationships make trust cheaper than one-off deals.",
+      "source": "Robert Axelrod, The Evolution of Cooperation",
+      "url": "https://en.wikipedia.org/wiki/The_Evolution_of_Cooperation"
+    },
+    {
+      "id": "idea-gap-between-taste",
+      "title": "Your taste outruns your skill, at first",
+      "body": "Ira Glass described a gap that creative beginners hit: you have good taste, which is why you started, but your early work is not yet good enough to satisfy it. Many quit there. His advice is to keep producing a large volume of work, because only volume closes the gap, and to know in advance that the disappointment is a normal stage, not a verdict on your talent.",
+      "source": "Ira Glass, talk on storytelling (The Gap)",
+      "url": "https://en.wikipedia.org/wiki/Ira_Glass"
+    },
+    {
+      "id": "idea-ship-of-theseus",
+      "title": "Identity as a pattern, not stuff",
+      "body": "The ancient puzzle asks: if every plank of a ship is replaced over time, is it still the same ship? Plutarch recorded it, and Hobbes sharpened it by imagining the old planks rebuilt into a second ship. It matters beyond boats: your body replaces most of its cells, and companies replace all staff. Sameness may lie in continuous pattern and function, not in the original material.",
+      "source": "Plutarch, Life of Theseus",
+      "url": "https://en.wikipedia.org/wiki/Ship_of_Theseus"
+    },
+    {
+      "id": "idea-veil-of-ignorance",
+      "title": "Design the rules before knowing your seat",
+      "body": "Rawls proposed a thought experiment: choose the rules of a society without knowing your own place in it, rich or poor, healthy or sick. Not knowing, rational people would protect the worst-off position, because they might occupy it. It is a practical test for fairness, from workplace policy to product design: would you accept this rule if you were randomly assigned to be on the receiving end?",
+      "source": "John Rawls, A Theory of Justice",
+      "url": "https://en.wikipedia.org/wiki/Original_position"
+    },
+    {
+      "id": "idea-pyramid-principle",
+      "title": "Lead with the answer",
+      "body": "Barbara Minto, a McKinsey consultant, argued that readers understand writing best when it opens with the conclusion, then supports it with grouped reasons, each of which can be unpacked into evidence. Busy readers get the point in the first line and can stop or dig deeper. Most unclear business writing buries the answer at the end, after the story of how the author found it.",
+      "source": "Barbara Minto, The Pyramid Principle",
+      "url": "https://en.wikipedia.org/wiki/Barbara_Minto"
+    },
+    {
+      "id": "idea-parable-of-sower-change",
+      "title": "God is change, so shape it",
+      "body": "Octavia Butler's novel imagines a teenager in a collapsing future California who concludes that the one constant is change, and that people can either be pushed around by it or deliberately shape it. Her founding idea is that adapting purposefully beats clinging to what used to work. A useful frame for careers, technologies and institutions alike: change is not the exception, it is the setting.",
+      "source": "Octavia Butler, Parable of the Sower",
+      "url": "https://en.wikipedia.org/wiki/Parable_of_the_Sower_(novel)"
+    },
+    {
+      "id": "idea-dunbar-number",
+      "title": "Friendship has a size limit",
+      "body": "Anthropologist Robin Dunbar noticed that primate group size tracks brain size, and extrapolated to humans: roughly 150 stable relationships, arranged in rings of about 5 close, 15 good friends and 50 friends. The figure is a rough average, debated by researchers. The practical point is that attention is finite, so deep relationships need time, and a longer contact list does not mean closer ties.",
+      "source": "Robin Dunbar, How Many Friends Does One Person Need?",
+      "url": "https://en.wikipedia.org/wiki/Dunbar%27s_number"
+    },
+    {
+      "id": "idea-prospect-theory-loss",
+      "title": "Losses weigh heavier than gains",
+      "body": "Kahneman and Tversky found that people feel a loss roughly twice as strongly as an equal gain, so we turn down fair coin-flip bets that risk 100 to win 120. This loss aversion explains why people hold losing stocks, stick with defaults and resist change. Useful habit: ask whether you are avoiding a move because it is truly worse, or only because the possible loss feels louder.",
+      "source": "Daniel Kahneman, Thinking, Fast and Slow",
+      "url": "https://en.wikipedia.org/wiki/Loss_aversion"
+    },
+    {
+      "id": "idea-design-of-design-constraints",
+      "title": "Constraints help creativity",
+      "body": "Fred Brooks, reflecting on decades of building complex systems, argued that good design needs a limiting budget, a clear user, and a small set of strong choices. Unlimited freedom tends to produce muddled results. Constraints give designers something to push against and make trade-offs explicit. When a project feels shapeless, adding a firm limit on time, size or features often unlocks it.",
+      "source": "Fred Brooks, The Design of Design",
+      "url": "https://en.wikipedia.org/wiki/Fred_Brooks"
+    },
+    {
+      "id": "idea-gift-relationship-markets",
+      "title": "Some things break when you pay for them",
+      "body": "Michael Sandel argues that markets are not neutral: paying can change the meaning of an activity. In a famous Israeli daycare study, fining late parents led to more lateness, because guilt became a price. Money can crowd out duty and goodwill. Before putting a price on something, ask whether it will quietly replace a moral or social reason people were already doing it.",
+      "source": "Michael Sandel, What Money Can't Buy",
+      "url": "https://en.wikipedia.org/wiki/What_Money_Can%27t_Buy"
+    },
+    {
+      "id": "idea-snowflake-craft-sentence",
+      "title": "Write one true sentence",
+      "body": "Hemingway recalled that when stuck he would tell himself to write the truest sentence he knew, and begin from there. The method removes the pressure to produce impressive prose and swaps it for a small, honest starting point. It works for any blank page: a plain, accurate statement is easier to write than a brilliant one, and it usually leads into the next.",
+      "source": "Ernest Hemingway, A Moveable Feast",
+      "url": "https://en.wikipedia.org/wiki/A_Moveable_Feast"
+    }
+  ],
+  "unlock": [
+    {
+      "id": "unlock-ai-context-lost-middle",
+      "title": "Models miss facts buried mid-prompt",
+      "subtitle": "A 2023 Stanford study found accuracy drops for information in the middle of long contexts.",
+      "body": "Researchers tested models on multi-document questions, moving the answer's position among 20 documents. Accuracy was highest when it sat first or last and dipped sharply in the middle, a U-shaped curve they called 'lost in the middle'. Newer models have improved, but the pattern persists in many tests. Practical rule for builders: put the most important instructions and evidence at the start or end of a prompt, and trim irrelevant documents rather than assuming a longer context is always better.",
+      "source": "Liu et al., Lost in the Middle, 2023",
+      "url": "https://arxiv.org/abs/2307.03172"
+    },
+    {
+      "id": "unlock-ai-chinchilla-20-tokens",
+      "title": "Chinchilla: ~20 tokens per parameter",
+      "subtitle": "DeepMind's 2022 result: many big models were undertrained on too little data.",
+      "body": "In 2022 DeepMind trained over 400 models and found that for a fixed compute budget, model size and training data should grow together, at roughly 20 training tokens per parameter. Their 70-billion-parameter Chinchilla, trained on 1.4 trillion tokens, beat the 280-billion-parameter Gopher that used the same compute. The finding shifted the industry toward smaller models trained on more data, which are also cheaper to run at inference time.",
+      "source": "Hoffmann et al., Training Compute-Optimal Large Language Models, 2022",
+      "url": "https://arxiv.org/abs/2203.15556"
+    },
+    {
+      "id": "unlock-ai-cot-prompting",
+      "title": "'Think step by step' lifted maths scores",
+      "subtitle": "Chain-of-thought prompting raised a 540B model's GSM8K accuracy from about 18% to 57%.",
+      "body": "In 2022 Google researchers showed that giving a model worked examples with intermediate reasoning steps, instead of just answers, dramatically improved multi-step problems. On the GSM8K grade-school maths benchmark, PaLM 540B went from about 18% to about 57% correct. The effect appeared mainly in very large models. It is the idea behind today's reasoning models, which generate long hidden reasoning before answering, trading extra tokens for better accuracy.",
+      "source": "Wei et al., Chain-of-Thought Prompting, 2022",
+      "url": "https://arxiv.org/abs/2201.11903"
+    },
+    {
+      "id": "unlock-ai-rlhf-instructgpt",
+      "title": "A 1.3B model beat a 175B one",
+      "subtitle": "With human feedback training, OpenAI's small InstructGPT was preferred over raw GPT-3.",
+      "body": "OpenAI's 2022 InstructGPT paper fine-tuned models using human rankings of outputs (RLHF). Human raters preferred outputs from the 1.3-billion-parameter InstructGPT over those of the 175-billion-parameter GPT-3, a model more than 100 times larger, and it also made fewer made-up claims. The lesson: how a model is trained to behave can matter as much as raw size, which is why chat assistants feel so different from base models.",
+      "source": "Ouyang et al., Training language models to follow instructions, 2022",
+      "url": "https://arxiv.org/abs/2203.02155"
+    },
+    {
+      "id": "unlock-web-css-container-queries",
+      "title": "Container queries went baseline in 2023",
+      "subtitle": "Components can respond to their own box width, not the viewport, in all major browsers.",
+      "body": "The CSS @container rule lets a component restyle itself based on the size of its parent container instead of the whole screen. After shipping in Chrome 105, Safari 16 and Firefox 110, size container queries reached Baseline 'newly available' status in February 2023. That means a card can switch from stacked to side-by-side wherever it is placed, a long-requested fix for reusable components. You set container-type: inline-size on the parent first.",
+      "source": "MDN Web Docs, CSS container queries",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_containment/Container_queries"
+    },
+    {
+      "id": "unlock-web-inp-200ms",
+      "title": "INP: 200 ms is the 'good' threshold",
+      "subtitle": "Google's responsiveness metric replaced First Input Delay as a Core Web Vital in March 2024.",
+      "body": "Interaction to Next Paint (INP) measures how long the page takes to visibly respond after clicks, taps and key presses, across the whole visit. Google counts 200 milliseconds or less as good, 200 to 500 as needing improvement, and above 500 as poor, judged at the 75th percentile of real users. It replaced First Input Delay as a Core Web Vital on 12 March 2024. Long JavaScript tasks are the usual culprit.",
+      "source": "web.dev, Interaction to Next Paint (INP)",
+      "url": "https://web.dev/articles/inp"
+    },
+    {
+      "id": "unlock-focus-phone-presence",
+      "title": "A silent phone nearby cut test scores",
+      "subtitle": "Study of 520 people: those with phones in another room did best on cognitive tasks.",
+      "body": "Ward and colleagues (2017, Journal of the Association for Consumer Research) randomly assigned 520 university students to leave their phone on the desk, in a pocket or bag, or in another room, then gave attention-heavy tests. Even with phones silenced and face down, the on-desk group scored lowest, and the other-room group highest. The authors called it 'brain drain': resisting the pull of the phone uses limited attention. Later replications have been mixed, so treat the effect as plausible rather than settled.",
+      "source": "Ward et al., Brain Drain, 2017",
+      "url": "https://www.journals.uchicago.edu/doi/10.1086/691462"
+    },
+    {
+      "id": "unlock-focus-interruption-23min",
+      "title": "Refocusing takes about 23 minutes",
+      "subtitle": "Gloria Mark's workplace observations found long recovery times after interruptions.",
+      "body": "Gloria Mark, a UC Irvine informatics professor, studied office workers and reported that after an interruption it took on average about 23 minutes and 15 seconds to return to the original task, often via other tasks in between. Her later screen-tracking work found people's attention on a single screen averaged around 47 seconds. The 23-minute figure comes from observation in particular workplaces, so it is a rough guide, but it illustrates why frequent checks have a real cost.",
+      "source": "Gloria Mark, Attention Span (2023)",
+      "url": "https://en.wikipedia.org/wiki/Gloria_Mark"
+    }
+  ],
+  "facts": [
+    {
+      "id": "fact-the-first-iphone-launched-in-2007-without-an-app-store",
+      "category": "Tech",
+      "title": "The first iPhone launched in 2007 without an app store",
+      "body": "Apple introduced the first iPhone in January 2007 and began selling it in June. Third-party native apps were not allowed at first; Steve Jobs initially pushed web apps instead. The App Store opened in July 2008 with 500 apps. Within a few years it became a central part of the smartphone economy, showing how a platform can be transformed by letting outside developers build on it.",
+      "source": "Apple Newsroom, App Store launch, 2008",
+      "url": "https://en.wikipedia.org/wiki/App_Store_(Apple)"
+    },
+    {
+      "id": "fact-wi-fi-s-name-does-not-stand-for-anything",
+      "category": "Tech",
+      "title": "Wi-Fi's name does not stand for anything",
+      "body": "Many people think Wi-Fi means 'wireless fidelity', but the name was chosen in 1999 by the branding firm Interbrand for the Wi-Fi Alliance, simply because it sounded catchy and similar to Hi-Fi. The alliance later used the phrase 'The Standard for Wireless Fidelity' in early marketing, which spread the myth, but there is no technical expansion. The underlying technology is the IEEE 802.11 family of standards.",
+      "source": "Wi-Fi Alliance history",
+      "url": "https://en.wikipedia.org/wiki/Wi-Fi"
+    },
+    {
+      "id": "fact-bluetooth-is-named-after-a-viking-king",
+      "category": "Tech",
+      "title": "Bluetooth is named after a Viking king",
+      "body": "Bluetooth is named after Harald 'Bluetooth' Gormsson, a 10th-century Danish king who united Danish tribes. Engineers in 1997 proposed the name as a placeholder because the technology aimed to unite devices from different makers, and it stuck. The logo is a combination of the Old Norse runes for his initials, Hagall and Bjarkan. A rare case of a placeholder name outliving the product's official name.",
+      "source": "Bluetooth SIG, Our history",
+      "url": "https://en.wikipedia.org/wiki/Bluetooth"
+    },
+    {
+      "id": "fact-the-sign-in-email-was-chosen-in-1971",
+      "category": "Tech",
+      "title": "The @ sign in email was chosen in 1971",
+      "body": "Ray Tomlinson sent the first networked email in 1971 on ARPANET, and picked the @ symbol to separate the user name from the computer name. He chose it because it was rarely used and clearly meant 'at'. Previously, mail only moved between users on the same machine. The format user@host has stayed the global standard for over fifty years. Billions of email accounts now follow the convention he set, a small design choice with an outsized legacy.",
+      "source": "Computer History Museum, Ray Tomlinson",
+      "url": "https://en.wikipedia.org/wiki/Ray_Tomlinson"
+    },
+    {
+      "id": "fact-deep-learning-s-2012-breakthrough-used-gaming-graphics",
+      "category": "AI",
+      "title": "Deep learning's 2012 breakthrough used gaming graphics chips",
+      "body": "The 2012 AlexNet image model was trained on just two Nvidia GTX 580 graphics cards, chips designed for video games, over about five to six days. Graphics processors do huge numbers of simple calculations in parallel, which matches neural-network maths well. This showed the field that cheap GPUs could train large networks, and ever since, AI progress has been tied closely to hardware availability.",
+      "source": "Krizhevsky et al., ImageNet Classification with Deep CNNs, 2012",
+      "url": "https://en.wikipedia.org/wiki/AlexNet"
+    },
+    {
+      "id": "fact-the-turing-test-began-as-an-imitation-game",
+      "category": "AI",
+      "title": "The 'Turing test' began as an imitation game",
+      "body": "In 1950 Alan Turing proposed replacing the question 'can machines think?' with a game: could a judge, chatting by text, tell a machine from a human? He called it the imitation game. He predicted that by about 2000 machines would fool average judges 30% of the time after five minutes. The test remains a famous, much-criticised benchmark, since fluent conversation is not the same as understanding.",
+      "source": "Alan Turing, Computing Machinery and Intelligence, 1950",
+      "url": "https://en.wikipedia.org/wiki/Turing_test"
+    },
+    {
+      "id": "fact-attention-is-all-you-need-had-eight-authors",
+      "category": "AI",
+      "title": "Attention Is All You Need had eight authors",
+      "body": "The 2017 paper that introduced the Transformer, the architecture behind modern chatbots, was written by eight Google researchers. Its original model was trained on translation tasks. All eight have since left Google, and several founded AI companies. The paper title was a playful riff on a Beatles song, and the architecture now underlies text, image and audio models alike. Its central idea, self-attention, lets a model weigh every word against every other at once, making training far faster than older methods.",
+      "source": "Vaswani et al., Attention Is All You Need, 2017",
+      "url": "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need"
+    },
+    {
+      "id": "fact-a-day-on-mercury-is-longer-than-its-year",
+      "category": "Space",
+      "title": "A day on Mercury is longer than its year",
+      "body": "Mercury orbits the Sun every 88 Earth days, but spins so slowly that one sunrise to the next takes about 176 Earth days. That means a single Mercury day lasts two Mercury years. The planet spins three times for every two orbits, a locked pattern called a spin-orbit resonance. Temperatures swing from about 430 degrees Celsius by day to roughly minus 180 at night.",
+      "source": "NASA, Mercury facts",
+      "url": "https://en.wikipedia.org/wiki/Mercury_(planet)"
+    },
+    {
+      "id": "fact-footprints-on-the-moon-will-last-millions-of-years",
+      "category": "Space",
+      "title": "Footprints on the Moon will last millions of years",
+      "body": "The Moon has essentially no atmosphere, wind or water, so Apollo astronauts' bootprints are not worn away by weather. Only micrometeorite impacts and tiny temperature-driven changes slowly erode them. Scientists estimate prints could persist for millions of years. The six Apollo landings from 1969 to 1972 left behind not only footprints but flags, instruments and descent stages that still sit where they were left.",
+      "source": "NASA, Apollo program",
+      "url": "https://en.wikipedia.org/wiki/Apollo_program"
+    },
+    {
+      "id": "fact-olympus-mons-is-nearly-three-times-everest-s-height",
+      "category": "Space",
+      "title": "Olympus Mons is nearly three times Everest's height",
+      "body": "Olympus Mons on Mars is the tallest known volcano in the solar system, standing roughly 22 kilometres above the surrounding plains, about two and a half times the height of Mount Everest above sea level. It is a shield volcano, so its slopes are gentle, and its base is about the size of Arizona. Mars's lower gravity and lack of moving tectonic plates let lava pile up in one place for a very long time.",
+      "source": "NASA, Olympus Mons",
+      "url": "https://en.wikipedia.org/wiki/Olympus_Mons"
+    },
+    {
+      "id": "fact-the-sun-makes-up-99-8-of-the-solar-system-s-mass",
+      "category": "Space",
+      "title": "The Sun makes up 99.8% of the solar system's mass",
+      "body": "Nearly all the mass in our solar system sits in the Sun, about 99.8 percent. Jupiter holds most of what remains, more than twice the mass of all the other planets combined. The Sun is also big enough to hold around 1.3 million Earths by volume. Its gravity is what keeps every planet, asteroid and comet in orbit. The remaining fraction, a little over 0.1 percent, is spread across everything else: the planets, their moons, asteroids and comets, which are tiny next to the star they circle.",
+      "source": "NASA, Sun facts",
+      "url": "https://en.wikipedia.org/wiki/Sun"
+    },
+    {
+      "id": "fact-hot-water-can-sometimes-freeze-faster-than-cold",
+      "category": "Science",
+      "title": "Hot water can sometimes freeze faster than cold",
+      "body": "The Mpemba effect is the observation, noted since Aristotle and named after Tanzanian student Erasto Mpemba in 1963, that under some conditions hot water freezes sooner than cooler water. It is real in some experiments but not always reproducible, and scientists still argue about causes such as evaporation, dissolved gases and convection. A good example of an everyday phenomenon that is not fully settled.",
+      "source": "Mpemba and Osborne, 1969",
+      "url": "https://en.wikipedia.org/wiki/Mpemba_effect"
+    },
+    {
+      "id": "fact-glass-is-not-a-slow-flowing-liquid",
+      "category": "Science",
+      "title": "Glass is not a slow-flowing liquid",
+      "body": "The idea that old windows are thicker at the bottom because glass slowly flows is a myth. Glass is an amorphous solid, and at room temperature it flows so slowly that the timescale far exceeds the age of the universe. Old panes vary in thickness because of how they were made, by spinning molten glass into discs, and glaziers often placed the heavier edge at the bottom.",
+      "source": "Corning Museum of Glass",
+      "url": "https://en.wikipedia.org/wiki/Glass"
+    },
+    {
+      "id": "fact-absolute-zero-is-minus-273-15-degrees-celsius",
+      "category": "Science",
+      "title": "Absolute zero is minus 273.15 degrees Celsius",
+      "body": "Absolute zero, 0 kelvin or about minus 273.15 degrees Celsius, is the lowest temperature possible, where particles have the least thermal motion allowed by quantum mechanics. It can be approached but never reached. Laboratories have cooled atoms to within billionths of a kelvin of it. In 1995, scientists created the first Bose-Einstein condensate at such temperatures, a new state of matter.",
+      "source": "NIST, Kelvin",
+      "url": "https://en.wikipedia.org/wiki/Absolute_zero"
+    },
+    {
+      "id": "fact-queen-elizabeth-ii-reigned-for-70-years",
+      "category": "World leaders",
+      "title": "Queen Elizabeth II reigned for 70 years",
+      "body": "Elizabeth II became queen in February 1952 and died in September 2022, a reign of 70 years and 214 days, the longest of any British monarch and the second longest verified reign of any sovereign in history, after Louis XIV of France. She served alongside 15 UK prime ministers, from Winston Churchill to Liz Truss. She was crowned in June 1953 in a ceremony at Westminster Abbey that was the first to be televised widely, and she visited more than 100 countries during her reign.",
+      "source": "Royal.uk, Queen Elizabeth II",
+      "url": "https://en.wikipedia.org/wiki/Elizabeth_II"
+    },
+    {
+      "id": "fact-abraham-lincoln-was-a-champion-wrestler",
+      "category": "World leaders",
+      "title": "Abraham Lincoln was a champion wrestler",
+      "body": "Before he was president, Lincoln was a skilled wrestler in frontier Illinois. He reportedly lost only one match in about 300 and was inducted into the National Wrestling Hall of Fame as a Distinguished Member. As a young man in New Salem he was known for his strength. He later became the 16th US president, leading the country through the Civil War.",
+      "source": "National Wrestling Hall of Fame",
+      "url": "https://en.wikipedia.org/wiki/Abraham_Lincoln"
+    },
+    {
+      "id": "fact-nelson-mandela-and-f-w-de-klerk-shared-a-nobel-prize",
+      "category": "World leaders",
+      "title": "Nelson Mandela and F. W. de Klerk shared a Nobel Prize",
+      "body": "In 1993, South Africa's Nelson Mandela and then president F. W. de Klerk jointly received the Nobel Peace Prize for ending apartheid peacefully and laying groundwork for a democratic country. In 1994 Mandela was elected South Africa's first Black president after the country's first universal-suffrage elections. Mandela had spent 27 years in prison before his release in 1990. The two men negotiated the transition through several years of difficult talks that preceded the 1994 elections, which carried great risk of violence.",
+      "source": "Nobel Prize, 1993 Peace Prize",
+      "url": "https://en.wikipedia.org/wiki/Nelson_Mandela"
+    },
+    {
+      "id": "fact-ashoka-gave-up-conquest-after-the-kalinga-war",
+      "category": "World leaders",
+      "title": "Ashoka gave up conquest after the Kalinga war",
+      "body": "Ashoka, emperor of the Maurya dynasty in the 3rd century BCE, is said to have been deeply affected by the bloodshed of the Kalinga war and turned toward Buddhism and a policy of 'dhamma'. His edicts, carved on rocks and pillars across the subcontinent, record his regret and his promotion of moral conduct. India's national emblem is adapted from his Sarnath lion capital.",
+      "source": "Archaeological Survey of India, Ashokan edicts",
+      "url": "https://en.wikipedia.org/wiki/Ashoka"
+    },
+    {
+      "id": "fact-russia-spans-eleven-time-zones",
+      "category": "Countries",
+      "title": "Russia spans eleven time zones",
+      "body": "Russia is the largest country by area and crosses eleven time zones, so when it is morning in Kamchatka in the far east, it is the previous evening in Kaliningrad in the west, ten hours behind it by the clock. It stretches about 9,000 kilometres east to west, and a train trip on the Trans-Siberian Railway covers roughly 9,289 kilometres.",
+      "source": "Britannica, Russia",
+      "url": "https://en.wikipedia.org/wiki/Time_in_Russia"
+    },
+    {
+      "id": "fact-monaco-is-smaller-than-new-york-s-central-park",
+      "category": "Countries",
+      "title": "Monaco is smaller than New York's Central Park",
+      "body": "Monaco covers about two square kilometres, smaller than Central Park's 3.4 square kilometres, yet it is home to nearly 40,000 people, making it one of the most densely populated countries. It has no income tax for residents, and has expanded its land by reclaiming territory from the sea. It is a sovereign city-state on the Mediterranean coast, bordered by France on three sides, and famous for the Monte Carlo casino and the Formula One Grand Prix held on its streets.",
+      "source": "Government of Monaco",
+      "url": "https://en.wikipedia.org/wiki/Monaco"
+    },
+    {
+      "id": "fact-the-roman-empire-s-roads-totalled-over-80-000-km",
+      "category": "History",
+      "title": "The Roman Empire's roads totalled over 80,000 km",
+      "body": "At its height the Roman road network of paved highways covered more than 80,000 kilometres, linking provinces from Britain to Syria. Built mainly for moving soldiers, the roads also carried trade, mail and ideas. Many modern European routes follow Roman paths, and the phrase 'all roads lead to Rome' reflects how the network radiated from the capital. Roman engineers built them in layers of stone, gravel and sand with a curved surface and drainage ditches, which is why stretches survive after nearly two thousand years in some places.",
+      "source": "Stanford ORBIS project",
+      "url": "https://en.wikipedia.org/wiki/Roman_roads"
+    },
+    {
+      "id": "fact-the-great-library-of-alexandria-was-not-burned-once",
+      "category": "History",
+      "title": "The Great Library of Alexandria was not burned once",
+      "body": "Popular accounts blame a single fire, such as Julius Caesar's in 48 BCE, for destroying the Library of Alexandria. Historians instead describe a long decline: budget cuts, scholars leaving, and fires and conflicts over centuries. The Library was founded in the 3rd century BCE under the Ptolemies and was famed for trying to collect all the world's books. Even so, its legacy was real: scholars there measured the Earth's circumference, and its collection set a standard for gathering knowledge in one place that later libraries imitated.",
+      "source": "Britannica, Library of Alexandria",
+      "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria"
+    },
+    {
+      "id": "fact-oxford-university-is-older-than-the-aztec-empire",
+      "category": "History",
+      "title": "Oxford University is older than the Aztec Empire",
+      "body": "Teaching at Oxford existed by 1096 and grew rapidly from 1167, while the Aztec city of Tenochtitlan was founded around 1325. So Oxford was already a centuries-old university when the Aztec capital began. It is the oldest university in the English-speaking world. A quirky reminder that timelines of different regions overlap in surprising ways. Such comparisons are a useful corrective to the instinct that places with older monuments are always older institutions; many familiar institutions are surprisingly ancient.",
+      "source": "University of Oxford, History",
+      "url": "https://en.wikipedia.org/wiki/University_of_Oxford"
+    },
+    {
+      "id": "fact-the-hundred-years-war-lasted-116-years",
+      "category": "History",
+      "title": "The Hundred Years' War lasted 116 years",
+      "body": "The conflict between the kingdoms of England and France is named the Hundred Years' War, but it ran from 1337 to 1453, a span of 116 years, with truces and breaks. Historians coined the name later. It saw the introduction of the longbow at Crécy and the rise of Joan of Arc, who inspired French victories in the 1420s. The wars ended with English forces expelled from nearly all French territory except Calais, and helped shape the national identities of both countries along the way.",
+      "source": "Britannica, Hundred Years' War",
+      "url": "https://en.wikipedia.org/wiki/Hundred_Years%27_War"
+    },
+    {
+      "id": "fact-studio-ghibli-takes-its-name-from-an-italian-aircraft",
+      "category": "Anime & manga",
+      "title": "Studio Ghibli takes its name from an Italian aircraft",
+      "body": "Hayao Miyazaki named Studio Ghibli, founded in 1985, after the Italian word for a hot Saharan wind, which was also the name of an Italian scouting aeroplane, the Caproni Ca.309 Ghibli, that he admired. He wanted the studio to 'blow a new wind through the anime industry'. Its first film was Castle in the Sky in 1986. The studio went on to make Spirited Away, which won the Academy Award for Best Animated Feature in 2003, and has produced works loved by audiences worldwide.",
+      "source": "Studio Ghibli",
+      "url": "https://en.wikipedia.org/wiki/Studio_Ghibli"
+    },
+    {
+      "id": "fact-naruto-ran-for-15-years-in-weekly-shonen-jump",
+      "category": "Anime & manga",
+      "title": "Naruto ran for 15 years in Weekly Shonen Jump",
+      "body": "Masashi Kishimoto's manga Naruto was serialised in Weekly Shonen Jump from 1999 to 2014, running to 700 chapters collected in 72 volumes. It has sold over 250 million copies worldwide, making it one of the best-selling manga series. Its anime adaptations helped popularise Japanese animation outside Japan during the 2000s. The story follows a young ninja who dreams of becoming the leader of his village, and its themes of perseverance and friendship made it popular across age groups and countries.",
+      "source": "Shueisha",
+      "url": "https://en.wikipedia.org/wiki/Naruto"
+    },
+    {
+      "id": "fact-akira-s-1988-film-cost-a-record-sum-for-anime",
+      "category": "Anime & manga",
+      "title": "Akira's 1988 film cost a record sum for anime",
+      "body": "The 1988 film Akira, adapted by Katsuhiro Otomo from his own manga, was the most expensive anime film made at that time, with a budget of roughly 1.1 billion yen. It used about 160,000 cels and 327 colours. The film is widely credited with helping introduce Western audiences to Japanese adult animation. Its fluid animation, detailed cityscapes and soundtrack are still studied by filmmakers, and it remains a touchstone for cyberpunk visual style decades later.",
+      "source": "Britannica, Akira",
+      "url": "https://en.wikipedia.org/wiki/Akira_(1988_film)"
+    },
+    {
+      "id": "fact-the-godfather-s-cat-was-a-stray-on-set",
+      "category": "Movies & TV",
+      "title": "The Godfather's cat was a stray on set",
+      "body": "The famous scene in The Godfather (1972) where Vito Corleone strokes a cat was unplanned. Director Francis Ford Coppola found a stray cat at the studio and put it in Marlon Brando's lap just before filming. Brando improvised with it, and the cat's purring even forced some lines to be re-recorded. The film won three Oscars including Best Picture. The moment became one of cinema's most remembered images, born of chance rather than plan.",
+      "source": "American Film Institute",
+      "url": "https://en.wikipedia.org/wiki/The_Godfather"
+    },
+    {
+      "id": "fact-psycho-s-shower-scene-used-chocolate-syrup",
+      "category": "Movies & TV",
+      "title": "Psycho's shower scene used chocolate syrup",
+      "body": "Alfred Hitchcock's Psycho (1960) is famous for its shower scene, which took about a week to film and uses roughly 78 camera set-ups for around 45 seconds on screen. Because it was filmed in black and white, chocolate syrup was reportedly used as blood. The scene changed how violence was suggested rather than shown. Hitchcock shot the film cheaply with his television crew and personally paid for much of it, and it went on to earn far more than it cost.",
+      "source": "American Film Institute",
+      "url": "https://en.wikipedia.org/wiki/Psycho_(1960_film)"
+    },
+    {
+      "id": "fact-titanic-won-11-oscars-in-1998",
+      "category": "Movies & TV",
+      "title": "Titanic won 11 Oscars in 1998",
+      "body": "James Cameron's Titanic tied Ben-Hur (1959) for the most Academy Award wins with 11 at the 1998 ceremony, a record later matched by The Lord of the Rings: The Return of the King in 2004. It was also the first film to earn over a billion dollars at the box office. Cameron famously said 'I'm the king of the world' while accepting his Best Director award, quoting a line from his film that audiences were already repeating.",
+      "source": "Academy of Motion Picture Arts and Sciences",
+      "url": "https://en.wikipedia.org/wiki/Titanic_(1997_film)"
+    },
+    {
+      "id": "fact-nintendo-was-founded-in-1889",
+      "category": "Business & startups",
+      "title": "Nintendo was founded in 1889",
+      "body": "Nintendo started in Kyoto in September 1889 making handmade hanafuda playing cards. It entered video games in the 1970s and launched the Famicom in 1983. The company's long history is an example of a business changing its product while keeping its core strength: making enjoyable things to play. The company that now makes Mario and Zelda games thus began over a century before the first video game console, and it still sells playing cards in Japan today.",
+      "source": "Nintendo corporate history",
+      "url": "https://en.wikipedia.org/wiki/Nintendo"
+    },
+    {
+      "id": "fact-google-began-with-a-rented-garage",
+      "category": "Business & startups",
+      "title": "Google began with a rented garage",
+      "body": "Larry Page and Sergey Brin incorporated Google on 4 September 1998 and ran it from a rented garage in Menlo Park, California, owned by Susan Wojcicki, later YouTube's chief executive. Early investors included Andy Bechtolsheim, who wrote a $100,000 cheque before the company legally existed. The company moved to its first proper office in 1999 and went public in 2004. The garage period is often cited as a classic example of a startup beginning on a shoestring.",
+      "source": "Google, Our story",
+      "url": "https://en.wikipedia.org/wiki/Google"
+    },
+    {
+      "id": "fact-apple-was-founded-in-1976-with-three-people",
+      "category": "Business & startups",
+      "title": "Apple was founded in 1976 with three people",
+      "body": "Steve Jobs, Steve Wozniak and Ronald Wayne founded Apple on 1 April 1976. Wayne sold his 10 percent stake back within weeks for $800. Their first product, the Apple I, was a hand-built circuit board that sold for $666.66. Apple later became one of the world's most valuable companies. The company was incorporated in 1977 and released the Apple II that year, a mass-market computer that made it a serious business and funded its later products.",
+      "source": "Computer History Museum",
+      "url": "https://en.wikipedia.org/wiki/Apple_Inc."
+    },
+    {
+      "id": "fact-you-blink-about-15-to-20-times-a-minute",
+      "category": "Human body & mind",
+      "title": "You blink about 15 to 20 times a minute",
+      "body": "The average person blinks roughly 15 to 20 times per minute, which adds up to over ten thousand times a day. Blinking spreads tears to keep the surface of the eye moist. People blink far less when concentrating on a screen, which is one reason long screen time can leave eyes dry. Blinking also quickly resets visual focus, and each blink lasts only about a tenth to a third of a second, so you spend a small fraction of your waking time with your eyes shut.",
+      "source": "American Academy of Ophthalmology",
+      "url": "https://en.wikipedia.org/wiki/Blinking"
+    },
+    {
+      "id": "fact-taste-buds-regenerate-about-every-two-weeks",
+      "category": "Human body & mind",
+      "title": "Taste buds regenerate about every two weeks",
+      "body": "Taste receptor cells on the tongue are replaced roughly every ten to fourteen days. An adult has several thousand taste buds, and each contains 50 to 100 receptor cells. This quick turnover helps taste recover after burns on the tongue. Taste declines with age as renewal slows. This is why a burnt tongue often heals within days and why the sense of taste can change during illness or with medication.",
+      "source": "NIH, Taste",
+      "url": "https://en.wikipedia.org/wiki/Taste_bud"
+    },
+    {
+      "id": "fact-mandarin-is-the-most-spoken-native-language",
+      "category": "Language & culture",
+      "title": "Mandarin is the most spoken native language",
+      "body": "Mandarin Chinese has over 900 million native speakers, the most of any language. English has the most speakers overall, counting second-language users, at roughly 1.5 billion people. Spanish ranks second by native speakers, with nearly 500 million. Hindi follows among the leading languages. Counting all speakers, native and non-native, English ranks first and Mandarin second, a difference worth remembering when comparing language rankings, since the figure depends on what is counted.",
+      "source": "Ethnologue, 2024",
+      "url": "https://en.wikipedia.org/wiki/List_of_languages_by_number_of_native_speakers"
+    },
+    {
+      "id": "fact-a-football-pitch-has-no-fixed-size",
+      "category": "Sports",
+      "title": "A football pitch has no fixed size",
+      "body": "Under the Laws of the Game, a football pitch for international matches may be 100 to 110 metres long and 64 to 75 metres wide, so stadium sizes vary. Many of the sport's most famous pitches differ by several metres, which affects playing style. The game's rules were first codified in 1863 in England. Wide variation exists because the sport grew from local games, and the laws still give clubs flexibility, with sizes agreed locally for domestic leagues.",
+      "source": "IFAB, Laws of the Game",
+      "url": "https://en.wikipedia.org/wiki/Football_pitch"
+    },
+    {
+      "id": "fact-ketchup-began-as-a-fermented-fish-sauce",
+      "category": "Food",
+      "title": "Ketchup began as a fermented fish sauce",
+      "body": "The word ketchup likely comes from a Hokkien Chinese word for a fermented fish sauce. British traders took the idea home in the 1700s and made versions from mushrooms and walnuts. Tomato ketchup appeared in the early 1800s in the United States, and Heinz began selling it in 1876. Today ketchup is typically sold in more than a hundred countries and is closely associated with fast food, a long way from its origins as a salty fish brine.",
+      "source": "Smithsonian Magazine",
+      "url": "https://en.wikipedia.org/wiki/Ketchup"
+    },
+    {
+      "id": "fact-van-gogh-sold-few-paintings-in-his-lifetime",
+      "category": "Art & music",
+      "title": "Van Gogh sold few paintings in his lifetime",
+      "body": "Vincent van Gogh produced around 2,100 artworks, including about 860 oil paintings, mostly in the last decade of his life. Records suggest he sold very few, with only one sale commonly cited in his lifetime. His fame grew after his death in 1890, largely thanks to his sister-in-law Johanna van Gogh-Bonger, who promoted his work. Today his works rank among the most valuable ever sold, with Portrait of Dr Gachet fetching 82.5 million dollars in 1990, in a case of fame arriving long after the artist.",
+      "source": "Van Gogh Museum",
+      "url": "https://en.wikipedia.org/wiki/Vincent_van_Gogh"
+    },
+    {
+      "id": "fact-wombats-produce-cube-shaped-droppings",
+      "category": "Nature & animals",
+      "title": "Wombats produce cube-shaped droppings",
+      "body": "Wombats are the only known animal to produce cube-shaped droppings, which they stack to mark territory. A 2018 study in Soft Matter by Patricia Yang and colleagues found that variations in the stiffness of the intestine wall shape the faeces into cubes. Adult wombats make 80 to 100 of them each night. The cubes do not roll away, which helps the droppings stay in place on rocks and logs as a message to other wombats.",
+      "source": "Yang et al., Soft Matter, 2018",
+      "url": "https://en.wikipedia.org/wiki/Wombat"
+    },
+    {
+      "id": "fact-india-s-first-train-ran-in-1853",
+      "category": "India",
+      "title": "India's first train ran in 1853",
+      "body": "India's first passenger train ran on 16 April 1853 over about 34 kilometres from Bori Bunder in Bombay to Thane, carrying around 400 guests. Today Indian Railways is among the world's largest rail networks, running tens of thousands of kilometres of track across the country. The line was built by the Great Indian Peninsula Railway, and the journey took about an hour, kicking off what became one of the largest transport systems in the world.",
+      "source": "Indian Railways",
+      "url": "https://en.wikipedia.org/wiki/History_of_rail_transport_in_India"
+    }
+  ]
+}

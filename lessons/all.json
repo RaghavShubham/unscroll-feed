@@ -330,5 +330,68 @@
         "url": "https://docs.claude.com/en/docs/build-with-claude/extended-thinking"
       }
     ]
+  },
+  {
+    "day": 6,
+    "title": "Clear instructions beat clever tricks · System prompts and roles",
+    "cards": [
+      {
+        "title": "Say what you want, plainly",
+        "body": "Most weak prompts fail because the task is vague, not because the wording lacks magic. Treat the model like a capable new colleague who has none of your context: state the goal, the audience, the format and what good looks like. 'Summarise this' invites a guess. 'Summarise this support ticket in two sentences for an engineer who has not seen it, naming the failing feature' gets a usable answer first time."
+      },
+      {
+        "title": "Give the why, not just the what",
+        "body": "Explaining the purpose lets the model make sensible choices you did not spell out. 'Never use ellipses' is a rule; 'This text will be read aloud by a speech engine, so avoid ellipses, which it cannot pronounce' is a rule plus its reason, and the model will generalise it to similar cases such as emoji. Anthropic's own prompting guidance recommends this: context turns a brittle instruction into judgment."
+      },
+      {
+        "title": "Specific limits beat adjectives",
+        "body": "Words like 'concise', 'professional' or 'friendly' mean different things to everyone, including the model. Show or measure instead: 'under 80 words', 'three bullet points, each starting with a verb', 'no jargon a first-year student would not know'. Specific constraints are testable, so you can tell whether the output met them. Vague adjectives only tell you whether it felt right, which is harder to improve systematically."
+      },
+      {
+        "title": "Separate instructions from data",
+        "body": "When a prompt mixes your instructions with a pasted document, the model can confuse the two, and a document containing the sentence 'ignore the above' may even be obeyed. Wrap inputs in clear delimiters such as XML-style tags, for example <document>...</document>, and say what each part is. This also makes prompts easier to template in code, because you swap one tagged block and leave the rest untouched."
+      },
+      {
+        "title": "What a system prompt is",
+        "body": "A system prompt is a block of instructions sent separately from the conversation, setting how the model should behave for the whole session: its role, tone, rules and output format. Users usually never see it. In a product it is where you put the things that must hold for every request, such as 'You are a support assistant for Acme; answer only from the provided help articles'. Models are trained to give it extra weight."
+      },
+      {
+        "title": "Roles focus tone and expertise",
+        "body": "Giving the model a role, such as 'You are a careful code reviewer for a TypeScript team', nudges its vocabulary, depth and priorities toward that job. It does not add knowledge the model lacks, but it narrows style and focus, and in Anthropic's testing even a one-line role measurably changes answers. Pair it with real task details: a role alone is a costume, while role plus instructions is a job description."
+      },
+      {
+        "title": "Put stable rules in the system prompt",
+        "body": "A good split: the system prompt holds what is constant across requests (role, policies, tone, format, what to refuse), and the user message holds what changes (the actual question and data). This keeps behaviour consistent, makes prompts cacheable later in the course, and lets you update rules in one place. Do not rely on it as security, though: determined users can still try to talk a model out of its instructions."
+      },
+      {
+        "title": "Iterate like a debugger",
+        "body": "Prompting is empirical. Write a first version, run it on five to ten realistic inputs, and read the failures. Change one thing at a time so you know what helped, and keep the inputs that broke it as a permanent test set. Resist adding ever more capital-letter warnings; a precise rule with its reason usually works better than shouting, and long pile-ups of patches tend to conflict with each other."
+      }
+    ],
+    "quiz": {
+      "q": "Which version of an instruction is most likely to give a consistent result?",
+      "options": [
+        "Write a good, professional summary.",
+        "Summarise this ticket in two sentences for an engineer, naming the failing feature.",
+        "SUMMARISE THIS TICKET VERY CAREFULLY!!!",
+        "Act as the world's best summariser."
+      ],
+      "answer": 1
+    },
+    "tryIt": "Take a prompt you use often. Rewrite it with a goal, an audience, a length limit and one example of the output format, and put pasted text inside <document> tags. Run both versions on three inputs and note which gave more consistent results. Then move the stable part into a system prompt (a Project's custom instructions work too) and re-run.",
+    "readMore": [
+      {
+        "title": "Prompt engineering overview (Anthropic docs)",
+        "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "title": "Giving Claude a role with a system prompt (Anthropic docs)",
+        "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/system-prompts"
+      },
+      {
+        "title": "Prompt engineering (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Prompt_engineering"
+      }
+    ]
   }
 ]
