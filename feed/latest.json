@@ -1,584 +1,584 @@
 {
  "version": 1,
- "date": "2026-12-03",
- "generatedAt": "2026-12-03T00:37:57Z",
+ "date": "2026-12-04",
+ "generatedAt": "2026-12-04T00:36:57Z",
  "lesson": {
-  "day": 7,
-  "title": "Few-shot examples · Structured output: reliable JSON",
+  "day": 8,
+  "title": "Tool use: letting the model call functions · Prompt caching and long context",
   "cards": [
    {
-    "title": "Show the answer, don't just describe it",
-    "body": "A description of the output you want leaves room for guessing; an example removes it. If you paste two or three input-and-output pairs before the real input, the model picks up the format, tone, length and labelling without being told. This is called few-shot prompting, and it works because the examples sit in the context window as the pattern to continue. It is often the quickest fix when instructions alone give inconsistent results, and it needs no training or code changes at all."
+    "title": "A model can ask; your code does",
+    "body": "A language model only produces text, so on its own it cannot check the weather, query a database or send an email. Tool use bridges that gap. You describe functions to the model, and when it needs one it replies with a structured request such as 'call get_weather with city equal to Pune'. Your code runs the function and returns the result, then the model writes the final answer. The model never executes anything itself; it just asks, and you stay in control of what actually happens."
    },
    {
-    "title": "Choose examples that span the range",
-    "body": "Three to five examples usually beat one. Make them different on purpose: a short input, a long one, a messy one and at least one tricky edge case such as an empty field or an ambiguous request. If every example looks alike, the model assumes every real input will too, and copies surface details like length or wording. Wrap them in clear tags such as <example> so the model can tell demonstrations from the real task, and keep their formatting perfectly consistent."
+    "title": "A tool is a name, a description and a schema",
+    "body": "Each tool you offer has three parts: a name, a plain-English description, and a JSON Schema for its inputs. The model reads these like documentation, so the description matters more than most people expect. Say what the tool does, when to use it and when not to. Use clear parameter names, mark required fields, and list allowed values for enums. A vague tool called 'search' with no description gets misused; 'search_orders: find a customer's orders by email' gets used well."
    },
    {
-    "title": "Models copy accidental patterns",
-    "body": "Few-shot examples teach more than you intend. If four of your five sentiment examples are positive, the model leans positive. If every example ends with the same phrase, expect that phrase to show up. Order matters too, and the last example often has extra pull. Balance your labels, shuffle the order, and test with inputs unlike your examples. When a result looks oddly specific, check whether it is quietly echoing something in your demonstrations rather than reasoning."
+    "title": "The loop: request, run, return",
+    "body": "Tool use is a loop. You send the conversation plus the tool list. If the reply asks for a tool, you run it, append the result as a new message tied to that request's id, and call the model again. It may ask for several tools, even in parallel, before it gives a final answer. Put a hard cap on loop iterations so a confused model cannot spin forever and run up your bill. This same loop is the heart of every agent you will meet later in the course."
    },
    {
-    "title": "Combine rules with examples",
-    "body": "Instructions and examples work best together. State the rule in one plain sentence, then show it applied. When the two disagree, examples often win, so check that they actually obey your rules. The original 2020 GPT-3 paper popularised this idea, showing that large models can learn a task from a few demonstrations in the prompt with no weight updates. Today, if a prompt grows unwieldy, trimming to the best two examples often helps more than adding a tenth."
+    "title": "Treat tool arguments as untrusted input",
+    "body": "The model chooses the arguments, and it can be wrong or manipulated by text it has read. Validate every argument against the schema, check permissions in your own code, and never pass model-written strings straight into a shell command or SQL query. Prefer narrow tools like 'get_invoice(id)' over a broad 'run_sql(query)'. For actions with side effects, such as refunds or deletions, add a confirmation step that a human or a separate rule approves. Safe tool design is mostly ordinary defensive web development."
    },
    {
-    "title": "Free text breaks parsers",
-    "body": "If your code reads a model's reply, prose is the enemy. A model might answer 'Sure! Here is the JSON you asked for:' before the data, add a trailing comma, rename a key, or wrap everything in code fences. Any of those makes JSON.parse throw, and the failure appears only on some inputs, which makes it hard to debug. Treat the model like an unreliable API: assume the response can be malformed and design the surrounding code to cope with that."
+    "title": "Prompt caching: stop paying to re-read",
+    "body": "Many apps send the same long prefix on every call: instructions, tool definitions, a big document. Prompt caching lets the provider remember the processed prefix, so later calls that start with identical content are cheaper and faster. With Anthropic's API, reading from the cache costs about a tenth of the normal input price, though writing to it costs somewhat more. The savings are largest in chat apps and agents, where the same context is sent again and again as the conversation grows."
    },
    {
-    "title": "Ask for a schema, not just 'JSON'",
-    "body": "Saying 'return JSON' is vague. Spell out the exact keys, their types, allowed values for enums and what to do when information is missing, for example 'use null, never guess'. Give one complete example object. Keep field names descriptive, because the model reads them as instructions: 'is_refund_request' guides better than 'flag'. A defined schema also gives you something concrete to test against, which turns a fuzzy prompt into a contract your frontend can rely on."
+    "title": "Order your prompt for caching",
+    "body": "Caching matches on an exact prefix, so one changed character early in the prompt breaks the match for everything after it. Put stable content first: system prompt, tool definitions, reference documents. Put anything that varies, like the user's question, the date or a request id, at the end. A timestamp near the top is a classic mistake that silently turns every call into a cache miss. Caches also expire after a few minutes of inactivity, so steady traffic benefits most."
    },
    {
-    "title": "Let the API enforce the shape",
-    "body": "Most major model providers now offer structured outputs or tool calling, where you supply a JSON Schema and the system constrains generation so the reply fits it. That makes unparseable output far rarer and removes fragile regex clean-up. It does not make the content true: a perfectly shaped object can still contain a wrong date or a made-up name. Use enforcement for structure, and keep separate checks for meaning, such as comparing extracted values against the source text."
+    "title": "Long context is not perfect memory",
+    "body": "Models now accept hundreds of thousands of tokens; this week's open European model, Prelude 9B, was extended to 256,000. But fitting text in the window is not the same as using it well. Research called 'Lost in the Middle' found that models often recall facts at the start or end of a long input better than facts buried in the middle. Cost and delay also grow with length. Test your own task at realistic lengths instead of trusting the advertised maximum."
    },
    {
-    "title": "Validate, then retry once",
-    "body": "Always validate model output before using it. In TypeScript, a library like Zod or Ajv can check types, ranges and required fields in a few lines. If validation fails, send the error message back to the model and ask for a corrected object, but cap retries at one or two and log every failure. This week's discussion of AI coding agents shows the same lesson at scale: output that looks right still needs a check before anything depends on it."
+    "title": "Retrieve less, or cache more",
+    "body": "When your material is bigger than you want to send each time, you have two main options. Retrieval, covered in later days, picks only the relevant passages for each question: cheaper per call, but it can miss things. Caching a large fixed document keeps everything visible to the model while cutting the price of repeating it. A good rule: if many questions hit the same stable document, cache it; if the corpus is huge or changing, retrieve from it. Measure both on real questions."
    }
   ],
   "quiz": {
-   "q": "Your code parses the model's reply as JSON, but it sometimes fails. What is the most reliable first fix?",
+   "q": "You put the current time at the very top of a long system prompt. What is the likely effect on prompt caching?",
    "options": [
-    "Add 'PLEASE return valid JSON!!!' in capitals",
-    "Give a schema and use the API's structured-output option, then validate",
-    "Increase the temperature",
-    "Ask for the answer twice and pick one"
+    "Nothing, caches ignore small changes",
+    "Every call misses the cache because the prefix changes",
+    "The cache gets bigger and cheaper",
+    "The model ignores the timestamp"
    ],
    "answer": 1
   },
-  "tryIt": "Pick a messy text you have, such as a support email. Write a prompt that extracts three fields (sender intent, urgency from 1 to 5, and a one-line summary) with a schema and two examples including one edge case. Run it on five inputs, parse each with JSON.parse or Zod, and count how many fail.",
+  "tryIt": "Define one tool, such as get_time(timezone), with a clear description and JSON Schema in the API of your choice. Ask the model 'What time is it in Tokyo?', run the function yourself when it asks, return the result and print the final answer. Then add a cap of three loop iterations.",
   "readMore": [
    {
-    "title": "Use examples (multishot prompting), Anthropic docs",
-    "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/multishot-prompting"
+    "title": "Tool use with Claude, Anthropic docs",
+    "url": "https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview"
    },
    {
-    "title": "Language Models are Few-Shot Learners (GPT-3 paper)",
-    "url": "https://arxiv.org/abs/2005.14165"
+    "title": "Prompt caching, Anthropic docs",
+    "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-caching"
    },
    {
-    "title": "JSON Schema: getting started",
-    "url": "https://json-schema.org/learn/getting-started-step-by-step"
+    "title": "Lost in the Middle: How Language Models Use Long Contexts",
+    "url": "https://arxiv.org/abs/2307.03172"
    },
    {
-    "title": "Few-shot learning (Wikipedia)",
-    "url": "https://en.wikipedia.org/wiki/Few-shot_learning"
+    "title": "Prelude 9B announcement (OpenEuroLLM)",
+    "url": "https://openeurollm.eu/blog/prelude-announcement"
    }
   ]
  },
  "hn": [
   {
-   "id": 50736464,
-   "title": "Post Quantum WireGuard, WireGuard v2, ongoing AI discoveries, and so forth",
-   "url": "https://lists.zx2c4.com/pipermail/wireguard/2026-December/009817.html",
-   "hnUrl": "https://news.ycombinator.com/item?id=50736464",
-   "points": 375,
-   "why": "Tech: the creator of the WireGuard VPN says a post-quantum 'v2' is coming, and explains how to harden it today, a day after the NSA advisory.",
-   "summary": "Jason Donenfeld, who wrote the WireGuard VPN, emailed users on 2 December about recent talk that AI-assisted maths could weaken today's encryption. His advice: WireGuard already has an optional 256-bit pre-shared key. If two ends can exchange that key privately, security rests on the ChaCha20 cipher rather than on the public-key maths now in doubt. Otherwise, run a post-quantum key exchange inside the tunnel and feed the result into that slot. He has also begun designing WireGuard v2, which is hard because the current elliptic-curve design was ergonomically ideal. Commenters praised the calm tone, shared that they already use pre-shared keys, and asked for a hardware-friendly AES option."
+   "id": 50749376,
+   "title": "Prelude 9B open European model",
+   "url": "https://openeurollm.eu/blog/prelude-announcement",
+   "hnUrl": "https://news.ycombinator.com/item?id=50749376",
+   "points": 781,
+   "why": "AI: Europe's first fully open model release, with data, code and training logs, is drawing both praise and scepticism.",
+   "summary": "A European research group, OpenEuroLLM, has released Prelude 9B, a 9-billion-parameter language model. Unusually, everything is public under the Apache 2.0 licence: the model, intermediate checkpoints, the training data, code and training logs. It learned from roughly 10 trillion tokens of text covering 35 languages, using 1,024 GPUs on the Leonardo supercomputer in Italy, and can handle very long documents of up to 256,000 tokens. It is a raw base model that only predicts the next word, with no chatbot behaviour or safety tuning yet; a conversational version is promised within weeks. Commenters welcomed the openness, but some grumbled that it is compared against a model from 2024."
   },
   {
-   "id": 50730738,
-   "title": "NSA advises immediate transition to post-quantum cryptography",
-   "url": "https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/4662430/nsa-advises-immediate-transition-to-post-quantum-cryptography-to-protect-nation/",
-   "hnUrl": "https://news.ycombinator.com/item?id=50730738",
-   "points": 1526,
-   "why": "Tech: the US National Security Agency urged an immediate switch to new, quantum-resistant encryption, which is why this is the most discussed story today.",
-   "summary": "The NSA, with other US agencies, advised the owners and vendors of national-security systems to speed up their move to post-quantum cryptography: encryption designed to resist both future quantum computers and newly found attacks. The release warns that adversaries are already collecting encrypted data to unlock later, and says unnamed 'frontier' AI companies have privately disclosed discoveries affecting some cryptography now in use. The NSA page itself blocked our automated fetch, so this summary leans on the discussion. Commenters debated whether the advisory points to an AI-found weakness in widely used elliptic curves, joked about the 'SI' wording for AI, and noted that replacing signatures in embedded hardware will be the slowest part."
+   "id": 50752861,
+   "title": "macOS 27.3: New \"Accessibility\" Permission Warning Is Beyond Ridiculous",
+   "url": "https://wojciechkulik.pl/blog/macos-27-3-new-accessibility-permission-warning-is-beyond-ridiculous/",
+   "hnUrl": "https://news.ycombinator.com/item?id=50752861",
+   "points": 176,
+   "why": "Tech: Apple's new, scarier flow for a permission used by popular Mac utilities has developers and users arguing about security versus usability.",
+   "summary": "Apple's macOS 27.3 changes how Mac apps get the permission once called Accessibility, which lets them watch keystrokes, move windows and control other apps. It is used by tools such as Alfred, Raycast and Rectangle. The developer behind this post says the permission has now been renamed twice, most recently to 'System & App Protection Override', and that granting it takes about nine clicks through alarming dialogs that overstate what it allows. Many commenters disagreed, arguing the warning is accurate because such apps can do a great deal, and that ordinary users, especially as AI agents ask for control of computers, need to understand the trust involved."
   },
   {
-   "id": 50734452,
-   "title": "What to Make of the NSA Advisory",
-   "url": "https://words.filippo.io/nsa-advisory/",
-   "hnUrl": "https://news.ycombinator.com/item?id=50734452",
-   "points": 478,
-   "why": "Tech: a respected cryptographer translates the NSA's cautious wording into what it probably means for the encryption protecting everyday websites and logins.",
-   "summary": "Filippo Valsorda, a cryptography engineer, reads the NSA advisory closely and argues its message is blunt: move to post-quantum cryptography much sooner than planned. He infers from the NSA's list of approved and unapproved algorithms that 256-bit elliptic curves (P-256, X25519, Ed25519) may be broken or weakened, while RSA and P-384 might survive as a stopgap, and the new ML-KEM and ML-DSA standards look fine. Because the advisory cites AI companies and not quantum hardware, he thinks any break is a classical one. His practical advice is to deploy hybrid key exchange and make sure you can update. Commenters pushed back that this is inference from omissions, and asked what to use for SSH keys."
+   "id": 50751083,
+   "title": "NixOS 26.11",
+   "url": "https://nixos.org/blog/announcements/2026/nixos-2611/",
+   "hnUrl": "https://news.ycombinator.com/item?id=50751083",
+   "points": 335,
+   "why": "Tech: A twice-yearly release of NixOS, a Linux system built for reproducibility, lands with big package numbers and fans talking about rollbacks.",
+   "summary": "NixOS is a Linux operating system where the whole computer's setup is described in configuration files, so it can be rebuilt identically or rolled back after a mistake. Version 26.11, codenamed Zokor, was released on 3 December. It comes from 3,348 contributors and 73,910 changes, adds 8,486 packages, updates 23,965 and removes 3,098, and ships GNOME 51 and GCC 16. It gets security updates until 30 June 2027, while the previous release ends on 31 December. Commenters praised its reliability and said built-in rollbacks make it a safe place to let AI coding tools tinker, while one wondered how well so many package updates can be checked."
   },
   {
-   "id": 50732864,
-   "title": "The end of freelance web development",
-   "url": "https://marcarea.com/weblog/2026/11/04/ai-and-me",
-   "hnUrl": "https://news.ycombinator.com/item?id=50732864",
-   "points": 312,
-   "why": "Startups: a freelancer of 17 years says AI coding tools have made selling basic web development unsustainable, a worry many workers share.",
-   "summary": "Marc, a web developer who has freelanced for 17 years, writes that he is about to close his business because customers can now get decent websites from AI for a fraction of the price. He says the job has become managing coding agents, which feels like micromanagement, because every line the AI writes needs reading. Knowing how to program still helps him spot nonsense. He also describes upsides: in a couple of days he used an AI assistant to build a Japanese-French dictionary for macOS, and to revive an obsolete French dictionary app. Commenters split: some saw a genuine shift, others said clients still pay for accountability, support and ongoing maintenance, not just code."
+   "id": 50751970,
+   "title": "Unmodified 748B DeepSeek-v4.1-Flash on one RTX 4090",
+   "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090",
+   "hnUrl": "https://news.ycombinator.com/item?id=50751970",
+   "points": 149,
+   "why": "AI: A start-up claims a 748-billion-parameter model can run at chat speed on one gaming graphics card, with a large catch about memory.",
+   "summary": "Start-up Axel Labs says it ran DeepSeek's full 748-billion-parameter model, at its original numerical precision, using a single 24 GB RTX 4090 graphics card. The trick is that most of the model sits in ordinary computer memory: the machine used 468 GiB of RAM and a server-grade AMD EPYC processor, while the graphics card handles the active work. In one demo it produced 6,862 word fragments, called tokens, in about 92 seconds, roughly 79 per second, though a broader test averaged about 43. Commenters noted the machine still costs thousands of dollars in memory, and the founder said the aim is private, local AI."
   }
  ],
  "ideas": [
   {
-   "id": "idea-thinking-in-bets",
-   "title": "Judge the decision, not the outcome",
-   "body": "A good decision can end badly and a bad one can get lucky. Poker players call confusing the two 'resulting': we learn the wrong lessons by praising choices that happened to work and blaming ones that didn't. The remedy is to judge a decision by the information and odds you had when you made it, then keep notes on your reasoning so you can review it fairly later, separate from how it turned out.",
-   "source": "Annie Duke, Thinking in Bets",
-   "url": "https://en.wikipedia.org/wiki/Annie_Duke"
+   "id": "idea-leverage-points",
+   "title": "Small levers move whole systems",
+   "body": "Donella Meadows argued that in any system, from a thermostat to an economy, some places give far more influence than others. Tweaking numbers, like a tax rate or a budget, is usually the weakest move. Stronger levers change how information flows, the rules people play by, or the goals the system chases. Most of us push hard on the weak levers because they are visible. Before working harder, ask where information is missing and which rule quietly shapes everyone's behaviour.",
+   "source": "Donella Meadows, Thinking in Systems",
+   "url": "https://en.wikipedia.org/wiki/Twelve_leverage_points"
   },
   {
-   "id": "idea-seeing-like-a-state",
-   "title": "Simple maps can wreck complex places",
-   "body": "Governments love what they can measure: straight streets, standard plots, one crop in neat rows. Scott argues that forcing 'legibility' onto messy local reality, such as scientific forestry or planned cities, often destroys the local knowledge that kept things working. Plans fail when they ignore practical, improvised know-how. Takeaway: before you simplify a system to manage it, learn what its quirks are quietly doing.",
-   "source": "James C. Scott, Seeing Like a State",
-   "url": "https://en.wikipedia.org/wiki/Seeing_Like_a_State"
+   "id": "idea-anti-library",
+   "title": "Your unread books are a feature",
+   "body": "Nassim Taleb, borrowing from Umberto Eco's huge personal library, observed that the unread books on your shelf matter more than the read ones. They are a reminder of how much you do not know. Many people display what they have mastered; the wiser habit is to keep a growing stock of open questions. Collecting things you have not yet understood keeps curiosity alive and arrogance in check, so an overflowing to-read pile is evidence of ambition, not failure.",
+   "source": "Nassim Nicholas Taleb, The Black Swan",
+   "url": "https://en.wikipedia.org/wiki/The_Black_Swan_(Taleb_book)"
   },
   {
-   "id": "idea-foxes-hedgehogs",
-   "title": "Foxes forecast better than hedgehogs",
-   "body": "Tetlock tracked thousands of expert predictions over two decades. Experts who held one big theory and explained everything through it, 'hedgehogs', did barely better than chance. 'Foxes', who blended many small ideas, updated often and admitted uncertainty, did noticeably better. Confidence made experts more entertaining on television, not more accurate. Takeaway: prefer forecasters who say 'probably' and change their minds when facts change.",
-   "source": "Philip Tetlock, Expert Political Judgment",
-   "url": "https://en.wikipedia.org/wiki/Philip_E._Tetlock"
+   "id": "idea-chesterton-fence",
+   "title": "Understand a fence before removing it",
+   "body": "G.K. Chesterton imagined a reformer who finds a fence across a road and says he sees no use for it. The wiser reply is that he should go away and think, and only when he can explain why it was built may he be allowed to tear it down. Old rules, habits and code often hide forgotten reasons. This is no argument against change, only for learning the purpose first.",
+   "source": "G.K. Chesterton, The Thing",
+   "url": "https://en.wikipedia.org/wiki/G._K._Chesterton"
   },
   {
-   "id": "idea-library-of-babel",
-   "title": "A library with everything holds nothing",
-   "body": "Borges imagines a library containing every possible book, every ordering of letters. Somewhere there is the truth about your life, but also endless nonsense, and no way to tell which shelf is which. Complete information without a way to find or trust it is useless. The story reads as a parable about search engines, archives and today's flood of generated text.",
-   "source": "Jorge Luis Borges, The Library of Babel",
-   "url": "https://en.wikipedia.org/wiki/The_Library_of_Babel"
+   "id": "idea-impact-bias",
+   "title": "We overrate how long feelings last",
+   "body": "Daniel Gilbert's research shows that people predict their future feelings badly. We expect a promotion, a purchase or a breakup to change our mood intensely and for a long time, but the effect fades faster than imagined. We adapt, and we forget how many other things will fill our attention. This impact bias means big decisions deserve calmer thinking, and that asking people who already live the situation predicts our feelings better than imagination does.",
+   "source": "Daniel Gilbert, Stumbling on Happiness",
+   "url": "https://en.wikipedia.org/wiki/Impact_bias"
   },
   {
-   "id": "idea-tragedy-of-the-commons",
-   "title": "Shared resources get overused",
-   "body": "Picture a pasture open to all herders. Each gains fully from adding one more animal but shares the damage of overgrazing, so everyone adds animals until the grass is gone. Hardin used this to argue that some problems cannot be solved by individual restraint alone and need rules, prices or agreements. Later scholars showed communities can manage commons themselves, but the core incentive trap remains.",
-   "source": "Garrett Hardin, The Tragedy of the Commons",
-   "url": "https://en.wikipedia.org/wiki/Tragedy_of_the_commons"
+   "id": "idea-nudge-defaults",
+   "title": "The default option quietly decides",
+   "body": "Richard Thaler and Cass Sunstein showed that how choices are presented steers behaviour, even when every option stays available. The most powerful nudge is the default: when employees are enrolled in a pension plan unless they opt out, far more people save than when they must opt in. People are busy, and the pre-selected path is the easiest. Anyone who designs a form, a menu or an app setting is a choice architect, whether they intend it or not.",
+   "source": "Richard Thaler and Cass Sunstein, Nudge",
+   "url": "https://en.wikipedia.org/wiki/Nudge_(book)"
   },
   {
-   "id": "idea-atomic-habits-cues",
-   "title": "Change the room, not your willpower",
-   "body": "Behaviour follows cues in your surroundings more than intentions. Clear argues that making a good habit obvious and a bad one inconvenient beats relying on motivation: leave the book on the pillow, put the phone in another room. Because each visible cue triggers a response almost automatically, small changes to your environment add up. Takeaway: redesign your space so the desired action is the easiest one available.",
-   "source": "James Clear, Atomic Habits",
-   "url": "https://en.wikipedia.org/wiki/Atomic_Habits"
+   "id": "idea-little-prince-tame",
+   "title": "Time spent makes a thing yours",
+   "body": "In Saint-Exupéry's story, the little prince finds thousands of roses in a garden and feels sad, because he thought his single rose was unique. The fox tells him that his rose is special because of the time he spent on her. Importance comes from care and attention, not rarity. It is a gentle reminder that relationships, crafts and projects become precious through steady investment, and that being responsible for something is part of what makes it matter.",
+   "source": "Antoine de Saint-Exupéry, The Little Prince",
+   "url": "https://en.wikipedia.org/wiki/The_Little_Prince"
   },
   {
-   "id": "idea-pattern-language",
-   "title": "Good design is reusable patterns",
-   "body": "Alexander and colleagues catalogued 253 recurring solutions to everyday building problems, such as a window seat, a sunny porch or a transition space at an entrance, each described with its problem, context and solution. Patterns can be combined like words in a language to create places that feel alive. The book later inspired software design patterns. Lesson: capture solutions to recurring problems in a shared vocabulary.",
-   "source": "Christopher Alexander, A Pattern Language",
-   "url": "https://en.wikipedia.org/wiki/A_Pattern_Language"
+   "id": "idea-invisible-cities",
+   "title": "Look for what is not the inferno",
+   "body": "Italo Calvino's novel imagines Marco Polo describing fantastic cities to the emperor Kublai Khan. At the end Polo suggests there are two ways to live with an unpleasant reality: accept it and become part of it, or look constantly for what, in the midst of the inferno, is not inferno, and give it space and make it last. It is a practical stance for hard times: notice the small good things and protect them.",
+   "source": "Italo Calvino, Invisible Cities",
+   "url": "https://en.wikipedia.org/wiki/Invisible_Cities"
   },
   {
-   "id": "idea-ways-of-seeing",
-   "title": "What you see depends on what you know",
-   "body": "Berger argued that images are never neutral: a painting's meaning shifts when it appears in a gallery, a magazine or an advert. Photography made art endlessly reproducible, so the context and caption steer interpretation as much as the picture. We see through learned assumptions about class, gender and ownership. Takeaway: ask who made an image, for whom, and what the surrounding frame is nudging you to feel.",
-   "source": "John Berger, Ways of Seeing",
-   "url": "https://en.wikipedia.org/wiki/Ways_of_Seeing"
+   "id": "idea-cathedral-bazaar",
+   "title": "Many eyes make bugs shallow",
+   "body": "Eric Raymond compared two ways of building software. A cathedral is designed carefully by a small group and released when finished. A bazaar releases early and often, listens to many users and welcomes their fixes. Drawing on the Linux kernel, he argued that given enough eyeballs, bugs become shallow, because someone will find and understand each problem quickly. The lesson reaches beyond code: sharing unfinished work invites help you could never afford to hire.",
+   "source": "Eric S. Raymond, The Cathedral and the Bazaar",
+   "url": "https://en.wikipedia.org/wiki/The_Cathedral_and_the_Bazaar"
   },
   {
-   "id": "idea-golden-mean",
-   "title": "Virtue sits between two extremes",
-   "body": "Aristotle held that good character is a balanced middle between too much and too little. Courage lies between cowardice and recklessness; generosity between stinginess and waste. The middle is not an average but whatever fits the person and situation, found through practice and judgement. Ethics, on this view, is a skill like carpentry, improved by doing. Takeaway: when tempted by an extreme, look for the response that suits this specific moment.",
-   "source": "Aristotle, Nicomachean Ethics",
-   "url": "https://en.wikipedia.org/wiki/Nicomachean_Ethics"
+   "id": "idea-medium-is-message",
+   "title": "The medium shapes the message",
+   "body": "Marshall McLuhan claimed that the form of a communication technology changes society more than whatever it carries. Print encouraged linear, individual thought; television made events shared and immediate. The important question is not only what a feed or a chat shows you, but what habits the format itself trains: speed, brevity, constant checking. When you adopt a new tool, look at how it changes your attention and relationships, not just its content.",
+   "source": "Marshall McLuhan, Understanding Media",
+   "url": "https://en.wikipedia.org/wiki/Understanding_Media"
   },
   {
-   "id": "idea-strange-loops",
-   "title": "A self can arise from a loop",
-   "body": "Hofstadter proposes that consciousness may be a 'strange loop': a system that, as it climbs through levels of abstraction, ends up referring back to itself. Gödel's theorem, Escher's drawings and Bach's canons all show such twisting hierarchies. The sense of 'I' would then be a pattern the brain keeps modelling about itself, not a thing hidden inside it. It is a speculative but influential way to think about minds, human or artificial.",
-   "source": "Douglas Hofstadter, Gödel, Escher, Bach",
-   "url": "https://en.wikipedia.org/wiki/G%C3%B6del,_Escher,_Bach"
+   "id": "idea-keystone-habits",
+   "title": "Some habits pull others along",
+   "body": "Charles Duhigg described keystone habits: single routines that set off wider change. In his examples, regular exercise often leads people to eat better, work more productively and feel less stressed, without separate effort for each. The idea is to stop trying to fix everything at once and look for one small routine that shifts your identity and energy. Pick one habit that makes the other good ones easier, and give it your early effort.",
+   "source": "Charles Duhigg, The Power of Habit",
+   "url": "https://en.wikipedia.org/wiki/The_Power_of_Habit"
   },
   {
-   "id": "idea-nature-of-the-firm",
-   "title": "Companies exist because markets cost money",
-   "body": "If markets are so efficient, why do firms exist? Coase answered that using the market has costs: searching, negotiating, writing contracts and enforcing them. When doing something internally is cheaper than paying outsiders each time, a firm forms; when coordination gets too costly, it stops growing. The idea still explains outsourcing, platforms and why some work moves in-house or out as technology changes those costs.",
-   "source": "Ronald Coase, The Nature of the Firm",
-   "url": "https://en.wikipedia.org/wiki/The_Nature_of_the_Firm"
+   "id": "idea-jevons-paradox",
+   "title": "Efficiency can increase total use",
+   "body": "In 1865 William Stanley Jevons noticed that more efficient steam engines did not reduce Britain's coal consumption; they made coal power cheaper and so used in more places, increasing total demand. The same pattern appears whenever a resource becomes cheaper to use: faster roads attract more traffic, cheaper computing finds new uses. Saving per unit does not guarantee saving overall, so any efficiency plan should ask how demand will respond.",
+   "source": "William Stanley Jevons, The Coal Question",
+   "url": "https://en.wikipedia.org/wiki/Jevons_paradox"
   },
   {
-   "id": "idea-politics-english-language",
-   "title": "Vague words hide vague thinking",
-   "body": "Orwell argued that sloppy language and sloppy thought feed each other. Stale metaphors, pretentious jargon and passive constructions let writers avoid saying anything definite, and make it easy to defend indefensible things with soft phrases. His cure is practical: prefer the short word, cut what you can, and picture the thing you mean before you write. Takeaway: if you cannot say it plainly, you may not yet know what you think.",
-   "source": "George Orwell, Politics and the English Language",
-   "url": "https://en.wikipedia.org/wiki/Politics_and_the_English_Language"
+   "id": "idea-shortness-of-life",
+   "title": "Life is long if you use it well",
+   "body": "Seneca opens his essay by rejecting the common complaint that life is brief. The real problem, he says, is that we waste a great deal of it: on tasks that do not matter, on the demands of others and on endless postponing. People guard their money carefully but hand out their hours freely. If you spend time deliberately, a normal lifespan is plenty. The practical advice is to audit where your days actually go.",
+   "source": "Seneca, On the Shortness of Life",
+   "url": "https://en.wikipedia.org/wiki/On_the_Shortness_of_Life"
   }
  ],
  "unlock": [
   {
-   "id": "unlock-ai-few-shot-gpt3",
-   "title": "GPT-3 learned tasks from examples",
-   "subtitle": "The 2020 GPT-3 paper showed a 175B-parameter model doing new tasks from prompt examples.",
-   "body": "Brown et al. 2020 introduced GPT-3 with 175 billion parameters, trained on roughly 300 billion tokens. Without any weight updates, it performed translation, arithmetic and question answering when shown just 10 to 100 examples in the prompt. Accuracy rose as the model grew, and few-shot results beat zero-shot ones on many tasks. The finding turned prompting into a real engineering technique: a handful of well-chosen examples can substitute for building a custom-trained model.",
-   "source": "Brown et al., Language Models are Few-Shot Learners (NeurIPS 2020)",
-   "url": "https://arxiv.org/abs/2005.14165"
+   "id": "unlock-ai-prelude-10t-tokens",
+   "title": "Prelude 9B read ~10 trillion tokens",
+   "subtitle": "An open European model trained on 1,024 GPUs and 35 languages, with data and code public.",
+   "body": "Prelude 9B, released this week by OpenEuroLLM, has 9 billion parameters and learned from roughly 10 trillion tokens of text. Training ran on 1,024 GPUs on the Leonardo supercomputer. About 80 percent of the data is English, maths and code, and 20 percent covers other languages. It was trained with a 4K context and then extended to 256K tokens. It is a base model with no chat tuning, and the data, code and logs are published under Apache 2.0.",
+   "source": "OpenEuroLLM, Prelude 9B announcement, Dec 2026",
+   "url": "https://openeurollm.eu/blog/prelude-announcement"
   },
   {
-   "id": "unlock-ai-attention-quadratic",
-   "title": "Double the context, 4x attention work",
-   "subtitle": "Self-attention compares every token with every other, so work grows with the square of length.",
-   "body": "In the 2017 Transformer paper, Vaswani et al. list self-attention's cost per layer as O(n²·d), where n is sequence length. Practically, a prompt twice as long needs roughly four times as many token-to-token comparisons. That is why long context windows are expensive and why engineers invented tricks such as sparse attention, caching and FlashAttention. It also explains a practical habit: sending only relevant text is cheaper and faster than pasting everything.",
-   "source": "Vaswani et al., Attention Is All You Need (2017)",
-   "url": "https://arxiv.org/abs/1706.03762"
+   "id": "unlock-ai-748b-on-one-4090",
+   "title": "748B model ran at ~79 tokens/s on a 4090",
+   "subtitle": "The catch: it also needed 468 GiB of ordinary RAM and a server CPU.",
+   "body": "Axel Labs reports serving DeepSeek-V4.1-Flash, a 748-billion-parameter model, from one 24 GB RTX 4090. The release is 510.3 GB, so most weights lived in system memory: 468.1 GiB resident. In one filmed run it generated 6,862 tokens in 91.61 seconds, about 78.8 tokens per second while decoding. Across 18 shorter requests the average fell to 42.8 tokens per second. It shows that memory size, not just the graphics card, sets what you can run locally.",
+   "source": "Axel Labs, Unmodified 748B DeepSeek-V4.1-Flash on one RTX 4090, Dec 2026",
+   "url": "https://axel-labs.com/research/deepseek-v4-1-flash-on-one-rtx-4090"
   },
   {
-   "id": "unlock-ai-token-rule-of-thumb",
-   "title": "1 token ≈ 4 English characters",
-   "subtitle": "Models read tokens, not words: roughly 3 to 4 characters, or 0.75 of an English word.",
-   "body": "Language models split text into tokens before reading it. OpenAI's guidance puts one token at about four characters of English, or three quarters of a word, so 1,000 tokens is roughly 750 words. Code, numbers and non-English text usually need more tokens per word. Pricing, context limits and speed are all counted in tokens, so a 200,000-token window holds around 150,000 English words, about the length of a long novel.",
-   "source": "OpenAI, What are tokens and how to count them (Help Center)",
-   "url": "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them"
+   "id": "unlock-ai-mixtral-active-params",
+   "title": "Mixtral has 46.7B parameters, uses 12.9B",
+   "subtitle": "Mixture-of-experts models only run a slice of their weights for each token.",
+   "body": "Mistral's Mixtral 8x7B has 8 expert networks in each layer, and a router picks 2 of them for every token. That gives 46.7 billion parameters in total but only about 12.9 billion active per token, so its speed and compute cost are closer to a 13B model while quality compares with much larger dense ones. The catch is memory: all 46.7 billion weights must still be stored, which is why big mixture-of-experts models need lots of RAM.",
+   "source": "Jiang et al., Mixtral of Experts, 2024",
+   "url": "https://arxiv.org/abs/2401.04088"
   },
   {
-   "id": "unlock-ai-swe-bench",
-   "title": "Early coding AIs fixed under 2% of bugs",
-   "subtitle": "SWE-bench uses 2,294 real GitHub issues; in 2023 the best model solved 1.96%.",
-   "body": "SWE-bench, published in 2023 by Jimenez et al., gives models 2,294 genuine issues drawn from 12 popular Python repositories and asks them to write a patch that makes the project's tests pass. The best model then, Claude 2, solved just 1.96%. The benchmark has since become a standard way to measure coding agents, with scores climbing sharply. It shows why evaluations built from real tasks matter more than toy examples.",
-   "source": "Jimenez et al., SWE-bench (ICLR 2024)",
-   "url": "https://arxiv.org/abs/2310.06770"
+   "id": "unlock-ai-vocab-sizes",
+   "title": "Tokenizer vocabularies: 50K to 256K",
+   "subtitle": "GPT-2 had 50,257 tokens, Llama 3 has 128,256, Prelude 9B trained one of 256K.",
+   "body": "A tokenizer splits text into pieces from a fixed vocabulary. GPT-2 (2019) used 50,257 tokens; Llama 3 (2024) uses 128,256. This week's Prelude 9B trained its own 256,000-token vocabulary for European languages, with a 128K variant as well. A larger vocabulary means common words in many languages become single tokens, so the same text needs fewer tokens, which saves cost and context space, but it also enlarges the embedding table.",
+   "source": "Llama Team, The Llama 3 Herd of Models, 2024; OpenEuroLLM, 2026",
+   "url": "https://arxiv.org/abs/2407.21783"
   },
   {
-   "id": "unlock-web-css-has-selector",
-   "title": "CSS :has() works in every browser",
-   "subtitle": "Since December 2023, CSS :has() lets a parent style itself based on its children.",
-   "body": "The CSS :has() selector became available in every major browser engine once Firefox 121 shipped in December 2023, after Safari 15.4 (March 2022) and Chrome 105 (August 2022). It selects an element depending on what it contains: 'form:has(:invalid)' styles a form with an invalid field, and 'a:has(img)' targets links wrapping images. Many patterns that once needed JavaScript class toggling now work in plain CSS, with no scripting overhead.",
-   "source": "MDN Web Docs, :has() and Can I Use",
-   "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/:has"
+   "id": "unlock-web-structuredclone",
+   "title": "structuredClone() deep-copies since 2022",
+   "subtitle": "Handles Dates, Maps, Sets and cycles, unlike the JSON round trip.",
+   "body": "structuredClone(value) is a built-in global function, available across major browsers since 2022, that makes a deep copy. Unlike JSON.parse(JSON.stringify(x)), it keeps Date objects as dates, supports Map, Set, ArrayBuffer and RegExp, and handles circular references. It cannot clone functions or DOM nodes and throws a DataCloneError if you try. It also works in Node.js 17 and later, and it is the same algorithm postMessage uses to send data to workers.",
+   "source": "MDN Web Docs, structuredClone()",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/structuredClone"
   },
   {
-   "id": "unlock-web-lcp-2-5-seconds",
-   "title": "A 'good' LCP is 2.5 seconds or less",
-   "subtitle": "Google's Core Web Vitals: LCP of 2.5 seconds or less for at least 75% of visits.",
-   "body": "Largest Contentful Paint measures when the biggest visible element, often a hero image or heading, finishes rendering. Google's guidance rates LCP 'good' at 2.5 seconds or less, 'poor' above 4 seconds, judged at the 75th percentile of real visits, not your fast laptop. The companion thresholds are Cumulative Layout Shift under 0.1 and Interaction to Next Paint under 200 milliseconds. Preloading the hero image and shrinking it are the most common LCP fixes.",
-   "source": "web.dev, Largest Contentful Paint",
-   "url": "https://web.dev/articles/lcp"
+   "id": "unlock-web-tosorted",
+   "title": "toSorted() sorts a copy, not the array",
+   "subtitle": "ES2023 added non-mutating sort, reverse, splice and with.",
+   "body": "Array.prototype.sort() reorders the original array in place, a common source of bugs in React state. ES2023 added toSorted(), toReversed(), toSpliced() and with(), which return a new array and leave the original untouched. They are supported in all major browsers since 2023 and in Node.js 20. For example, items.toSorted((a, b) => a - b) gives a sorted copy while items stays as it was, so it is safe to call on state or props.",
+   "source": "MDN Web Docs, Array.prototype.toSorted()",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/toSorted"
   },
   {
-   "id": "unlock-focus-47-seconds",
-   "title": "Screen attention averages ~47 seconds",
-   "subtitle": "Gloria Mark's observations found people shifted screens every 47 seconds on average, down from 150 in 2004.",
-   "body": "Gloria Mark, a UC Irvine informatics professor, has tracked how long people stay on one screen before switching. In 2004 the average was about 2.5 minutes (150 seconds); by 2012 it was roughly 75 seconds; in recent studies, the median is around 40 seconds and the average about 47. She also found that people with higher self-interruption rates reported more stress. The numbers describe measured behaviour, not a decline in ability.",
-   "source": "Gloria Mark, Attention Span (2023)",
-   "url": "https://en.wikipedia.org/wiki/Gloria_Mark"
+   "id": "unlock-focus-ophir-262-students",
+   "title": "Heavy multitaskers filter worse",
+   "subtitle": "A 2009 Stanford study of 262 students found heavy multitaskers scored lower on filtering tasks.",
+   "body": "Ophir, Nass and Wagner at Stanford tested 262 students in 2009, comparing heavy and light media multitaskers. Heavy multitaskers were more easily distracted by irrelevant items, were worse at ignoring irrelevant memories, and were slower at switching between tasks. The authors had expected them to be better at juggling, and found the opposite. The study is correlational, so it cannot show that multitasking causes the difference, but it is widely cited.",
+   "source": "Ophir, Nass and Wagner, PNAS, 2009",
+   "url": "https://www.pnas.org/doi/10.1073/pnas.0903620106"
   },
   {
-   "id": "unlock-focus-30-minute-social-media",
-   "title": "30 min/day of social cut loneliness",
-   "subtitle": "A 2018 Penn study of 143 students found limiting social media to 30 minutes reduced loneliness and depression.",
-   "body": "Hunt, Marx, Lipson and Young randomly assigned 143 undergraduates to either limit Facebook, Instagram and Snapchat to 10 minutes per platform per day (30 minutes total) or use them as usual for three weeks. The limited group reported significantly lower loneliness and depression at the end, and both groups showed less anxiety and fear of missing out, probably from self-monitoring. The sample was small and the benefit was biggest for people who started more depressed.",
-   "source": "Hunt et al., Journal of Social and Clinical Psychology, 2018",
-   "url": "https://en.wikipedia.org/wiki/Social_media_and_mental_health"
+   "id": "unlock-focus-notification-2015",
+   "title": "Alerts hurt focus without a tap",
+   "subtitle": "A 2015 experiment: an unanswered alert disrupted task performance like actually using the phone.",
+   "body": "In a 2015 study in the Journal of Experimental Psychology: Human Perception and Performance, Stothart, Mitchum and Yehnert had participants do an attention-demanding task while their phones sometimes sent a call or text alert. People did not respond to the alerts, yet their error rates rose, and the disruption was comparable to that of actually using the phone. The finding suggests that merely hearing or feeling a notification pulls attention away, through mind-wandering rather than through the act of looking.",
+   "source": "Stothart, Mitchum and Yehnert, J. Exp. Psychol. Hum. Percept. Perform., 2015",
+   "url": "https://doi.org/10.1037/xhp0000100"
   }
  ],
  "facts": [
   {
-   "id": "fact-the-first-website-is-still-online",
+   "id": "fact-unix-time-1970",
    "category": "Tech",
-   "title": "The first website is still online",
-   "body": "In 1991, Tim Berners-Lee at CERN published the world's first website, describing the World Wide Web project and how to build pages. CERN restored it at info.cern.ch in 2013, so you can still visit a version of that original page. It had no images and little styling, just text and links, yet it contained the idea that connected billions of people: documents pointing to other documents, readable by anyone with a browser.",
-   "source": "CERN, The first website project",
-   "url": "https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web"
+   "title": "Unix time counts seconds from 1 January 1970",
+   "body": "Most computers keep time as a single number: the seconds elapsed since midnight UTC on 1 January 1970, a moment known as the Unix epoch. Early Unix engineers needed a recent starting point, and that date stuck. Leap seconds are ignored, so every day counts as exactly 86,400 seconds. Many programming languages, databases and file systems still store dates this way, which is why a timestamp can look like a ten-digit number and why very old systems face the 2038 limit.",
+   "source": "Wikipedia, Unix time",
+   "url": "https://en.wikipedia.org/wiki/Unix_time"
   },
   {
-   "id": "fact-usb-1-0-launched-in-1996-at-12-mbit-s",
+   "id": "fact-python-monty-python",
    "category": "Tech",
-   "title": "USB 1.0 launched in 1996 at 12 Mbit/s",
-   "body": "The Universal Serial Bus specification 1.0 was released in January 1996 by a group including Intel, Microsoft and IBM. Its fast mode ran at 12 megabits per second, enough for a mouse or printer but slow by modern standards. The goal was to replace a tangle of different ports with one plug. USB 3.0 in 2008 reached 5 gigabits per second, over 400 times faster, and USB-C later unified the connector shape too.",
-   "source": "USB Implementers Forum; USB specification history",
-   "url": "https://en.wikipedia.org/wiki/USB"
+   "title": "Python is named after Monty Python, not the snake",
+   "body": "Guido van Rossum began creating the Python language in the late 1980s and released it in 1991. He was a fan of the British comedy group Monty Python's Flying Circus and chose the name for that reason, wanting something short, unique and slightly mysterious. The snake logo came later, and Python documentation still has in-jokes such as using 'spam' and 'eggs' as example names in place of the usual 'foo' and 'bar', a nod to a famous sketch.",
+   "source": "Python documentation, Wikipedia: Python",
+   "url": "https://en.wikipedia.org/wiki/Python_(programming_language)"
   },
   {
-   "id": "fact-gps-satellites-must-correct-for-relativity",
+   "id": "fact-captcha-acronym",
    "category": "Tech",
-   "title": "GPS satellites must correct for relativity",
-   "body": "GPS only works because engineers account for Einstein's theories. Satellite clocks run about 45 microseconds per day faster because gravity is weaker at altitude, and about 7 microseconds slower because of their speed, a net gain of roughly 38 microseconds daily. Uncorrected, position errors would grow by around 10 kilometres each day. Satellites are therefore built with clocks tuned slightly slow before launch to compensate for the difference.",
-   "source": "Neil Ashby, Relativity in the Global Positioning System, Living Reviews in Relativity (2003)",
-   "url": "https://en.wikipedia.org/wiki/Error_analysis_for_the_Global_Positioning_System"
+   "title": "CAPTCHA is an acronym for a Turing test",
+   "body": "CAPTCHA stands for Completely Automated Public Turing test to tell Computers and Humans Apart. The term was coined in 2003 by Luis von Ahn, Manuel Blum, Nicholas Hopper and John Langford at Carnegie Mellon University. The aim was to block automated programs from signing up for free email accounts in bulk. A later version, reCAPTCHA, used the same human effort to help digitise scanned books, with people typing words that computers could not read. Today the puzzles are often replaced by invisible risk checks.",
+   "source": "Wikipedia, CAPTCHA",
+   "url": "https://en.wikipedia.org/wiki/CAPTCHA"
   },
   {
-   "id": "fact-alphago-beat-lee-sedol-4-to-1-in-2016",
+   "id": "fact-symbolics-first-domain",
+   "category": "Tech",
+   "title": "The first .com domain was registered in 1985",
+   "body": "On 15 March 1985, the computer company Symbolics registered symbolics.com, widely recognised as the first domain name in the .com space. The domain system itself had only been introduced in 1983 to replace long lists of host names maintained by hand. By the end of 1985 only a handful of .com names existed. Today more than 150 million domain names are registered under .com, which shows how small the commercial internet once was.",
+   "source": "Wikipedia, Symbolics",
+   "url": "https://en.wikipedia.org/wiki/Symbolics"
+  },
+  {
+   "id": "fact-perceptron-1958",
    "category": "AI",
-   "title": "AlphaGo beat Lee Sedol 4 to 1 in 2016",
-   "body": "In March 2016, DeepMind's AlphaGo defeated Lee Sedol, one of the world's top Go players, by four games to one in Seoul. Go has more possible positions than atoms in the observable universe, so brute-force search was hopeless; AlphaGo combined neural networks with tree search and learned from human games and self-play. Its famous 'move 37' in game two surprised experts as something no human would play, yet it proved strong.",
-   "source": "DeepMind; Silver et al., Nature, 2016",
-   "url": "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol"
+   "title": "The first neural network learner was a 1958 machine",
+   "body": "In 1958 psychologist Frank Rosenblatt demonstrated the perceptron, a simple artificial neuron that could learn to classify patterns by adjusting its weights. A hardware version, the Mark I Perceptron, was built with funding from the US Navy and learned to tell simple shapes apart in images. The New York Times reported it as the embryo of a machine that might one day be conscious, which was far too optimistic, but the core idea lives on in today's deep networks.",
+   "source": "Wikipedia, Perceptron",
+   "url": "https://en.wikipedia.org/wiki/Perceptron"
   },
   {
-   "id": "fact-eliza-fooled-people-in-1966-with-simple-tricks",
+   "id": "fact-moravec-paradox",
    "category": "AI",
-   "title": "ELIZA fooled people in 1966 with simple tricks",
-   "body": "Joseph Weizenbaum at MIT wrote ELIZA in 1966, a program that imitated a therapist by spotting keywords and turning statements into questions, such as 'I am sad' into 'Why are you sad?'. It understood nothing, yet many users felt it did and confided in it. Weizenbaum was disturbed by this reaction and became an early critic of overestimating computers, a pattern now called the ELIZA effect.",
-   "source": "Weizenbaum, ELIZA, Communications of the ACM (1966)",
-   "url": "https://en.wikipedia.org/wiki/ELIZA"
+   "title": "Easy for humans is often hard for AI",
+   "body": "Moravec's paradox is the observation, made in the 1980s by Hans Moravec and others, that tasks which feel effortless to people, like walking across a room or recognising a face, are very hard for machines, while things we find difficult, like chess or arithmetic, are comparatively easy. One explanation is that perception and movement come from hundreds of millions of years of evolution, whereas abstract reasoning is recent and well structured.",
+   "source": "Hans Moravec, Mind Children; Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Moravec%27s_paradox"
   },
   {
-   "id": "fact-a-day-on-venus-is-longer-than-its-year",
+   "id": "fact-gpt-2-staged-release",
+   "category": "AI",
+   "title": "GPT-2 was released in stages over nine months",
+   "body": "OpenAI announced GPT-2 in February 2019 and initially published only a small version, saying it was concerned about misuse for fake news at scale. Larger versions followed over the year, and the full 1.5-billion-parameter model was released in November 2019. This staged release was controversial: some called it a responsible experiment, others called it hype. GPT-2 is tiny by modern standards, yet it showed that one model could write fluent text without being trained for a specific task.",
+   "source": "OpenAI, Better Language Models and Their Implications",
+   "url": "https://en.wikipedia.org/wiki/GPT-2"
+  },
+  {
+   "id": "fact-backpropagation-1986",
+   "category": "AI",
+   "title": "Backpropagation was popularised in a 1986 paper",
+   "body": "Training a neural network means adjusting millions of numbers to reduce errors. Backpropagation does this efficiently by passing error signals backwards through the layers. David Rumelhart, Geoffrey Hinton and Ronald Williams published an influential paper in Nature in 1986 showing it could teach networks useful internal representations. The mathematics had been discovered by others earlier, but this paper convinced the field. Nearly every modern deep learning system, including large language models, still relies on this method.",
+   "source": "Rumelhart, Hinton and Williams, Nature, 1986",
+   "url": "https://en.wikipedia.org/wiki/Backpropagation"
+  },
+  {
+   "id": "fact-titan-methane-lakes",
    "category": "Space",
-   "title": "A day on Venus is longer than its year",
-   "body": "Venus spins so slowly that one rotation takes about 243 Earth days, while its orbit around the Sun takes about 225. So a Venusian day outlasts its year. It also spins backwards compared with most planets, so the Sun would rise in the west. Its thick carbon-dioxide atmosphere traps heat, making the surface about 465 degrees Celsius, hot enough to melt lead, hotter even than Mercury.",
-   "source": "NASA Solar System Exploration, Venus facts",
-   "url": "https://en.wikipedia.org/wiki/Venus"
+   "title": "Titan has lakes of liquid methane",
+   "body": "Saturn's largest moon, Titan, is the only moon in the solar system with a thick atmosphere, and the only place besides Earth known to have stable liquid on its surface. But the liquid is not water. At around minus 179 degrees Celsius, methane and ethane form lakes and seas near the poles, with the largest, Kraken Mare, bigger than any lake on Earth. NASA's Dragonfly rotorcraft, planned for the 2030s, is designed to fly through this landscape.",
+   "source": "NASA Cassini mission; Wikipedia, Titan",
+   "url": "https://en.wikipedia.org/wiki/Titan_(moon)"
   },
   {
-   "id": "fact-voyager-1-is-the-most-distant-human-made-object",
+   "id": "fact-hubble-flawed-mirror",
    "category": "Space",
-   "title": "Voyager 1 is the most distant human-made object",
-   "body": "Launched in 1977, Voyager 1 crossed into interstellar space in 2012, becoming the first spacecraft to leave the Sun's bubble of solar wind. By 2025 it was about 25 billion kilometres away, so radio signals took more than 22 hours one way. It still sends data using a computer with far less memory than a modern phone, powered by a slowly fading plutonium generator.",
-   "source": "NASA Jet Propulsion Laboratory, Voyager mission",
-   "url": "https://en.wikipedia.org/wiki/Voyager_1"
+   "title": "Hubble launched with a flawed mirror in 1990",
+   "body": "The Hubble Space Telescope was launched in April 1990, but its main mirror had been ground to the wrong shape, off by about 2 micrometres at the edge, which made early images blurry. In December 1993, astronauts on a servicing mission installed corrective optics, effectively giving the telescope glasses. The repair worked, and Hubble went on to take some of the most famous images in astronomy. It has been serviced five times and is still operating more than three decades after launch.",
+   "source": "NASA, Hubble Space Telescope history",
+   "url": "https://en.wikipedia.org/wiki/Hubble_Space_Telescope"
   },
   {
-   "id": "fact-apollo-s-guidance-computer-had-about-4-kb-of-ram",
+   "id": "fact-sun-million-earths",
    "category": "Space",
-   "title": "Apollo's guidance computer had about 4 KB of RAM",
-   "body": "The Apollo Guidance Computer that helped land astronauts on the Moon in 1969 had about 2,048 words of erasable memory, roughly 4 kilobytes, and 36,864 words of read-only storage, about 72 kilobytes. Its clock ran near 2 megahertz. Despite that, it handled navigation and landing, and famously prioritised tasks when it overloaded during Apollo 11's descent, an early example of robust real-time software design.",
-   "source": "NASA; MIT Instrumentation Laboratory, Apollo Guidance Computer",
-   "url": "https://en.wikipedia.org/wiki/Apollo_Guidance_Computer"
+   "title": "About a million Earths would fit inside the Sun",
+   "body": "The Sun's diameter is roughly 109 times Earth's, so its volume is about 1.3 million times larger. That means over a million Earths could be packed inside if squeezed in, though there would be gaps between spheres. Despite its size, the Sun is an average star; many are far larger. It holds 99.8 percent of the solar system's mass, and its core temperature is around 15 million degrees Celsius, where hydrogen fuses into helium to produce its light.",
+   "source": "NASA Sun fact sheet",
+   "url": "https://en.wikipedia.org/wiki/Sun"
   },
   {
-   "id": "fact-bananas-are-slightly-radioactive",
+   "id": "fact-pluto-orbit-248-years",
+   "category": "Space",
+   "title": "Pluto has not finished one orbit since its discovery",
+   "body": "Clyde Tombaugh found Pluto in 1930, but a full trip around the Sun takes Pluto about 248 Earth years. That means it will not return to the position where it was discovered until around 2178. Its orbit is also tilted and stretched, so Pluto sometimes moves closer to the Sun than Neptune does. The International Astronomical Union reclassified Pluto as a dwarf planet in 2006, and NASA's New Horizons probe flew past it in July 2015.",
+   "source": "NASA Pluto fact sheet; IAU 2006",
+   "url": "https://en.wikipedia.org/wiki/Pluto"
+  },
+  {
+   "id": "fact-speed-of-light-exact",
    "category": "Science",
-   "title": "Bananas are slightly radioactive",
-   "body": "Bananas contain potassium, and a tiny share of it, about 0.012 percent, is the naturally radioactive isotope potassium-40. One banana delivers a dose of roughly 0.1 microsieverts, a unit informally called a 'banana equivalent dose'. A single dental X-ray is about 5 microsieverts, or roughly 50 bananas. The levels are harmless, and your body keeps its potassium content regulated no matter how many bananas you eat.",
-   "source": "US Environmental Protection Agency; Health Physics Society",
-   "url": "https://en.wikipedia.org/wiki/Banana_equivalent_dose"
+   "title": "The speed of light is defined, not measured",
+   "body": "Since 1983 the metre has been defined using the speed of light, which is fixed at exactly 299,792,458 metres per second. That means we no longer measure it; instead we define the metre as the distance light travels in 1/299,792,458 of a second. The change let scientists use precise clocks to define length. Light is about a million times faster than sound in air, and travels from the Moon to Earth in roughly 1.3 seconds.",
+   "source": "BIPM, SI brochure",
+   "url": "https://en.wikipedia.org/wiki/Speed_of_light"
   },
   {
-   "id": "fact-water-is-densest-at-about-4-degrees-celsius",
+   "id": "fact-antarctica-desert",
    "category": "Science",
-   "title": "Water is densest at about 4 degrees Celsius",
-   "body": "Most liquids keep getting denser as they cool, but water peaks at about 3.98 degrees Celsius and then expands as it approaches freezing. Ice is therefore less dense than liquid water, which is why it floats. In winter this makes lakes freeze from the top down, leaving a layer of liquid water underneath where fish and other life can survive until spring.",
-   "source": "US Geological Survey, Water Science School",
-   "url": "https://en.wikipedia.org/wiki/Properties_of_water"
+   "title": "Antarctica is the largest desert on Earth",
+   "body": "A desert is defined by low precipitation, not heat. Antarctica receives very little snow, on average around 150 millimetres of water equivalent a year on the continent as a whole, and far less in the interior, which makes it the driest, windiest and coldest continent. About 98 percent of it is covered by ice, up to several kilometres thick, holding around 60 percent of the world's fresh water. The ice has built up slowly over millions of years.",
+   "source": "British Antarctic Survey; Wikipedia, Antarctica",
+   "url": "https://en.wikipedia.org/wiki/Antarctica"
   },
   {
-   "id": "fact-franklin-d-roosevelt-was-elected-president-four-times",
-   "category": "World leaders",
-   "title": "Franklin D. Roosevelt was elected president four times",
-   "body": "Franklin D. Roosevelt won the US presidency in 1932, 1936, 1940 and 1944, the only person to be elected four times, and served from March 1933 until his death in April 1945. After his tenure, the 22nd Amendment, ratified in 1951, limited presidents to two elected terms. He led the country through the Great Depression and most of the Second World War.",
-   "source": "US National Archives; Miller Center, University of Virginia",
-   "url": "https://en.wikipedia.org/wiki/Franklin_D._Roosevelt"
+   "id": "fact-sound-faster-in-water",
+   "category": "Science",
+   "title": "Sound travels over four times faster in water",
+   "body": "In air at 20 degrees Celsius, sound moves at about 343 metres per second. In seawater it travels at roughly 1,500 metres per second, more than four times faster, because water molecules are packed closer and transmit vibrations more efficiently. This is why whales can communicate across hundreds of kilometres, and why sonar works well underwater. In steel, sound is faster again, reaching roughly 5,000 metres per second.",
+   "source": "Wikipedia, Speed of sound",
+   "url": "https://en.wikipedia.org/wiki/Speed_of_sound"
   },
   {
-   "id": "fact-jawaharlal-nehru-led-india-for-almost-17-years",
-   "category": "World leaders",
-   "title": "Jawaharlal Nehru led India for almost 17 years",
-   "body": "Jawaharlal Nehru became India's first Prime Minister on 15 August 1947 and held the office until his death on 27 May 1964, a tenure of about 16 years and 9 months, the longest continuous term in the country's history. He also served as foreign minister, and helped found the Non-Aligned Movement with leaders such as Tito and Nasser. His 'Tryst with Destiny' speech on the eve of independence is among the best-known in modern history.",
-   "source": "Government of India Archives; Encyclopaedia Britannica",
-   "url": "https://en.wikipedia.org/wiki/Jawaharlal_Nehru"
-  },
-  {
-   "id": "fact-canada-has-the-world-s-longest-coastline",
-   "category": "Countries",
-   "title": "Canada has the world's longest coastline",
-   "body": "Canada's coastline stretches about 202,000 kilometres, more than any other country, touching the Atlantic, Pacific and Arctic oceans. That is over five times the length of the Earth's circumference at the equator. Much of it lies in the Arctic archipelago, which holds thousands of islands. Canada also has the world's second-largest land area, after Russia, yet only around 40 million people, mostly living near the southern border.",
-   "source": "Statistics Canada; Natural Resources Canada",
-   "url": "https://en.wikipedia.org/wiki/Canada"
-  },
-  {
-   "id": "fact-indonesia-has-more-than-17-000-islands",
-   "category": "Countries",
-   "title": "Indonesia has more than 17,000 islands",
-   "body": "Indonesia is the world's largest island country, with roughly 17,000 islands, about 6,000 of them inhabited, spread across 5,000 kilometres of ocean. It is also the fourth most populous nation, with more than 270 million people, and speaks hundreds of local languages alongside the national language, Bahasa Indonesia. Its capital is being moved from Jakarta on Java to a new city, Nusantara, on Borneo.",
-   "source": "Indonesian Geospatial Information Agency; CIA World Factbook",
-   "url": "https://en.wikipedia.org/wiki/Indonesia"
-  },
-  {
-   "id": "fact-cleopatra-lived-closer-to-the-moon-landing-than-the-pyr",
-   "category": "History",
-   "title": "Cleopatra lived closer to the Moon landing than the pyramid",
-   "body": "The Great Pyramid of Giza was built around 2560 BC. Cleopatra VII lived from 69 to 30 BC, roughly 2,500 years later. The Moon landing happened in 1969, about 2,000 years after her death. So she lived nearer in time to Apollo 11 than to the pyramid's construction. The calculation shows how very old ancient Egyptian civilisation already was in the Roman era.",
-   "source": "Encyclopaedia Britannica; NASA Apollo 11 mission records",
-   "url": "https://en.wikipedia.org/wiki/Cleopatra"
-  },
-  {
-   "id": "fact-the-shortest-war-lasted-under-an-hour",
-   "category": "History",
-   "title": "The shortest war lasted under an hour",
-   "body": "The Anglo-Zanzibar War of 27 August 1896 is generally called the shortest recorded war. After the sultan died, a rival took power without British approval. The Royal Navy gave an ultimatum, then bombarded the palace, and the fighting ended after about 38 to 45 minutes. Estimates of casualties range from around 500 on the Zanzibari side to one British sailor injured.",
-   "source": "Encyclopaedia Britannica; Guinness World Records",
-   "url": "https://en.wikipedia.org/wiki/Anglo-Zanzibar_War"
-  },
-  {
-   "id": "fact-the-gutenberg-bible-was-printed-around-1455",
-   "category": "History",
-   "title": "The Gutenberg Bible was printed around 1455",
-   "body": "Johannes Gutenberg printed his Bible in Mainz, Germany, around 1455 using movable metal type, an oil-based ink and a press adapted from wine presses. Roughly 180 copies were made, and about 49 survive in whole or part. Within 50 years, presses across Europe had printed millions of books, cutting the cost of copying text and speeding the spread of new ideas such as the Reformation and the Scientific Revolution.",
-   "source": "British Library; Library of Congress",
-   "url": "https://en.wikipedia.org/wiki/Gutenberg_Bible"
-  },
-  {
-   "id": "fact-astro-boy-started-the-tv-anime-era-in-1963",
-   "category": "Anime & manga",
-   "title": "Astro Boy started the TV anime era in 1963",
-   "body": "Osamu Tezuka's Astro Boy premiered on Japanese television on 1 January 1963 and is widely regarded as the first hugely popular TV anime series. Tezuka kept costs low with limited animation, reusing frames and moving only key parts, techniques that defined the style. The show ran 193 episodes and was exported to America as one of the first Japanese series broadcast there.",
-   "source": "Tezuka Productions; Encyclopaedia Britannica",
-   "url": "https://en.wikipedia.org/wiki/Astro_Boy"
-  },
-  {
-   "id": "fact-spirited-away-won-the-oscar-for-animated-feature",
-   "category": "Anime & manga",
-   "title": "Spirited Away won the Oscar for animated feature",
-   "body": "Hayao Miyazaki's Spirited Away won the Academy Award for Best Animated Feature in March 2003, the first Japanese anime film to do so. It earned over 30 billion yen in Japan, becoming the country's highest-grossing film for almost two decades. Studio Ghibli made it, and it also won the Golden Bear at the 2002 Berlin Film Festival, sharing the prize with another film.",
-   "source": "Academy of Motion Picture Arts and Sciences; Berlin International Film Festival",
-   "url": "https://en.wikipedia.org/wiki/Spirited_Away"
-  },
-  {
-   "id": "fact-parasite-was-the-first-non-english-best-picture-winner",
-   "category": "Movies & TV",
-   "title": "Parasite was the first non-English Best Picture winner",
-   "body": "Bong Joon-ho's Parasite won Best Picture at the Oscars in February 2020, the first film not in English to receive the Academy's top prize in over 90 years of the ceremony. It also won Best Director, Best Original Screenplay and Best International Feature. The South Korean thriller about two families of different social classes earned about 260 million dollars worldwide.",
-   "source": "Academy of Motion Picture Arts and Sciences",
-   "url": "https://en.wikipedia.org/wiki/Parasite_(2019_film)"
-  },
-  {
-   "id": "fact-the-lightsaber-hum-began-with-a-projector-motor",
-   "category": "Movies & TV",
-   "title": "The lightsaber hum began with a projector motor",
-   "body": "Sound designer Ben Burtt created the lightsaber's sound for Star Wars in 1977 by combining the hum of an idling film projector with the buzz from a television set that interfered with a microphone. Moving a microphone past a speaker playing the hum added the swooshing Doppler-like effect when swung. Many of the film's famous sounds were made from everyday objects, not synthesisers.",
-   "source": "Ben Burtt interviews; Lucasfilm",
-   "url": "https://en.wikipedia.org/wiki/Ben_Burtt"
-  },
-  {
-   "id": "fact-amazon-began-as-an-online-bookstore-in-1995",
-   "category": "Business & startups",
-   "title": "Amazon began as an online bookstore in 1995",
-   "body": "Jeff Bezos incorporated the company in 1994 and launched Amazon.com in July 1995, selling only books. He chose books because there were far more titles than any shop could stock, and they were easy to ship. The company went public in 1997 at 18 dollars a share, and began selling music, electronics and much else before launching its cloud service in 2006.",
-   "source": "Amazon annual report 1997; Encyclopaedia Britannica",
-   "url": "https://en.wikipedia.org/wiki/History_of_Amazon"
-  },
-  {
-   "id": "fact-instagram-sold-for-1-billion-dollars-with-13-employees",
-   "category": "Business & startups",
-   "title": "Instagram sold for 1 billion dollars with 13 employees",
-   "body": "In April 2012, Facebook announced it would buy Instagram for about 1 billion dollars in cash and stock. The photo-sharing app had launched only in October 2010, had 13 employees and about 30 million users on iPhone, and had not yet earned revenue. The deal is a classic example of a small team building an enormous audience quickly, and it closed in September 2012.",
-   "source": "Facebook press release, April 2012",
-   "url": "https://en.wikipedia.org/wiki/Instagram"
-  },
-  {
-   "id": "fact-the-brain-uses-about-20-of-your-energy",
+   "id": "fact-brain-86-billion-neurons",
    "category": "Human body & mind",
-   "title": "The brain uses about 20% of your energy",
-   "body": "The human brain weighs about 1.4 kilograms, roughly 2 percent of body weight, yet it consumes around 20 percent of the body's resting energy, about 20 watts, similar to a dim light bulb. Most of that powers signalling between neurons. The cost is one reason evolution scaled brains up only when food supplies were reliable, and why concentrated thinking can leave you hungry or tired.",
-   "source": "Raichle & Gusnard, PNAS 2002",
+   "title": "The human brain has about 86 billion neurons",
+   "body": "For decades textbooks said the brain contains 100 billion neurons. In 2009 Brazilian neuroscientist Suzana Herculano-Houzel counted cells in four donated brains using a method that dissolves them into a uniform suspension, and found about 86 billion neurons, plus a similar number of other cells. It was a rare case of someone simply counting. Each neuron may connect to thousands of others, creating trillions of connections.",
+   "source": "Azevedo et al., Journal of Comparative Neurology, 2009",
    "url": "https://en.wikipedia.org/wiki/Human_brain"
   },
   {
-   "id": "fact-adults-have-206-bones-babies-have-more",
+   "id": "fact-skin-largest-organ",
    "category": "Human body & mind",
-   "title": "Adults have 206 bones, babies have more",
-   "body": "A newborn has about 270 to 300 bones and cartilage pieces, and many of them fuse as the child grows, leaving 206 in a typical adult. The skull, for instance, begins as several separate plates with soft gaps called fontanelles, which let the head pass through the birth canal. The largest bone is the femur in the thigh, and the smallest is the stapes inside the ear.",
-   "source": "National Library of Medicine; Gray's Anatomy",
-   "url": "https://en.wikipedia.org/wiki/Human_skeleton"
+   "title": "Skin is the body's largest organ",
+   "body": "An adult's skin covers around 1.5 to 2 square metres and weighs roughly 3 to 4 kilograms, making it the largest organ by area and weight. It protects against germs, holds in water, helps regulate temperature and senses touch, heat and pain. The outer layer renews itself constantly, with cells moving from the base to the surface in about a month and then flaking away. The skin on your eyelids is under half a millimetre thick, while the soles of your feet are far thicker.",
+   "source": "Wikipedia, Human skin",
+   "url": "https://en.wikipedia.org/wiki/Human_skin"
   },
   {
-   "id": "fact-shampoo-comes-from-a-hindi-word",
-   "category": "Language & culture",
-   "title": "'Shampoo' comes from a Hindi word",
-   "body": "The English word 'shampoo' comes from the Hindi 'chāmpo', the command form of 'chāmpnā', meaning to press or massage. British colonists in India learned the practice of head massage with oils in the 1700s, and the term entered English by 1762. Only later did it come to mean washing hair with soap. Other everyday words from Hindi include 'jungle', 'pyjamas' and 'bungalow'.",
-   "source": "Oxford English Dictionary",
-   "url": "https://en.wikipedia.org/wiki/Shampoo"
+   "id": "fact-stroop-effect",
+   "category": "Human body & mind",
+   "title": "Reading is so automatic it interferes with naming colours",
+   "body": "In 1935 psychologist John Ridley Stroop showed that people take longer to name the ink colour of a word when the word spells a different colour, such as the word 'green' printed in red. Reading is so practised that it happens automatically and competes with the task of naming the colour. The Stroop effect is now one of the most replicated findings in psychology and is used to measure attention, cognitive control and mental flexibility in research.",
+   "source": "J. Ridley Stroop, 1935; Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Stroop_effect"
   },
   {
-   "id": "fact-papua-new-guinea-has-over-800-languages",
-   "category": "Language & culture",
-   "title": "Papua New Guinea has over 800 languages",
-   "body": "Papua New Guinea is home to more than 800 living languages, about one in every ten languages worldwide, spoken by a population of roughly 10 million. Mountains, rainforests and isolated valleys kept communities apart for thousands of years, so languages diverged. Three, Tok Pisin, English and Hiri Motu, serve as official languages, and Tok Pisin is the common tongue that lets different groups talk to one another.",
-   "source": "Ethnologue; Government of Papua New Guinea",
-   "url": "https://en.wikipedia.org/wiki/Languages_of_Papua_New_Guinea"
+   "id": "fact-gut-second-brain",
+   "category": "Human body & mind",
+   "title": "Your gut has hundreds of millions of neurons",
+   "body": "The enteric nervous system is a network of neurons embedded in the walls of the digestive tract, containing an estimated 200 to 600 million nerve cells. It can control digestion largely without instructions from the brain, which is why it is nicknamed the second brain. It still talks to the brain through the vagus nerve and chemical signals, and about 90 percent of the body's serotonin is made in the gut, although that serotonin does not directly cross into the brain.",
+   "source": "Wikipedia, Enteric nervous system",
+   "url": "https://en.wikipedia.org/wiki/Enteric_nervous_system"
   },
   {
-   "id": "fact-the-first-modern-olympics-had-14-nations",
+   "id": "fact-napoleon-height",
+   "category": "World leaders",
+   "title": "Napoleon was about average height for his time",
+   "body": "Napoleon Bonaparte is often imagined as unusually short, but records suggest he was about 1.69 metres tall, around average or slightly above for a Frenchman of his era. The myth likely arose from a mix-up between French and English units, since French inches were longer, plus British cartoons that drew him tiny and his nickname 'le petit caporal', a term of affection. He ruled France as First Consul and then Emperor, and died in exile in 1821.",
+   "source": "Wikipedia, Napoleon",
+   "url": "https://en.wikipedia.org/wiki/Napoleon"
+  },
+  {
+   "id": "fact-catherine-great-34-years",
+   "category": "World leaders",
+   "title": "Catherine the Great ruled Russia for 34 years",
+   "body": "Born a German princess, Catherine took power in 1762 after her husband, Peter III, was overthrown, and she reigned until her death in 1796. During that time Russia expanded its territory by roughly 500,000 square kilometres, including Crimea and parts of Poland, and she corresponded with thinkers such as Voltaire and Diderot. She also founded schools and expanded the Hermitage art collection that remains a major museum in Saint Petersburg today.",
+   "source": "Wikipedia, Catherine the Great",
+   "url": "https://en.wikipedia.org/wiki/Catherine_the_Great"
+  },
+  {
+   "id": "fact-victoria-63-years",
+   "category": "World leaders",
+   "title": "Queen Victoria reigned for over 63 years",
+   "body": "Victoria became queen in June 1837 at age 18 and ruled until her death in January 1901, a reign of 63 years and 216 days. It was the longest of any British monarch until Elizabeth II surpassed it in 2015. Her era saw the rapid growth of railways, the telegraph and factories, as well as the expansion of the British Empire, and she became Empress of India in 1876. Her descendants married into many European royal families.",
+   "source": "Royal Family history; Wikipedia, Queen Victoria",
+   "url": "https://en.wikipedia.org/wiki/Queen_Victoria"
+  },
+  {
+   "id": "fact-nauru-small-island",
+   "category": "Countries",
+   "title": "Nauru is the world's smallest island country",
+   "body": "Nauru is a Pacific island of only about 21 square kilometres, making it the smallest island nation and the third smallest country in the world after Vatican City and Monaco. About 12,000 people live there, and you could walk around its coast in a few hours. For much of the twentieth century its economy relied on mining phosphate from bird droppings, which ran short, leaving much of the interior stripped. It has no official capital city.",
+   "source": "Wikipedia, Nauru",
+   "url": "https://en.wikipedia.org/wiki/Nauru"
+  },
+  {
+   "id": "fact-bolivia-two-capitals",
+   "category": "Countries",
+   "title": "Bolivia has two capital cities",
+   "body": "Bolivia's constitution names Sucre as the constitutional capital, where the judiciary sits, while La Paz serves as the seat of government, where the president and legislature work. La Paz is also the world's highest seat of government, at around 3,600 metres above sea level. The arrangement came out of conflict between the two cities in the 1890s. Bolivia also recognises 36 official languages, including Spanish, Quechua and Aymara.",
+   "source": "Wikipedia, Bolivia",
+   "url": "https://en.wikipedia.org/wiki/Bolivia"
+  },
+  {
+   "id": "fact-japan-6800-islands",
+   "category": "Countries",
+   "title": "Japan consists of nearly 6,900 islands",
+   "body": "The Japanese archipelago has 6,852 islands larger than 100 square metres, according to a count by the national geographic agency in 2023, far more than the 3,900 or so counted earlier. Four main islands, Honshu, Hokkaido, Kyushu and Shikoku, hold the vast majority of the 124 million population. About three quarters of the land is mountainous, so people are concentrated on small coastal plains, and the country lies on the Pacific Ring of Fire.",
+   "source": "Geospatial Information Authority of Japan, 2023; Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Japan"
+  },
+  {
+   "id": "fact-hammurabi-code",
+   "category": "History",
+   "title": "One of the oldest written laws dates to about 1754 BCE",
+   "body": "The Code of Hammurabi, written in Babylon around 1754 BCE, lists 282 laws carved on a tall black stone pillar. It covers trade, family, property and wages, and is known for the principle of proportionate punishment, usually summarised as an eye for an eye, though penalties often depended on social class. It was not the first law code, but it is one of the best preserved. The stele is now displayed in the Louvre in Paris.",
+   "source": "Louvre Museum; Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Code_of_Hammurabi"
+  },
+  {
+   "id": "fact-black-death-europe",
+   "category": "History",
+   "title": "The Black Death killed about a third of Europe",
+   "body": "Between 1347 and 1351 plague, caused by the bacterium Yersinia pestis, swept across Europe, spreading from Asia along trade routes. Historians estimate it killed roughly 30 to 50 percent of Europe's population, perhaps 25 to 50 million people. Labour became scarce afterwards, so surviving workers could demand higher wages, which helped weaken the feudal system. Outbreaks continued for centuries, and the disease still exists today in small numbers and is treatable with antibiotics.",
+   "source": "Wikipedia, Black Death; WHO",
+   "url": "https://en.wikipedia.org/wiki/Black_Death"
+  },
+  {
+   "id": "fact-doraemon-robot-cat",
+   "category": "Anime & manga",
+   "title": "Doraemon is a robot cat from the 22nd century",
+   "body": "Doraemon, created by Fujiko F. Fujio, first appeared in Japanese children's magazines in December 1969. He is a blue robotic cat sent back from the year 2112 to help a schoolboy named Nobita, using gadgets from a magical four-dimensional pocket. The series has become one of Japan's best-known characters and has been shown in dozens of countries, including India, where it is hugely popular with children. In 2008 Japan's foreign ministry appointed him its first anime ambassador.",
+   "source": "Wikipedia, Doraemon",
+   "url": "https://en.wikipedia.org/wiki/Doraemon"
+  },
+  {
+   "id": "fact-mugen-train-record",
+   "category": "Anime & manga",
+   "title": "Demon Slayer: Mugen Train topped Japan's box office",
+   "body": "The 2020 film Demon Slayer: Kimetsu no Yaiba, Mugen Train earned over 40 billion yen in Japan, passing Spirited Away to become the highest-grossing film ever in the country. It opened in October 2020, during the pandemic, and drew huge audiences. The story continues the TV series, in which a boy named Tanjiro hunts demons to save his sister. It also became the highest-grossing Japanese film worldwide at that time.",
+   "source": "Wikipedia, Demon Slayer: Mugen Train",
+   "url": "https://en.wikipedia.org/wiki/Demon_Slayer:_Kimetsu_no_Yaiba_the_Movie:_Mugen_Train"
+  },
+  {
+   "id": "fact-wilhelm-scream",
+   "category": "Movies & TV",
+   "title": "One stock scream appears in hundreds of films",
+   "body": "The Wilhelm scream is a sound effect first used in the 1951 western Distant Drums, and named after a character in the 1953 film The Charge at Feather River. Sound designer Ben Burtt rediscovered it and used it in Star Wars in 1977, starting a tradition. It has since been inserted into hundreds of films, shows and video games, including Indiana Jones and the Lord of the Rings, as an inside joke among sound editors.",
+   "source": "Wikipedia, Wilhelm scream",
+   "url": "https://en.wikipedia.org/wiki/Wilhelm_scream"
+  },
+  {
+   "id": "fact-jaws-bruce-shark",
+   "category": "Movies & TV",
+   "title": "The mechanical shark in Jaws kept breaking",
+   "body": "For the 1975 film Jaws, director Steven Spielberg had three mechanical sharks, nicknamed Bruce after his lawyer. They were built to work in the sea, but salt water damaged them and they often malfunctioned, so the shark appears much less than planned. Spielberg instead used suspense, the ominous two-note music by John Williams and shots from the shark's point of view. The result is widely credited with creating the summer blockbuster.",
+   "source": "Wikipedia, Jaws (film)",
+   "url": "https://en.wikipedia.org/wiki/Jaws_(film)"
+  },
+  {
+   "id": "fact-nike-swoosh-35-dollars",
+   "category": "Business & startups",
+   "title": "The Nike swoosh cost $35 to design",
+   "body": "In 1971, Portland State University graphic design student Carolyn Davidson was paid $35 by Phil Knight, co-founder of the company that became Nike, to create a logo. Knight reportedly said he did not love it but hoped it would grow on him. The company later gave Davidson a gold ring with the swoosh and some shares. The name Nike, after the Greek goddess of victory, was adopted in 1971, and the swoosh is now among the world's most recognised logos.",
+   "source": "Wikipedia, Nike, Inc.",
+   "url": "https://en.wikipedia.org/wiki/Nike,_Inc."
+  },
+  {
+   "id": "fact-netflix-dvd-mail-1998",
+   "category": "Business & startups",
+   "title": "Netflix began by renting DVDs through the post",
+   "body": "Reed Hastings and Marc Randolph founded Netflix in 1997, and the website launched in April 1998 renting DVDs by mail. At first it charged per rental with late fees, then moved to a monthly subscription with no late fees in 1999. It began streaming in 2007 and made its first original series, House of Cards, in 2013. By 2023 it had passed 230 million subscribers worldwide. It is a classic case of a company moving on from its first product.",
+   "source": "Wikipedia, Netflix",
+   "url": "https://en.wikipedia.org/wiki/Netflix"
+  },
+  {
+   "id": "fact-bolt-9-58",
    "category": "Sports",
-   "title": "The first modern Olympics had 14 nations",
-   "body": "The first modern Olympic Games were held in Athens in 1896, with about 241 athletes from 14 nations, almost all men. They were revived by Pierre de Coubertin after the ancient games had ended around 393 AD. Events included athletics, cycling, swimming and fencing, and the first marathon, which was won by the Greek runner Spyridon Louis. Women first competed at the 1900 Paris Games.",
-   "source": "International Olympic Committee",
-   "url": "https://en.wikipedia.org/wiki/1896_Summer_Olympics"
+   "title": "Usain Bolt's 100 m record has stood since 2009",
+   "body": "At the 2009 World Championships in Berlin, Jamaica's Usain Bolt ran the 100 metres in 9.58 seconds, still the world record as of 2024. Averaging over 37 kilometres per hour for the race, he reached a top speed of around 44 kilometres per hour in the middle. He also holds the 200 metres record of 19.19 seconds, set the same year. Bolt won eight Olympic gold medals before retiring in 2017.",
+   "source": "World Athletics; Wikipedia, Usain Bolt",
+   "url": "https://en.wikipedia.org/wiki/Usain_Bolt"
   },
   {
-   "id": "fact-sachin-tendulkar-scored-100-international-centuries",
-   "category": "Sports",
-   "title": "Sachin Tendulkar scored 100 international centuries",
-   "body": "Sachin Tendulkar is the only cricketer to score 100 centuries in international cricket, 51 in Test matches and 49 in one-day internationals, a total he completed in March 2012 against Bangladesh. He made his Test debut at 16 in 1989 and retired in 2013 after 200 Tests, still the most for any player. He is also the first batter to score a double century in a one-day international.",
-   "source": "ESPNcricinfo; International Cricket Council",
-   "url": "https://en.wikipedia.org/wiki/Sachin_Tendulkar"
-  },
-  {
-   "id": "fact-potatoes-were-first-farmed-in-peru",
+   "id": "fact-cashew-fruit-outside",
    "category": "Food",
-   "title": "Potatoes were first farmed in Peru",
-   "body": "Potatoes were domesticated in the Andes of southern Peru roughly 8,000 years ago. Today there are thousands of varieties there, in many colours. Spanish explorers carried them to Europe in the 1500s, where they became a staple that fed rapidly growing populations. They are now the world's fourth-largest food crop, after rice, wheat and maize, with over 370 million tonnes produced each year.",
-   "source": "International Potato Center (CIP); FAO",
-   "url": "https://en.wikipedia.org/wiki/Potato"
+   "title": "A cashew nut grows outside its fruit",
+   "body": "The cashew nut hangs below a fleshy 'cashew apple', which is technically an accessory fruit. The nut itself sits in a hard double shell containing an irritating oil related to the substance in poison ivy, which is why cashews are never sold in the shell and are roasted before shelling. The tree is native to north-eastern Brazil and was spread by Portuguese traders to India and Africa. Vietnam, India and Côte d'Ivoire are now among the main producers.",
+   "source": "Wikipedia, Cashew",
+   "url": "https://en.wikipedia.org/wiki/Cashew"
   },
   {
-   "id": "fact-people-have-eaten-chocolate-for-over-3-000-years",
-   "category": "Food",
-   "title": "People have eaten chocolate for over 3,000 years",
-   "body": "The earliest evidence of cacao use comes from Mesoamerica and dates back at least 3,000 years, with traces found on pottery from the Olmec era. Early chocolate was a bitter, frothy drink, often spiced and not sweetened. The Maya and Aztecs prized it, and Aztecs even used cacao beans as currency. Sugar and milk were added only after it reached Europe in the 1500s, and solid bars appeared in the 1800s.",
-   "source": "Powis et al., PNAS 2007; Smithsonian",
-   "url": "https://en.wikipedia.org/wiki/History_of_chocolate"
-  },
-  {
-   "id": "fact-the-mona-lisa-was-stolen-in-1911",
+   "id": "fact-starry-night-memory",
    "category": "Art & music",
-   "title": "The Mona Lisa was stolen in 1911",
-   "body": "On 21 August 1911, Vincenzo Peruggia, a former Louvre worker, walked out with the Mona Lisa hidden under his coat. The painting was missing for over two years, and the theft made it famous worldwide. It was recovered in Florence in December 1913 when he tried to sell it, and returned to Paris. Leonardo da Vinci painted it around 1503 to 1519, and it is only about 77 by 53 centimetres.",
-   "source": "Musée du Louvre; Encyclopaedia Britannica",
-   "url": "https://en.wikipedia.org/wiki/Theft_of_the_Mona_Lisa"
+   "title": "Van Gogh painted The Starry Night from memory",
+   "body": "Vincent van Gogh painted The Starry Night in June 1889 while staying at the Saint-Paul-de-Mausole asylum near Saint-Rémy in France. The view from his window faced east, but he made the painting in his ground-floor studio, working from memory and imagination. The village and cypress tree were not in the real view. It is an oil painting 73.7 by 92.1 centimetres, and it has hung in the Museum of Modern Art in New York since 1941.",
+   "source": "Museum of Modern Art; Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/The_Starry_Night"
   },
   {
-   "id": "fact-beethoven-wrote-his-ninth-while-almost-totally-deaf",
-   "category": "Art & music",
-   "title": "Beethoven wrote his Ninth while almost totally deaf",
-   "body": "Ludwig van Beethoven began losing his hearing in his late twenties and was nearly completely deaf when his Ninth Symphony premiered in Vienna on 7 May 1824. According to witnesses, he had to be turned around to see the audience's applause. The final movement, 'Ode to Joy', was the first major symphony to include voices. Its melody is now the anthem of the European Union.",
-   "source": "Beethoven-Haus Bonn; Encyclopaedia Britannica",
-   "url": "https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)"
-  },
-  {
-   "id": "fact-octopuses-have-three-hearts-and-blue-blood",
+   "id": "fact-axolotl-regeneration",
    "category": "Nature & animals",
-   "title": "Octopuses have three hearts and blue blood",
-   "body": "An octopus has three hearts: two pump blood through the gills, and a third pumps it to the rest of the body. When the animal swims, the main heart stops beating, which is partly why octopuses prefer crawling. Their blood is blue because it uses copper-based haemocyanin, not iron-based haemoglobin to carry oxygen, which works better in cold, low-oxygen water.",
-   "source": "Monterey Bay Aquarium; Encyclopaedia Britannica",
-   "url": "https://en.wikipedia.org/wiki/Octopus"
+   "title": "Axolotls can regrow limbs, hearts and parts of their brains",
+   "body": "The axolotl, a Mexican salamander that stays in its larval form, is famous for regeneration. If it loses a leg, it grows a perfect new one, complete with bones and muscle, and it can also repair damaged heart tissue, spinal cord and parts of its brain, often without scarring. Scientists study it to learn how that might work in humans. Wild axolotls are critically endangered, living only in the remaining canals of Lake Xochimilco near Mexico City.",
+   "source": "IUCN Red List; Wikipedia, Axolotl",
+   "url": "https://en.wikipedia.org/wiki/Axolotl"
   },
   {
-   "id": "fact-some-bamboo-grows-nearly-a-metre-in-a-day",
-   "category": "Nature & animals",
-   "title": "Some bamboo grows nearly a metre in a day",
-   "body": "Moso bamboo can grow up to 91 centimetres in 24 hours, according to Guinness World Records, making it one of the fastest-growing plants on Earth. It is actually a giant grass, not a tree. Many species grow in sudden bursts, with shoots reaching full height in a few months. Some bamboo species flower only once every several decades, then all plants of that type flower at roughly the same time.",
-   "source": "Guinness World Records; Kew Gardens",
-   "url": "https://en.wikipedia.org/wiki/Bamboo"
-  },
-  {
-   "id": "fact-zimbabwe-once-printed-a-100-trillion-dollar-note",
+   "id": "fact-big-mac-index",
    "category": "Economics",
-   "title": "Zimbabwe once printed a 100 trillion dollar note",
-   "body": "In January 2009, the Reserve Bank of Zimbabwe issued a 100 trillion dollar banknote, the largest denomination ever, during one of history's worst hyperinflations. Prices were doubling roughly every day by late 2008. At the time the note was worth about 30 US dollars. Zimbabwe abandoned its currency in April 2009 and let people use foreign currencies such as the US dollar instead.",
-   "source": "Reserve Bank of Zimbabwe; Hanke & Kwok, Cato Journal (2009)",
-   "url": "https://en.wikipedia.org/wiki/Hyperinflation_in_Zimbabwe"
+   "title": "The Economist invented a burger-based currency guide",
+   "body": "In 1986 The Economist magazine launched the Big Mac Index, a lighthearted way of checking whether currencies are overvalued or undervalued. It is based on purchasing power parity: in theory, a burger should cost the same everywhere once exchange rates are applied. If it is cheaper in one country, that currency may be undervalued. The index is published twice a year, and economists use it as an easy-to-grasp illustration, though it ignores differences in wages and local costs.",
+   "source": "The Economist, Big Mac Index",
+   "url": "https://en.wikipedia.org/wiki/Big_Mac_Index"
   },
   {
-   "id": "fact-gdp-s-inventor-warned-it-isn-t-a-measure-of-welfare",
-   "category": "Economics",
-   "title": "GDP's inventor warned it isn't a measure of welfare",
-   "body": "Simon Kuznets helped develop national income accounts for the US Congress in the 1930s, the foundation of today's GDP. In his 1934 report he cautioned that the welfare of a nation can scarcely be inferred from a measure of national income. GDP counts market output, so it leaves out unpaid housework and ignores leisure and many environmental costs. Economists still use it, with this limitation in mind.",
-   "source": "Simon Kuznets, National Income, 1929-1932 (1934)",
-   "url": "https://en.wikipedia.org/wiki/Simon_Kuznets"
-  },
-  {
-   "id": "fact-chandrayaan-3-landed-near-the-moon-s-south-pole",
+   "id": "fact-pin-code-1972",
    "category": "India",
-   "title": "Chandrayaan-3 landed near the Moon's south pole",
-   "body": "On 23 August 2023, India's Chandrayaan-3 lander, Vikram, touched down near the Moon's south polar region, making India the fourth country to land softly on the Moon and the first near that area. The mission cost around 75 million dollars, far less than comparable missions. Its rover, Pragyan, measured the surface temperature and confirmed the presence of sulphur in the soil.",
-   "source": "Indian Space Research Organisation (ISRO)",
-   "url": "https://en.wikipedia.org/wiki/Chandrayaan-3"
+   "title": "India's six-digit PIN codes began in 1972",
+   "body": "India's Postal Index Number system was introduced on 15 August 1972 by Shriram Bhikaji Velankar, then an additional secretary in the Union Ministry of Communications. A PIN has six digits: the first indicates the region, the second the sub-region, the third the sorting district, and the last three the specific post office. India has nine PIN zones, with the ninth reserved for the Army Postal Service. The system helped postal staff sort mail across many languages and scripts.",
+   "source": "India Post; Wikipedia, Postal Index Number",
+   "url": "https://en.wikipedia.org/wiki/Postal_Index_Number"
   },
   {
-   "id": "fact-upi-handled-over-100-billion-payments-in-2023",
-   "category": "India",
-   "title": "UPI handled over 100 billion payments in 2023",
-   "body": "India's Unified Payments Interface, launched in 2016, processed more than 100 billion transactions in 2023, according to the National Payments Corporation of India. It lets people send money instantly between bank accounts using a phone number or QR code, with no fees for ordinary users. UPI now accounts for the majority of digital payments in India and has been linked with systems in countries such as Singapore and the UAE.",
-   "source": "National Payments Corporation of India (NPCI)",
-   "url": "https://en.wikipedia.org/wiki/Unified_Payments_Interface"
-  },
-  {
-   "id": "fact-brahmagupta-wrote-rules-for-zero-in-628-ce",
-   "category": "India",
-   "title": "Brahmagupta wrote rules for zero in 628 CE",
-   "body": "The Indian mathematician Brahmagupta wrote the Brahmasphutasiddhanta in 628 CE, one of the first texts to treat zero as a number with its own rules, such as that adding zero leaves a number unchanged and subtracting a number from itself gives zero. He also described negative numbers as debts. The Indian decimal system with zero later travelled through the Arab world to Europe, becoming the numerals used worldwide today.",
-   "source": "Brahmagupta, Brahmasphutasiddhanta (628 CE); MacTutor History of Mathematics",
-   "url": "https://en.wikipedia.org/wiki/Brahmagupta"
+   "id": "fact-quarantine-forty-days",
+   "category": "Language & culture",
+   "title": "Quarantine comes from the Italian for forty days",
+   "body": "The word quarantine comes from the Venetian phrase quaranta giorni, meaning forty days. During the Black Death in the fourteenth century, the port of Ragusa, now Dubrovnik, required ships to wait offshore for a set period before landing, initially thirty days and later forty in Venice. The practice of isolation far predates modern germ theory. The word entered English by the 1600s and now applies to any enforced isolation, whatever its length.",
+   "source": "Wikipedia, Quarantine",
+   "url": "https://en.wikipedia.org/wiki/Quarantine"
   }
  ]
 }

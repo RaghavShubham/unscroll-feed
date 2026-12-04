@@ -460,5 +460,72 @@
     "url": "https://en.wikipedia.org/wiki/Few-shot_learning"
    }
   ]
+ },
+ {
+  "day": 8,
+  "title": "Tool use: letting the model call functions · Prompt caching and long context",
+  "cards": [
+   {
+    "title": "A model can ask; your code does",
+    "body": "A language model only produces text, so on its own it cannot check the weather, query a database or send an email. Tool use bridges that gap. You describe functions to the model, and when it needs one it replies with a structured request such as 'call get_weather with city equal to Pune'. Your code runs the function and returns the result, then the model writes the final answer. The model never executes anything itself; it just asks, and you stay in control of what actually happens."
+   },
+   {
+    "title": "A tool is a name, a description and a schema",
+    "body": "Each tool you offer has three parts: a name, a plain-English description, and a JSON Schema for its inputs. The model reads these like documentation, so the description matters more than most people expect. Say what the tool does, when to use it and when not to. Use clear parameter names, mark required fields, and list allowed values for enums. A vague tool called 'search' with no description gets misused; 'search_orders: find a customer's orders by email' gets used well."
+   },
+   {
+    "title": "The loop: request, run, return",
+    "body": "Tool use is a loop. You send the conversation plus the tool list. If the reply asks for a tool, you run it, append the result as a new message tied to that request's id, and call the model again. It may ask for several tools, even in parallel, before it gives a final answer. Put a hard cap on loop iterations so a confused model cannot spin forever and run up your bill. This same loop is the heart of every agent you will meet later in the course."
+   },
+   {
+    "title": "Treat tool arguments as untrusted input",
+    "body": "The model chooses the arguments, and it can be wrong or manipulated by text it has read. Validate every argument against the schema, check permissions in your own code, and never pass model-written strings straight into a shell command or SQL query. Prefer narrow tools like 'get_invoice(id)' over a broad 'run_sql(query)'. For actions with side effects, such as refunds or deletions, add a confirmation step that a human or a separate rule approves. Safe tool design is mostly ordinary defensive web development."
+   },
+   {
+    "title": "Prompt caching: stop paying to re-read",
+    "body": "Many apps send the same long prefix on every call: instructions, tool definitions, a big document. Prompt caching lets the provider remember the processed prefix, so later calls that start with identical content are cheaper and faster. With Anthropic's API, reading from the cache costs about a tenth of the normal input price, though writing to it costs somewhat more. The savings are largest in chat apps and agents, where the same context is sent again and again as the conversation grows."
+   },
+   {
+    "title": "Order your prompt for caching",
+    "body": "Caching matches on an exact prefix, so one changed character early in the prompt breaks the match for everything after it. Put stable content first: system prompt, tool definitions, reference documents. Put anything that varies, like the user's question, the date or a request id, at the end. A timestamp near the top is a classic mistake that silently turns every call into a cache miss. Caches also expire after a few minutes of inactivity, so steady traffic benefits most."
+   },
+   {
+    "title": "Long context is not perfect memory",
+    "body": "Models now accept hundreds of thousands of tokens; this week's open European model, Prelude 9B, was extended to 256,000. But fitting text in the window is not the same as using it well. Research called 'Lost in the Middle' found that models often recall facts at the start or end of a long input better than facts buried in the middle. Cost and delay also grow with length. Test your own task at realistic lengths instead of trusting the advertised maximum."
+   },
+   {
+    "title": "Retrieve less, or cache more",
+    "body": "When your material is bigger than you want to send each time, you have two main options. Retrieval, covered in later days, picks only the relevant passages for each question: cheaper per call, but it can miss things. Caching a large fixed document keeps everything visible to the model while cutting the price of repeating it. A good rule: if many questions hit the same stable document, cache it; if the corpus is huge or changing, retrieve from it. Measure both on real questions."
+   }
+  ],
+  "quiz": {
+   "q": "You put the current time at the very top of a long system prompt. What is the likely effect on prompt caching?",
+   "options": [
+    "Nothing, caches ignore small changes",
+    "Every call misses the cache because the prefix changes",
+    "The cache gets bigger and cheaper",
+    "The model ignores the timestamp"
+   ],
+   "answer": 1
+  },
+  "tryIt": "Define one tool, such as get_time(timezone), with a clear description and JSON Schema in the API of your choice. Ask the model 'What time is it in Tokyo?', run the function yourself when it asks, return the result and print the final answer. Then add a cap of three loop iterations.",
+  "readMore": [
+   {
+    "title": "Tool use with Claude, Anthropic docs",
+    "url": "https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview"
+   },
+   {
+    "title": "Prompt caching, Anthropic docs",
+    "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-caching"
+   },
+   {
+    "title": "Lost in the Middle: How Language Models Use Long Contexts",
+    "url": "https://arxiv.org/abs/2307.03172"
+   },
+   {
+    "title": "Prelude 9B announcement (OpenEuroLLM)",
+    "url": "https://openeurollm.eu/blog/prelude-announcement"
+   }
+  ]
  }
 ]
