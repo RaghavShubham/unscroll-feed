@@ -527,5 +527,72 @@
     "url": "https://openeurollm.eu/blog/prelude-announcement"
    }
   ]
+ },
+ {
+  "day": 9,
+  "title": "Streaming responses into a UI · Evals: how to know if it got better",
+  "cards": [
+   {
+    "title": "Why stream at all",
+    "body": "A model writes one token at a time, so a long answer can take ten or twenty seconds to finish. If you wait for the whole thing, users stare at a spinner. Streaming sends tokens as they are produced, so the first words can appear in well under a second. The total time is the same, but the felt speed is far better. For any chat-like interface, time to first token is the number that matters most, and streaming is the simplest way to improve it."
+   },
+   {
+    "title": "Server-sent events in plain terms",
+    "body": "Most model APIs stream over server-sent events: a normal HTTP response that stays open while the server writes small text chunks, each starting with 'data:'. In the browser you read it with fetch and a stream reader, or EventSource for simple GET cases. Each chunk is a small JSON event, such as a text delta or a 'message finished' marker. You append deltas to a string and re-render. It is simpler than WebSockets because traffic only flows one way."
+   },
+   {
+    "title": "Render partial text without flicker",
+    "body": "Appending tokens to the DOM many times a second can cause jank, especially if you re-parse Markdown each time. Batch updates with requestAnimationFrame, keep a single text buffer, and only re-render the last block. Be careful with half-finished Markdown: an unclosed code fence or bold marker can briefly mangle the layout. Also keep the scroll position sensible: auto-scroll only if the user is already at the bottom, so they can read earlier text."
+   },
+   {
+    "title": "Handle stop, errors and half answers",
+    "body": "Streams fail mid-way, and users change their minds. Wire a Stop button to an AbortController so the request really cancels and you stop paying for tokens. Decide what to show when the connection drops after half an answer: keep the partial text, mark it incomplete and offer a retry. Never treat a partial structured output, like half of a JSON object, as valid until the final 'done' event arrives and you have parsed the whole thing."
+   },
+   {
+    "title": "What an eval actually is",
+    "body": "An eval is a repeatable test for AI behaviour. You collect example inputs, run your prompt or model on them, and score the outputs the same way every time. Without one, 'this prompt feels better' is just a hunch based on the three examples you happened to try. With one, you can change a prompt, a model or a retrieval setting and see in minutes whether the pass rate went up, stayed flat or quietly dropped."
+   },
+   {
+    "title": "Start with twenty real examples",
+    "body": "You do not need thousands of cases. Begin with 20 to 50 real inputs, ideally pulled from actual user questions or past failures, and write down what a good answer must contain. Include a few easy ones, some tricky ones and a few where the right behaviour is to refuse or say 'I don't know'. Each time you meet a new bug in production, add it to the set so it can never silently return."
+   },
+   {
+    "title": "Pick a scoring method that fits",
+    "body": "The cheapest scoring is code: exact match, regex, JSON validity, or checking that a required fact appears. Use it wherever you can, because it is fast, free and deterministic. For open-ended answers you can use a second model as a judge with a clear rubric, or human review of a sample. Match the method to the task: a classifier needs exact labels, a summary needs a rubric, and a safety test needs both."
+   },
+   {
+    "title": "Watch for evals that lie",
+    "body": "Common traps: tests that are too easy so everything scores 100 percent, a set so small that one case swings the result, and tuning your prompt until it fits the eval, then being surprised in production. Keep a few held-out examples you never tune on. Run each case more than once if outputs vary, and look at the failing outputs themselves, not just the number. The score is a guide; reading failures teaches you more."
+   }
+  ],
+  "quiz": {
+   "q": "A user hits Stop halfway through a streamed answer. What should your code do?",
+   "options": [
+    "Nothing, the model finishes anyway",
+    "Abort the request with an AbortController and keep or mark the partial text",
+    "Restart the request from the beginning",
+    "Hide the answer"
+   ],
+   "answer": 1
+  },
+  "tryIt": "Call any model API with streaming on and print each text delta as it arrives, then add an AbortController that cancels after 2 seconds. Next write five test questions with an expected keyword each, and print a pass count.",
+  "readMore": [
+   {
+    "title": "Streaming Messages, Anthropic docs",
+    "url": "https://docs.claude.com/en/docs/build-with-claude/streaming"
+   },
+   {
+    "title": "Server-sent events, MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+   },
+   {
+    "title": "Define success criteria and build evaluations, Anthropic docs",
+    "url": "https://docs.claude.com/en/docs/test-and-evaluate/develop-tests"
+   },
+   {
+    "title": "AbortController, MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController"
+   }
+  ]
  }
 ]

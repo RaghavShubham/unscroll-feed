@@ -1,0 +1,584 @@
+{
+ "version": 1,
+ "date": "2026-12-05",
+ "generatedAt": "2026-12-05T00:35:40Z",
+ "lesson": {
+  "day": 9,
+  "title": "Streaming responses into a UI · Evals: how to know if it got better",
+  "cards": [
+   {
+    "title": "Why stream at all",
+    "body": "A model writes one token at a time, so a long answer can take ten or twenty seconds to finish. If you wait for the whole thing, users stare at a spinner. Streaming sends tokens as they are produced, so the first words can appear in well under a second. The total time is the same, but the felt speed is far better. For any chat-like interface, time to first token is the number that matters most, and streaming is the simplest way to improve it."
+   },
+   {
+    "title": "Server-sent events in plain terms",
+    "body": "Most model APIs stream over server-sent events: a normal HTTP response that stays open while the server writes small text chunks, each starting with 'data:'. In the browser you read it with fetch and a stream reader, or EventSource for simple GET cases. Each chunk is a small JSON event, such as a text delta or a 'message finished' marker. You append deltas to a string and re-render. It is simpler than WebSockets because traffic only flows one way."
+   },
+   {
+    "title": "Render partial text without flicker",
+    "body": "Appending tokens to the DOM many times a second can cause jank, especially if you re-parse Markdown each time. Batch updates with requestAnimationFrame, keep a single text buffer, and only re-render the last block. Be careful with half-finished Markdown: an unclosed code fence or bold marker can briefly mangle the layout. Also keep the scroll position sensible: auto-scroll only if the user is already at the bottom, so they can read earlier text."
+   },
+   {
+    "title": "Handle stop, errors and half answers",
+    "body": "Streams fail mid-way, and users change their minds. Wire a Stop button to an AbortController so the request really cancels and you stop paying for tokens. Decide what to show when the connection drops after half an answer: keep the partial text, mark it incomplete and offer a retry. Never treat a partial structured output, like half of a JSON object, as valid until the final 'done' event arrives and you have parsed the whole thing."
+   },
+   {
+    "title": "What an eval actually is",
+    "body": "An eval is a repeatable test for AI behaviour. You collect example inputs, run your prompt or model on them, and score the outputs the same way every time. Without one, 'this prompt feels better' is just a hunch based on the three examples you happened to try. With one, you can change a prompt, a model or a retrieval setting and see in minutes whether the pass rate went up, stayed flat or quietly dropped."
+   },
+   {
+    "title": "Start with twenty real examples",
+    "body": "You do not need thousands of cases. Begin with 20 to 50 real inputs, ideally pulled from actual user questions or past failures, and write down what a good answer must contain. Include a few easy ones, some tricky ones and a few where the right behaviour is to refuse or say 'I don't know'. Each time you meet a new bug in production, add it to the set so it can never silently return."
+   },
+   {
+    "title": "Pick a scoring method that fits",
+    "body": "The cheapest scoring is code: exact match, regex, JSON validity, or checking that a required fact appears. Use it wherever you can, because it is fast, free and deterministic. For open-ended answers you can use a second model as a judge with a clear rubric, or human review of a sample. Match the method to the task: a classifier needs exact labels, a summary needs a rubric, and a safety test needs both."
+   },
+   {
+    "title": "Watch for evals that lie",
+    "body": "Common traps: tests that are too easy so everything scores 100 percent, a set so small that one case swings the result, and tuning your prompt until it fits the eval, then being surprised in production. Keep a few held-out examples you never tune on. Run each case more than once if outputs vary, and look at the failing outputs themselves, not just the number. The score is a guide; reading failures teaches you more."
+   }
+  ],
+  "quiz": {
+   "q": "A user hits Stop halfway through a streamed answer. What should your code do?",
+   "options": [
+    "Nothing, the model finishes anyway",
+    "Abort the request with an AbortController and keep or mark the partial text",
+    "Restart the request from the beginning",
+    "Hide the answer"
+   ],
+   "answer": 1
+  },
+  "tryIt": "Call any model API with streaming on and print each text delta as it arrives, then add an AbortController that cancels after 2 seconds. Next write five test questions with an expected keyword each, and print a pass count.",
+  "readMore": [
+   {
+    "title": "Streaming Messages, Anthropic docs",
+    "url": "https://docs.claude.com/en/docs/build-with-claude/streaming"
+   },
+   {
+    "title": "Server-sent events, MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+   },
+   {
+    "title": "Define success criteria and build evaluations, Anthropic docs",
+    "url": "https://docs.claude.com/en/docs/test-and-evaluate/develop-tests"
+   },
+   {
+    "title": "AbortController, MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController"
+   }
+  ]
+ },
+ "hn": [
+  {
+   "id": 50762585,
+   "title": "Did AI rediscover a cryptographic attack NSA had known since 2015?",
+   "url": "https://an.dywa.ng/ecc.html",
+   "hnUrl": "https://news.ycombinator.com/item?id=50762585",
+   "points": 723,
+   "why": "AI: The NSA warned of a new weakness in elliptic-curve encryption, and one writer argues AI just rediscovered what the agency long knew.",
+   "summary": "The NSA recently said new discoveries affect the security of some cryptographic systems, naming elliptic curve cryptography (ECC), the maths that protects connections in Chrome, Firefox, Signal, WhatsApp and WireGuard. RSA is unaffected. The author, writing an opinion piece, argues AI models reproduced the weakness, so it could no longer stay secret, and that the agency may have known since 2015, when it told vendors not to invest heavily in ECC. He guesses an attack on the common 256-bit curves might cost around 2^84 operations: out of reach for most, feasible for high-value targets. None of this is confirmed; commenters debated the evidence and urged moving to post-quantum options."
+  },
+  {
+   "id": 50767789,
+   "title": "How to find and upgrade SSH and PGP keys using P‑256, ED25519, and Curve25519",
+   "url": "https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys",
+   "hnUrl": "https://news.ycombinator.com/item?id=50767789",
+   "points": 60,
+   "why": "Tech: A practical follow-on to the elliptic-curve scare: how to check which of your login keys use 256-bit curves.",
+   "summary": "Developer Seth Larson turns the elliptic-curve worry into a checklist. Google has announced that certificates signed with ECDSA P-256 will stop being accepted after 17 March 2027, roughly 100 days out, a change affecting about a quarter of web traffic by his estimate. He reads that as a hint of a possible expensive break of 256-bit curves, though that is his interpretation. His advice: within about three months, list your SSH keys with ssh-add -L and your PGP keys with gpg, then replace them with P-384 or RSA-4096 until quantum-safe key types arrive in OpenSSH 10.6. Store new keys in a password manager and delete old ones."
+  },
+  {
+   "id": 50764475,
+   "title": "Claude still falls for old jailbreak exploits",
+   "url": "https://spectrum.ieee.org/anthropic-ipo-security",
+   "hnUrl": "https://news.ycombinator.com/item?id=50764475",
+   "points": 278,
+   "why": "AI: An IEEE Spectrum guest essay says a jailbreak reported months ago still worked days before Anthropic's IPO.",
+   "summary": "A jailbreak is a prompt that tricks an AI chatbot into ignoring its safety rules. Researcher David Kuszmar, working with Carnegie Mellon's CERT team, says that since July they have found seven jailbreaks across language models, and Claude was vulnerable to two. He reports they produced dangerous instructions, such as drugs and weapons. Anthropic marked both reports resolved, but he says that days before its November IPO one, called Inception, still worked word for word, and that he got no reply. It is one person's account without Anthropic's side. Commenters argued that perfect jailbreak-proofing may be impossible and that disclosure processes matter more."
+  },
+  {
+   "id": 50762368,
+   "title": "CleanYourTV: Remove Ads and Bloat from Android TV and Google TV",
+   "url": "https://cleanyour.tv",
+   "hnUrl": "https://news.ycombinator.com/item?id=50762368",
+   "points": 387,
+   "why": "Tech: A free open-source tool strips ads and telemetry from smart TVs, and it has gone viral with 63,000 GitHub stars.",
+   "summary": "Many smart TVs ship with ads on the home screen, tracking services and apps you never wanted. CleanYourTV is an open-source project for Android TV and Google TV sets that uses a coding assistant to do the cleanup. You turn on debugging, the assistant connects over Wi-Fi, disables manufacturer telemetry and ad services rather than deleting them, and installs a plain launcher styled like Apple TV. No root access is needed and one command reverses everything. The page claims 537 TV models tested and over 63,000 stars. It does not work on Samsung, LG or Fire TV. Commenters liked the reversibility and cautioned about trusting AI with shell access."
+  }
+ ],
+ "ideas": [
+  {
+   "id": "idea-deep-work-focus",
+   "title": "Deep work is a rare skill",
+   "body": "Cal Newport argued that the ability to concentrate without distraction on cognitively hard tasks is both increasingly valuable and increasingly rare. Shallow work, such as email and meetings, is easy to replicate and so earns little. Deep, focused effort produces new value and is hard to copy. The practical point is scheduling: give your hardest task a protected block and treat it like an appointment, rather than hoping focus appears between interruptions.",
+   "source": "Cal Newport, Deep Work",
+   "url": "https://en.wikipedia.org/wiki/Deep_Work"
+  },
+  {
+   "id": "idea-flow-state",
+   "title": "Absorption beats willpower",
+   "body": "Mihaly Csikszentmihalyi studied people in states of deep absorption and found they arise when a challenge closely matches skill, goals are clear and feedback is immediate. Too easy and we get bored; too hard and we get anxious. In flow, self-consciousness fades and time seems to bend, and people report it as among their most satisfying experiences. The practical idea is to tune the difficulty of what you do, rather than forcing yourself through tasks that are mismatched.",
+   "source": "Mihaly Csikszentmihalyi, Flow",
+   "url": "https://en.wikipedia.org/wiki/Flow_(psychology)"
+  },
+  {
+   "id": "idea-guns-germs-geography",
+   "title": "Geography shaped who got ahead",
+   "body": "Jared Diamond argued that differences between societies came less from innate ability than from environment. Eurasia had many domesticable plants and animals and a wide east-west axis along which crops and ideas spread at similar latitudes. Those head starts in farming led to dense populations, writing, metal tools and also epidemic diseases that later devastated peoples without immunity. The thesis is debated, but it is a useful reminder to look at conditions before blaming character.",
+   "source": "Jared Diamond, Guns, Germs, and Steel",
+   "url": "https://en.wikipedia.org/wiki/Guns,_Germs,_and_Steel"
+  },
+  {
+   "id": "idea-structure-scientific-revolutions",
+   "title": "Science changes in jumps",
+   "body": "Thomas Kuhn argued that science does not simply accumulate facts. Long periods of 'normal science' work inside a shared framework, a paradigm, solving puzzles it defines. Anomalies pile up until some researchers propose a new framework, and a revolution follows, as when Newton gave way to Einstein. Rival paradigms are partly incommensurable, so persuasion matters. It explains why established fields resist change, and why outsiders often see the new picture first.",
+   "source": "Thomas Kuhn, The Structure of Scientific Revolutions",
+   "url": "https://en.wikipedia.org/wiki/The_Structure_of_Scientific_Revolutions"
+  },
+  {
+   "id": "idea-anna-karenina-principle",
+   "title": "Failure has many causes, success needs all",
+   "body": "Tolstoy opens Anna Karenina by saying happy families are alike while each unhappy family is unhappy in its own way. Jared Diamond later named the Anna Karenina principle for the idea that success requires avoiding many separate failure modes, so successes look similar while failures differ. Domesticating an animal, for example, needs the right diet, temperament and breeding habits all at once. When something fails, look for the one missing ingredient.",
+   "source": "Leo Tolstoy, Anna Karenina",
+   "url": "https://en.wikipedia.org/wiki/Anna_Karenina_principle"
+  },
+  {
+   "id": "idea-bystander-effect",
+   "title": "Crowds can freeze helpers",
+   "body": "Social psychologists John Darley and Bibb Latané showed that people are less likely to help in an emergency when others are present. Each person assumes someone else will act, and everyone looks to the group to judge whether it is serious. In their 1968 smoke-filled room study, far fewer participants reported smoke when sitting with passive strangers than when alone. The remedy is simple: when you notice trouble, assume you are the one who must act, and ask a specific person for help.",
+   "source": "Darley and Latané, Bystander intervention in emergencies",
+   "url": "https://en.wikipedia.org/wiki/Bystander_effect"
+  },
+  {
+   "id": "idea-dialogue-flaneur",
+   "title": "Wandering is a way of seeing",
+   "body": "Walter Benjamin, writing about nineteenth-century Paris, described the flâneur: someone who strolls without a goal and so notices the city's arcades, crowds and small details that purposeful commuters miss. The idea is that attention without an agenda reveals patterns hurried efficiency hides. It is a small defence of unplanned time. A walk with no destination, and no podcast, can show you what you stopped noticing in your own neighbourhood.",
+   "source": "Walter Benjamin, The Arcades Project",
+   "url": "https://en.wikipedia.org/wiki/The_Arcades_Project"
+  },
+  {
+   "id": "idea-wealth-of-nations-pins",
+   "title": "Specialising multiplies output",
+   "body": "Adam Smith opened his book with a pin factory. One worker doing every step might make a handful of pins a day; ten workers each doing one or two steps made thousands. Dividing tasks increases skill, saves switching time and invites tools that speed up each step. He saw the gains as the engine of national wealth, though he also warned that endless repetition can dull the worker. Specialisation is powerful, but it needs thoughtful design of the job.",
+   "source": "Adam Smith, The Wealth of Nations",
+   "url": "https://en.wikipedia.org/wiki/The_Wealth_of_Nations"
+  },
+  {
+   "id": "idea-bowling-alone",
+   "title": "Communities weaken when we stop joining",
+   "body": "Robert Putnam documented that Americans increasingly stopped joining clubs, leagues, unions and congregations from the 1960s onward. His image was people who still bowl but no longer in leagues. He argued that such networks build social capital: trust and habits of cooperation that make neighbourhoods, schools and economies work better. Putnam saw television, suburban sprawl and time pressure as causes. The idea invites a question about which groups you actually belong to.",
+   "source": "Robert Putnam, Bowling Alone",
+   "url": "https://en.wikipedia.org/wiki/Bowling_Alone"
+  },
+  {
+   "id": "idea-design-everyday-affordances",
+   "title": "Good design shows how to use it",
+   "body": "Don Norman argued that when people struggle with a door, a stove or a form, the fault lies in the design, not the user. Objects should offer clear affordances, cues that suggest what can be done, and signifiers such as a flat plate that says push. Feedback should confirm each action. Famous 'Norman doors' that need a label show a design failure. Blaming yourself is usually wrong; ask what the object failed to communicate.",
+   "source": "Don Norman, The Design of Everyday Things",
+   "url": "https://en.wikipedia.org/wiki/The_Design_of_Everyday_Things"
+  },
+  {
+   "id": "idea-metamorphosis-alienation",
+   "title": "Work can turn people into cogs",
+   "body": "Franz Kafka's story begins with a salesman waking up as a giant insect, and what horrifies his family is mainly that he can no longer earn. The tale is often read as a picture of alienation: a person valued only for usefulness, then discarded. It asks how much of your worth you tie to a function, and what remains of relationships that depend on it. Fiction can state an uncomfortable truth more sharply than an essay can.",
+   "source": "Franz Kafka, The Metamorphosis",
+   "url": "https://en.wikipedia.org/wiki/The_Metamorphosis"
+  },
+  {
+   "id": "idea-sapiens-shared-fictions",
+   "title": "Shared stories let strangers cooperate",
+   "body": "Yuval Noah Harari argued that humans dominate because we can believe in things that exist only in collective imagination: money, nations, companies, human rights. Chimpanzees cooperate in small groups of people they know, but shared stories let thousands of strangers work together flexibly. These fictions are real in their effects as long as enough people believe them. Understanding that they are constructed also means they can be rewritten when they stop serving us.",
+   "source": "Yuval Noah Harari, Sapiens",
+   "url": "https://en.wikipedia.org/wiki/Sapiens:_A_Brief_History_of_Humankind"
+  }
+ ],
+ "unlock": [
+  {
+   "id": "unlock-ai-p256-sunset-2027",
+   "title": "Google drops P-256 CA roots in March 2027",
+   "subtitle": "A browser rule change is the first concrete deadline in the elliptic-curve scare.",
+   "body": "Per a developer's reading of Google's announcement, root and intermediate CA certificates using ECDSA P-256 stop being accepted after 17 March 2027, roughly 100 days after it was announced. P-256 is a 256-bit elliptic curve, the type protecting a very large share of HTTPS certificates. The NSA's own 2015 CNSA guidance approves the larger P-384 curve for top-secret use and dropped P-256. Lesson for engineers: know which curves your keys and certificates use.",
+   "source": "Seth Larson, blog post on 256-bit curve keys (Dec 2026)",
+   "url": "https://sethmlarson.dev/how-to-find-and-upgrade-256-bit-curve-keys"
+  },
+  {
+   "id": "unlock-ai-lost-middle",
+   "title": "Models recall the middle of long text worse",
+   "subtitle": "In the 2023 'Lost in the Middle' study, accuracy dipped for facts placed mid-context.",
+   "body": "Researchers from Stanford and others tested language models on multi-document question answering and key-value retrieval. When the relevant document moved from the first position to the middle of around 20 documents, accuracy fell sharply, tracing a U-shape: best at the start or end, worst in the middle. In some cases accuracy with the answer buried mid-context was lower than with no documents at all. Practical fix: put key facts at the top or bottom of the prompt.",
+   "source": "Liu et al., Lost in the Middle, 2023 (arXiv 2307.03172)",
+   "url": "https://arxiv.org/abs/2307.03172"
+  },
+  {
+   "id": "unlock-ai-cache-read-10pct",
+   "title": "Cached prompt reads cost 10% of normal",
+   "subtitle": "Anthropic prices cache hits at about a tenth of the base input rate.",
+   "body": "With Anthropic's prompt caching, tokens read from the cache are billed at 0.1 times the base input price, while writing a cache entry costs 1.25 times for the default five-minute lifetime. So a long system prompt reused on ten calls is far cheaper than sending it fresh each time. The cache matches on an exact prefix, so changing any early character, such as a timestamp, invalidates what follows. Check the current pricing page before budgeting.",
+   "source": "Anthropic docs, Prompt caching",
+   "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-caching"
+  },
+  {
+   "id": "unlock-ai-swe-bench",
+   "title": "SWE-bench has 2,294 real GitHub issues",
+   "subtitle": "A coding-agent benchmark built from actual bug reports in 12 Python projects.",
+   "body": "SWE-bench, introduced in 2023, gives a model a real issue from a popular open-source Python repository and asks it to produce a patch that passes the project's tests. The original set had 2,294 tasks drawn from 12 repositories. At release the best model solved under 2 percent; later agent systems climbed much higher. A cleaned subset of 500 human-validated tasks, SWE-bench Verified, is now the usual yardstick. Benchmarks like this show how evals are built from real failures.",
+   "source": "Jimenez et al., SWE-bench, 2023 (arXiv 2310.06770)",
+   "url": "https://arxiv.org/abs/2310.06770"
+  },
+  {
+   "id": "unlock-web-abortcontroller",
+   "title": "fetch can be cancelled with AbortSignal.timeout",
+   "subtitle": "One line gives any fetch a hard time limit in modern browsers.",
+   "body": "AbortSignal.timeout(ms) returns a signal that aborts automatically after the given milliseconds, with a TimeoutError. You pass it as fetch(url, { signal: AbortSignal.timeout(5000) }) and no timer cleanup is needed. For user-driven cancellation, such as a Stop button on a streamed answer, create an AbortController and call abort(). Both approaches stop the network request and reject the promise. AbortSignal.timeout has been available in all major browsers since 2022.",
+   "source": "MDN Web Docs, AbortSignal.timeout()",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/timeout_static"
+  },
+  {
+   "id": "unlock-web-dialog-element",
+   "title": "The <dialog> element gives you a modal for free",
+   "subtitle": "showModal() handles focus trapping, Escape to close and the backdrop.",
+   "body": "Calling showModal() on an HTML dialog element opens it in the browser's top layer above all other content, dims the page with a ::backdrop pseudo-element, makes the rest of the page inert, traps keyboard focus, and closes on the Escape key. Before this, developers wrote hundreds of lines of JavaScript for the same behaviour. The element has worked in every major browser since 2022. Style it with ordinary CSS and close it with the close() method.",
+   "source": "MDN Web Docs, <dialog>",
+   "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Element/dialog"
+  },
+  {
+   "id": "unlock-focus-mark-23min",
+   "title": "Refocusing after an interruption takes ~23 minutes",
+   "subtitle": "Gloria Mark's workplace observations found long recovery times.",
+   "body": "In field studies of office workers, Gloria Mark and colleagues found people took an average of about 23 minutes and 15 seconds to return to an interrupted task, often after working on two other tasks in between. In later observations of screen use, the average time spent on one screen before switching dropped from around 2.5 minutes in 2004 to about 47 seconds in recent years. Short interruptions have a lasting cost.",
+   "source": "Gloria Mark, Attention Span (2023); Mark et al., CHI 2008",
+   "url": "https://en.wikipedia.org/wiki/Gloria_Mark"
+  },
+  {
+   "id": "unlock-focus-ward-2017",
+   "title": "A phone on the desk cut test scores",
+   "subtitle": "Silent, face-down phones still reduced working memory in a 2017 study.",
+   "body": "In a study of 520 smartphone users at UT Austin, participants did cognitive tests with their phone on the desk, in a pocket or bag, or in another room. Those with the phone in another room scored best on working memory and fluid intelligence measures, and those with it on the desk scored worst, even though all phones were silent. The authors call it a brain-drain effect: resisting the phone uses limited attention. The effect has been debated in replications.",
+   "source": "Ward et al., Brain Drain, J. Association for Consumer Research, 2017",
+   "url": "https://en.wikipedia.org/wiki/Attention_span"
+  }
+ ],
+ "facts": [
+  {
+   "id": "fact-tcp-ip-1983",
+   "category": "Tech",
+   "title": "TCP/IP became the internet's standard on 1 January 1983",
+   "body": "On 1 January 1983, the ARPANET switched over from its older protocol to TCP/IP, a date sometimes called the internet's birthday. The change, known as the flag day, required every connected computer to adopt the new protocols at once. TCP/IP lets different networks exchange data by splitting messages into packets. Roughly 400 hosts were affected then; billions of devices use the same foundation today.",
+   "source": "Wikipedia, Internet protocol suite",
+   "url": "https://en.wikipedia.org/wiki/Internet_protocol_suite"
+  },
+  {
+   "id": "fact-first-webpage-1991",
+   "category": "Tech",
+   "title": "The first website went public in August 1991",
+   "body": "Tim Berners-Lee published the first website at CERN, and opened it to the public on 6 August 1991. It was a plain page explaining the World Wide Web project and how to set up a server. The original page was text with links and no images. In 1993 CERN placed the web software in the public domain, a decision that let anyone build on it without paying fees.",
+   "source": "CERN, The birth of the Web",
+   "url": "https://home.web.cern.ch/science/computing/birth-web"
+  },
+  {
+   "id": "fact-git-two-weeks",
+   "category": "Tech",
+   "title": "Linus Torvalds wrote the first Git in about ten days",
+   "body": "Git was created in April 2005 after the Linux kernel lost its free access to the BitKeeper version-control tool. Linus Torvalds began the project on 3 April, and Git was able to manage its own source code within days; he handed maintenance to Junio Hamano that summer. Git stores snapshots of files identified by hashes, which is why it is fast and works offline. It is now the dominant version-control system.",
+   "source": "Wikipedia, Git",
+   "url": "https://en.wikipedia.org/wiki/Git"
+  },
+  {
+   "id": "fact-qr-code-1994",
+   "category": "Tech",
+   "title": "The QR code was invented at Denso in 1994",
+   "body": "Masahiro Hara, an engineer at Denso Wave in Japan, led the team that invented the QR code in 1994 to track car parts in factories. It can store far more than a traditional barcode and can be read from any angle, thanks to three square finder patterns in the corners. Denso chose not to enforce its patent rights, which helped QR codes spread worldwide.",
+   "source": "Wikipedia, QR code",
+   "url": "https://en.wikipedia.org/wiki/QR_code"
+  },
+  {
+   "id": "fact-turing-test-1950",
+   "category": "AI",
+   "title": "Turing proposed his test in a 1950 paper",
+   "body": "Alan Turing's 1950 paper 'Computing Machinery and Intelligence' began with the question 'Can machines think?' and replaced it with a game: could a judge, chatting by text, tell a machine from a human? He called it the imitation game. He predicted that by 2000 machines would fool average judges about 30 percent of the time after five minutes. The paper was published in the journal Mind.",
+   "source": "Alan Turing, Computing Machinery and Intelligence, Mind, 1950",
+   "url": "https://en.wikipedia.org/wiki/Turing_test"
+  },
+  {
+   "id": "fact-alexnet-2012",
+   "category": "AI",
+   "title": "AlexNet's 2012 win kicked off the deep-learning boom",
+   "body": "In September 2012 a neural network called AlexNet, built by Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, won the ImageNet image-recognition contest with a top-5 error of 15.3 percent, versus 26.2 percent for the runner-up. It trained on two consumer graphics cards. The margin convinced much of the field that large neural networks and GPUs were the way forward.",
+   "source": "Krizhevsky et al., ImageNet Classification with Deep CNNs, 2012",
+   "url": "https://en.wikipedia.org/wiki/AlexNet"
+  },
+  {
+   "id": "fact-transformer-2017",
+   "category": "AI",
+   "title": "The 2017 paper that introduced Transformers had eight authors",
+   "body": "The Transformer architecture behind modern chatbots was introduced in the paper 'Attention Is All You Need', published in 2017 by eight researchers at Google. It replaced recurrent networks with attention, which processes all words in a sentence in parallel and trains much faster on GPUs. The authors had been working on translation. The T in GPT stands for Transformer.",
+   "source": "Vaswani et al., Attention Is All You Need, 2017",
+   "url": "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need"
+  },
+  {
+   "id": "fact-deep-blue-1997",
+   "category": "AI",
+   "title": "Deep Blue beat Kasparov in 1997",
+   "body": "In May 1997 IBM's Deep Blue defeated world chess champion Garry Kasparov in a six-game match, winning 3.5 to 2.5. It was the first time a computer beat a reigning champion under standard tournament conditions. Deep Blue could evaluate about 200 million positions per second using custom chips. Kasparov had won an earlier match in 1996.",
+   "source": "Wikipedia, Deep Blue versus Garry Kasparov",
+   "url": "https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov"
+  },
+  {
+   "id": "fact-alphago-move37",
+   "category": "AI",
+   "title": "AlphaGo's 'move 37' surprised experts in 2016",
+   "body": "In the second game of its 2016 match against Lee Sedol, DeepMind's AlphaGo played move 37, a shoulder hit on the fifth line that commentators first took for a mistake. AlphaGo estimated a human would play it with probability about 1 in 10,000. It proved decisive, and AlphaGo won the match 4 to 1.",
+   "source": "Wikipedia, AlphaGo versus Lee Sedol",
+   "url": "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol"
+  },
+  {
+   "id": "fact-voyager-1-distance",
+   "category": "Space",
+   "title": "Voyager 1 is the farthest human-made object",
+   "body": "Launched in 1977, Voyager 1 crossed into interstellar space in August 2012 and is now more than 24 billion kilometres from Earth. Radio signals take over 22 hours to reach it one way. It carries a gold-plated record with sounds and images of Earth. Its power source is declining, and instruments are being switched off one by one to keep it working.",
+   "source": "NASA, Voyager mission",
+   "url": "https://science.nasa.gov/mission/voyager/"
+  },
+  {
+   "id": "fact-venus-day-year",
+   "category": "Space",
+   "title": "A day on Venus is longer than its year",
+   "body": "Venus rotates so slowly that one spin takes about 243 Earth days, while it orbits the Sun in about 225 Earth days. It also spins backwards compared with most planets, so the Sun rises in the west. Its thick carbon dioxide atmosphere keeps the surface near 465 degrees Celsius, hotter than Mercury.",
+   "source": "NASA, Venus facts",
+   "url": "https://science.nasa.gov/venus/venus-facts/"
+  },
+  {
+   "id": "fact-apollo-11-1969",
+   "category": "Space",
+   "title": "Apollo 11 landed on 20 July 1969",
+   "body": "Neil Armstrong and Buzz Aldrin landed the lunar module Eagle in the Sea of Tranquility on 20 July 1969, while Michael Collins orbited above. Armstrong stepped out about six and a half hours later. The two spent roughly two and a half hours outside and collected about 21.5 kilograms of rock and soil. They returned to Earth on 24 July.",
+   "source": "NASA, Apollo 11",
+   "url": "https://www.nasa.gov/mission/apollo-11/"
+  },
+  {
+   "id": "fact-jwst-launch",
+   "category": "Space",
+   "title": "The James Webb Space Telescope sits 1.5 million km away",
+   "body": "Launched on 25 December 2021, the James Webb Space Telescope orbits a point called L2, about 1.5 million kilometres from Earth on the side away from the Sun. Its 6.5-metre primary mirror has 18 gold-coated hexagonal segments, and a five-layer sunshield keeps its instruments colder than minus 220 degrees Celsius. It observes mainly infrared light.",
+   "source": "NASA, Webb mission",
+   "url": "https://science.nasa.gov/mission/webb/"
+  },
+  {
+   "id": "fact-penicillin-1928",
+   "category": "Science",
+   "title": "Penicillin was discovered by accident in 1928",
+   "body": "Alexander Fleming returned from holiday in September 1928 to find mould on a bacteria dish at St Mary's Hospital, London, with a clear ring where bacteria had died. The mould, Penicillium, made a substance that killed bacteria. Howard Florey and Ernst Chain later turned it into a usable drug, and Fleming, Florey and Chain shared the 1945 Nobel Prize.",
+   "source": "Wikipedia, History of penicillin",
+   "url": "https://en.wikipedia.org/wiki/History_of_penicillin"
+  },
+  {
+   "id": "fact-dna-1953",
+   "category": "Science",
+   "title": "DNA's double helix was described in 1953",
+   "body": "James Watson and Francis Crick published the double-helix structure of DNA in Nature in April 1953. Their model relied on X-ray images, notably Photo 51 made by Rosalind Franklin's lab. The paper noted that the pairing of bases suggested a way to copy genetic material. Watson, Crick and Maurice Wilkins won the 1962 Nobel Prize.",
+   "source": "Watson and Crick, Nature, 1953",
+   "url": "https://en.wikipedia.org/wiki/Molecular_Structure_of_Nucleic_Acids:_A_Structure_for_Deoxyribose_Nucleic_Acid"
+  },
+  {
+   "id": "fact-speed-of-light",
+   "category": "Science",
+   "title": "Light travels 299,792,458 metres per second",
+   "body": "The speed of light in a vacuum is exactly 299,792,458 metres per second; it has been fixed by definition since 1983, and the metre is defined from it. That is about 300,000 kilometres per second. Light takes roughly 8 minutes and 20 seconds to travel from the Sun to Earth and about 1.3 seconds from the Moon.",
+   "source": "Wikipedia, Speed of light",
+   "url": "https://en.wikipedia.org/wiki/Speed_of_light"
+  },
+  {
+   "id": "fact-mandela-27-years",
+   "category": "World leaders",
+   "title": "Nelson Mandela spent 27 years in prison",
+   "body": "Nelson Mandela was jailed in 1962 and released on 11 February 1990 after 27 years, much of it on Robben Island. In 1994 he became South Africa's first president elected in fully democratic elections, serving until 1999. He shared the 1993 Nobel Peace Prize with F. W. de Klerk for ending apartheid peacefully.",
+   "source": "Nobel Prize, Nelson Mandela facts",
+   "url": "https://www.nobelprize.org/prizes/peace/1993/mandela/facts/"
+  },
+  {
+   "id": "fact-thatcher-first-woman",
+   "category": "World leaders",
+   "title": "Margaret Thatcher was the UK's first female prime minister",
+   "body": "Margaret Thatcher became Britain's prime minister in May 1979 and served until November 1990, the longest continuous tenure of the twentieth century at over eleven years. She led the Conservative Party from 1975. She was the first woman to hold the office.",
+   "source": "Wikipedia, Margaret Thatcher",
+   "url": "https://en.wikipedia.org/wiki/Margaret_Thatcher"
+  },
+  {
+   "id": "fact-lincoln-emancipation",
+   "category": "World leaders",
+   "title": "Lincoln issued the Emancipation Proclamation on 1 January 1863",
+   "body": "Abraham Lincoln signed the Emancipation Proclamation on 1 January 1863, declaring enslaved people in Confederate-held territory to be free. It did not end slavery everywhere; that required the Thirteenth Amendment, ratified in December 1865. Lincoln was the sixteenth US president and was assassinated in April 1865.",
+   "source": "US National Archives, Emancipation Proclamation",
+   "url": "https://www.archives.gov/exhibits/featured-documents/emancipation-proclamation"
+  },
+  {
+   "id": "fact-vatican-smallest",
+   "category": "Countries",
+   "title": "Vatican City is the world's smallest country",
+   "body": "Vatican City covers about 0.44 square kilometres, smaller than a typical city park, and has under 1,000 residents. It became an independent state through the Lateran Treaty of 1929. It has its own post office, radio station and railway station, and is surrounded entirely by Rome.",
+   "source": "Wikipedia, Vatican City",
+   "url": "https://en.wikipedia.org/wiki/Vatican_City"
+  },
+  {
+   "id": "fact-russia-time-zones",
+   "category": "Countries",
+   "title": "Russia spans eleven time zones",
+   "body": "Russia, the largest country by area at about 17 million square kilometres, covers eleven time zones from Kaliningrad in the west to Kamchatka in the east. France has the most time zones of any country, 12, when overseas territories are counted.",
+   "source": "Wikipedia, Time in Russia",
+   "url": "https://en.wikipedia.org/wiki/Time_in_Russia"
+  },
+  {
+   "id": "fact-bhutan-gnh",
+   "category": "Countries",
+   "title": "Bhutan measures Gross National Happiness",
+   "body": "Bhutan's fourth king, Jigme Singye Wangchuck, declared in the 1970s that Gross National Happiness matters more than gross domestic product. The country now uses a survey-based index covering nine domains, including psychological wellbeing, health, education, community vitality and ecological resilience. It also constitutionally commits to keeping at least 60 percent of its land forested.",
+   "source": "Wikipedia, Gross National Happiness",
+   "url": "https://en.wikipedia.org/wiki/Gross_National_Happiness"
+  },
+  {
+   "id": "fact-rosetta-stone-1799",
+   "category": "History",
+   "title": "The Rosetta Stone was found in 1799",
+   "body": "French soldiers found the Rosetta Stone in July 1799 near the Egyptian town of Rashid. Carved in 196 BCE, it records the same decree in hieroglyphs, Demotic script and ancient Greek. Because scholars could read the Greek, Jean-François Champollion used it to decode hieroglyphs in 1822. It has been in the British Museum since 1802.",
+   "source": "British Museum, Rosetta Stone",
+   "url": "https://www.britishmuseum.org/collection/object/Y_EA24"
+  },
+  {
+   "id": "fact-printing-press-1450",
+   "category": "History",
+   "title": "Gutenberg's printing press arrived around 1450",
+   "body": "Johannes Gutenberg developed movable-type printing in Mainz, Germany, around 1450. His 42-line Bible, printed about 1455, is the first major book printed this way in Europe. By 1500, presses in over 250 European towns had printed an estimated 20 million volumes, sharply cutting the cost of books.",
+   "source": "Wikipedia, Printing press",
+   "url": "https://en.wikipedia.org/wiki/Printing_press"
+  },
+  {
+   "id": "fact-berlin-wall-1989",
+   "category": "History",
+   "title": "The Berlin Wall fell on 9 November 1989",
+   "body": "East Germany announced relaxed border rules on 9 November 1989, and crowds streamed through checkpoints that night. The wall had divided Berlin since August 1961 and was about 155 kilometres long around West Berlin. Germany reunified on 3 October 1990.",
+   "source": "Wikipedia, Fall of the Berlin Wall",
+   "url": "https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall"
+  },
+  {
+   "id": "fact-library-alexandria",
+   "category": "History",
+   "title": "The Great Library of Alexandria wasn't destroyed in one fire",
+   "body": "Popular accounts blame a single blaze, but historians describe a long decline of the Library of Alexandria, founded under the Ptolemies in the third century BCE. Caesar's fire in 48 BCE damaged some holdings, and later funding cuts, expulsions of scholars and political turmoil gradually ended its role. No single event fits all the evidence.",
+   "source": "Wikipedia, Library of Alexandria",
+   "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria"
+  },
+  {
+   "id": "fact-astro-boy-1952",
+   "category": "Anime & manga",
+   "title": "Astro Boy debuted in 1952",
+   "body": "Osamu Tezuka's manga Astro Boy began in 1952 and became Japan's first popular TV anime series in 1963, produced by Tezuka's studio Mushi Production. It used limited animation to save time and money, a technique that became a hallmark of TV anime. Tezuka is often called the god of manga.",
+   "source": "Wikipedia, Astro Boy",
+   "url": "https://en.wikipedia.org/wiki/Astro_Boy"
+  },
+  {
+   "id": "fact-spirited-away-oscar",
+   "category": "Anime & manga",
+   "title": "Spirited Away won the 2003 Oscar for animated feature",
+   "body": "Hayao Miyazaki's Studio Ghibli film Spirited Away, released in Japan in 2001, won the Academy Award for Best Animated Feature in 2003. It also won the Golden Bear at Berlin in 2002. It earned about 31 billion yen in Japan, then the highest-grossing film there for nearly two decades.",
+   "source": "Wikipedia, Spirited Away",
+   "url": "https://en.wikipedia.org/wiki/Spirited_Away"
+  },
+  {
+   "id": "fact-one-piece-record",
+   "category": "Anime & manga",
+   "title": "One Piece is the best-selling manga series",
+   "body": "Eiichiro Oda's One Piece began serialisation in Weekly Shōnen Jump in July 1997. By 2022 it had over 500 million copies in circulation worldwide, and it holds the Guinness record for the most copies published for a single comic series by one author. The story follows Monkey D. Luffy and his pirate crew.",
+   "source": "Wikipedia, One Piece",
+   "url": "https://en.wikipedia.org/wiki/One_Piece"
+  },
+  {
+   "id": "fact-first-feature-talkie",
+   "category": "Movies & TV",
+   "title": "The Jazz Singer was the first feature film with synchronised dialogue",
+   "body": "Released in October 1927 by Warner Bros., The Jazz Singer is widely credited as the first feature-length film with synchronised spoken dialogue and songs. It used the Vitaphone sound-on-disc system. Most of the film was still silent with a musical score, but its success pushed studios to move to sound within a few years.",
+   "source": "Wikipedia, The Jazz Singer",
+   "url": "https://en.wikipedia.org/wiki/The_Jazz_Singer_(1927_film)"
+  },
+  {
+   "id": "fact-amazon-books",
+   "category": "Business & startups",
+   "title": "Amazon began as an online bookstore in 1995",
+   "body": "Jeff Bezos founded Amazon in July 1994 in his garage in Bellevue, Washington, and the site launched in 1995 selling books. Bezos chose books because there were far more titles than any shop could stock. Amazon went public in May 1997 at 18 dollars a share, before a later stock split.",
+   "source": "Wikipedia, History of Amazon",
+   "url": "https://en.wikipedia.org/wiki/History_of_Amazon"
+  },
+  {
+   "id": "fact-brain-20-percent",
+   "category": "Human body & mind",
+   "title": "The brain uses about 20 percent of the body's energy",
+   "body": "The human brain makes up around 2 percent of body weight but uses roughly 20 percent of the body's resting energy, about 20 watts, similar to a dim light bulb. Most of this powers signalling between neurons. The brain contains around 86 billion neurons.",
+   "source": "Azevedo et al., Journal of Comparative Neurology, 2009",
+   "url": "https://en.wikipedia.org/wiki/Human_brain"
+  },
+  {
+   "id": "fact-mandarin-speakers",
+   "category": "Language & culture",
+   "title": "Mandarin has the most native speakers; English the most total",
+   "body": "Mandarin Chinese has about 940 million native speakers, the most of any language. English has around 380 million native speakers but, counting second-language users, about 1.5 billion speakers in total, making it the most spoken language overall, according to Ethnologue's 2023 estimates. Figures vary by source.",
+   "source": "Ethnologue, 2023",
+   "url": "https://www.ethnologue.com/insights/most-spoken-language/"
+  },
+  {
+   "id": "fact-first-modern-olympics-1896",
+   "category": "Sports",
+   "title": "The first modern Olympics were held in Athens in 1896",
+   "body": "The first modern Games took place in Athens in April 1896, with 14 nations and about 241 athletes, all men. Pierre de Coubertin founded the International Olympic Committee in 1894 to revive the ancient Greek tradition. Women first competed in 1900 in Paris.",
+   "source": "Wikipedia, 1896 Summer Olympics",
+   "url": "https://en.wikipedia.org/wiki/1896_Summer_Olympics"
+  },
+  {
+   "id": "fact-honey-never-spoils",
+   "category": "Food",
+   "title": "Honey can last thousands of years",
+   "body": "Honey has low water content and is acidic, and bees add an enzyme that produces small amounts of hydrogen peroxide, so bacteria struggle to grow in it. Archaeologists have found pots of honey in Egyptian tombs thousands of years old that were still edible. Sealed honey can last indefinitely, though it may crystallise.",
+   "source": "Smithsonian Magazine, Does honey ever expire?",
+   "url": "https://www.smithsonianmag.com/science-nature/the-science-behind-honeys-eternal-shelf-life-1218690/"
+  },
+  {
+   "id": "fact-octopus-hearts",
+   "category": "Nature & animals",
+   "title": "Octopuses have three hearts",
+   "body": "An octopus has two branchial hearts that pump blood through the gills and one systemic heart that pumps it to the rest of the body. Its blood is blue because it uses copper-based haemocyanin to carry oxygen. The systemic heart stops while the octopus swims, which may be why octopuses prefer crawling.",
+   "source": "Wikipedia, Octopus",
+   "url": "https://en.wikipedia.org/wiki/Octopus"
+  },
+  {
+   "id": "fact-inflation-weimar",
+   "category": "Economics",
+   "title": "Prices in Weimar Germany doubled every few days in 1923",
+   "body": "In the hyperinflation of 1923, German prices rose so quickly that at the peak in November 1923 they doubled roughly every four days. One US dollar was worth about 4.2 trillion marks. The government eventually introduced a new currency, the Rentenmark, in November 1923 to stabilise the economy.",
+   "source": "Wikipedia, Hyperinflation in the Weimar Republic",
+   "url": "https://en.wikipedia.org/wiki/Hyperinflation_in_the_Weimar_Republic"
+  },
+  {
+   "id": "fact-chandrayaan-3",
+   "category": "India",
+   "title": "Chandrayaan-3 landed near the Moon's south pole in 2023",
+   "body": "On 23 August 2023 India's Chandrayaan-3 lander Vikram touched down near the Moon's south pole, making India the fourth country to soft-land on the Moon and the first near the south pole. The mission was run by ISRO and cost about 75 million dollars, less than many Hollywood films.",
+   "source": "ISRO, Chandrayaan-3",
+   "url": "https://www.isro.gov.in/Chandrayaan3.html"
+  },
+  {
+   "id": "fact-zero-india",
+   "category": "India",
+   "title": "The oldest recorded use of zero as a digit is in India",
+   "body": "The Bakhshali manuscript, found in 1881 in present-day Pakistan, uses a dot as a placeholder zero. Carbon dating in 2017 placed parts of it between the third and fourth centuries CE. Indian mathematician Brahmagupta in 628 CE gave rules for arithmetic with zero in his work Brahmasphutasiddhanta.",
+   "source": "Wikipedia, Bakhshali manuscript",
+   "url": "https://en.wikipedia.org/wiki/Bakhshali_manuscript"
+  },
+  {
+   "id": "fact-upi-volume",
+   "category": "India",
+   "title": "India's UPI processes billions of payments each month",
+   "body": "The Unified Payments Interface, launched by NPCI in 2016, lets people send money instantly between bank accounts using a phone. By 2024 it was handling more than 13 billion transactions per month, making India the world's largest real-time payments market by volume.",
+   "source": "NPCI, UPI statistics",
+   "url": "https://www.npci.org.in/what-we-do/upi/product-statistics"
+  }
+ ]
+}
