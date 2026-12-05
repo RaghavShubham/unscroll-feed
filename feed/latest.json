@@ -196,7 +196,7 @@
  "unlock": [
   {
    "id": "unlock-ai-p256-sunset-2027",
-   "title": "Google drops P-256 CA roots in March 2027",
+   "title": "Google ends P-256 CA roots in 2027",
    "subtitle": "A browser rule change is the first concrete deadline in the elliptic-curve scare.",
    "body": "Per a developer's reading of Google's announcement, root and intermediate CA certificates using ECDSA P-256 stop being accepted after 17 March 2027, roughly 100 days after it was announced. P-256 is a 256-bit elliptic curve, the type protecting a very large share of HTTPS certificates. The NSA's own 2015 CNSA guidance approves the larger P-384 curve for top-secret use and dropped P-256. Lesson for engineers: know which curves your keys and certificates use.",
    "source": "Seth Larson, blog post on 256-bit curve keys (Dec 2026)",
@@ -204,7 +204,7 @@
   },
   {
    "id": "unlock-ai-lost-middle",
-   "title": "Models recall the middle of long text worse",
+   "title": "Models forget the middle of long text",
    "subtitle": "In the 2023 'Lost in the Middle' study, accuracy dipped for facts placed mid-context.",
    "body": "Researchers from Stanford and others tested language models on multi-document question answering and key-value retrieval. When the relevant document moved from the first position to the middle of around 20 documents, accuracy fell sharply, tracing a U-shape: best at the start or end, worst in the middle. In some cases accuracy with the answer buried mid-context was lower than with no documents at all. Practical fix: put key facts at the top or bottom of the prompt.",
    "source": "Liu et al., Lost in the Middle, 2023 (arXiv 2307.03172)",
@@ -212,7 +212,7 @@
   },
   {
    "id": "unlock-ai-cache-read-10pct",
-   "title": "Cached prompt reads cost 10% of normal",
+   "title": "Cached prompt reads cost 10%",
    "subtitle": "Anthropic prices cache hits at about a tenth of the base input rate.",
    "body": "With Anthropic's prompt caching, tokens read from the cache are billed at 0.1 times the base input price, while writing a cache entry costs 1.25 times for the default five-minute lifetime. So a long system prompt reused on ten calls is far cheaper than sending it fresh each time. The cache matches on an exact prefix, so changing any early character, such as a timestamp, invalidates what follows. Check the current pricing page before budgeting.",
    "source": "Anthropic docs, Prompt caching",
@@ -220,7 +220,7 @@
   },
   {
    "id": "unlock-ai-swe-bench",
-   "title": "SWE-bench has 2,294 real GitHub issues",
+   "title": "SWE-bench: 2,294 real GitHub issues",
    "subtitle": "A coding-agent benchmark built from actual bug reports in 12 Python projects.",
    "body": "SWE-bench, introduced in 2023, gives a model a real issue from a popular open-source Python repository and asks it to produce a patch that passes the project's tests. The original set had 2,294 tasks drawn from 12 repositories. At release the best model solved under 2 percent; later agent systems climbed much higher. A cleaned subset of 500 human-validated tasks, SWE-bench Verified, is now the usual yardstick. Benchmarks like this show how evals are built from real failures.",
    "source": "Jimenez et al., SWE-bench, 2023 (arXiv 2310.06770)",
@@ -228,7 +228,7 @@
   },
   {
    "id": "unlock-web-abortcontroller",
-   "title": "fetch can be cancelled with AbortSignal.timeout",
+   "title": "AbortSignal.timeout limits fetch time",
    "subtitle": "One line gives any fetch a hard time limit in modern browsers.",
    "body": "AbortSignal.timeout(ms) returns a signal that aborts automatically after the given milliseconds, with a TimeoutError. You pass it as fetch(url, { signal: AbortSignal.timeout(5000) }) and no timer cleanup is needed. For user-driven cancellation, such as a Stop button on a streamed answer, create an AbortController and call abort(). Both approaches stop the network request and reject the promise. AbortSignal.timeout has been available in all major browsers since 2022.",
    "source": "MDN Web Docs, AbortSignal.timeout()",
@@ -236,7 +236,7 @@
   },
   {
    "id": "unlock-web-dialog-element",
-   "title": "The <dialog> element gives you a modal for free",
+   "title": "<dialog> gives you a modal for free",
    "subtitle": "showModal() handles focus trapping, Escape to close and the backdrop.",
    "body": "Calling showModal() on an HTML dialog element opens it in the browser's top layer above all other content, dims the page with a ::backdrop pseudo-element, makes the rest of the page inert, traps keyboard focus, and closes on the Escape key. Before this, developers wrote hundreds of lines of JavaScript for the same behaviour. The element has worked in every major browser since 2022. Style it with ordinary CSS and close it with the close() method.",
    "source": "MDN Web Docs, <dialog>",
@@ -244,7 +244,7 @@
   },
   {
    "id": "unlock-focus-mark-23min",
-   "title": "Refocusing after an interruption takes ~23 minutes",
+   "title": "Refocusing takes about 23 minutes",
    "subtitle": "Gloria Mark's workplace observations found long recovery times.",
    "body": "In field studies of office workers, Gloria Mark and colleagues found people took an average of about 23 minutes and 15 seconds to return to an interrupted task, often after working on two other tasks in between. In later observations of screen use, the average time spent on one screen before switching dropped from around 2.5 minutes in 2004 to about 47 seconds in recent years. Short interruptions have a lasting cost.",
    "source": "Gloria Mark, Attention Span (2023); Mark et al., CHI 2008",
@@ -311,7 +311,7 @@
   {
    "id": "fact-transformer-2017",
    "category": "AI",
-   "title": "The 2017 paper that introduced Transformers had eight authors",
+   "title": "The 2017 Transformer paper had eight authors",
    "body": "The Transformer architecture behind modern chatbots was introduced in the paper 'Attention Is All You Need', published in 2017 by eight researchers at Google. It replaced recurrent networks with attention, which processes all words in a sentence in parallel and trains much faster on GPUs. The authors had been working on translation. The T in GPT stands for Transformer.",
    "source": "Vaswani et al., Attention Is All You Need, 2017",
    "url": "https://en.wikipedia.org/wiki/Attention_Is_All_You_Need"
@@ -407,7 +407,7 @@
   {
    "id": "fact-lincoln-emancipation",
    "category": "World leaders",
-   "title": "Lincoln issued the Emancipation Proclamation on 1 January 1863",
+   "title": "Lincoln issued the Emancipation Proclamation in 1863",
    "body": "Abraham Lincoln signed the Emancipation Proclamation on 1 January 1863, declaring enslaved people in Confederate-held territory to be free. It did not end slavery everywhere; that required the Thirteenth Amendment, ratified in December 1865. Lincoln was the sixteenth US president and was assassinated in April 1865.",
    "source": "US National Archives, Emancipation Proclamation",
    "url": "https://www.archives.gov/exhibits/featured-documents/emancipation-proclamation"
@@ -495,7 +495,7 @@
   {
    "id": "fact-first-feature-talkie",
    "category": "Movies & TV",
-   "title": "The Jazz Singer was the first feature film with synchronised dialogue",
+   "title": "The Jazz Singer was the first talking feature film",
    "body": "Released in October 1927 by Warner Bros., The Jazz Singer is widely credited as the first feature-length film with synchronised spoken dialogue and songs. It used the Vitaphone sound-on-disc system. Most of the film was still silent with a musical score, but its success pushed studios to move to sound within a few years.",
    "source": "Wikipedia, The Jazz Singer",
    "url": "https://en.wikipedia.org/wiki/The_Jazz_Singer_(1927_film)"
@@ -519,7 +519,7 @@
   {
    "id": "fact-mandarin-speakers",
    "category": "Language & culture",
-   "title": "Mandarin has the most native speakers; English the most total",
+   "title": "Mandarin has most native speakers; English most overall",
    "body": "Mandarin Chinese has about 940 million native speakers, the most of any language. English has around 380 million native speakers but, counting second-language users, about 1.5 billion speakers in total, making it the most spoken language overall, according to Ethnologue's 2023 estimates. Figures vary by source.",
    "source": "Ethnologue, 2023",
    "url": "https://www.ethnologue.com/insights/most-spoken-language/"
