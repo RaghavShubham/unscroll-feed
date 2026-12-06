@@ -61,8 +61,8 @@ fix is setting the environment's network access to Full. So:
    curriculum is 30 days; each day combines the two topics listed for it in
    `profile/curriculum.json` (`topics`). Each run, write exactly one new lesson:
    day = `profile/state.json` `nextLessonDay` (skip if over 30). Write 8 cards
-   (4 per topic, title ≤ 60 chars, body 60–90 words), plain English for a strong
-   frontend engineer, practical, current (use this week's news when it fits). Add
+   (4 per topic, title ≤ 60 chars, body 60–90 words), plain English for a curious reader who
+   wants to understand and use AI (no coding background assumed), practical, current (use this week's news when it fits). Add
    one `quiz` (2–4 options, `answer` is the 0-based index), a `tryIt` (one task
    of 15 minutes or less) and `readMore`: 2–4 `{title, url}` links (an explainer
    plus primary sources; check each loads). Append it to `lessons/all.json`,
@@ -77,22 +77,41 @@ fix is setting the environment's network access to Full. So:
    repeat any idea `id` used in the last 14 days of `feed/` (ids are kebab-case
    slugs prefixed `idea-`).
 
-4b. **Facts.** Write 40 fact cards in `facts` (`id` prefixed `fact-`,
-   `category`, `title` ≤ 60 chars and is the fact itself, `body` 60–90 words,
-   `source` naming a real, specific source). Cover at least 10 of these
-   categories, at most 5 per category: Tech, AI, Space, Science, World leaders,
-   Countries, History, Anime & manga, Movies & TV, Business & startups, Human
-   body & mind, Language & culture, Sports, Food, Art & music, Nature & animals,
-   Economics, India. World-leader facts are factual and non-partisan (no
-   opinions, no current controversies). Only include facts you are highly
-   confident are true; skip myths and shaky statistics; give a year when a number
-   can change. Don't repeat any fact `id` from the last 30 days of `feed/`.
+4b. **Facts (one feed for everyone, every topic covered).** Write 48 fact cards
+   in `facts` (`id` prefixed `fact-`, `category`, `title` ≤ 60 chars and is the
+   fact itself, `body` 60–90 words, `source` naming a real, specific source).
+   The app sorts facts into its 36 topics by `category`, so `category` must be
+   **exactly one of these labels** (the validator rejects anything else; topics
+   in brackets are what the app files it under):
+   AI [AI news] · Programming · Gadgets · Tech [Programming, Gadgets] · Design ·
+   Product · Security [Cybersecurity] · Startups · Business & startups
+   [Startups, Economics] · Space · Physics · Biology · Science [Physics,
+   Biology] · Human body & mind [Human body, Psychology] · Psychology · Earth
+   [Earth & climate] · Maths · World leaders · Countries · Language & culture
+   [Countries, Language & words] · Geopolitics · History · Ancient [Ancient
+   world] · Economics · Money [Money basics] · Movies & TV · Anime & manga ·
+   Music · Books · Art [Art & architecture] · Food · Sport · Philosophy ·
+   Communication · Habits [Habits & focus] · Productivity.
+   Rules:
+   - At least 18 different labels, at most 3 cards per label.
+   - **Rotate so every topic is fed.** Count each label's cards in the last 3
+     days of `feed/` and give today's cards to the labels with the fewest
+     first; no topic should go 3 days without a card. Prefer the specific
+     label (Physics) over the broad one (Science) when the fact fits.
+   - Write for a general, curious reader anywhere in the world (India facts go
+     under Countries, History and the other labels, not a label of their own).
+   - World-leader and geopolitics facts are factual and non-partisan (no
+     opinions, no current controversies). Money facts explain how things work,
+     never investment advice.
+   - Only include facts you are highly confident are true; skip myths and shaky
+     statistics; give a year when a number can change. Don't repeat any fact
+     `id` from the last 30 days of `feed/`.
    The reader reads fast and wants more and more, so variety beats depth.
 
 5. **Unlock cards.** Write 8 cards that appear on the app's block screen. Each
    one teaches **one concrete, true fact** the reader will be glad to know:
-   - 4 AI facts (tie them to this week's lessons and HN picks),
-   - 2 frontend or web platform facts,
+   - 4 AI facts for a general reader (tie them to this week's lessons and HN picks),
+   - 2 facts from science, history or how everyday technology works,
    - 2 evidence-based facts about attention, phones or focus, with real
      numbers from a named study.
    No reflective prompts, no "take a breath", no "what did you open this

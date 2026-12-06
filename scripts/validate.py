@@ -12,6 +12,15 @@ def need(obj, key, typ, where):
     return obj[key]
 
 SOFT = re.compile(r"(take (a|one) (deep )?breath|what did you open|how do you feel|name (it|the feeling)|before you unlock|ask yourself)", re.I)
+# Fact categories the app (UnscrollKit Topics.ids(forCategory:)) files under its 36 topics: a topic id
+# (case-insensitive) or one of its aliases. Anything else reaches only people who get the odd surprise card.
+CATEGORIES = {
+    "AI", "Programming", "Gadgets", "Tech", "Design", "Product", "Security", "Startups", "Business & startups",
+    "Space", "Physics", "Biology", "Science", "Human body & mind", "Psychology", "Earth", "Maths",
+    "World leaders", "Countries", "Language & culture", "Geopolitics", "History", "Ancient", "Economics", "Money",
+    "Movies & TV", "Anime & manga", "Music", "Books", "Art", "Food", "Sport", "Philosophy",
+    "Communication", "Habits", "Productivity",
+}
 BANNED = re.compile(r"\b(resume|résumé|job hunt|job search|hiring|who'?s hiring|recruiter|job opening)\b", re.I)
 
 def main(path):
@@ -59,14 +68,17 @@ def main(path):
     if not isinstance(links, list) or not 1 <= len(links) <= 4: fail("lesson.readMore needs 1-4 links")
     for i, x in enumerate(links): need(x, "title", str, f"lesson.readMore[{i}]"); need_url(x, f"lesson.readMore[{i}]")
     facts = f.get("facts", [])
-    if not isinstance(facts, list) or len(facts) < 30: fail("facts needs at least 30 cards")
-    cats = set()
+    if not isinstance(facts, list) or len(facts) < 40: fail("facts needs at least 40 cards")
+    cats = {}
     for i, x in enumerate(facts):
         for k in ("id", "category", "title", "body", "source"): need(x, k, str, f"facts[{i}]")
         if len(x["title"]) > 60: fail(f"facts[{i}].title over 60 chars")
+        if x["category"] not in CATEGORIES: fail(f"facts[{i}].category {x['category']!r} is not one of ROUTINE.md's labels")
         need_url(x, f"facts[{i}]")
-        cats.add(x["category"])
-    if len(cats) < 8: fail(f"facts must span at least 8 categories, got {len(cats)}")
+        cats[x["category"]] = cats.get(x["category"], 0) + 1
+    if len(cats) < 15: fail(f"facts must span at least 15 categories, got {len(cats)}")
+    over = [c for c, n in cats.items() if n > 4]
+    if over: fail(f"at most 3-4 facts per category, too many in: {', '.join(over)}")
     ids = [x["id"] for x in ideas] + [u["id"] for u in un] + [x["id"] for x in facts]
     if len(ids) != len(set(ids)): fail("idea/unlock ids must be unique")
     m = BANNED.search(json.dumps(f, ensure_ascii=False))
