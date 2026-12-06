@@ -594,5 +594,68 @@
     "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController"
    }
   ]
+ },
+ {
+  "day": 10,
+  "title": "Build a tiny eval set · LLM-as-judge and its traps",
+  "cards": [
+   {
+    "title": "Start with 20 real cases",
+    "body": "You do not need thousands of test cases to learn something. Collect around twenty real inputs your feature will see: the typical ones, a few odd ones, and every failure a user or teammate has already reported. Real examples beat invented ones because they carry the messiness of production, such as typos, vague questions and pasted junk. Store them in a plain file with the input and what a good answer must contain. Twenty well chosen cases already turn arguments about prompts into numbers."
+   },
+   {
+    "title": "Write the check before you run it",
+    "body": "For each case, decide how a pass is judged before looking at any output. The cheapest checks are code: does the answer contain a required word, parse as valid JSON, stay under a length, or avoid a banned phrase? These checks are fast, free and perfectly repeatable. Only when quality is about meaning or tone, such as whether a summary is faithful, should you move to a human or model judge. Always use the simplest check that can actually catch the failure you fear."
+   },
+   {
+    "title": "Include cases that should fail",
+    "body": "A good set tests both directions. Add inputs where the right behaviour is to refuse, say 'I don't know', or ask a clarifying question. If every case expects a confident answer, you will reward a model that bluffs. Also add a few near-duplicates phrased differently, since models can be brittle to wording. Tag each case with a category, such as billing, edge case or adversarial, so you can see which area got worse instead of just seeing one average that hides it."
+   },
+   {
+    "title": "Hold some cases back",
+    "body": "If you keep editing your prompt until every case passes, the prompt starts to memorise the test, and the score stops predicting real behaviour. Split your cases: tune on most of them, but keep a handful as a held-out set you only run before shipping. When the held-out score is much lower than the tuning score, you have overfit. The same idea underlies train and test sets in machine learning, and it applies to prompts as much as to models."
+   },
+   {
+    "title": "What LLM-as-judge means",
+    "body": "Sometimes the thing you want to grade cannot be checked with code, for example whether an answer is helpful and polite. An LLM-as-judge asks a strong model to grade the output against a rubric, returning a score or a pass or fail with a reason. It scales to thousands of cases at low cost. A 2023 study of GPT-4 as a judge found it agreed with human voters on over 80 percent of comparisons, about as often as humans agreed with each other."
+   },
+   {
+    "title": "Judges have biases",
+    "body": "That same research documented systematic quirks. Judges tend to prefer the answer shown first (position bias), prefer longer answers even when they are not better (verbosity bias), and favour text written by their own model family (self-preference). They also struggle to grade hard maths or reasoning they cannot solve themselves. None of this makes judges useless, but it means a judge's score is an opinion that needs checking, not a measurement you can trust blindly."
+   },
+   {
+    "title": "Make the judge more trustworthy",
+    "body": "Give the judge a narrow, written rubric with one question at a time, such as 'does the summary contain any claim not in the source?', rather than 'is this good?'. Ask for the reasoning before the verdict. When comparing two answers, run it twice with the order swapped and count only consistent wins. Use a different model family than the one being judged where you can, and keep the scale small, like pass or fail, because fine-grained scores are noisy."
+   },
+   {
+    "title": "Calibrate against a human",
+    "body": "Before relying on a judge, hand-label thirty or so outputs yourself, run the judge on the same ones, and compare. If it agrees with you on most and its mistakes are the harmless kind, use it. If not, rewrite the rubric and try again. Re-check every few weeks and whenever you change the judge model, since a silent model update can shift its scores. A small, regularly checked human sample is what keeps automated grading honest."
+   }
+  ],
+  "quiz": {
+   "q": "Your LLM judge compares two answers and always prefers whichever it saw first. What is a sensible fix?",
+   "options": [
+    "Trust it, first answers are usually better",
+    "Run each comparison twice with the order swapped and count only consistent wins",
+    "Ask it for a score out of 100 instead",
+    "Tell it to prefer longer answers"
+   ],
+   "answer": 1
+  },
+  "tryIt": "Write 10 test questions for any chatbot or prompt you use, each with one required keyword. Run them in a loop, print the pass count, then swap the prompt and compare scores.",
+  "readMore": [
+   {
+    "title": "Define success criteria and build evaluations, Anthropic docs",
+    "url": "https://docs.claude.com/en/docs/test-and-evaluate/develop-tests"
+   },
+   {
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (Zheng et al., 2023)",
+    "url": "https://arxiv.org/abs/2306.05685"
+   },
+   {
+    "title": "Evaluation of machine learning models, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets"
+   }
+  ]
  }
 ]
