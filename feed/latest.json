@@ -1,607 +1,607 @@
 {
-  "version": 1,
-  "date": "2026-12-08",
-  "generatedAt": "2026-12-08T00:42:53Z",
-  "lesson": {
-    "day": 11,
-    "title": "Retrieval-augmented generation · Chunking documents well",
-    "cards": [
-      {
-        "title": "The problem RAG solves",
-        "body": "A language model only knows what was in its training data and what you paste into the conversation. It has never seen your company handbook, last week's reports or your personal notes. Retrieval-augmented generation, or RAG, fixes this by looking up relevant material first and handing it to the model along with your question. The model then answers using those pages instead of guessing from memory, which usually makes answers more accurate and current."
-      },
-      {
-        "title": "The three steps of RAG",
-        "body": "RAG has a simple loop. First, your question is used to search a collection of documents. Second, the best few matching passages are copied into the prompt, usually with an instruction such as 'answer only from the text below'. Third, the model writes an answer from those passages. The term was introduced in a 2020 paper by Lewis and colleagues at Facebook AI Research, and the pattern now powers many chat-with-your-documents products."
-      },
-      {
-        "title": "Search by meaning, not keywords",
-        "body": "Classic search matches exact words, so 'car' misses 'automobile'. Most RAG systems use embeddings, which turn each passage into a list of numbers that captures its meaning. Passages about similar things end up close together, so a question can find relevant text even with no shared words. Many teams combine both approaches, keyword and meaning search, because exact matches such as product codes or names are still better found by keywords."
-      },
-      {
-        "title": "Why RAG is not magic",
-        "body": "RAG only helps if the right passage is actually found. If the search returns the wrong pages, the model may confidently answer from irrelevant text, or ignore the good page buried in the middle. Research from 2023 called 'Lost in the Middle' found models often use information at the start or end of a long prompt better than the middle. So quality depends as much on retrieval as on the model itself."
-      },
-      {
-        "title": "What chunking means",
-        "body": "Documents are too long to hand over whole, so they are cut into pieces called chunks before being searched. Each chunk is turned into an embedding and stored. When you ask a question, the system retrieves the few chunks that best match. How you cut the document therefore decides what the model gets to see. A bad cut can split a sentence from its explanation, and the answer then never gets retrieved."
-      },
-      {
-        "title": "Chunk size is a trade-off",
-        "body": "Small chunks, such as a few sentences, match questions precisely but may lack context, like a pronoun with no noun. Large chunks, such as several pages, keep context but dilute the meaning, so searches get vaguer and use more of the model's limited context window. Many teams start around a few hundred words per chunk and test from there. There is no universal best size; it depends on your documents and questions."
-      },
-      {
-        "title": "Cut along natural boundaries",
-        "body": "Instead of slicing every 500 words regardless of content, split at headings, paragraphs and sections, which already mark where ideas begin and end. For a contract, split by clause; for a help centre, by article and subheading. Keep the title or heading with each chunk so a passage reading 'Refunds take 5 days' still knows which product it belongs to. Tables and lists should stay in one piece, since half a table is hard to use."
-      },
-      {
-        "title": "Overlap and metadata",
-        "body": "A common trick is overlap: let neighbouring chunks share a sentence or two, so an idea that straddles a cut is still found whole in at least one chunk. Also store metadata with each chunk, such as the document name, date and section. This lets answers cite sources, so a reader can check them, and lets you filter, for example to only this year's policies. Always showing sources is the best defence against confident wrong answers."
-      }
-    ],
-    "quiz": {
-      "q": "In a RAG system, what is the main job of chunking?",
-      "options": [
-        "Compressing the model so it runs faster",
-        "Cutting documents into pieces that can be searched and handed to the model",
-        "Translating documents into another language",
-        "Training the model on your documents"
-      ],
-      "answer": 1
-    },
-    "tryIt": "Pick a long document you know well (a manual or an article). Split it by hand into 5 to 8 chunks at natural headings, then write 3 questions. For each, check whether one chunk alone has enough context to answer it. If not, note how you would re-cut the document.",
-    "readMore": [
-      {
-        "title": "Retrieval-augmented generation (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation"
-      },
-      {
-        "title": "Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)",
-        "url": "https://arxiv.org/abs/2005.11401"
-      },
-      {
-        "title": "Liu et al., Lost in the Middle (2023)",
-        "url": "https://arxiv.org/abs/2307.03172"
-      }
-    ]
+ "version": 1,
+ "date": "2026-12-09",
+ "generatedAt": "2026-12-09T00:42:21Z",
+ "lesson": {
+  "day": 12,
+  "title": "Vector search and similarity · Hybrid search and reranking",
+  "cards": [
+   {
+    "title": "What vector search does",
+    "body": "Vector search finds items by meaning instead of exact words. Each passage is turned into an embedding, a long list of numbers, and your question gets one too. The system then looks for passages whose numbers sit closest to the question's. Because similar meanings land near each other, a question about 'cheap flights' can find a page titled 'budget airfare deals' even though they share no words. It is the retrieval engine behind most chat-with-your-documents tools."
+   },
+   {
+    "title": "Measuring 'close' with cosine similarity",
+    "body": "The most common yardstick is cosine similarity, which compares the direction two lists of numbers point in rather than how long they are. A score near 1 means very similar meaning, near 0 means unrelated. Think of two arrows from the same starting point: the smaller the angle between them, the more alike they are. Many embedding services return vectors already scaled so a simple dot product gives the same ranking."
+   },
+   {
+    "title": "Why exact search gets slow",
+    "body": "Comparing your question with every stored passage is fine for a few thousand items but slow for millions, since each comparison involves hundreds or thousands of numbers. So databases use approximate nearest neighbour search, which builds a map of the data so it can jump to the likely neighbours and skip the rest. Popular methods include HNSW graphs. The trade-off is speed for a small chance of missing the very best match."
+   },
+   {
+    "title": "Where vectors live",
+    "body": "You do not need a special product to start. Open-source tools such as FAISS, and databases with vector features like PostgreSQL's pgvector extension, store and search embeddings. Dedicated vector databases add scaling and filtering. For a personal project with a few thousand notes, keeping vectors in a simple file and comparing them in memory works fine. Choose heavier infrastructure only when the data or traffic actually demands it."
+   },
+   {
+    "title": "Where vector search fails",
+    "body": "Embeddings blur exact details. Searching for an error code like 'E-4021', a person's surname or a product SKU may return passages that merely feel similar, because the model captured the topic, not the precise string. Vector search can also fail on rare jargon the embedding model has barely seen. Meaning-based search is powerful for concepts and weak for exact lookups, which is why a second method is often added."
+   },
+   {
+    "title": "Hybrid search: keywords plus meaning",
+    "body": "Hybrid search runs two searches at once: classic keyword search, often using a scoring method called BM25, and vector search. Each returns its own ranked list, and the lists are merged, commonly with reciprocal rank fusion, which rewards items that rank well in either list. Keywords catch exact names and codes; vectors catch paraphrases. Together they usually beat either alone, and many search products now offer hybrid mode built in."
+   },
+   {
+    "title": "Reranking: a second, smarter look",
+    "body": "Fast search returns, say, the top 50 candidates. A reranker then reads the question together with each candidate and scores how well they actually match, picking the best 5. Rerankers are slower, since they process each pair, but more accurate than comparing precomputed vectors. Cohere, Voyage and open models such as BGE offer them. Searching wide and then reranking narrow is a standard recipe for better answers."
+   },
+   {
+    "title": "Tuning without guessing",
+    "body": "Do not judge retrieval by feel. Write 20 real questions, note which passage should answer each, and measure how often the right one appears in the top 5. Change one thing at a time, such as chunk size, hybrid on or off, or adding a reranker, and re-measure. Often the cheapest win is better chunks, not a fancier database. Measured tweaks beat copying someone else's architecture."
+   }
+  ],
+  "quiz": {
+   "q": "Why do many search systems combine keyword search with vector search?",
+   "options": [
+    "Keywords catch exact names and codes that embeddings blur",
+    "Vectors cannot be stored in databases",
+    "Keyword search is always more accurate",
+    "It removes the need for a language model"
+   ],
+   "answer": 0
   },
-  "hn": [],
-  "ideas": [
-    {
-      "id": "idea-tipping-point-contagion",
-      "title": "Small things can tip into epidemics",
-      "body": "Malcolm Gladwell argued that ideas, products and behaviours spread like viruses, and that change often arrives suddenly after a quiet build-up. He pointed to a few kinds of people, such as connectors with huge networks, and to small details of context that make a message stick. The takeaway: look for the tiny lever and the right messenger instead of pushing harder everywhere, because results are often not proportional to effort.",
-      "source": "Malcolm Gladwell, The Tipping Point",
-      "url": "https://en.wikipedia.org/wiki/The_Tipping_Point"
-    },
-    {
-      "id": "idea-selfish-gene-cooperation",
-      "title": "Nice strategies can win in repeated games",
-      "body": "Robert Axelrod ran tournaments where computer programs played the repeated prisoner's dilemma. The winner was the simplest entrant, tit for tat: cooperate first, then copy the other side's last move. It succeeded by being nice, retaliating, forgiving and being clear. The lesson is that cooperation can thrive without a referee when players expect to meet again, which is why reputation matters so much in long relationships.",
-      "source": "Robert Axelrod, The Evolution of Cooperation",
-      "url": "https://en.wikipedia.org/wiki/The_Evolution_of_Cooperation"
-    },
-    {
-      "id": "idea-hamlet-delay",
-      "title": "Hamlet shows how overthinking stalls action",
-      "body": "Shakespeare's prince learns his uncle murdered his father, yet spends most of the play hesitating, testing evidence and debating himself. Readers have argued for centuries whether this is cowardice, conscience or wisdom. What the play captures well is that more analysis does not always bring certainty, and that a decision postponed is still a decision, with consequences that pile up for everyone around him.",
-      "source": "William Shakespeare, Hamlet",
-      "url": "https://en.wikipedia.org/wiki/Hamlet"
-    },
-    {
-      "id": "idea-poor-economics-small-bets",
-      "title": "Poverty is full of small, hard choices",
-      "body": "Abhijit Banerjee and Esther Duflo ran field experiments around the world and found that poor families are not irrational; they face constraints such as no savings tools, no insurance and little information. Small changes, such as free bed nets, reminders or easy access to a savings account, often matter more than grand plans. The takeaway is to test modest ideas with evidence before scaling them.",
-      "source": "Abhijit Banerjee and Esther Duflo, Poor Economics",
-      "url": "https://en.wikipedia.org/wiki/Poor_Economics"
-    },
-    {
-      "id": "idea-silent-spring-ecology",
-      "title": "Everything in nature is connected",
-      "body": "Rachel Carson documented how pesticides such as DDT moved through food chains, thinning bird eggshells and harming wildlife far from where they were sprayed. Her point was that treating one pest in isolation ignores the web it lives in. The book helped launch the modern environmental movement and is a standing reminder that interventions in complex systems produce side effects that need to be measured.",
-      "source": "Rachel Carson, Silent Spring",
-      "url": "https://en.wikipedia.org/wiki/Silent_Spring"
-    },
-    {
-      "id": "idea-how-to-win-friends-interest",
-      "title": "People like you when you show interest in them",
-      "body": "Dale Carnegie's old advice rests on a simple observation: people care most about themselves. So ask questions, remember names, listen without waiting for your turn, and let others talk about what matters to them. He argued that you win more goodwill in two months by becoming interested in others than in two years of trying to make them interested in you. It is basic, and still often ignored.",
-      "source": "Dale Carnegie, How to Win Friends and Influence People",
-      "url": "https://en.wikipedia.org/wiki/How_to_Win_Friends_and_Influence_People"
-    },
-    {
-      "id": "idea-cosmos-carl-sagan-scale",
-      "title": "Seeing the universe as it is, humbling and thrilling",
-      "body": "Carl Sagan used the 'cosmic calendar', squeezing 13.8 billion years into one year, to show how recent humanity is: all of recorded history fits into the last seconds of December 31. The image shifts perspective without making life smaller. Understanding how vast and old the universe is can make ordinary things, such as a conversation or a sunrise, feel more precious rather than less.",
-      "source": "Carl Sagan, Cosmos",
-      "url": "https://en.wikipedia.org/wiki/Cosmos_(Sagan_book)"
-    },
-    {
-      "id": "idea-prince-fortune-virtue",
-      "title": "Prepare for luck to turn",
-      "body": "Niccolò Machiavelli compared fortune to a river that floods unpredictably, but noted that sensible people build dykes and channels in calm weather. Outcomes depend partly on luck and partly on preparation, and those who prepare when things are easy suffer least when they are not. It is a useful frame for careers, businesses and savings: you cannot control the flood, but you can control the banks.",
-      "source": "Niccolò Machiavelli, The Prince",
-      "url": "https://en.wikipedia.org/wiki/The_Prince"
-    },
-    {
-      "id": "idea-design-of-everyday-feedback",
-      "title": "Good design tells you what just happened",
-      "body": "Beyond affordances, designers like those Don Norman writes about stress feedback: every action should produce a clear, immediate signal, such as a click, a light or a progress bar. When feedback is missing, people press again, wait, or assume the thing is broken. The same applies to emails, forms and meetings: say what was received and what happens next, and people feel in control.",
-      "source": "Don Norman, The Design of Everyday Things",
-      "url": "https://en.wikipedia.org/wiki/The_Design_of_Everyday_Things"
-    },
-    {
-      "id": "idea-zero-to-one-secrets",
-      "title": "Ask what important truth few people agree with",
-      "body": "Peter Thiel proposed an interview question: what important truth do very few people agree with you on? His point was that real progress comes from going from zero to one, creating something new, rather than copying what works to go from one to n. Whether or not you accept his view of startups, the question is a good test for lazy consensus in any field.",
-      "source": "Peter Thiel, Zero to One",
-      "url": "https://en.wikipedia.org/wiki/Zero_to_One"
-    },
-    {
-      "id": "idea-stoic-obstacle-way",
-      "title": "The obstacle can be the way",
-      "body": "Ryan Holiday draws on Stoic philosophy, especially Marcus Aurelius, for the idea that obstacles are not just things to endure but material to work with. Perception, action and will are the three disciplines: see problems clearly, do what can be done, and accept what cannot. A delay or failure often forces creative solutions that smooth conditions never would, if you choose how to respond.",
-      "source": "Ryan Holiday, The Obstacle Is the Way",
-      "url": "https://en.wikipedia.org/wiki/The_Obstacle_Is_the_Way"
-    },
-    {
-      "id": "idea-frankenstein-responsibility",
-      "title": "Creators are responsible for what they make",
-      "body": "In Mary Shelley's novel, Victor Frankenstein builds a living being, then abandons it in horror. The creature turns bitter because it is neglected, not because it was born evil. Written in 1818, the story still speaks to technology: building something powerful is the easy part, and the harder duty is staying around to care for what it does to others and to itself.",
-      "source": "Mary Shelley, Frankenstein",
-      "url": "https://en.wikipedia.org/wiki/Frankenstein"
-    }
-  ],
-  "unlock": [
-    {
-      "id": "unlock-rag-lewis-2020",
-      "title": "RAG was named in a 2020 paper",
-      "subtitle": "Retrieval-augmented generation: look up documents first, then answer from them.",
-      "body": "The term retrieval-augmented generation comes from a 2020 paper by Patrick Lewis and colleagues at Facebook AI Research, University College London and NYU. They paired a language model with a searchable index of Wikipedia, so that it could fetch passages and then write answers using them. On open-domain question answering benchmarks it beat models that relied on memory alone. Today the same pattern lets chatbots answer from company files without retraining the model.",
-      "source": "Lewis et al., Retrieval-Augmented Generation (2020)",
-      "url": "https://arxiv.org/abs/2005.11401"
-    },
-    {
-      "id": "unlock-lost-in-the-middle",
-      "title": "Models miss facts in the middle",
-      "subtitle": "A 2023 study found accuracy dips when the answer sits mid-prompt.",
-      "body": "Researchers at Stanford, UC Berkeley and Samaya AI tested language models on questions where the relevant passage was placed at different positions among 20 documents. Accuracy was highest when the answer was first or last and fell noticeably when it sat in the middle, a U-shaped curve. This matters for RAG: stuffing in more retrieved text is not always better, and putting the best passages first or last can help.",
-      "source": "Liu et al., Lost in the Middle (2023)",
-      "url": "https://arxiv.org/abs/2307.03172"
-    },
-    {
-      "id": "unlock-tokens-per-word",
-      "title": "One English word is about 1.3 tokens",
-      "subtitle": "Models read tokens, so cost and limits are counted in them, not words.",
-      "body": "Language models split text into tokens, pieces of words. OpenAI's guidance says that for English, a token is roughly four characters, or about three-quarters of a word, so a 1,000-word document is around 1,300 to 1,500 tokens. Other languages and code often take more tokens per word. This is why context limits and prices are quoted in tokens, and why the same message can cost more in some languages.",
-      "source": "OpenAI, What are tokens",
-      "url": "https://help.openai.com/en/articles/4936856-what-are-tokens-and-how-to-count-them"
-    },
-    {
-      "id": "unlock-chinchilla-20-tokens",
-      "title": "Chinchilla: ~20 tokens per parameter",
-      "subtitle": "DeepMind's 2022 Chinchilla study said many models were undertrained.",
-      "body": "In 2022, DeepMind trained over 400 models and concluded that, for a fixed compute budget, size and training data should scale together, at roughly 20 training tokens per parameter. Their 70-billion-parameter Chinchilla, trained on 1.4 trillion tokens, outperformed the 280-billion-parameter Gopher trained on far less data. The finding shifted the field toward training smaller models on more data.",
-      "source": "Hoffmann et al., Training Compute-Optimal LLMs (2022)",
-      "url": "https://arxiv.org/abs/2203.15556"
-    },
-    {
-      "id": "unlock-faraday-heat-wifi",
-      "title": "Wi-Fi shares waves with microwaves",
-      "subtitle": "Both use around 2.4 GHz radio waves, at very different power.",
-      "body": "A microwave oven cooks food with radio waves at about 2.45 GHz, and much Wi-Fi also uses the 2.4 GHz band. The difference is power: an oven uses around 700 to 1,200 watts inside a metal box, while a Wi-Fi router transmits roughly 0.1 watts, with a legal limit of 1 watt in many countries. That is why a running microwave can disrupt Wi-Fi nearby, but a router cannot cook your dinner.",
-      "source": "FCC and Wikipedia, Microwave oven",
-      "url": "https://en.wikipedia.org/wiki/Microwave_oven"
-    },
-    {
-      "id": "unlock-gps-relativity",
-      "title": "GPS clocks need relativity corrections",
-      "subtitle": "Without them, GPS positions would drift by about 10 km a day.",
-      "body": "GPS satellites orbit at about 20,200 km. Their clocks tick faster by around 45 microseconds a day because of weaker gravity, and slower by around 7 microseconds from their speed, a net gain of about 38 microseconds a day. Left uncorrected, this would build up position errors of roughly 10 kilometres per day. Engineers correct for it, which makes GPS a daily test of Einstein's relativity.",
-      "source": "Ashby, Relativity in the Global Positioning System, Living Reviews in Relativity (2003)",
-      "url": "https://en.wikipedia.org/wiki/Error_analysis_for_the_Global_Positioning_System"
-    },
-    {
-      "id": "unlock-gloria-mark-47s",
-      "title": "Screen attention averages 47 seconds",
-      "subtitle": "Gloria Mark's workplace studies measured it shrinking over two decades.",
-      "body": "Gloria Mark, a researcher at UC Irvine, tracked how long people stayed on one screen before switching. In 2004 the average was about 2.5 minutes. By 2012 it was 75 seconds, and in recent years it has been around 47 seconds. Her team also found that, after an interruption, it can take on average over 20 minutes to return to the original task. The figures come from observed computer use in office settings.",
-      "source": "Gloria Mark, Attention Span (2023)",
-      "url": "https://en.wikipedia.org/wiki/Gloria_Mark"
-    },
-    {
-      "id": "unlock-ward-brain-drain",
-      "title": "A phone nearby lowered test scores",
-      "subtitle": "In a 2017 study of 520 students, silenced phones on the desk still cost performance.",
-      "body": "Adrian Ward and colleagues at the University of Texas at Austin asked 520 students to take tests of attention and reasoning with their phones on the desk, in a pocket or bag, or in another room. Those with the phone in another room scored best, and those with it on the desk scored worst, even though phones were silenced and face down. The authors call this 'brain drain'. A later replication attempt had mixed results.",
-      "source": "Ward et al., Journal of the Association for Consumer Research (2017)",
-      "url": "https://www.journals.uchicago.edu/doi/10.1086/691462"
-    }
-  ],
-  "facts": [
-    {
-      "category": "AI",
-      "title": "The word 'artificial intelligence' dates to 1955",
-      "body": "John McCarthy used the term in the 1955 proposal for the Dartmouth workshop held in summer 1956. The proposal suggested that a small group could make significant progress on getting machines to use language, form abstractions and improve themselves. Progress took far longer than the authors hoped, with several 'AI winters' of reduced funding, but the field's name stuck and the workshop is widely seen as its founding event.",
-      "source": "Dartmouth workshop proposal, 1955",
-      "url": "https://en.wikipedia.org/wiki/Dartmouth_workshop",
-      "id": "fact-the-word-artificial-intelligence-dates-to-1955"
-    },
-    {
-      "category": "AI",
-      "title": "The transformer was introduced in 2017",
-      "body": "Researchers at Google published 'Attention Is All You Need' in 2017, describing the transformer architecture. It replaced step-by-step processing with attention, letting a model weigh every word in a passage against every other at once, which made training far easier to parallelise on GPUs. Nearly every large language model today, including ChatGPT and Claude, descends from this design, which is why the paper is among the most cited of its era.",
-      "source": "Vaswani et al., Attention Is All You Need (2017)",
-      "url": "https://arxiv.org/abs/1706.03762",
-      "id": "fact-the-transformer-was-introduced-in-2017"
-    },
-    {
-      "category": "Programming",
-      "title": "The first computer 'bug' was a real moth",
-      "body": "In 1947, operators of the Harvard Mark II computer found a moth stuck in a relay and taped it into the logbook with the note 'first actual case of bug being found'. Engineers had used 'bug' for glitches long before, but the story, linked to Grace Hopper's team, made it famous. The logbook page is preserved at the Smithsonian's National Museum of American History.",
-      "source": "Smithsonian National Museum of American History",
-      "url": "https://en.wikipedia.org/wiki/Software_bug",
-      "id": "fact-the-first-computer-bug-was-a-real-moth"
-    },
-    {
-      "category": "Programming",
-      "title": "Python is named after a comedy show",
-      "body": "Guido van Rossum began writing Python in December 1989 as a hobby project and named it after the British comedy series Monty Python's Flying Circus, not the snake. He wanted a short, slightly mysterious name. The language was first released in 1991 and emphasises readable code; its documentation still contains jokes about spam and eggs, a nod to a famous Monty Python sketch.",
-      "source": "Python Software Foundation, Python history",
-      "url": "https://en.wikipedia.org/wiki/Python_(programming_language)",
-      "id": "fact-python-is-named-after-a-comedy-show"
-    },
-    {
-      "category": "Gadgets",
-      "title": "The first iPhone went on sale in June 2007",
-      "body": "Apple's original iPhone launched in the United States on 29 June 2007, with a 3.5-inch touchscreen, a 2-megapixel camera and no App Store, which only opened in July 2008. It ran on a slow 2G network and sold roughly 1.4 million units in its first year. Its touch-first design changed what phones looked like and pushed rivals to abandon physical keyboards.",
-      "source": "Apple press release, 2007",
-      "url": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
-      "id": "fact-the-first-iphone-went-on-sale-in-june-2007"
-    },
-    {
-      "category": "Gadgets",
-      "title": "The first commercial mobile phone call was in 1973",
-      "body": "On 3 April 1973, Martin Cooper of Motorola made the first public call from a handheld cellular phone, reportedly to a rival at Bell Labs. The prototype weighed about 1.1 kilograms and had around 30 minutes of battery life. The first commercially available handheld, the DynaTAC 8000X, arrived in 1983, after a development process that took about a decade.",
-      "source": "Wikipedia, Martin Cooper",
-      "url": "https://en.wikipedia.org/wiki/Martin_Cooper_(inventor)",
-      "id": "fact-the-first-commercial-mobile-phone-call-was-in-1973"
-    },
-    {
-      "category": "Tech",
-      "title": "The first website is still online",
-      "body": "British scientist Tim Berners-Lee published the first website at CERN in 1991. It explained the World Wide Web project and how to build pages. CERN released the web's underlying software into the public domain in 1993, which helped it spread freely. A restored copy of the original page is hosted by CERN today, so you can still read it in your browser.",
-      "source": "CERN, The birth of the Web",
-      "url": "https://en.wikipedia.org/wiki/World_Wide_Web",
-      "id": "fact-the-first-website-is-still-online"
-    },
-    {
-      "category": "Design",
-      "title": "Helvetica was designed in 1957",
-      "body": "The typeface Helvetica was created in 1957 by Max Miedinger and Eduard Hoffmann at the Haas foundry in Switzerland, originally under the name Neue Haas Grotesk. It was renamed Helvetica, from 'Switzerland' in Latin, in 1960 to help it sell abroad. Its neutral, even shapes made it a staple of signs, logos and transit maps, and a 2007 documentary was made about it.",
-      "source": "Wikipedia, Helvetica",
-      "url": "https://en.wikipedia.org/wiki/Helvetica",
-      "id": "fact-helvetica-was-designed-in-1957"
-    },
-    {
-      "category": "Design",
-      "title": "The Dvorak keyboard was patented in 1936",
-      "body": "August Dvorak and William Dealey patented a keyboard layout in 1936 that put the most common English letters on the home row, aiming for less finger travel than the QWERTY layout. Despite claims of better speed, controlled studies have shown only small gains, and QWERTY remained dominant thanks to habit and the cost of retraining. It is a classic example of how early standards can lock in.",
-      "source": "Wikipedia, Dvorak keyboard layout",
-      "url": "https://en.wikipedia.org/wiki/Dvorak_keyboard_layout",
-      "id": "fact-the-dvorak-keyboard-was-patented-in-1936"
-    },
-    {
-      "category": "Product",
-      "title": "Post-it Notes came from a failed glue",
-      "body": "In 1968, 3M chemist Spencer Silver tried to develop a very strong adhesive and instead made a weak, reusable one. For years nobody saw a use. In 1974 colleague Art Fry, annoyed that bookmarks fell out of his hymn book, remembered it and pushed for a sticky bookmark. After test marketing, Post-it Notes launched nationally in the US in 1980.",
-      "source": "3M company history",
-      "url": "https://en.wikipedia.org/wiki/Post-it_note",
-      "id": "fact-post-it-notes-came-from-a-failed-glue"
-    },
-    {
-      "category": "Security",
-      "title": "The first computer worm hit the internet in 1988",
-      "body": "On 2 November 1988, the Morris worm, written by Cornell student Robert Tappan Morris, spread across the early internet, slowing or crashing an estimated 6,000 machines, about 10 percent of those connected. A flaw let it re-infect computers repeatedly and overload them. It led to the creation of the first Computer Emergency Response Team at Carnegie Mellon and to the first conviction under the US Computer Fraud and Abuse Act.",
-      "source": "FBI and Wikipedia, Morris worm",
-      "url": "https://en.wikipedia.org/wiki/Morris_worm",
-      "id": "fact-the-first-computer-worm-hit-the-internet-in-1988"
-    },
-    {
-      "category": "Security",
-      "title": "HTTPS pages use TLS to encrypt traffic",
-      "body": "When a website address begins with https, your browser and the site first agree on keys using Transport Layer Security (TLS), then encrypt everything sent. That stops someone on the same Wi-Fi from reading your passwords. TLS does not mean the site is trustworthy, only that the connection is private and that the certificate matches the domain. Its predecessor, SSL, was developed by Netscape in the 1990s.",
-      "source": "IETF RFC 8446, TLS 1.3 (2018)",
-      "url": "https://www.rfc-editor.org/rfc/rfc8446",
-      "id": "fact-https-pages-use-tls-to-encrypt-traffic"
-    },
-    {
-      "category": "Startups",
-      "title": "Airbnb sold cereal to stay afloat",
-      "body": "In 2008, the founders of Airbnb, short of money, designed limited-edition cereal boxes themed on the US presidential candidates and sold them for around 40 dollars each. They raised roughly 30,000 dollars, enough to keep going. They later joined the Y Combinator programme, and the company went on to list millions of homes worldwide and to go public in December 2020.",
-      "source": "Wikipedia, Airbnb",
-      "url": "https://en.wikipedia.org/wiki/Airbnb",
-      "id": "fact-airbnb-sold-cereal-to-stay-afloat"
-    },
-    {
-      "category": "Startups",
-      "title": "Y Combinator began in 2005",
-      "body": "Paul Graham, Jessica Livingston, Robert Morris and Trevor Blackwell founded Y Combinator in Cambridge, Massachusetts in 2005. Instead of a long fundraising process, it funds many small startups twice a year and offers advice plus a demo day for investors. Companies such as Dropbox, Stripe and Airbnb went through it, and the model has been copied by many accelerators around the world.",
-      "source": "Y Combinator, About",
-      "url": "https://en.wikipedia.org/wiki/Y_Combinator",
-      "id": "fact-y-combinator-began-in-2005"
-    },
-    {
-      "category": "Business & startups",
-      "title": "Nokia began as a paper mill",
-      "body": "Nokia was founded in 1865 by Fredrik Idestam as a wood-pulp mill in southern Finland, and took its name from the nearby Nokianvirta river. Over the next century it expanded into rubber boots, cables and electronics before becoming the world's largest mobile phone maker in the late 1990s. Its history shows how long-lived companies often reinvent what they do several times.",
-      "source": "Nokia company history",
-      "url": "https://en.wikipedia.org/wiki/Nokia",
-      "id": "fact-nokia-began-as-a-paper-mill"
-    },
-    {
-      "category": "Business & startups",
-      "title": "The first modern joint-stock company was founded in 1602",
-      "body": "The Dutch East India Company, known as the VOC, was founded in 1602 and sold shares that investors could trade on the Amsterdam exchange. This let many people pool money for risky voyages while limiting their personal losses to what they invested. The VOC is often called the world's first publicly traded company, and it ran for almost two centuries before being dissolved in 1799.",
-      "source": "Wikipedia, Dutch East India Company",
-      "url": "https://en.wikipedia.org/wiki/Dutch_East_India_Company",
-      "id": "fact-the-first-modern-joint-stock-company-was-founded-in-1602"
-    },
-    {
-      "category": "Space",
-      "title": "A day on Venus is longer than its year",
-      "body": "Venus spins very slowly, taking about 243 Earth days to rotate once, but it orbits the Sun in about 225 Earth days. So a Venus day is longer than a Venus year. It also rotates backwards compared with most planets, so the Sun would rise in the west. Radar measurements from Earth and from spacecraft established these figures.",
-      "source": "NASA Solar System Exploration, Venus",
-      "url": "https://science.nasa.gov/venus/",
-      "id": "fact-a-day-on-venus-is-longer-than-its-year"
-    },
-    {
-      "category": "Space",
-      "title": "Voyager 1 left the heliosphere in 2012",
-      "body": "Launched in 1977, NASA's Voyager 1 crossed into interstellar space in August 2012, becoming the first human-made object to do so, as measured by a sharp change in the surrounding plasma. In 2024 it was more than 24 billion kilometres from Earth, and radio signals take over 22 hours to reach it. It still sends data using a power source that fades by a few watts each year.",
-      "source": "NASA Jet Propulsion Laboratory, Voyager",
-      "url": "https://science.nasa.gov/mission/voyager/",
-      "id": "fact-voyager-1-left-the-heliosphere-in-2012"
-    },
-    {
-      "category": "Physics",
-      "title": "Light takes about 8 minutes to reach us from the Sun",
-      "body": "The Sun is about 150 million kilometres from Earth, and light travels at roughly 299,792 kilometres per second, so sunlight takes around 8 minutes and 20 seconds to reach us. That means you always see the Sun as it was a little over eight minutes ago. The speed of light in a vacuum is exactly defined as 299,792,458 metres per second.",
-      "source": "NIST, Speed of light",
-      "url": "https://en.wikipedia.org/wiki/Speed_of_light",
-      "id": "fact-light-takes-about-8-minutes-to-reach-us-from-the-sun"
-    },
-    {
-      "category": "Physics",
-      "title": "Absolute zero is minus 273.15 degrees Celsius",
-      "body": "Absolute zero, 0 kelvin, is the lowest temperature possible, equal to minus 273.15 degrees Celsius. At that point particles have the minimum possible energy. It cannot be reached exactly, but laboratories have cooled atoms to within billionths of a degree above it. The kelvin scale starts there, which is why it is used in physics rather than Celsius.",
-      "source": "Wikipedia, Absolute zero",
-      "url": "https://en.wikipedia.org/wiki/Absolute_zero",
-      "id": "fact-absolute-zero-is-minus-273-15-degrees-celsius"
-    },
-    {
-      "category": "Biology",
-      "title": "Octopuses have three hearts",
-      "body": "An octopus has three hearts: two pump blood through the gills, and one pumps it around the rest of the body. Its blood is blue because it uses a copper-based protein, haemocyanin, instead of iron-based haemoglobin to carry oxygen. The systemic heart stops beating when the octopus swims, which may be why they prefer to crawl, as swimming tires them out.",
-      "source": "Smithsonian Ocean, Octopus",
-      "url": "https://en.wikipedia.org/wiki/Octopus",
-      "id": "fact-octopuses-have-three-hearts"
-    },
-    {
-      "category": "Biology",
-      "title": "DNA's double helix was described in 1953",
-      "body": "James Watson and Francis Crick published the double-helix structure of DNA in the journal Nature in April 1953. Their model relied on X-ray images taken by Rosalind Franklin and Raymond Gosling and on data from Maurice Wilkins's lab. Crick, Watson and Wilkins shared the 1962 Nobel Prize in Physiology or Medicine; Franklin had died in 1958 and Nobels are not awarded posthumously.",
-      "source": "Nature, 25 April 1953",
-      "url": "https://en.wikipedia.org/wiki/Molecular_Structure_of_Nucleic_Acids:_A_Structure_for_Deoxyribose_Nucleic_Acid",
-      "id": "fact-dna-s-double-helix-was-described-in-1953"
-    },
-    {
-      "category": "Science",
-      "title": "Penicillin was discovered by accident in 1928",
-      "body": "Alexander Fleming returned from holiday to find that mould had contaminated one of his bacteria plates and that bacteria near it had died. The mould, a Penicillium, made a substance that killed them. It took Howard Florey, Ernst Chain and colleagues more than a decade to turn it into a usable drug, and the three shared the 1945 Nobel Prize in Physiology or Medicine.",
-      "source": "Nobel Prize, 1945 Physiology or Medicine",
-      "url": "https://en.wikipedia.org/wiki/Penicillin",
-      "id": "fact-penicillin-was-discovered-by-accident-in-1928"
-    },
-    {
-      "category": "Science",
-      "title": "The periodic table was published in 1869",
-      "body": "Russian chemist Dmitri Mendeleev presented his periodic table in 1869, arranging the known elements by atomic weight and grouping those with similar properties. He left gaps for elements not yet discovered and predicted their properties; gallium, found in 1875, and germanium, found in 1886, matched his predictions closely. Today's table has 118 confirmed elements, ordered by atomic number.",
-      "source": "Royal Society of Chemistry, Periodic table",
-      "url": "https://en.wikipedia.org/wiki/Periodic_table",
-      "id": "fact-the-periodic-table-was-published-in-1869"
-    },
-    {
-      "category": "Human body & mind",
-      "title": "The adult human body has 206 bones",
-      "body": "Babies are born with around 270 to 300 bones, many of them cartilage, which gradually fuse as they grow, leaving a typical adult with 206. The smallest are the three tiny bones in the middle ear, the stapes being about 3 millimetres long. The longest is the femur, or thigh bone, which makes up roughly a quarter of a person's height.",
-      "source": "Wikipedia, Human skeleton",
-      "url": "https://en.wikipedia.org/wiki/Human_skeleton",
-      "id": "fact-the-adult-human-body-has-206-bones"
-    },
-    {
-      "category": "Human body & mind",
-      "title": "Your brain uses about 20% of your energy",
-      "body": "The human brain is only around 2 percent of body weight but uses roughly 20 percent of the body's resting energy, mainly in the form of glucose and oxygen. Most of that is spent on neurons sending signals rather than on conscious thinking, so hard concentration adds only a small extra amount. This heavy cost is one theory for why large brains are rare in the animal kingdom.",
-      "source": "Raichle and Gusnard, PNAS (2002)",
-      "url": "https://en.wikipedia.org/wiki/Human_brain",
-      "id": "fact-your-brain-uses-about-20-of-your-energy"
-    },
-    {
-      "category": "Psychology",
-      "title": "The Stroop effect shows automatic reading",
-      "body": "In 1935, John Ridley Stroop showed that people take longer to name the ink colour of a word when the word spells a different colour, such as the word 'red' printed in blue. Reading is so automatic that it interferes with the task. The Stroop test is still widely used in psychology to measure attention and the ability to suppress an automatic response.",
-      "source": "J. R. Stroop, Journal of Experimental Psychology (1935)",
-      "url": "https://en.wikipedia.org/wiki/Stroop_effect",
-      "id": "fact-the-stroop-effect-shows-automatic-reading"
-    },
-    {
-      "category": "Earth",
-      "title": "Mount Everest is growing by a few millimetres a year",
-      "body": "Mount Everest sits where the Indian plate pushes into the Eurasian plate, which lifts the Himalayas by a few millimetres a year. A joint Chinese and Nepali survey announced in December 2020 gave its height as 8,848.86 metres above sea level. Earthquakes can change it, and erosion wears it down, so its exact figure shifts slightly.",
-      "source": "China and Nepal joint survey, 2020",
-      "url": "https://en.wikipedia.org/wiki/Mount_Everest",
-      "id": "fact-mount-everest-is-growing-by-a-few-millimetres-a-year"
-    },
-    {
-      "category": "Maths",
-      "title": "Zero reached Europe from India via the Arab world",
-      "body": "The Indian mathematician Brahmagupta described rules for using zero as a number in 628 CE. The ideas passed through Arabic scholars such as al-Khwarizmi to Europe, where Fibonacci's 1202 book Liber Abaci helped popularise the Hindu-Arabic numerals 0 to 9. Without a zero in place-value notation, writing and calculating large numbers is far clumsier, as Roman numerals show.",
-      "source": "Wikipedia, 0 (number)",
-      "url": "https://en.wikipedia.org/wiki/0",
-      "id": "fact-zero-reached-europe-from-india-via-the-arab-world"
-    },
-    {
-      "category": "World leaders",
-      "title": "Nelson Mandela was president of South Africa from 1994",
-      "body": "Nelson Mandela was elected South Africa's first president in its first fully democratic election in April 1994, after 27 years in prison. He served one term, stepping down in 1999. In 1993 he and F. W. de Klerk shared the Nobel Peace Prize for ending apartheid peacefully. He died on 5 December 2013, aged 95.",
-      "source": "Nobel Prize, 1993 Peace Prize",
-      "url": "https://en.wikipedia.org/wiki/Nelson_Mandela",
-      "id": "fact-nelson-mandela-was-president-of-south-africa-from-1994"
-    },
-    {
-      "category": "Countries",
-      "title": "Canada has the longest coastline of any country",
-      "body": "Canada's coastline, including its many islands, runs for over 200,000 kilometres, longer than any other country's. Most of it lies along the Arctic Ocean. The country is also second only to Russia in area, about 10 million square kilometres, yet it has only around 40 million people, so much of its land is sparsely populated.",
-      "source": "Natural Resources Canada",
-      "url": "https://en.wikipedia.org/wiki/Canada",
-      "id": "fact-canada-has-the-longest-coastline-of-any-country"
-    },
-    {
-      "category": "Language & culture",
-      "title": "Mandarin has more native speakers than English",
-      "body": "Mandarin Chinese has about 900 million native speakers, the most of any language. English has fewer native speakers, around 380 million, but many more in total because so many people learn it as a second language, bringing its total to roughly 1.5 billion. Figures vary by source and year, and Ethnologue is the standard reference.",
-      "source": "Ethnologue (2024)",
-      "url": "https://en.wikipedia.org/wiki/List_of_languages_by_total_number_of_speakers",
-      "id": "fact-mandarin-has-more-native-speakers-than-english"
-    },
-    {
-      "category": "Geopolitics",
-      "title": "The United Nations was founded in 1945",
-      "body": "The United Nations was created after the Second World War, with its charter signed by 50 countries in San Francisco on 26 June 1945 and coming into force on 24 October 1945. It had 51 original members and has 193 member states today. The Security Council has five permanent members, each with veto power: China, France, Russia, the United Kingdom and the United States.",
-      "source": "United Nations, History of the UN",
-      "url": "https://www.un.org/en/about-us/history-of-the-un",
-      "id": "fact-the-united-nations-was-founded-in-1945"
-    },
-    {
-      "category": "History",
-      "title": "The Berlin Wall fell on 9 November 1989",
-      "body": "The Berlin Wall, built by East Germany in August 1961, divided Berlin for 28 years. On 9 November 1989 East German authorities announced travel restrictions would be eased, and crowds crossed the border that night. Germany was formally reunified on 3 October 1990, which is now celebrated as a national holiday.",
-      "source": "Wikipedia, Berlin Wall",
-      "url": "https://en.wikipedia.org/wiki/Berlin_Wall",
-      "id": "fact-the-berlin-wall-fell-on-9-november-1989"
-    },
-    {
-      "category": "Ancient",
-      "title": "The Great Pyramid was tallest for about 3,800 years",
-      "body": "The Great Pyramid of Giza, built for pharaoh Khufu around 2560 BCE, originally stood about 146 metres tall. It remained the tallest human-made structure until Lincoln Cathedral in England surpassed it around 1311 CE. It is made of about 2.3 million blocks and is the only one of the Seven Wonders of the Ancient World still largely standing.",
-      "source": "Wikipedia, Great Pyramid of Giza",
-      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
-      "id": "fact-the-great-pyramid-was-tallest-for-about-3-800-years"
-    },
-    {
-      "category": "Economics",
-      "title": "Adam Smith published The Wealth of Nations in 1776",
-      "body": "Adam Smith's book argued that countries grow richer when people specialise and trade, and he described how self-interest in markets can unintentionally serve society, an idea often summarised as the 'invisible hand', a phrase he used only a few times. It was published in 1776, the same year as the American Declaration of Independence, and is often seen as the starting point of modern economics.",
-      "source": "Adam Smith, The Wealth of Nations (1776)",
-      "url": "https://en.wikipedia.org/wiki/The_Wealth_of_Nations",
-      "id": "fact-adam-smith-published-the-wealth-of-nations-in-1776"
-    },
-    {
-      "category": "Money",
-      "title": "Compound interest earns interest on interest",
-      "body": "With compound interest, each period's interest is added to the balance, so the next period earns interest on a bigger amount. At 7 percent a year, money roughly doubles in about 10 years, a shortcut known as the rule of 72 (72 divided by the rate). The same maths works against borrowers on credit-card debt. This is how it works, not advice about what to do.",
-      "source": "Wikipedia, Compound interest",
-      "url": "https://en.wikipedia.org/wiki/Compound_interest",
-      "id": "fact-compound-interest-earns-interest-on-interest"
-    },
-    {
-      "category": "Movies & TV",
-      "title": "The first feature-length animated film was Snow White",
-      "body": "Disney's Snow White and the Seven Dwarfs premiered in December 1937 and is generally called the first full-length cel-animated feature. It took about three years and many hundreds of artists to make, and was nicknamed 'Disney's Folly' by sceptics. It became the highest-grossing sound film to that date and won a special Academy Award.",
-      "source": "Wikipedia, Snow White and the Seven Dwarfs (1937 film)",
-      "url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)",
-      "id": "fact-the-first-feature-length-animated-film-was-snow-white"
-    },
-    {
-      "category": "Anime & manga",
-      "title": "Astro Boy was the first hit anime series",
-      "body": "Osamu Tezuka's Astro Boy debuted as a manga in 1952 and became a TV series in 1963, running 193 episodes. It is often credited with establishing many conventions of anime, such as big expressive eyes, and with the limited-animation techniques that kept TV production affordable. Tezuka is often called the 'god of manga' in Japan.",
-      "source": "Wikipedia, Astro Boy",
-      "url": "https://en.wikipedia.org/wiki/Astro_Boy",
-      "id": "fact-astro-boy-was-the-first-hit-anime-series"
-    },
-    {
-      "category": "Music",
-      "title": "The Beatles' first single was released in 1962",
-      "body": "The Beatles released their debut single, 'Love Me Do', in October 1962 in the UK. By 1964 they had sparked 'Beatlemania' in the US with an appearance on The Ed Sullivan Show, watched by an estimated 73 million people. The band split in 1970, having recorded 12 studio albums.",
-      "source": "Wikipedia, The Beatles",
-      "url": "https://en.wikipedia.org/wiki/The_Beatles",
-      "id": "fact-the-beatles-first-single-was-released-in-1962"
-    },
-    {
-      "category": "Books",
-      "title": "Don Quixote is often called the first modern novel",
-      "body": "Miguel de Cervantes published the first part of Don Quixote in 1605 and the second in 1615. It follows a man who reads so many chivalry romances that he sets out to become a knight, with his neighbour Sancho Panza as squire. Its mix of comedy, realism and self-awareness led many critics to call it the first modern novel, and it remains one of the most translated books.",
-      "source": "Wikipedia, Don Quixote",
-      "url": "https://en.wikipedia.org/wiki/Don_Quixote",
-      "id": "fact-don-quixote-is-often-called-the-first-modern-novel"
-    },
-    {
-      "category": "Art",
-      "title": "The Mona Lisa hangs in the Louvre",
-      "body": "Leonardo da Vinci painted the Mona Lisa in about 1503 to 1519 on a poplar wood panel just 77 by 53 centimetres. It was taken from the Louvre in 1911 by an Italian worker, Vincenzo Peruggia, and returned in 1914, a theft that made it world-famous. Today it is seen by millions of visitors a year behind bulletproof glass.",
-      "source": "Musée du Louvre",
-      "url": "https://en.wikipedia.org/wiki/Mona_Lisa",
-      "id": "fact-the-mona-lisa-hangs-in-the-louvre"
-    },
-    {
-      "category": "Food",
-      "title": "Chocolate comes from cacao beans in the Americas",
-      "body": "Cacao was used by Mesoamerican peoples, including the Maya and Aztecs, for at least 3,000 years, often as a bitter, spiced drink. Europeans added sugar after the Spanish brought it home in the 1500s. Solid eating chocolate appeared in the 1800s, with the first milk chocolate made in Switzerland in 1875 by Daniel Peter.",
-      "source": "Wikipedia, History of chocolate",
-      "url": "https://en.wikipedia.org/wiki/History_of_chocolate",
-      "id": "fact-chocolate-comes-from-cacao-beans-in-the-americas"
-    },
-    {
-      "category": "Sport",
-      "title": "The first modern Olympics were held in 1896",
-      "body": "The first modern Olympic Games opened in Athens on 6 April 1896, with 14 nations and about 241 athletes, all men. Women first competed in 1900. The Games have been held every four years since, apart from cancellations in 1916, 1940 and 1944, and the 2020 Games were postponed to 2021 by the pandemic.",
-      "source": "International Olympic Committee",
-      "url": "https://en.wikipedia.org/wiki/1896_Summer_Olympics",
-      "id": "fact-the-first-modern-olympics-were-held-in-1896"
-    },
-    {
-      "category": "Philosophy",
-      "title": "Socrates wrote nothing himself",
-      "body": "What we know of Socrates comes mainly from his students Plato and Xenophon, and from the playwright Aristophanes. He taught by asking questions, a method now called the Socratic method. In 399 BCE, an Athenian jury sentenced him to death for impiety and corrupting the young, and he drank hemlock rather than escape.",
-      "source": "Stanford Encyclopedia of Philosophy, Socrates",
-      "url": "https://plato.stanford.edu/entries/socrates/",
-      "id": "fact-socrates-wrote-nothing-himself"
-    },
-    {
-      "category": "Communication",
-      "title": "Most 'body language' claims are overstated",
-      "body": "A widely quoted claim says that only 7 percent of communication is words. It comes from two 1960s studies by Albert Mehrabian, which looked only at single words spoken with mismatched tone and face, about feelings. Mehrabian himself has said it should not be applied generally. In real conversation, words carry most of the content, and tone and gesture add emotion.",
-      "source": "Wikipedia, Albert Mehrabian",
-      "url": "https://en.wikipedia.org/wiki/Albert_Mehrabian",
-      "id": "fact-most-body-language-claims-are-overstated"
-    },
-    {
-      "category": "Habits",
-      "title": "Habit formation took 66 days on average in one study",
-      "body": "In a 2009 University College London study led by Phillippa Lally, 96 volunteers picked a new daily behaviour, and it took on average 66 days to feel automatic, with a range from 18 to 254 days. Missing a single day did not significantly harm the process. The number is an average of one small study, not a rule.",
-      "source": "Lally et al., European Journal of Social Psychology (2009)",
-      "url": "https://onlinelibrary.wiley.com/doi/10.1002/ejsp.674",
-      "id": "fact-habit-formation-took-66-days-on-average-in-one-study"
-    },
-    {
-      "category": "Productivity",
-      "title": "The Pomodoro Technique dates to the late 1980s",
-      "body": "Francesco Cirillo, then a university student in Italy, developed the method in the late 1980s using a tomato-shaped kitchen timer, 'pomodoro' in Italian. You work for 25 minutes, then take a 5-minute break, and after four rounds take a longer break. Evidence for the exact 25-minute length is thin, but short timed sprints help many people start.",
-      "source": "Francesco Cirillo, The Pomodoro Technique",
-      "url": "https://en.wikipedia.org/wiki/Pomodoro_Technique",
-      "id": "fact-the-pomodoro-technique-dates-to-the-late-1980s"
-    }
+  "tryIt": "Write 10 questions about a document set you know. For each, search it with your app's normal search and with an AI chat tool given the same text. Note which found the right passage, and which kind of question (exact name versus paraphrase) each approach handled better.",
+  "readMore": [
+   {
+    "title": "Vector database (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Vector_database"
+   },
+   {
+    "title": "Okapi BM25 (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Okapi_BM25"
+   },
+   {
+    "title": "Malkov & Yashunin, HNSW (2016)",
+    "url": "https://arxiv.org/abs/1603.09320"
+   }
   ]
+ },
+ "hn": [],
+ "ideas": [
+  {
+   "id": "idea-lock-in-the-plan-with-a-pre-mortem",
+   "title": "Lock in the plan with a pre-mortem",
+   "body": "Before a project starts, imagine it has already failed badly a year from now, then write down why. Kahneman describes this pre-mortem, credited to Gary Klein, as a way to unlock doubts that team members suppress when everyone is excited. Giving people permission to imagine failure surfaces risks early, when fixing them is cheap, and makes the plan sturdier without killing enthusiasm.",
+   "source": "Daniel Kahneman, Thinking, Fast and Slow",
+   "url": "https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow"
+  },
+  {
+   "id": "idea-a-map-is-not-the-territory",
+   "title": "A map is not the territory",
+   "body": "Korzybski's point is that every model, word, chart or forecast is a simplified picture, not reality itself. A metro map is useful precisely because it leaves out distances and curves. Trouble starts when we forget the simplification and treat the model as the truth. Ask what a model leaves out, and check it against the ground before betting anything big on it.",
+   "source": "Alfred Korzybski, Science and Sanity",
+   "url": "https://en.wikipedia.org/wiki/Map%E2%80%93territory_relation"
+  },
+  {
+   "id": "idea-why-the-poor-stay-busy-with-scarcity",
+   "title": "Why the poor stay busy with scarcity",
+   "body": "The authors argue that having too little, whether money, time or food, captures attention and leaves less mental bandwidth for everything else. People are not less capable; the pressure of the shortage taxes the same mind we use for planning. This reframes some bad decisions as predictable results of tunnel vision, and suggests designing systems with slack, reminders and forgiving rules.",
+   "source": "Sendhil Mullainathan and Eldar Shafir, Scarcity",
+   "url": "https://en.wikipedia.org/wiki/Scarcity_(book)"
+  },
+  {
+   "id": "idea-bad-is-stronger-than-good",
+   "title": "Bad is stronger than good",
+   "body": "Baumeister and colleagues reviewed research suggesting negative events tend to weigh more on us than positive ones of equal size: criticism lingers longer than praise, and a single betrayal can outweigh many kindnesses. In relationships, that implies avoiding harm matters more than adding delights. Many stable couples seem to keep good interactions well above bad ones.",
+   "source": "Roy Baumeister, Bad Is Stronger Than Good",
+   "url": "https://en.wikipedia.org/wiki/Negativity_bias"
+  },
+  {
+   "id": "idea-comparative-advantage-explains-trade",
+   "title": "Comparative advantage explains trade",
+   "body": "Ricardo showed that two countries can both gain from trade even if one is better at making everything. What matters is the opportunity cost: each should specialise in what it gives up least to produce, then swap. The same logic explains why a top lawyer may hire an assistant to type despite typing faster; her time is worth more elsewhere.",
+   "source": "David Ricardo, On the Principles of Political Economy and Taxation",
+   "url": "https://en.wikipedia.org/wiki/Comparative_advantage"
+  },
+  {
+   "id": "idea-history-is-the-work-of-structures-too",
+   "title": "History is the work of structures too",
+   "body": "Braudel urged historians to look beyond kings and battles at slower forces: geography, climate, trade routes and everyday habits that change over centuries. He split time into fast events, medium-term cycles and the almost still long duration. The lesson for anyone reading the news is to ask what slow forces make a dramatic headline possible.",
+   "source": "Fernand Braudel, The Mediterranean",
+   "url": "https://en.wikipedia.org/wiki/Fernand_Braudel"
+  },
+  {
+   "id": "idea-seeing-is-a-skill-you-can-train",
+   "title": "Seeing is a skill you can train",
+   "body": "Edwards taught that most people draw badly not from lack of talent but because the mind substitutes symbols, like a standard eye shape, for what is actually in front of it. Exercises such as copying a picture upside down block that shortcut and force careful looking. The broader idea is that better perception, not better hands, often comes first.",
+   "source": "Betty Edwards, Drawing on the Right Side of the Brain",
+   "url": "https://en.wikipedia.org/wiki/Drawing_on_the_Right_Side_of_the_Brain"
+  },
+  {
+   "id": "idea-satisficing-beats-endless-maximising",
+   "title": "Satisficing beats endless maximising",
+   "body": "Simon observed that real people rarely find the best option; they pick the first one that is good enough. He called this satisficing and argued it is rational when time and knowledge are limited. Setting your threshold in advance, say three must-haves for a flat, saves effort and often leaves you happier than comparing every possibility.",
+   "source": "Herbert Simon, Models of Man",
+   "url": "https://en.wikipedia.org/wiki/Satisficing"
+  },
+  {
+   "id": "idea-the-tale-of-the-blind-men-and-the-elephant",
+   "title": "The tale of the blind men and the elephant",
+   "body": "Several blind men touch different parts of an elephant, one the trunk, another the leg, and each confidently describes a different creature. Each is right about their part and wrong about the whole. The story warns that strong certainty from partial evidence is common in disputes, and that comparing notes with people who touched other parts yields a truer picture.",
+   "source": "Traditional Indian parable, in the Udana",
+   "url": "https://en.wikipedia.org/wiki/Blind_men_and_an_elephant"
+  },
+  {
+   "id": "idea-make-the-thing-then-judge-it",
+   "title": "Make the thing, then judge it",
+   "body": "A well-known story in this book describes a ceramics teacher who graded one half of a class on the quantity of pots and the other half on the quality of a single pot. The best work came from the quantity group, who learned from each attempt. Frequent practice, not waiting for perfect ideas, tends to produce the craft that makes good work possible.",
+   "source": "David Bayles and Ted Orland, Art & Fear",
+   "url": "https://en.wikipedia.org/wiki/Art_%26_Fear"
+  },
+  {
+   "id": "idea-gods-of-the-marketplace-the-lemons-problem",
+   "title": "Gods of the marketplace: the lemons problem",
+   "body": "Akerlof showed that when sellers know more than buyers, such as with used cars, buyers pay an average price, good sellers drop out and the market fills with poor products. Trust mechanisms like warranties, inspections and reviews exist to repair this information gap. It explains why certifications and brands carry real economic value.",
+   "source": "George Akerlof, The Market for Lemons",
+   "url": "https://en.wikipedia.org/wiki/The_Market_for_%22Lemons%22"
+  },
+  {
+   "id": "idea-rules-of-a-good-argument-steelmanning",
+   "title": "Rules of a good argument: steelmanning",
+   "body": "Dennett recommends, before criticising a view, restating it so well its holder says 'I wish I'd put it that way'. Only then list points of agreement, and what you learned, before offering your rebuttal. This reverses the usual habit of attacking the weakest version. It makes your critique fairer, and means you actually understood what you are rejecting.",
+   "source": "Daniel Dennett, Intuition Pumps and Other Tools for Thinking",
+   "url": "https://en.wikipedia.org/wiki/Straw_man"
+  }
+ ],
+ "unlock": [
+  {
+   "id": "unlock-vector-search-compares-angles-not-lengths",
+   "title": "Vector search compares angles",
+   "subtitle": "Cosine similarity ranks embeddings by direction.",
+   "body": "Cosine similarity scores two embedding vectors by the angle between them, from -1 to 1, ignoring their length. Typical text embedding models output vectors with hundreds to a few thousand numbers; OpenAI's text-embedding-3-small returns 1,536 by default. Because many are normalised to length 1, a plain dot product gives the same ranking, which is why search libraries can do millions of comparisons quickly.",
+   "source": "OpenAI embeddings documentation",
+   "url": "https://platform.openai.com/docs/guides/embeddings"
+  },
+  {
+   "id": "unlock-hnsw-searches-millions-of-vectors-fast",
+   "title": "HNSW skips most comparisons",
+   "subtitle": "A layered graph skips most comparisons.",
+   "body": "Hierarchical Navigable Small World, or HNSW, was published by Malkov and Yashunin in 2016. It builds layers of links among vectors so a search starts on a sparse top layer and zooms in, checking only a tiny fraction of the data. It typically finds the true nearest neighbours well over 95 percent of the time at a fraction of exact-search cost, and is used in many vector databases.",
+   "source": "Malkov & Yashunin, HNSW (2016)",
+   "url": "https://arxiv.org/abs/1603.09320"
+  },
+  {
+   "id": "unlock-bm25-dates-from-the-1990s-and-still-wins",
+   "title": "BM25, a 1990s formula, still wins",
+   "subtitle": "A keyword scorer rivals neural search.",
+   "body": "BM25 is a keyword ranking formula developed in the 1970s to 1990s by Stephen Robertson and colleagues, scoring documents by term frequency, rarity and length. On the BEIR benchmark of 18 datasets, published in 2021, BM25 stayed a strong baseline and beat several neural retrievers on zero-shot tests. That robustness is why hybrid search keeps it alongside vectors.",
+   "source": "Thakur et al., BEIR (2021)",
+   "url": "https://arxiv.org/abs/2104.08663"
+  },
+  {
+   "id": "unlock-rerankers-read-query-and-passage-together",
+   "title": "Rerankers read query and passage",
+   "subtitle": "Cross-encoders score pairs more accurately.",
+   "body": "A cross-encoder reranker feeds the question and a candidate passage into one model, letting every word attend to every other, instead of comparing separate precomputed embeddings. Nogueira and Cho showed in 2019 that BERT used this way sharply improved ranking on the MS MARCO passage benchmark, setting a new state of the art at the time. The cost is scoring each pair separately, so rerankers are applied only to a few dozen candidates from a fast first search.",
+   "source": "Nogueira & Cho, Passage Re-ranking with BERT (2019)",
+   "url": "https://arxiv.org/abs/1901.04085"
+  },
+  {
+   "id": "unlock-zipf-s-law-shapes-word-counts",
+   "title": "Zipf's law shapes word counts",
+   "subtitle": "The most common word is about twice the second.",
+   "body": "In English text, the most frequent word appears roughly twice as often as the second, three times as often as the third and so on. George Kingsley Zipf described this in 1935. In a million-word sample such as the Brown Corpus, 'the' accounts for about 7 percent of all words. This skew is why search engines downweight common words and reward rare ones.",
+   "source": "Zipf, The Psycho-Biology of Language (1935)",
+   "url": "https://en.wikipedia.org/wiki/Zipf%27s_law"
+  },
+  {
+   "id": "unlock-radio-waves-carry-wi-fi-at-2-4-and-5-ghz",
+   "title": "Wi-Fi runs on 2.4 and 5 GHz radio",
+   "subtitle": "Your router is a short-range radio.",
+   "body": "Wi-Fi sends data as radio waves, mainly at 2.4 GHz and 5 GHz, with newer Wi-Fi 6E and 7 adding 6 GHz. The 2.4 GHz band has only three non-overlapping 20 MHz channels in many regions, so it gets crowded. Higher bands carry more data but are blocked more by walls, which is why a distant room often gets slow speeds.",
+   "source": "IEEE 802.11 standards",
+   "url": "https://en.wikipedia.org/wiki/Wi-Fi"
+  },
+  {
+   "id": "unlock-a-phone-nearby-cut-test-scores-in-one-study",
+   "title": "A nearby phone cut test scores",
+   "subtitle": "Presence alone used up some attention.",
+   "body": "In a 2017 University of Texas experiment with 520 students, those who left phones in another room scored higher on tests of working memory and fluid intelligence than those whose phones sat on the desk, even when the phones were silent. The differences were modest but significant. The authors call it a brain drain effect; later replications have been mixed.",
+   "source": "Ward et al., J. Association for Consumer Research, 2017",
+   "url": "https://doi.org/10.1086/691462"
+  },
+  {
+   "id": "unlock-interrupted-work-23-minutes",
+   "title": "Resuming after interruption: 23 min",
+   "subtitle": "Gloria Mark's field studies timed it.",
+   "body": "Researchers led by Gloria Mark observed office workers and found it took an average of 23 minutes and 15 seconds to return to a task after an interruption, although people often resumed other tasks in between. In a later study, workers' average time on a screen before switching fell to about 47 seconds. Interruptions also raised self-reported stress.",
+   "source": "Mark, Gudith & Klocke, CHI 2008",
+   "url": "https://doi.org/10.1145/1357054.1357072"
+  }
+ ],
+ "facts": [
+  {
+   "id": "fact-dieter-rams-s-tenth-principle-as-little-design-as-possible",
+   "category": "Product",
+   "title": "Dieter Rams's tenth principle: as little design as possible",
+   "body": "German designer Dieter Rams, working at Braun, summarised good design in ten principles, the last being 'as little design as possible'. He meant that products should focus on the essentials and drop everything unnecessary, returning to purity and simplicity. The principles influenced later consumer electronics, and Apple designer Jony Ive has often cited Rams as an inspiration. Rams formulated them in the 1970s and 1980s.",
+   "source": "Vitsoe, Dieter Rams: ten principles for good design",
+   "url": "https://en.wikipedia.org/wiki/Dieter_Rams"
+  },
+  {
+   "id": "fact-gmail-launched-on-april-fools-day-2004",
+   "category": "Product",
+   "title": "Gmail launched on April Fools' Day 2004",
+   "body": "Google announced Gmail on 1 April 2004, and many people assumed it was a joke because it offered one gigabyte of storage when rivals gave a few megabytes. It was real, though initially invitation-only. The generous storage and fast search changed expectations for email, and invitations became a hot item. It left beta only in 2009.",
+   "source": "Google press release, 2004",
+   "url": "https://en.wikipedia.org/wiki/Gmail"
+  },
+  {
+   "id": "fact-the-marshmallow-test-s-lessons-were-later-revised",
+   "category": "Psychology",
+   "title": "The marshmallow test's lessons were later revised",
+   "body": "In the 1960s and 70s Walter Mischel tested whether young children could wait for a second marshmallow. Early follow-ups linked waiting to later success, but a 2018 replication with a larger and more diverse sample found the link much weaker once family background was accounted for. The episode is a good example of how striking psychology results can shrink under bigger studies.",
+   "source": "Watts, Duncan & Quan, Psychological Science, 2018",
+   "url": "https://en.wikipedia.org/wiki/Stanford_marshmallow_experiment"
+  },
+  {
+   "id": "fact-anchoring-random-numbers-can-sway-your-estimates",
+   "category": "Psychology",
+   "title": "Anchoring: random numbers can sway your estimates",
+   "body": "In experiments by Tversky and Kahneman, published in 1974, people spun a wheel rigged to land on 10 or 65, then estimated the share of African countries in the United Nations. Those who saw 10 guessed about 25 percent, those who saw 65 guessed about 45 percent. An obviously irrelevant number pulled their answers, a bias called anchoring.",
+   "source": "Tversky & Kahneman, Science, 1974",
+   "url": "https://en.wikipedia.org/wiki/Anchoring_effect"
+  },
+  {
+   "id": "fact-the-atacama-has-places-with-almost-no-recorded-rain",
+   "category": "Earth",
+   "title": "The Atacama has places with almost no recorded rain",
+   "body": "Chile's Atacama Desert is often called the driest non-polar desert on Earth. Some weather stations there have gone years, and in a few spots decades, without measurable rainfall. The dryness comes from the Andes blocking moisture from the east and a cold ocean current offshore suppressing rain. NASA has used its soils to test instruments for Mars.",
+   "source": "NASA; Encyclopaedia Britannica",
+   "url": "https://en.wikipedia.org/wiki/Atacama_Desert"
+  },
+  {
+   "id": "fact-the-pacific-ocean-covers-about-a-third-of-earth-s-surface",
+   "category": "Earth",
+   "title": "The Pacific Ocean covers about a third of Earth's surface",
+   "body": "The Pacific is the largest and deepest ocean, covering roughly 165 million square kilometres, about 32 percent of the planet. It holds more than half of the free water on Earth. Its deepest point, the Challenger Deep in the Mariana Trench, lies nearly 11 kilometres down. All of the world's land would fit in the Pacific with room to spare.",
+   "source": "NOAA",
+   "url": "https://en.wikipedia.org/wiki/Pacific_Ocean"
+  },
+  {
+   "id": "fact-euler-s-identity-links-five-famous-constants",
+   "category": "Maths",
+   "title": "Euler's identity links five famous constants",
+   "body": "The equation e raised to i times pi, plus 1, equals 0, ties together five fundamental numbers: e, i, pi, 1 and 0. It was derived from a formula by Leonhard Euler in the 18th century. Many mathematicians call it beautiful because such different ideas, from growth, imaginary numbers and circles, combine in one short statement.",
+   "source": "Euler, Introductio in analysin infinitorum, 1748",
+   "url": "https://en.wikipedia.org/wiki/Euler%27s_identity"
+  },
+  {
+   "id": "fact-a-graph-of-the-k-nigsberg-bridges-founded-graph-theory",
+   "category": "Maths",
+   "title": "A graph of the Königsberg bridges founded graph theory",
+   "body": "In 1736 Leonhard Euler showed that no walk could cross each of Königsberg's seven bridges exactly once. He treated land areas as points and bridges as links, ignoring distances, and proved the answer depends on how many points have an odd number of links. This sketch began graph theory, now used for networks, maps and the internet.",
+   "source": "Euler, 1736",
+   "url": "https://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg"
+  },
+  {
+   "id": "fact-nato-was-founded-in-1949-with-twelve-members",
+   "category": "Geopolitics",
+   "title": "NATO was founded in 1949 with twelve members",
+   "body": "The North Atlantic Treaty was signed in Washington on 4 April 1949 by twelve countries from North America and Europe. Its central commitment, Article 5, states that an armed attack on one member is considered an attack on all. The alliance has since grown to 32 members as of 2024, with Finland and Sweden the most recent to join.",
+   "source": "NATO",
+   "url": "https://en.wikipedia.org/wiki/NATO"
+  },
+  {
+   "id": "fact-the-strait-of-hormuz-carries-a-big-share-of-the-world-s-oil",
+   "category": "Geopolitics",
+   "title": "The Strait of Hormuz carries a big share of the world's oil",
+   "body": "Hormuz, a narrow waterway between Iran and Oman, links the Persian Gulf to the open ocean. The US Energy Information Administration has estimated that around a fifth of global petroleum consumption passed through it in recent years. At its narrowest the shipping lanes are only a few kilometres wide, which is why it is often watched as a chokepoint.",
+   "source": "US Energy Information Administration",
+   "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz"
+  },
+  {
+   "id": "fact-the-library-of-alexandria-was-part-of-a-research-institution",
+   "category": "Ancient",
+   "title": "The Library of Alexandria was part of a research institution",
+   "body": "Founded under the Ptolemies in the 3rd century BCE, the Library of Alexandria sat in a complex called the Mouseion, which hosted scholars. Researchers there included Eratosthenes, who estimated Earth's circumference with surprising accuracy. Its decline was gradual over centuries, with funding cuts, political upheaval and fires, rather than one single dramatic destruction.",
+   "source": "Encyclopaedia Britannica",
+   "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria"
+  },
+  {
+   "id": "fact-roman-concrete-could-set-underwater",
+   "category": "Ancient",
+   "title": "Roman concrete could set underwater",
+   "body": "Roman builders mixed volcanic ash called pozzolana with lime to create concrete that hardened even in seawater. Harbour structures built two thousand years ago still survive. A 2023 study in Science Advances suggested small lime clasts in the mix help the material self-heal cracks over time, which may partly explain its durability.",
+   "source": "Seymour et al., Science Advances, 2023",
+   "url": "https://en.wikipedia.org/wiki/Roman_concrete"
+  },
+  {
+   "id": "fact-inflation-lowers-what-a-fixed-sum-of-money-can-buy",
+   "category": "Money",
+   "title": "Inflation lowers what a fixed sum of money can buy",
+   "body": "Inflation is a general rise in prices over time, so the same amount of money buys less. At 3 percent a year, prices roughly double in 24 years. Central banks in many countries aim for around 2 percent inflation as a target. Savings that earn less interest than inflation lose purchasing power even while the balance grows.",
+   "source": "Federal Reserve; Bank of England",
+   "url": "https://en.wikipedia.org/wiki/Inflation"
+  },
+  {
+   "id": "fact-the-rule-of-72-estimates-doubling-time",
+   "category": "Money",
+   "title": "The Rule of 72 estimates doubling time",
+   "body": "Divide 72 by an annual growth rate in percent to estimate years to double. At 6 percent, money doubles in about 12 years; at 9 percent, about 8. The shortcut is an approximation based on logarithms and works best for rates between roughly 6 and 10 percent. It applies equally to savings, debts and inflation.",
+   "source": "Standard financial mathematics",
+   "url": "https://en.wikipedia.org/wiki/Rule_of_72"
+  },
+  {
+   "id": "fact-a-piano-has-88-keys",
+   "category": "Music",
+   "title": "A piano has 88 keys",
+   "body": "A standard modern piano has 88 keys: 52 white and 36 black, spanning just over seven octaves. The range grew over the 18th and 19th centuries from earlier keyboard instruments with fewer notes. The extra keys let composers write for deeper bass and higher treble. Some Bösendorfer grand pianos add extra low keys, reaching 97.",
+   "source": "Encyclopaedia Britannica",
+   "url": "https://en.wikipedia.org/wiki/Piano"
+  },
+  {
+   "id": "fact-standard-concert-pitch-is-a-at-440-hertz",
+   "category": "Music",
+   "title": "Standard concert pitch is A at 440 hertz",
+   "body": "Orchestras and most instrument makers tune to an A of 440 vibrations per second, a standard adopted by international conference in 1939 and reaffirmed by ISO in 1955. Before that, pitch varied between cities and eras, with some 18th-century organs tuned noticeably lower. Some European orchestras today tune slightly higher, around 442 hertz, for a brighter sound.",
+   "source": "ISO 16",
+   "url": "https://en.wikipedia.org/wiki/A440_(pitch_standard)"
+  },
+  {
+   "id": "fact-the-epic-of-gilgamesh-is-among-the-oldest-surviving-stories",
+   "category": "Books",
+   "title": "The Epic of Gilgamesh is among the oldest surviving stories",
+   "body": "Written in Akkadian on clay tablets, the Epic of Gilgamesh follows a Mesopotamian king who seeks immortality after his friend Enkidu dies. The oldest Sumerian poems about him date to around 2100 BCE, and the best-known standard version was compiled around 1200 BCE. It includes a flood story that scholars often compare with later accounts.",
+   "source": "British Museum",
+   "url": "https://en.wikipedia.org/wiki/Epic_of_Gilgamesh"
+  },
+  {
+   "id": "fact-the-tale-of-genji-was-written-about-a-thousand-years-ago",
+   "category": "Books",
+   "title": "The Tale of Genji was written about a thousand years ago",
+   "body": "Murasaki Shikibu, a lady at the Japanese imperial court, wrote The Tale of Genji in the early 11th century. Spanning more than fifty chapters, it follows the life and loves of Prince Genji and his heirs. Many scholars regard it as an early, perhaps the first, novel in the modern sense, composed centuries before European novels.",
+   "source": "Encyclopaedia Britannica",
+   "url": "https://en.wikipedia.org/wiki/The_Tale_of_Genji"
+  },
+  {
+   "id": "fact-the-guggenheim-bilbao-helped-reshape-a-city",
+   "category": "Art",
+   "title": "The Guggenheim Bilbao helped reshape a city",
+   "body": "Frank Gehry's titanium-clad museum opened in 1997 in Bilbao, Spain, a declining industrial port. It drew around a million visitors in its first year, far more than expected, and became a model for culture-led urban renewal, called the 'Bilbao effect'. Later cities found copying it was harder than it looked.",
+   "source": "Guggenheim Museum Bilbao",
+   "url": "https://en.wikipedia.org/wiki/Guggenheim_Museum_Bilbao"
+  },
+  {
+   "id": "fact-vermeer-painted-only-about-three-dozen-known-works",
+   "category": "Art",
+   "title": "Vermeer painted only about three dozen known works",
+   "body": "The Dutch painter Johannes Vermeer, born in 1632 in Delft, left a small body of work, with around 34 to 37 paintings generally attributed to him. He worked slowly and was little known after his death, until a 19th-century critic revived interest. Girl with a Pearl Earring is now a symbol of Dutch art.",
+   "source": "Mauritshuis; Rijksmuseum",
+   "url": "https://en.wikipedia.org/wiki/Johannes_Vermeer"
+  },
+  {
+   "id": "fact-a-marathon-is-42-195-kilometres-because-of-london-1908",
+   "category": "Sport",
+   "title": "A marathon is 42.195 kilometres because of London 1908",
+   "body": "Early Olympic marathons were about 40 kilometres. At the 1908 London Games the course was set to run from Windsor Castle to the stadium, which came to 26 miles and 385 yards, or 42.195 kilometres. The distance was formally standardised in 1921 and has been used ever since.",
+   "source": "World Athletics",
+   "url": "https://en.wikipedia.org/wiki/Marathon"
+  },
+  {
+   "id": "fact-cricket-s-first-test-match-was-in-1877",
+   "category": "Sport",
+   "title": "Cricket's first Test match was in 1877",
+   "body": "The first official Test match took place at the Melbourne Cricket Ground in March 1877, between Australia and England. Australia won by 45 runs. Test cricket, played over up to five days, is the sport's oldest international format and the Ashes series between the same two teams began in 1882.",
+   "source": "International Cricket Council",
+   "url": "https://en.wikipedia.org/wiki/Test_cricket"
+  },
+  {
+   "id": "fact-descartes-i-think-therefore-i-am-was-a-response-to-doubt",
+   "category": "Philosophy",
+   "title": "Descartes' 'I think, therefore I am' was a response to doubt",
+   "body": "In his 1637 Discourse on Method and 1641 Meditations, René Descartes tried doubting everything he could. He realised that even a deceiving demon could not make him doubt that he, the doubter, existed. This sentence, 'cogito, ergo sum' in Latin, became the foundation for his philosophy and a landmark of modern Western thought.",
+   "source": "Descartes, Meditations on First Philosophy, 1641",
+   "url": "https://en.wikipedia.org/wiki/Cogito,_ergo_sum"
+  },
+  {
+   "id": "fact-occam-s-razor-favours-simpler-explanations",
+   "category": "Philosophy",
+   "title": "Occam's razor favours simpler explanations",
+   "body": "Attributed to the 14th-century English friar William of Ockham, the principle says not to multiply assumptions beyond necessity. Among explanations that fit the evidence equally well, prefer the one with fewer assumptions. It is a rule of thumb, not a law: simpler theories are easier to test, but nature is not obliged to be simple.",
+   "source": "Encyclopaedia Britannica",
+   "url": "https://en.wikipedia.org/wiki/Occam%27s_razor"
+  },
+  {
+   "id": "fact-albert-mehrabian-s-7-38-55-figure-is-widely-misused",
+   "category": "Communication",
+   "title": "Albert Mehrabian's '7-38-55' figure is widely misused",
+   "body": "Mehrabian's 1960s experiments found that when a person's words conflicted with their tone and facial expression about feelings, listeners relied more on tone and face. This was popularised as 'only 7 percent of communication is words'. Mehrabian himself has said the numbers apply only to those narrow situations of liking, not to communication in general.",
+   "source": "Mehrabian, Silent Messages",
+   "url": "https://en.wikipedia.org/wiki/Albert_Mehrabian"
+  },
+  {
+   "id": "fact-active-listening-means-reflecting-back-what-you-heard",
+   "category": "Communication",
+   "title": "Active listening means reflecting back what you heard",
+   "body": "Carl Rogers and Richard Farson described active listening in 1957 as restating the speaker's message and feelings in your own words, checking you understood before responding. The technique is taught in counselling, medicine and negotiation. It slows conversations slightly but reduces misunderstandings, because the speaker can correct you at once.",
+   "source": "Rogers & Farson, Active Listening, 1957",
+   "url": "https://en.wikipedia.org/wiki/Active_listening"
+  },
+  {
+   "id": "fact-habit-loops-have-a-cue-a-routine-and-a-reward",
+   "category": "Habits",
+   "title": "Habit loops have a cue, a routine and a reward",
+   "body": "Charles Duhigg popularised a three-part loop in The Power of Habit (2012), based on research by neuroscientists at MIT in the 1990s on rats in mazes. A cue triggers a routine, which earns a reward, and repetition makes the sequence automatic. Changing a habit is easier by keeping the cue and reward while swapping the routine.",
+   "source": "Graybiel et al., MIT; Duhigg, 2012",
+   "url": "https://en.wikipedia.org/wiki/Habit"
+  },
+  {
+   "id": "fact-if-then-plans-follow-through",
+   "category": "Habits",
+   "title": "If-then plans help people follow through",
+   "body": "Peter Gollwitzer found that stating plans in an 'if X happens, then I will do Y' format helps people act on goals. A 2006 meta-analysis of 94 studies by Gollwitzer and Sheeran found a medium-to-large effect on goal achievement. The plan hands the decision to a situation cue instead of leaving it to in-the-moment willpower.",
+   "source": "Gollwitzer & Sheeran, Advances in Experimental Social Psychology, 2006",
+   "url": "https://en.wikipedia.org/wiki/Implementation_intention"
+  },
+  {
+   "id": "fact-the-eisenhower-matrix-sorts-tasks-by-urgent-and-important",
+   "category": "Productivity",
+   "title": "The Eisenhower matrix sorts tasks by urgent and important",
+   "body": "Named after US President Dwight Eisenhower, who reportedly said the urgent are seldom important and the important seldom urgent, the matrix places tasks in four boxes: do now, schedule, delegate or drop. Stephen Covey popularised it in 1989. Its value is in forcing you to notice that important work often has no deadline pressure.",
+   "source": "Covey, The 7 Habits of Highly Effective People, 1989",
+   "url": "https://en.wikipedia.org/wiki/Time_management"
+  },
+  {
+   "id": "fact-git-was-created-in-two-weeks-by-linus-torvalds",
+   "category": "Programming",
+   "title": "Git was created in two weeks by Linus Torvalds",
+   "body": "Linus Torvalds began writing Git in April 2005 after the Linux kernel lost free access to its version-control tool, BitKeeper. Within days it could manage its own source code, and kernel 2.6.12 was released using it by June. Git is now the most widely used version control system in software.",
+   "source": "Linux kernel mailing list, 2005",
+   "url": "https://en.wikipedia.org/wiki/Git"
+  },
+  {
+   "id": "fact-javascript-was-written-in-ten-days-in-1995",
+   "category": "Programming",
+   "title": "JavaScript was written in ten days in 1995",
+   "body": "Brendan Eich, working at Netscape, created the first version of JavaScript in about ten days in May 1995, originally under the name Mocha. It was renamed for marketing reasons around Java's popularity, though the languages are unrelated. It now runs in every web browser and, with Node.js, on servers.",
+   "source": "Eich, interviews; Netscape",
+   "url": "https://en.wikipedia.org/wiki/JavaScript"
+  },
+  {
+   "id": "fact-the-first-smartphone-with-a-touchscreen-arrived-in-1994",
+   "category": "Gadgets",
+   "title": "The first smartphone with a touchscreen arrived in 1994",
+   "body": "IBM's Simon Personal Communicator, shown in 1992 and sold in 1994 by BellSouth, combined a cellular phone with a touchscreen, calendar and email. It cost about 900 US dollars with a contract and had under an hour of battery life. Around 50,000 were sold, and it is often called the first smartphone.",
+   "source": "Computer History Museum",
+   "url": "https://en.wikipedia.org/wiki/IBM_Simon"
+  },
+  {
+   "id": "fact-the-qwerty-layout-dates-to-the-1870s-typewriter",
+   "category": "Design",
+   "title": "The QWERTY layout dates to the 1870s typewriter",
+   "body": "The QWERTY keyboard arrived on the Sholes and Glidden typewriter sold from 1873. A popular story says it was to slow typists and prevent jams; historians think it was more about the mechanical arrangement and telegraph operators' needs. Once typists learned it, the layout stuck, an example of path dependence.",
+   "source": "Smithsonian",
+   "url": "https://en.wikipedia.org/wiki/QWERTY"
+  },
+  {
+   "id": "fact-the-london-underground-map-uses-a-diagram-not-geography",
+   "category": "Design",
+   "title": "The London Underground map uses a diagram, not geography",
+   "body": "Harry Beck, an engineering draughtsman, designed a schematic Tube map in 1931. He straightened lines, evened out station spacing and used only vertical, horizontal and 45-degree angles. London Transport first printed it in 1933 and it was a hit. Many metro maps worldwide copy the approach.",
+   "source": "London Transport Museum",
+   "url": "https://en.wikipedia.org/wiki/Tube_map"
+  },
+  {
+   "id": "fact-two-factor-login-blocked-bots",
+   "category": "Security",
+   "title": "Two-factor login blocked most bot attacks",
+   "body": "Google reported in 2019 that adding a basic SMS code to a password blocked 100 percent of automated bots and 96 percent of bulk phishing attacks in its tests. Hardware security keys and app-based codes did even better against targeted attacks. A second factor helps because a stolen password alone no longer opens the account.",
+   "source": "Google security blog, 2019",
+   "url": "https://en.wikipedia.org/wiki/Multi-factor_authentication"
+  },
+  {
+   "id": "fact-public-key-cryptography-lets-strangers-share-secrets",
+   "category": "Security",
+   "title": "Public-key cryptography lets strangers share secrets",
+   "body": "In 1976 Whitfield Diffie and Martin Hellman published a method letting two people agree on a secret key over an open channel. In 1977 Rivest, Shamir and Adleman devised RSA, the first widely used public-key system. Browsers use descendants of these ideas every time they open a secure website.",
+   "source": "Diffie & Hellman, 1976",
+   "url": "https://en.wikipedia.org/wiki/Public-key_cryptography"
+  },
+  {
+   "id": "fact-most-startups-need-more-than-one-try",
+   "category": "Startups",
+   "title": "Most startups need more than one try",
+   "body": "Studies of venture-backed companies, such as Harvard Business School's Shikhar Ghosh's 2012 research, found that about three in four did not return investors' capital. Many founders succeeded only after pivoting, as Slack did when its game company turned its internal chat tool into the product. Plans often change on contact with customers.",
+   "source": "Ghosh, Harvard Business School, 2012",
+   "url": "https://en.wikipedia.org/wiki/Startup_company"
+  },
+  {
+   "id": "fact-toyota-s-lean-production-inspired-the-five-whys",
+   "category": "Business & startups",
+   "title": "Toyota's lean production inspired the 'five whys'",
+   "body": "Taiichi Ohno, Toyota's production engineer, popularised asking 'why' five times to reach a root cause instead of a symptom. If a machine stopped, the first answer might be a blown fuse, but repeated questioning could reveal a lack of lubrication. The method is now used in manufacturing, software and healthcare.",
+   "source": "Ohno, Toyota Production System, 1988",
+   "url": "https://en.wikipedia.org/wiki/Five_whys"
+  },
+  {
+   "id": "fact-supply-and-demand-set-prices-in-a-simple-market",
+   "category": "Economics",
+   "title": "Supply and demand set prices in a simple market",
+   "body": "When more people want a good than there is supply, prices tend to rise, which encourages more production and discourages buying until the market clears. The diagram with two crossing lines was popularised by Alfred Marshall in his 1890 textbook. Real markets are messier, with regulation and imperfect information, but the model is a starting point.",
+   "source": "Marshall, Principles of Economics, 1890",
+   "url": "https://en.wikipedia.org/wiki/Supply_and_demand"
+  },
+  {
+   "id": "fact-gdp-measures-output-not-wellbeing",
+   "category": "Economics",
+   "title": "GDP measures output, not wellbeing",
+   "body": "Gross domestic product totals the value of final goods and services produced in a country in a year. Simon Kuznets, who helped design it in the 1930s, warned that the welfare of a nation can scarcely be inferred from a measure of national income. It leaves out unpaid work, leisure and environmental damage.",
+   "source": "Kuznets, National Income, 1934",
+   "url": "https://en.wikipedia.org/wiki/Gross_domestic_product"
+  },
+  {
+   "id": "fact-the-first-oscars-ceremony-lasted-about-fifteen-minutes",
+   "category": "Movies & TV",
+   "title": "The first Oscars ceremony lasted about fifteen minutes",
+   "body": "The first Academy Awards were held on 16 May 1929 at the Hollywood Roosevelt Hotel, with about 270 guests. The winners had been announced months earlier, so the ceremony itself was brief. Wings won the top prize for Outstanding Picture. The event was first broadcast on radio in 1930 and on television in 1953.",
+   "source": "Academy of Motion Picture Arts and Sciences",
+   "url": "https://en.wikipedia.org/wiki/1st_Academy_Awards"
+  },
+  {
+   "id": "fact-neutron-stars-pack-a-mountain-s-mass-into-a-teaspoon",
+   "category": "Space",
+   "title": "Neutron stars pack a mountain's mass into a teaspoon",
+   "body": "A neutron star is the collapsed core of a massive star, around 20 kilometres wide yet heavier than our Sun. A teaspoon of its material would weigh billions of tonnes on Earth. Some, called pulsars, spin hundreds of times per second, sweeping beams of radiation across space like a lighthouse.",
+   "source": "NASA",
+   "url": "https://en.wikipedia.org/wiki/Neutron_star"
+  },
+  {
+   "id": "fact-sound-travels-about-343-metres-per-second-in-air",
+   "category": "Physics",
+   "title": "Sound travels about 343 metres per second in air",
+   "body": "At 20 degrees Celsius, sound moves through air at about 343 metres per second, around 1,235 kilometres per hour. It is faster in water, about 1,480 metres per second, and faster still in steel. Because light travels almost a million times faster than sound, you see lightning before you hear thunder.",
+   "source": "NIST",
+   "url": "https://en.wikipedia.org/wiki/Speed_of_sound"
+  },
+  {
+   "id": "fact-sleep-has-repeating-cycles-of-about-90-minutes",
+   "category": "Human body & mind",
+   "title": "Sleep has repeating cycles of about 90 minutes",
+   "body": "During a night, the brain cycles through lighter sleep, deep slow-wave sleep and rapid eye movement (REM) sleep, each cycle lasting around 90 minutes. Deep sleep dominates early in the night, and REM periods lengthen toward morning. Most adults need seven or more hours, according to a 2015 consensus statement.",
+   "source": "Watson et al., Sleep, 2015",
+   "url": "https://en.wikipedia.org/wiki/Sleep_cycle"
+  },
+  {
+   "id": "fact-vatican-city-is-the-world-s-smallest-country",
+   "category": "Countries",
+   "title": "Vatican City is the world's smallest country",
+   "body": "Vatican City covers about 0.44 square kilometres, around a sixth the size of New York's Central Park, and has fewer than 1,000 residents. It became an independent state under the Lateran Treaty with Italy in 1929. It issues its own stamps and has its own postal service and radio.",
+   "source": "Holy See",
+   "url": "https://en.wikipedia.org/wiki/Vatican_City"
+  },
+  {
+   "id": "fact-mahatma-gandhi-led-the-1930-salt-march",
+   "category": "World leaders",
+   "title": "Mahatma Gandhi led the 1930 Salt March",
+   "body": "On 12 March 1930 Gandhi began a 24-day march of about 390 kilometres from Sabarmati to Dandi in Gujarat to protest the British salt tax. At the coast on 6 April he made salt from seawater, defying the law. Thousands joined and were arrested, and it became a landmark of nonviolent resistance.",
+   "source": "Encyclopaedia Britannica",
+   "url": "https://en.wikipedia.org/wiki/Salt_March"
+  },
+  {
+   "id": "fact-the-printing-press-arrived-in-europe-around-1450",
+   "category": "History",
+   "title": "The printing press arrived in Europe around 1450",
+   "body": "Johannes Gutenberg, a goldsmith in Mainz, developed movable-type printing in Europe around 1440 to 1450. His Bible, completed about 1455, is the first major book printed this way. Within fifty years, millions of books had been printed across Europe, cutting prices and spreading literacy and new ideas.",
+   "source": "British Library",
+   "url": "https://en.wikipedia.org/wiki/Printing_press"
+  },
+  {
+   "id": "fact-alphago-beat-lee-sedol-4-to-1-in-2016",
+   "category": "AI",
+   "title": "AlphaGo beat Lee Sedol 4 to 1 in 2016",
+   "body": "In March 2016, DeepMind's AlphaGo defeated 18-time world champion Lee Sedol 4-1 in a five-game Go match in Seoul. Experts had thought such a win was about a decade away because Go has far more possible positions than chess. Move 37 in game two surprised commentators with an unconventional idea.",
+   "source": "DeepMind; Silver et al., Nature, 2016",
+   "url": "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol"
+  }
+ ]
 }

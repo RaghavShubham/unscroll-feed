@@ -1,724 +1,787 @@
 [
-  {
-    "day": 1,
-    "title": "What a language model actually does · Tokens: how models read text",
-    "cards": [
-      {
-        "title": "It guesses the next piece of text",
-        "body": "A language model does one thing: given some text, it predicts what comes next. Not the whole answer at once, just the next small piece. Then it adds that piece to the text and predicts again. A full reply is hundreds of these tiny guesses in a row. Everything else, from chat to coding agents, is built on top of this loop."
-      },
-      {
-        "title": "It learned by reading a huge amount of text",
-        "body": "During training, the model saw a large slice of the internet, books and code, and was scored on how well it predicted the next piece each time. Getting good at that forces it to pick up grammar, facts, styles and patterns of reasoning. Nobody wrote rules into it; the skills fell out of the prediction game."
-      },
-      {
-        "title": "Then it was taught to be an assistant",
-        "body": "A model that only predicts internet text would ramble. So there is a second stage: people show it good assistant answers and rate its replies, and it is trained to prefer the helpful ones. That is why Claude answers your question instead of continuing your message like a forum post."
-      },
-      {
-        "title": "Why this matters when you build",
-        "body": "Because it predicts likely text, a model sounds confident even when it is wrong. It has no memory between requests unless you send the history again. And it only knows what is in front of it plus what it learned in training. Good AI products are designed around these three facts, and the next nine days unpack each one."
-      },
-      {
-        "title": "Models read tokens, not letters or words",
-        "body": "Yesterday we said a model predicts the next piece of text. That piece is called a token. A token is often a whole common word, part of a longer word, a space plus a word, or a single punctuation mark. Before the model sees your prompt, a tokenizer chops it into these pieces and turns each one into a number. The model only ever works with that list of numbers."
-      },
-      {
-        "title": "Why not just use words or characters?",
-        "body": "Characters make sequences very long and slow to process. Whole words fail on typos, names and new slang. Tokenizers sit in between. A common method, byte pair encoding, starts from tiny pieces and repeatedly merges the pairs that appear together most often in training text. Frequent words end up as one token; rare words get split into several familiar chunks. Nothing is ever truly unknown."
-      },
-      {
-        "title": "Tokens are the unit of cost and limits",
-        "body": "APIs count everything in tokens: what you send, what comes back, and the maximum size of a request. In English, a token is very roughly three quarters of a word, but that is only a rule of thumb. Code, other languages and unusual strings often use more tokens per word. Different model families use different tokenizers, so the same text can count differently. Measure instead of guessing."
-      },
-      {
-        "title": "Quirks that come from tokens",
-        "body": "Because the model sees chunks, not letters, tasks like counting letters in a word or reversing a string can trip it up. Numbers may split oddly, which is one reason long arithmetic is shaky without a tool. Whitespace and formatting also cost tokens. When you build, remember that the model's view of your text is not the same as yours."
-      }
-    ],
-    "quiz": {
-      "q": "Roughly how much English text fits in one token?",
-      "options": [
-        "A whole sentence",
-        "About three quarters of a word, on average",
-        "Exactly one letter"
-      ],
-      "answer": 1
-    },
-    "tryIt": "Open Claude and type the first half of a sentence with no question, like \"The best way to learn React in 2026 is\". Watch how it continues. Then ask the same thing as a question and compare the two replies. Then: ask Claude to count the letter r in 'strawberry' and in a made-up word like 'brrrarrgh'. Then ask it to spell each word out letter by letter first, and count again. Notice how splitting the text changes the result.",
-    "readMore": [
-      {
-        "title": "Large language model (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Large_language_model"
-      },
-      {
-        "title": "Attention Is All You Need (the 2017 paper)",
-        "url": "https://arxiv.org/abs/1706.03762"
-      },
-      {
-        "title": "Byte pair encoding (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Byte_pair_encoding"
-      },
-      {
-        "title": "Token counting (Claude docs)",
-        "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting"
-      }
-    ]
+ {
+  "day": 1,
+  "title": "What a language model actually does · Tokens: how models read text",
+  "cards": [
+   {
+    "title": "It guesses the next piece of text",
+    "body": "A language model does one thing: given some text, it predicts what comes next. Not the whole answer at once, just the next small piece. Then it adds that piece to the text and predicts again. A full reply is hundreds of these tiny guesses in a row. Everything else, from chat to coding agents, is built on top of this loop."
+   },
+   {
+    "title": "It learned by reading a huge amount of text",
+    "body": "During training, the model saw a large slice of the internet, books and code, and was scored on how well it predicted the next piece each time. Getting good at that forces it to pick up grammar, facts, styles and patterns of reasoning. Nobody wrote rules into it; the skills fell out of the prediction game."
+   },
+   {
+    "title": "Then it was taught to be an assistant",
+    "body": "A model that only predicts internet text would ramble. So there is a second stage: people show it good assistant answers and rate its replies, and it is trained to prefer the helpful ones. That is why Claude answers your question instead of continuing your message like a forum post."
+   },
+   {
+    "title": "Why this matters when you build",
+    "body": "Because it predicts likely text, a model sounds confident even when it is wrong. It has no memory between requests unless you send the history again. And it only knows what is in front of it plus what it learned in training. Good AI products are designed around these three facts, and the next nine days unpack each one."
+   },
+   {
+    "title": "Models read tokens, not letters or words",
+    "body": "Yesterday we said a model predicts the next piece of text. That piece is called a token. A token is often a whole common word, part of a longer word, a space plus a word, or a single punctuation mark. Before the model sees your prompt, a tokenizer chops it into these pieces and turns each one into a number. The model only ever works with that list of numbers."
+   },
+   {
+    "title": "Why not just use words or characters?",
+    "body": "Characters make sequences very long and slow to process. Whole words fail on typos, names and new slang. Tokenizers sit in between. A common method, byte pair encoding, starts from tiny pieces and repeatedly merges the pairs that appear together most often in training text. Frequent words end up as one token; rare words get split into several familiar chunks. Nothing is ever truly unknown."
+   },
+   {
+    "title": "Tokens are the unit of cost and limits",
+    "body": "APIs count everything in tokens: what you send, what comes back, and the maximum size of a request. In English, a token is very roughly three quarters of a word, but that is only a rule of thumb. Code, other languages and unusual strings often use more tokens per word. Different model families use different tokenizers, so the same text can count differently. Measure instead of guessing."
+   },
+   {
+    "title": "Quirks that come from tokens",
+    "body": "Because the model sees chunks, not letters, tasks like counting letters in a word or reversing a string can trip it up. Numbers may split oddly, which is one reason long arithmetic is shaky without a tool. Whitespace and formatting also cost tokens. When you build, remember that the model's view of your text is not the same as yours."
+   }
+  ],
+  "quiz": {
+   "q": "Roughly how much English text fits in one token?",
+   "options": [
+    "A whole sentence",
+    "About three quarters of a word, on average",
+    "Exactly one letter"
+   ],
+   "answer": 1
   },
-  {
-    "day": 2,
-    "title": "The context window is its whole memory · Temperature, sampling and why answers vary",
-    "cards": [
-      {
-        "title": "Everything the model knows right now",
-        "body": "The context window is the total number of tokens a model can look at in one request. Your system prompt, the chat history, any documents, and the reply it is writing all share that space. On Day 1 we said the model has no memory between requests. The context window is the reason: whatever is not inside it, for this request, does not exist for the model."
-      },
-      {
-        "title": "Chat apps resend the history every time",
-        "body": "When you chat with Claude, it feels like it remembers. Under the hood, the app sends the whole conversation again with each new message. That means long chats cost more tokens per turn and slowly fill the window. When they get too long, apps have to drop, trim or summarise older turns. As a builder, that trimming strategy is your job."
-      },
-      {
-        "title": "Bigger is not automatically better",
-        "body": "Modern models accept very long inputs, sometimes whole books. But more context means more cost and slower responses. Research has also found that models can use information at the start and end of a long input more reliably than information buried in the middle. Sending only what is relevant usually beats sending everything you have. Treat a large window as room to spare, not a target to fill."
-      },
-      {
-        "title": "Practical habits",
-        "body": "Put long documents near the top and your actual question at the end. Label sections clearly, for example with XML-style tags, so the model can tell documents from instructions. Count tokens before sending big payloads so you do not hit the limit mid-reply. And keep in mind that the reply itself uses part of the window, so leave room for it."
-      },
-      {
-        "title": "The model gives odds, not one answer",
-        "body": "At each step the model does not output a single next token. It outputs a score for every token in its vocabulary, which is turned into a probability list. Something then has to pick one token from that list. That picking step is called sampling, and it is why the same prompt can give different answers on different runs. Change the picking rule and you change the output."
-      },
-      {
-        "title": "What temperature does",
-        "body": "Temperature reshapes the probability list before picking. Low temperature sharpens it, so the most likely tokens win almost every time and output becomes steadier. Higher temperature flattens it, so less likely tokens get picked more often and output becomes more varied. It does not make the model smarter or more creative in any deep sense; it only changes how adventurous the picking is."
-      },
-      {
-        "title": "Top-p and top-k",
-        "body": "Two other common knobs trim the list before picking. Top-k keeps only the k most likely tokens. Top-p keeps the smallest set of tokens whose probabilities add up to p, so the shortlist grows or shrinks with the model's confidence. Most of the time you should change one knob at most, and many apps leave them all at the defaults."
-      },
-      {
-        "title": "Low temperature is not a guarantee",
-        "body": "Even at temperature zero, outputs can differ slightly between runs, and a confident wrong answer stays wrong. For extraction, classification and code, lower settings usually help consistency. For brainstorming, the defaults or higher can help. If your product needs the same result every time, store the result rather than relying on sampling settings. Some model features also restrict which settings you can change, so check the docs."
-      }
-    ],
-    "quiz": {
-      "q": "What does lowering temperature mainly do?",
-      "options": [
-        "Makes the model more accurate",
-        "Makes token picking favour the most likely options",
-        "Lets the model read more tokens"
-      ],
-      "answer": 1
-    },
-    "tryIt": "Start a new Claude chat and tell it a made-up fact, like your favourite colour is teal. Ask about it two messages later. Then open a fresh chat and ask again. Write down in one sentence why the answers differ. Then: ask Claude the same question three times in fresh chats: 'Give me one name for a habit-tracking app.' Note how much the answers vary. Then ask for 'the single most common name people would suggest' and compare how steady that is.",
-    "readMore": [
-      {
-        "title": "Lost in the Middle (paper)",
-        "url": "https://arxiv.org/abs/2307.03172"
-      },
-      {
-        "title": "Context windows (Claude docs)",
-        "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
-      },
-      {
-        "title": "The Curious Case of Neural Text Degeneration (top-p paper)",
-        "url": "https://arxiv.org/abs/1904.09751"
-      },
-      {
-        "title": "Glossary: temperature and more (Claude docs)",
-        "url": "https://platform.claude.com/docs/en/about-claude/glossary"
-      }
-    ]
+  "tryIt": "Open Claude and type the first half of a sentence with no question, like \"The best way to learn React in 2026 is\". Watch how it continues. Then ask the same thing as a question and compare the two replies. Then: ask Claude to count the letter r in 'strawberry' and in a made-up word like 'brrrarrgh'. Then ask it to spell each word out letter by letter first, and count again. Notice how splitting the text changes the result.",
+  "readMore": [
+   {
+    "title": "Large language model (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Large_language_model"
+   },
+   {
+    "title": "Attention Is All You Need (the 2017 paper)",
+    "url": "https://arxiv.org/abs/1706.03762"
+   },
+   {
+    "title": "Byte pair encoding (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Byte_pair_encoding"
+   },
+   {
+    "title": "Token counting (Claude docs)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting"
+   }
+  ]
+ },
+ {
+  "day": 2,
+  "title": "The context window is its whole memory · Temperature, sampling and why answers vary",
+  "cards": [
+   {
+    "title": "Everything the model knows right now",
+    "body": "The context window is the total number of tokens a model can look at in one request. Your system prompt, the chat history, any documents, and the reply it is writing all share that space. On Day 1 we said the model has no memory between requests. The context window is the reason: whatever is not inside it, for this request, does not exist for the model."
+   },
+   {
+    "title": "Chat apps resend the history every time",
+    "body": "When you chat with Claude, it feels like it remembers. Under the hood, the app sends the whole conversation again with each new message. That means long chats cost more tokens per turn and slowly fill the window. When they get too long, apps have to drop, trim or summarise older turns. As a builder, that trimming strategy is your job."
+   },
+   {
+    "title": "Bigger is not automatically better",
+    "body": "Modern models accept very long inputs, sometimes whole books. But more context means more cost and slower responses. Research has also found that models can use information at the start and end of a long input more reliably than information buried in the middle. Sending only what is relevant usually beats sending everything you have. Treat a large window as room to spare, not a target to fill."
+   },
+   {
+    "title": "Practical habits",
+    "body": "Put long documents near the top and your actual question at the end. Label sections clearly, for example with XML-style tags, so the model can tell documents from instructions. Count tokens before sending big payloads so you do not hit the limit mid-reply. And keep in mind that the reply itself uses part of the window, so leave room for it."
+   },
+   {
+    "title": "The model gives odds, not one answer",
+    "body": "At each step the model does not output a single next token. It outputs a score for every token in its vocabulary, which is turned into a probability list. Something then has to pick one token from that list. That picking step is called sampling, and it is why the same prompt can give different answers on different runs. Change the picking rule and you change the output."
+   },
+   {
+    "title": "What temperature does",
+    "body": "Temperature reshapes the probability list before picking. Low temperature sharpens it, so the most likely tokens win almost every time and output becomes steadier. Higher temperature flattens it, so less likely tokens get picked more often and output becomes more varied. It does not make the model smarter or more creative in any deep sense; it only changes how adventurous the picking is."
+   },
+   {
+    "title": "Top-p and top-k",
+    "body": "Two other common knobs trim the list before picking. Top-k keeps only the k most likely tokens. Top-p keeps the smallest set of tokens whose probabilities add up to p, so the shortlist grows or shrinks with the model's confidence. Most of the time you should change one knob at most, and many apps leave them all at the defaults."
+   },
+   {
+    "title": "Low temperature is not a guarantee",
+    "body": "Even at temperature zero, outputs can differ slightly between runs, and a confident wrong answer stays wrong. For extraction, classification and code, lower settings usually help consistency. For brainstorming, the defaults or higher can help. If your product needs the same result every time, store the result rather than relying on sampling settings. Some model features also restrict which settings you can change, so check the docs."
+   }
+  ],
+  "quiz": {
+   "q": "What does lowering temperature mainly do?",
+   "options": [
+    "Makes the model more accurate",
+    "Makes token picking favour the most likely options",
+    "Lets the model read more tokens"
+   ],
+   "answer": 1
   },
-  {
-    "day": 3,
-    "title": "Embeddings: meaning as numbers · Attention, in plain words",
-    "cards": [
-      {
-        "title": "A list of numbers that captures meaning",
-        "body": "An embedding is a long list of numbers that represents a piece of text. An embedding model is trained so that texts with similar meaning end up with similar lists. 'How do I reset my password' and 'I forgot my login' land close together, even though they share almost no words. Think of each list as a point on a huge map of meaning."
-      },
-      {
-        "title": "Closeness is the whole point",
-        "body": "You rarely look at the numbers themselves. What you use is the distance between two embeddings. A common measure is cosine similarity, which checks whether two lists point in roughly the same direction. Close points mean related meaning. This one idea powers semantic search, recommendations, duplicate detection and clustering of support tickets or feedback. You never need to read the vectors yourself; your code just compares them."
-      },
-      {
-        "title": "Embedding models are separate tools",
-        "body": "Chat models generate text; embedding models only turn text into vectors. They are usually smaller, faster and cheaper per token. Anthropic does not ship its own embedding model and its docs point to third-party providers, but the idea is the same everywhere. One firm rule: compare only vectors made by the same model. Vectors from two different models live on different maps."
-      },
-      {
-        "title": "Where you will meet them next",
-        "body": "Embeddings are the backbone of retrieval, which we cover later in the course. You embed your documents once and store the vectors. At question time you embed the question, find the nearest stored chunks, and pass them to the model in its context window. Embeddings capture topic well but can miss exact details like IDs or numbers, which matters later. Keyword search fills that gap, and we will combine the two later."
-      },
-      {
-        "title": "Every token looks at the others",
-        "body": "Inside a transformer, each token's meaning is updated by looking at the other tokens in the context. In 'The trophy did not fit in the suitcase because it was too big', working out what 'it' refers to needs information from other words. Attention is the mechanism that lets each position decide which other positions to pull information from, and how much."
-      },
-      {
-        "title": "Queries, keys and values, loosely",
-        "body": "Each token produces three things. A query is what it is looking for. A key is what it offers to others. A value is the information it would pass along. A token compares its query with every key, gives higher weight to the best matches, and blends their values. It is like a soft lookup table where many rows can match a little."
-      },
-      {
-        "title": "Many heads, many layers",
-        "body": "A model runs many attention heads side by side, and each can learn to track a different kind of relationship, such as grammar or which name a pronoun refers to. These are stacked in many layers, so later layers work with richer, more combined information. Nobody hand-designs what each head does; it is learned in training, and it is only partly understood."
-      },
-      {
-        "title": "Why builders should care",
-        "body": "In a basic transformer, attention compares every token with every other token, so cost grows fast as the context gets longer. That is a big reason long prompts are slower and pricier, as we saw on Day 3. Attention is also why clear structure helps: well-labelled sections and the question placed near the relevant text make the right connections easier to find."
-      }
-    ],
-    "quiz": {
-      "q": "In plain terms, what does attention let a token do?",
-      "options": [
-        "Look things up on the internet",
-        "Pull in information from other tokens in the context",
-        "Remember earlier conversations"
-      ],
-      "answer": 1
-    },
-    "tryIt": "Ask Claude to list five pairs of sentences that mean the same thing with no shared words, and five pairs that share many words but mean different things. Keep the list: it is a ready-made test set for an embedding model later. Then: ask Claude to explain who 'it' refers to in two sentences: 'The trophy did not fit in the suitcase because it was too big' and the same sentence ending 'too small'. Then ask it to explain why one word flips the answer.",
-    "readMore": [
-      {
-        "title": "Word embedding (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Word_embedding"
-      },
-      {
-        "title": "Embeddings (Claude docs)",
-        "url": "https://platform.claude.com/docs/en/build-with-claude/embeddings"
-      },
-      {
-        "title": "The Illustrated Transformer (Jay Alammar)",
-        "url": "https://jalammar.github.io/illustrated-transformer/"
-      },
-      {
-        "title": "Attention Is All You Need (paper)",
-        "url": "https://arxiv.org/abs/1706.03762"
-      }
-    ]
+  "tryIt": "Start a new Claude chat and tell it a made-up fact, like your favourite colour is teal. Ask about it two messages later. Then open a fresh chat and ask again. Write down in one sentence why the answers differ. Then: ask Claude the same question three times in fresh chats: 'Give me one name for a habit-tracking app.' Note how much the answers vary. Then ask for 'the single most common name people would suggest' and compare how steady that is.",
+  "readMore": [
+   {
+    "title": "Lost in the Middle (paper)",
+    "url": "https://arxiv.org/abs/2307.03172"
+   },
+   {
+    "title": "Context windows (Claude docs)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows"
+   },
+   {
+    "title": "The Curious Case of Neural Text Degeneration (top-p paper)",
+    "url": "https://arxiv.org/abs/1904.09751"
+   },
+   {
+    "title": "Glossary: temperature and more (Claude docs)",
+    "url": "https://platform.claude.com/docs/en/about-claude/glossary"
+   }
+  ]
+ },
+ {
+  "day": 3,
+  "title": "Embeddings: meaning as numbers · Attention, in plain words",
+  "cards": [
+   {
+    "title": "A list of numbers that captures meaning",
+    "body": "An embedding is a long list of numbers that represents a piece of text. An embedding model is trained so that texts with similar meaning end up with similar lists. 'How do I reset my password' and 'I forgot my login' land close together, even though they share almost no words. Think of each list as a point on a huge map of meaning."
+   },
+   {
+    "title": "Closeness is the whole point",
+    "body": "You rarely look at the numbers themselves. What you use is the distance between two embeddings. A common measure is cosine similarity, which checks whether two lists point in roughly the same direction. Close points mean related meaning. This one idea powers semantic search, recommendations, duplicate detection and clustering of support tickets or feedback. You never need to read the vectors yourself; your code just compares them."
+   },
+   {
+    "title": "Embedding models are separate tools",
+    "body": "Chat models generate text; embedding models only turn text into vectors. They are usually smaller, faster and cheaper per token. Anthropic does not ship its own embedding model and its docs point to third-party providers, but the idea is the same everywhere. One firm rule: compare only vectors made by the same model. Vectors from two different models live on different maps."
+   },
+   {
+    "title": "Where you will meet them next",
+    "body": "Embeddings are the backbone of retrieval, which we cover later in the course. You embed your documents once and store the vectors. At question time you embed the question, find the nearest stored chunks, and pass them to the model in its context window. Embeddings capture topic well but can miss exact details like IDs or numbers, which matters later. Keyword search fills that gap, and we will combine the two later."
+   },
+   {
+    "title": "Every token looks at the others",
+    "body": "Inside a transformer, each token's meaning is updated by looking at the other tokens in the context. In 'The trophy did not fit in the suitcase because it was too big', working out what 'it' refers to needs information from other words. Attention is the mechanism that lets each position decide which other positions to pull information from, and how much."
+   },
+   {
+    "title": "Queries, keys and values, loosely",
+    "body": "Each token produces three things. A query is what it is looking for. A key is what it offers to others. A value is the information it would pass along. A token compares its query with every key, gives higher weight to the best matches, and blends their values. It is like a soft lookup table where many rows can match a little."
+   },
+   {
+    "title": "Many heads, many layers",
+    "body": "A model runs many attention heads side by side, and each can learn to track a different kind of relationship, such as grammar or which name a pronoun refers to. These are stacked in many layers, so later layers work with richer, more combined information. Nobody hand-designs what each head does; it is learned in training, and it is only partly understood."
+   },
+   {
+    "title": "Why builders should care",
+    "body": "In a basic transformer, attention compares every token with every other token, so cost grows fast as the context gets longer. That is a big reason long prompts are slower and pricier, as we saw on Day 3. Attention is also why clear structure helps: well-labelled sections and the question placed near the relevant text make the right connections easier to find."
+   }
+  ],
+  "quiz": {
+   "q": "In plain terms, what does attention let a token do?",
+   "options": [
+    "Look things up on the internet",
+    "Pull in information from other tokens in the context",
+    "Remember earlier conversations"
+   ],
+   "answer": 1
   },
-  {
-    "day": 4,
-    "title": "How models are trained: pretraining · Fine-tuning, RLHF and why models are helpful",
-    "cards": [
-      {
-        "title": "Pretraining: predict the next token, trillions of times",
-        "body": "Pretraining is the first and most expensive stage. The model reads a vast pile of text and code, hides the next token, guesses it, and gets nudged slightly whenever it is wrong. Repeat this trillions of times and the model absorbs grammar, facts, coding patterns and writing styles. Nobody labels the data by hand; the text itself is the answer key. The result is a base model that continues text well but does not yet behave like an assistant."
-      },
-      {
-        "title": "Why scale mattered",
-        "body": "Researchers found that loss falls smoothly and predictably as you add more data, more parameters and more compute. These scaling laws, published by OpenAI in 2020 and refined by DeepMind's Chinchilla work in 2022, let labs forecast results before spending millions on a run. Chinchilla showed many models were too big for the data they saw: a smaller model trained on more tokens can match a bigger, undertrained one. Data quantity and quality matter as much as size."
-      },
-      {
-        "title": "A base model is not a helpful assistant",
-        "body": "Ask a base model 'What is the capital of France?' and it may continue with more quiz questions, because that is a likely continuation of a quiz page. It copies the internet, including rambling, rude or unsafe text. It has knowledge, but no habit of answering your request directly. That gap between 'knows a lot' and 'does what you ask' is what the next training stages exist to close."
-      },
-      {
-        "title": "Knowledge freezes at the training cutoff",
-        "body": "Pretraining ends on a date, and the model's knowledge of the world stops there. Anything newer, such as a library release or this week's news, is simply absent unless you paste it in or give the model a search tool. Models can also be fuzzy about their own cutoff, since recent events are thinly covered in the data. For builders: treat model knowledge as a snapshot and supply fresh facts through the prompt."
-      },
-      {
-        "title": "Fine-tuning: teach by example",
-        "body": "Supervised fine-tuning continues training on a much smaller set of curated examples: a prompt paired with an ideal answer, written or checked by people. Thousands to hundreds of thousands of examples are enough to turn a text-continuer into something that follows instructions and holds a conversation. It is also how teams adapt models to a narrow job, like a support tone or a strict JSON format, at a tiny fraction of pretraining cost."
-      },
-      {
-        "title": "RLHF: learning from human preferences",
-        "body": "In reinforcement learning from human feedback, people compare two model answers and pick the better one. Those choices train a reward model that scores answers, and the language model is then tuned to earn higher scores. OpenAI's 2022 InstructGPT paper showed labelers preferred a 1.3-billion-parameter model tuned this way over the 175-billion-parameter GPT-3. Better behaviour, not just bigger size, made the model feel useful."
-      },
-      {
-        "title": "Side effects: flattery and over-agreeing",
-        "body": "Because the reward comes from human ratings, the model learns what people like to hear, not only what is true. Researchers call one result sycophancy: agreeing with your opinion, praising weak work, or backing down when you push. Anthropic's 2023 study found preference-trained assistants showed this across tasks. When you want honest feedback, ask for flaws first, hide which option is yours, and say you will not be offended."
-      },
-      {
-        "title": "Newer methods: AI feedback and verifiable rewards",
-        "body": "Collecting human ratings is slow and costly, so labs lean on alternatives. Anthropic's Constitutional AI has a model critique and revise answers against written principles. Direct Preference Optimization trains on preference pairs without a separate reward model. For maths and code, reasoning models are rewarded when answers can be checked automatically, such as passing tests. Each trades human taste for cheaper, more scalable signals, and each shapes the behaviour you see in your tools."
-      }
-    ],
-    "quiz": {
-      "q": "Why does a base model often fail to answer a plain question directly?",
-      "options": [
-        "It was only trained to continue text, not to follow instructions",
-        "It has no knowledge of the world",
-        "It can only read code",
-        "It was trained with too little data"
-      ],
-      "answer": 0
-    },
-    "tryIt": "Pick a short factual question and ask Claude to answer it. Then rephrase it as the start of a document, like 'Frequently asked questions: Q: ... A:' and see how a plain continuation differs from an assistant reply. Next, share a deliberately weak paragraph of your own writing, say it is yours and ask for feedback; then say a colleague wrote it and ask again. Compare how the praise changes.",
-    "readMore": [
-      {
-        "title": "Reinforcement learning from human feedback (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Reinforcement_learning_from_human_feedback"
-      },
-      {
-        "title": "Training language models to follow instructions with human feedback (InstructGPT)",
-        "url": "https://arxiv.org/abs/2203.02155"
-      },
-      {
-        "title": "Training Compute-Optimal Large Language Models (Chinchilla)",
-        "url": "https://arxiv.org/abs/2203.15556"
-      },
-      {
-        "title": "Towards Understanding Sycophancy in Language Models",
-        "url": "https://arxiv.org/abs/2310.13548"
-      }
-    ]
+  "tryIt": "Ask Claude to list five pairs of sentences that mean the same thing with no shared words, and five pairs that share many words but mean different things. Keep the list: it is a ready-made test set for an embedding model later. Then: ask Claude to explain who 'it' refers to in two sentences: 'The trophy did not fit in the suitcase because it was too big' and the same sentence ending 'too small'. Then ask it to explain why one word flips the answer.",
+  "readMore": [
+   {
+    "title": "Word embedding (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Word_embedding"
+   },
+   {
+    "title": "Embeddings (Claude docs)",
+    "url": "https://platform.claude.com/docs/en/build-with-claude/embeddings"
+   },
+   {
+    "title": "The Illustrated Transformer (Jay Alammar)",
+    "url": "https://jalammar.github.io/illustrated-transformer/"
+   },
+   {
+    "title": "Attention Is All You Need (paper)",
+    "url": "https://arxiv.org/abs/1706.03762"
+   }
+  ]
+ },
+ {
+  "day": 4,
+  "title": "How models are trained: pretraining · Fine-tuning, RLHF and why models are helpful",
+  "cards": [
+   {
+    "title": "Pretraining: predict the next token, trillions of times",
+    "body": "Pretraining is the first and most expensive stage. The model reads a vast pile of text and code, hides the next token, guesses it, and gets nudged slightly whenever it is wrong. Repeat this trillions of times and the model absorbs grammar, facts, coding patterns and writing styles. Nobody labels the data by hand; the text itself is the answer key. The result is a base model that continues text well but does not yet behave like an assistant."
+   },
+   {
+    "title": "Why scale mattered",
+    "body": "Researchers found that loss falls smoothly and predictably as you add more data, more parameters and more compute. These scaling laws, published by OpenAI in 2020 and refined by DeepMind's Chinchilla work in 2022, let labs forecast results before spending millions on a run. Chinchilla showed many models were too big for the data they saw: a smaller model trained on more tokens can match a bigger, undertrained one. Data quantity and quality matter as much as size."
+   },
+   {
+    "title": "A base model is not a helpful assistant",
+    "body": "Ask a base model 'What is the capital of France?' and it may continue with more quiz questions, because that is a likely continuation of a quiz page. It copies the internet, including rambling, rude or unsafe text. It has knowledge, but no habit of answering your request directly. That gap between 'knows a lot' and 'does what you ask' is what the next training stages exist to close."
+   },
+   {
+    "title": "Knowledge freezes at the training cutoff",
+    "body": "Pretraining ends on a date, and the model's knowledge of the world stops there. Anything newer, such as a library release or this week's news, is simply absent unless you paste it in or give the model a search tool. Models can also be fuzzy about their own cutoff, since recent events are thinly covered in the data. For builders: treat model knowledge as a snapshot and supply fresh facts through the prompt."
+   },
+   {
+    "title": "Fine-tuning: teach by example",
+    "body": "Supervised fine-tuning continues training on a much smaller set of curated examples: a prompt paired with an ideal answer, written or checked by people. Thousands to hundreds of thousands of examples are enough to turn a text-continuer into something that follows instructions and holds a conversation. It is also how teams adapt models to a narrow job, like a support tone or a strict JSON format, at a tiny fraction of pretraining cost."
+   },
+   {
+    "title": "RLHF: learning from human preferences",
+    "body": "In reinforcement learning from human feedback, people compare two model answers and pick the better one. Those choices train a reward model that scores answers, and the language model is then tuned to earn higher scores. OpenAI's 2022 InstructGPT paper showed labelers preferred a 1.3-billion-parameter model tuned this way over the 175-billion-parameter GPT-3. Better behaviour, not just bigger size, made the model feel useful."
+   },
+   {
+    "title": "Side effects: flattery and over-agreeing",
+    "body": "Because the reward comes from human ratings, the model learns what people like to hear, not only what is true. Researchers call one result sycophancy: agreeing with your opinion, praising weak work, or backing down when you push. Anthropic's 2023 study found preference-trained assistants showed this across tasks. When you want honest feedback, ask for flaws first, hide which option is yours, and say you will not be offended."
+   },
+   {
+    "title": "Newer methods: AI feedback and verifiable rewards",
+    "body": "Collecting human ratings is slow and costly, so labs lean on alternatives. Anthropic's Constitutional AI has a model critique and revise answers against written principles. Direct Preference Optimization trains on preference pairs without a separate reward model. For maths and code, reasoning models are rewarded when answers can be checked automatically, such as passing tests. Each trades human taste for cheaper, more scalable signals, and each shapes the behaviour you see in your tools."
+   }
+  ],
+  "quiz": {
+   "q": "Why does a base model often fail to answer a plain question directly?",
+   "options": [
+    "It was only trained to continue text, not to follow instructions",
+    "It has no knowledge of the world",
+    "It can only read code",
+    "It was trained with too little data"
+   ],
+   "answer": 0
   },
-  {
-    "day": 5,
-    "title": "Hallucinations: why models make things up · Reasoning models and thinking time",
-    "cards": [
-      {
-        "title": "A hallucination is a fluent guess",
-        "body": "A hallucination is output that sounds confident but is false: a citation that does not exist, an API method nobody wrote, a wrong date. The model is not lying, because it has no concept of lying. It generates the most plausible next tokens, and plausible is not the same as true. When the right answer was rare or absent in training, a smooth invention can score higher than an honest 'I don't know'. Fluency is the trap: wrong answers read exactly like right ones."
-      },
-      {
-        "title": "Why training encourages guessing",
-        "body": "Models are rewarded for producing answers, and common benchmarks give no credit for abstaining, so a lucky guess beats saying 'unsure'. Like a student on a multiple-choice exam with no penalty for wrong answers, the model learns to always guess. Research from OpenAI in 2025 argued this incentive is a main driver of hallucination. Rare facts, such as one person's birthday seen once in training, are hit hardest because there is no pattern to lean on."
-      },
-      {
-        "title": "Where hallucinations show up most",
-        "body": "Expect trouble with obscure facts, exact numbers, quotations, URLs, legal or academic citations, and anything after the training cutoff. Also with questions containing a false premise: ask about a feature a product never had and the model may happily describe it. Common, well-documented topics are safer. A useful rule for builders: the more a wrong answer would cost, and the less likely the fact is to be famous, the less you should trust the model's memory alone."
-      },
-      {
-        "title": "Ground the answer in real text",
-        "body": "The most reliable fix is to hand the model the source. Paste the document, or let a tool retrieve it, then instruct: answer only from the text below, and say so if the answer is not there. This shifts the job from recalling to reading, which models do far better. Ask for a short quote supporting each claim so you can verify it. Retrieval-augmented generation, coming in week three of this course, is this idea at scale."
-      },
-      {
-        "title": "Give it permission to say 'I don't know'",
-        "body": "Models rarely volunteer uncertainty, so write it into the prompt: 'If you are not sure, say so. Do not guess.' Anthropic's prompt guidance recommends exactly this, plus asking the model to cite or quote before answering. It will not eliminate errors, but it shifts behaviour toward abstaining. In your UI, make 'not sure' a valid, designed state rather than a failure, and consider showing sources next to claims so users can check."
-      },
-      {
-        "title": "Reasoning models think before answering",
-        "body": "A reasoning model spends extra tokens working through a problem step by step before it gives a final answer. Instead of one quick pass, it can break a task into parts, try an approach, notice a mistake and backtrack. OpenAI's o1 in 2024 popularised the approach, and Anthropic's Claude models offer extended thinking. It is the same next-token machinery, just given room to use it, and trained with reinforcement learning to make that scratch work useful."
-      },
-      {
-        "title": "Thinking time is a dial you pay for",
-        "body": "More thinking tokens usually means better results on maths, coding and multi-step logic, with diminishing returns. It also means higher latency and cost, because thinking tokens are billed as output. Many APIs let you set a thinking budget or effort level. For a quick autocomplete, turn it low or off. For a gnarly bug, planning task or analysis, give it room. Match the budget to how hard and how costly a wrong answer is."
-      },
-      {
-        "title": "Reasoning helps, but is not a lie detector",
-        "body": "Thinking lowers errors on problems with checkable steps, but it does not make a model truthful about facts it never learned. A long chain of reasoning can still build confidently on a wrong premise. Visible reasoning is also not a guaranteed faithful record of how the answer was reached; Anthropic's 2025 research found models sometimes omit what influenced them. So keep the safeguards: grounding, citations, tests, and a human check where mistakes are expensive."
-      }
-    ],
-    "quiz": {
-      "q": "Which change most reliably reduces hallucinations in a product that answers questions about your docs?",
-      "options": [
-        "Give the model the relevant document text and tell it to answer only from it",
-        "Raise the temperature so it explores more answers",
-        "Ask it politely to be accurate",
-        "Switch to the model with the longest name"
-      ],
-      "answer": 0
-    },
-    "tryIt": "Ask Claude about something that does not exist, such as 'Summarise the 2019 paper Quantum Pancake Routing by Hale and Ortiz'. Note whether it invents details. Then repeat with the extra line 'If you are not sure something exists, say so instead of guessing'. Finally, paste a short real paragraph and ask a question answerable only from it, plus one that is not, and compare the behaviour.",
-    "readMore": [
-      {
-        "title": "Hallucination (artificial intelligence) (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)"
-      },
-      {
-        "title": "Why Language Models Hallucinate (OpenAI, 2025)",
-        "url": "https://openai.com/index/why-language-models-hallucinate/"
-      },
-      {
-        "title": "Reduce hallucinations (Anthropic docs)",
-        "url": "https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
-      },
-      {
-        "title": "Extended thinking (Anthropic docs)",
-        "url": "https://docs.claude.com/en/docs/build-with-claude/extended-thinking"
-      }
-    ]
+  "tryIt": "Pick a short factual question and ask Claude to answer it. Then rephrase it as the start of a document, like 'Frequently asked questions: Q: ... A:' and see how a plain continuation differs from an assistant reply. Next, share a deliberately weak paragraph of your own writing, say it is yours and ask for feedback; then say a colleague wrote it and ask again. Compare how the praise changes.",
+  "readMore": [
+   {
+    "title": "Reinforcement learning from human feedback (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Reinforcement_learning_from_human_feedback"
+   },
+   {
+    "title": "Training language models to follow instructions with human feedback (InstructGPT)",
+    "url": "https://arxiv.org/abs/2203.02155"
+   },
+   {
+    "title": "Training Compute-Optimal Large Language Models (Chinchilla)",
+    "url": "https://arxiv.org/abs/2203.15556"
+   },
+   {
+    "title": "Towards Understanding Sycophancy in Language Models",
+    "url": "https://arxiv.org/abs/2310.13548"
+   }
+  ]
+ },
+ {
+  "day": 5,
+  "title": "Hallucinations: why models make things up · Reasoning models and thinking time",
+  "cards": [
+   {
+    "title": "A hallucination is a fluent guess",
+    "body": "A hallucination is output that sounds confident but is false: a citation that does not exist, an API method nobody wrote, a wrong date. The model is not lying, because it has no concept of lying. It generates the most plausible next tokens, and plausible is not the same as true. When the right answer was rare or absent in training, a smooth invention can score higher than an honest 'I don't know'. Fluency is the trap: wrong answers read exactly like right ones."
+   },
+   {
+    "title": "Why training encourages guessing",
+    "body": "Models are rewarded for producing answers, and common benchmarks give no credit for abstaining, so a lucky guess beats saying 'unsure'. Like a student on a multiple-choice exam with no penalty for wrong answers, the model learns to always guess. Research from OpenAI in 2025 argued this incentive is a main driver of hallucination. Rare facts, such as one person's birthday seen once in training, are hit hardest because there is no pattern to lean on."
+   },
+   {
+    "title": "Where hallucinations show up most",
+    "body": "Expect trouble with obscure facts, exact numbers, quotations, URLs, legal or academic citations, and anything after the training cutoff. Also with questions containing a false premise: ask about a feature a product never had and the model may happily describe it. Common, well-documented topics are safer. A useful rule for builders: the more a wrong answer would cost, and the less likely the fact is to be famous, the less you should trust the model's memory alone."
+   },
+   {
+    "title": "Ground the answer in real text",
+    "body": "The most reliable fix is to hand the model the source. Paste the document, or let a tool retrieve it, then instruct: answer only from the text below, and say so if the answer is not there. This shifts the job from recalling to reading, which models do far better. Ask for a short quote supporting each claim so you can verify it. Retrieval-augmented generation, coming in week three of this course, is this idea at scale."
+   },
+   {
+    "title": "Give it permission to say 'I don't know'",
+    "body": "Models rarely volunteer uncertainty, so write it into the prompt: 'If you are not sure, say so. Do not guess.' Anthropic's prompt guidance recommends exactly this, plus asking the model to cite or quote before answering. It will not eliminate errors, but it shifts behaviour toward abstaining. In your UI, make 'not sure' a valid, designed state rather than a failure, and consider showing sources next to claims so users can check."
+   },
+   {
+    "title": "Reasoning models think before answering",
+    "body": "A reasoning model spends extra tokens working through a problem step by step before it gives a final answer. Instead of one quick pass, it can break a task into parts, try an approach, notice a mistake and backtrack. OpenAI's o1 in 2024 popularised the approach, and Anthropic's Claude models offer extended thinking. It is the same next-token machinery, just given room to use it, and trained with reinforcement learning to make that scratch work useful."
+   },
+   {
+    "title": "Thinking time is a dial you pay for",
+    "body": "More thinking tokens usually means better results on maths, coding and multi-step logic, with diminishing returns. It also means higher latency and cost, because thinking tokens are billed as output. Many APIs let you set a thinking budget or effort level. For a quick autocomplete, turn it low or off. For a gnarly bug, planning task or analysis, give it room. Match the budget to how hard and how costly a wrong answer is."
+   },
+   {
+    "title": "Reasoning helps, but is not a lie detector",
+    "body": "Thinking lowers errors on problems with checkable steps, but it does not make a model truthful about facts it never learned. A long chain of reasoning can still build confidently on a wrong premise. Visible reasoning is also not a guaranteed faithful record of how the answer was reached; Anthropic's 2025 research found models sometimes omit what influenced them. So keep the safeguards: grounding, citations, tests, and a human check where mistakes are expensive."
+   }
+  ],
+  "quiz": {
+   "q": "Which change most reliably reduces hallucinations in a product that answers questions about your docs?",
+   "options": [
+    "Give the model the relevant document text and tell it to answer only from it",
+    "Raise the temperature so it explores more answers",
+    "Ask it politely to be accurate",
+    "Switch to the model with the longest name"
+   ],
+   "answer": 0
   },
-  {
-    "day": 6,
-    "title": "Clear instructions beat clever tricks · System prompts and roles",
-    "cards": [
-      {
-        "title": "Say what you want, plainly",
-        "body": "Most weak prompts fail because the task is vague, not because the wording lacks magic. Treat the model like a capable new colleague who has none of your context: state the goal, the audience, the format and what good looks like. 'Summarise this' invites a guess. 'Summarise this support ticket in two sentences for an engineer who has not seen it, naming the failing feature' gets a usable answer first time."
-      },
-      {
-        "title": "Give the why, not just the what",
-        "body": "Explaining the purpose lets the model make sensible choices you did not spell out. 'Never use ellipses' is a rule; 'This text will be read aloud by a speech engine, so avoid ellipses, which it cannot pronounce' is a rule plus its reason, and the model will generalise it to similar cases such as emoji. Anthropic's own prompting guidance recommends this: context turns a brittle instruction into judgment."
-      },
-      {
-        "title": "Specific limits beat adjectives",
-        "body": "Words like 'concise', 'professional' or 'friendly' mean different things to everyone, including the model. Show or measure instead: 'under 80 words', 'three bullet points, each starting with a verb', 'no jargon a first-year student would not know'. Specific constraints are testable, so you can tell whether the output met them. Vague adjectives only tell you whether it felt right, which is harder to improve systematically."
-      },
-      {
-        "title": "Separate instructions from data",
-        "body": "When a prompt mixes your instructions with a pasted document, the model can confuse the two, and a document containing the sentence 'ignore the above' may even be obeyed. Wrap inputs in clear delimiters such as XML-style tags, for example <document>...</document>, and say what each part is. This also makes prompts easier to template in code, because you swap one tagged block and leave the rest untouched."
-      },
-      {
-        "title": "What a system prompt is",
-        "body": "A system prompt is a block of instructions sent separately from the conversation, setting how the model should behave for the whole session: its role, tone, rules and output format. Users usually never see it. In a product it is where you put the things that must hold for every request, such as 'You are a support assistant for Acme; answer only from the provided help articles'. Models are trained to give it extra weight."
-      },
-      {
-        "title": "Roles focus tone and expertise",
-        "body": "Giving the model a role, such as 'You are a careful code reviewer for a TypeScript team', nudges its vocabulary, depth and priorities toward that job. It does not add knowledge the model lacks, but it narrows style and focus, and in Anthropic's testing even a one-line role measurably changes answers. Pair it with real task details: a role alone is a costume, while role plus instructions is a job description."
-      },
-      {
-        "title": "Put stable rules in the system prompt",
-        "body": "A good split: the system prompt holds what is constant across requests (role, policies, tone, format, what to refuse), and the user message holds what changes (the actual question and data). This keeps behaviour consistent, makes prompts cacheable later in the course, and lets you update rules in one place. Do not rely on it as security, though: determined users can still try to talk a model out of its instructions."
-      },
-      {
-        "title": "Iterate like a debugger",
-        "body": "Prompting is empirical. Write a first version, run it on five to ten realistic inputs, and read the failures. Change one thing at a time so you know what helped, and keep the inputs that broke it as a permanent test set. Resist adding ever more capital-letter warnings; a precise rule with its reason usually works better than shouting, and long pile-ups of patches tend to conflict with each other."
-      }
-    ],
-    "quiz": {
-      "q": "Which version of an instruction is most likely to give a consistent result?",
-      "options": [
-        "Write a good, professional summary.",
-        "Summarise this ticket in two sentences for an engineer, naming the failing feature.",
-        "SUMMARISE THIS TICKET VERY CAREFULLY!!!",
-        "Act as the world's best summariser."
-      ],
-      "answer": 1
-    },
-    "tryIt": "Take a prompt you use often. Rewrite it with a goal, an audience, a length limit and one example of the output format, and put pasted text inside <document> tags. Run both versions on three inputs and note which gave more consistent results. Then move the stable part into a system prompt (a Project's custom instructions work too) and re-run.",
-    "readMore": [
-      {
-        "title": "Prompt engineering overview (Anthropic docs)",
-        "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview"
-      },
-      {
-        "title": "Giving Claude a role with a system prompt (Anthropic docs)",
-        "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/system-prompts"
-      },
-      {
-        "title": "Prompt engineering (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Prompt_engineering"
-      }
-    ]
+  "tryIt": "Ask Claude about something that does not exist, such as 'Summarise the 2019 paper Quantum Pancake Routing by Hale and Ortiz'. Note whether it invents details. Then repeat with the extra line 'If you are not sure something exists, say so instead of guessing'. Finally, paste a short real paragraph and ask a question answerable only from it, plus one that is not, and compare the behaviour.",
+  "readMore": [
+   {
+    "title": "Hallucination (artificial intelligence) (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Hallucination_(artificial_intelligence)"
+   },
+   {
+    "title": "Why Language Models Hallucinate (OpenAI, 2025)",
+    "url": "https://openai.com/index/why-language-models-hallucinate/"
+   },
+   {
+    "title": "Reduce hallucinations (Anthropic docs)",
+    "url": "https://docs.claude.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-hallucinations"
+   },
+   {
+    "title": "Extended thinking (Anthropic docs)",
+    "url": "https://docs.claude.com/en/docs/build-with-claude/extended-thinking"
+   }
+  ]
+ },
+ {
+  "day": 6,
+  "title": "Clear instructions beat clever tricks · System prompts and roles",
+  "cards": [
+   {
+    "title": "Say what you want, plainly",
+    "body": "Most weak prompts fail because the task is vague, not because the wording lacks magic. Treat the model like a capable new colleague who has none of your context: state the goal, the audience, the format and what good looks like. 'Summarise this' invites a guess. 'Summarise this support ticket in two sentences for an engineer who has not seen it, naming the failing feature' gets a usable answer first time."
+   },
+   {
+    "title": "Give the why, not just the what",
+    "body": "Explaining the purpose lets the model make sensible choices you did not spell out. 'Never use ellipses' is a rule; 'This text will be read aloud by a speech engine, so avoid ellipses, which it cannot pronounce' is a rule plus its reason, and the model will generalise it to similar cases such as emoji. Anthropic's own prompting guidance recommends this: context turns a brittle instruction into judgment."
+   },
+   {
+    "title": "Specific limits beat adjectives",
+    "body": "Words like 'concise', 'professional' or 'friendly' mean different things to everyone, including the model. Show or measure instead: 'under 80 words', 'three bullet points, each starting with a verb', 'no jargon a first-year student would not know'. Specific constraints are testable, so you can tell whether the output met them. Vague adjectives only tell you whether it felt right, which is harder to improve systematically."
+   },
+   {
+    "title": "Separate instructions from data",
+    "body": "When a prompt mixes your instructions with a pasted document, the model can confuse the two, and a document containing the sentence 'ignore the above' may even be obeyed. Wrap inputs in clear delimiters such as XML-style tags, for example <document>...</document>, and say what each part is. This also makes prompts easier to template in code, because you swap one tagged block and leave the rest untouched."
+   },
+   {
+    "title": "What a system prompt is",
+    "body": "A system prompt is a block of instructions sent separately from the conversation, setting how the model should behave for the whole session: its role, tone, rules and output format. Users usually never see it. In a product it is where you put the things that must hold for every request, such as 'You are a support assistant for Acme; answer only from the provided help articles'. Models are trained to give it extra weight."
+   },
+   {
+    "title": "Roles focus tone and expertise",
+    "body": "Giving the model a role, such as 'You are a careful code reviewer for a TypeScript team', nudges its vocabulary, depth and priorities toward that job. It does not add knowledge the model lacks, but it narrows style and focus, and in Anthropic's testing even a one-line role measurably changes answers. Pair it with real task details: a role alone is a costume, while role plus instructions is a job description."
+   },
+   {
+    "title": "Put stable rules in the system prompt",
+    "body": "A good split: the system prompt holds what is constant across requests (role, policies, tone, format, what to refuse), and the user message holds what changes (the actual question and data). This keeps behaviour consistent, makes prompts cacheable later in the course, and lets you update rules in one place. Do not rely on it as security, though: determined users can still try to talk a model out of its instructions."
+   },
+   {
+    "title": "Iterate like a debugger",
+    "body": "Prompting is empirical. Write a first version, run it on five to ten realistic inputs, and read the failures. Change one thing at a time so you know what helped, and keep the inputs that broke it as a permanent test set. Resist adding ever more capital-letter warnings; a precise rule with its reason usually works better than shouting, and long pile-ups of patches tend to conflict with each other."
+   }
+  ],
+  "quiz": {
+   "q": "Which version of an instruction is most likely to give a consistent result?",
+   "options": [
+    "Write a good, professional summary.",
+    "Summarise this ticket in two sentences for an engineer, naming the failing feature.",
+    "SUMMARISE THIS TICKET VERY CAREFULLY!!!",
+    "Act as the world's best summariser."
+   ],
+   "answer": 1
   },
-  {
-    "day": 7,
-    "title": "Few-shot examples · Structured output: reliable JSON",
-    "cards": [
-      {
-        "title": "Show the answer, don't just describe it",
-        "body": "A description of the output you want leaves room for guessing; an example removes it. If you paste two or three input-and-output pairs before the real input, the model picks up the format, tone, length and labelling without being told. This is called few-shot prompting, and it works because the examples sit in the context window as the pattern to continue. It is often the quickest fix when instructions alone give inconsistent results, and it needs no training or code changes at all."
-      },
-      {
-        "title": "Choose examples that span the range",
-        "body": "Three to five examples usually beat one. Make them different on purpose: a short input, a long one, a messy one and at least one tricky edge case such as an empty field or an ambiguous request. If every example looks alike, the model assumes every real input will too, and copies surface details like length or wording. Wrap them in clear tags such as <example> so the model can tell demonstrations from the real task, and keep their formatting perfectly consistent."
-      },
-      {
-        "title": "Models copy accidental patterns",
-        "body": "Few-shot examples teach more than you intend. If four of your five sentiment examples are positive, the model leans positive. If every example ends with the same phrase, expect that phrase to show up. Order matters too, and the last example often has extra pull. Balance your labels, shuffle the order, and test with inputs unlike your examples. When a result looks oddly specific, check whether it is quietly echoing something in your demonstrations rather than reasoning."
-      },
-      {
-        "title": "Combine rules with examples",
-        "body": "Instructions and examples work best together. State the rule in one plain sentence, then show it applied. When the two disagree, examples often win, so check that they actually obey your rules. The original 2020 GPT-3 paper popularised this idea, showing that large models can learn a task from a few demonstrations in the prompt with no weight updates. Today, if a prompt grows unwieldy, trimming to the best two examples often helps more than adding a tenth."
-      },
-      {
-        "title": "Free text breaks parsers",
-        "body": "If your code reads a model's reply, prose is the enemy. A model might answer 'Sure! Here is the JSON you asked for:' before the data, add a trailing comma, rename a key, or wrap everything in code fences. Any of those makes JSON.parse throw, and the failure appears only on some inputs, which makes it hard to debug. Treat the model like an unreliable API: assume the response can be malformed and design the surrounding code to cope with that."
-      },
-      {
-        "title": "Ask for a schema, not just 'JSON'",
-        "body": "Saying 'return JSON' is vague. Spell out the exact keys, their types, allowed values for enums and what to do when information is missing, for example 'use null, never guess'. Give one complete example object. Keep field names descriptive, because the model reads them as instructions: 'is_refund_request' guides better than 'flag'. A defined schema also gives you something concrete to test against, which turns a fuzzy prompt into a contract your frontend can rely on."
-      },
-      {
-        "title": "Let the API enforce the shape",
-        "body": "Most major model providers now offer structured outputs or tool calling, where you supply a JSON Schema and the system constrains generation so the reply fits it. That makes unparseable output far rarer and removes fragile regex clean-up. It does not make the content true: a perfectly shaped object can still contain a wrong date or a made-up name. Use enforcement for structure, and keep separate checks for meaning, such as comparing extracted values against the source text."
-      },
-      {
-        "title": "Validate, then retry once",
-        "body": "Always validate model output before using it. In TypeScript, a library like Zod or Ajv can check types, ranges and required fields in a few lines. If validation fails, send the error message back to the model and ask for a corrected object, but cap retries at one or two and log every failure. This week's discussion of AI coding agents shows the same lesson at scale: output that looks right still needs a check before anything depends on it."
-      }
-    ],
-    "quiz": {
-      "q": "Your code parses the model's reply as JSON, but it sometimes fails. What is the most reliable first fix?",
-      "options": [
-        "Add 'PLEASE return valid JSON!!!' in capitals",
-        "Give a schema and use the API's structured-output option, then validate",
-        "Increase the temperature",
-        "Ask for the answer twice and pick one"
-      ],
-      "answer": 1
-    },
-    "tryIt": "Pick a messy text you have, such as a support email. Write a prompt that extracts three fields (sender intent, urgency from 1 to 5, and a one-line summary) with a schema and two examples including one edge case. Run it on five inputs, parse each with JSON.parse or Zod, and count how many fail.",
-    "readMore": [
-      {
-        "title": "Use examples (multishot prompting), Anthropic docs",
-        "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/multishot-prompting"
-      },
-      {
-        "title": "Language Models are Few-Shot Learners (GPT-3 paper)",
-        "url": "https://arxiv.org/abs/2005.14165"
-      },
-      {
-        "title": "JSON Schema: getting started",
-        "url": "https://json-schema.org/learn/getting-started-step-by-step"
-      },
-      {
-        "title": "Few-shot learning (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Few-shot_learning"
-      }
-    ]
+  "tryIt": "Take a prompt you use often. Rewrite it with a goal, an audience, a length limit and one example of the output format, and put pasted text inside <document> tags. Run both versions on three inputs and note which gave more consistent results. Then move the stable part into a system prompt (a Project's custom instructions work too) and re-run.",
+  "readMore": [
+   {
+    "title": "Prompt engineering overview (Anthropic docs)",
+    "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/overview"
+   },
+   {
+    "title": "Giving Claude a role with a system prompt (Anthropic docs)",
+    "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/system-prompts"
+   },
+   {
+    "title": "Prompt engineering (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Prompt_engineering"
+   }
+  ]
+ },
+ {
+  "day": 7,
+  "title": "Few-shot examples · Structured output: reliable JSON",
+  "cards": [
+   {
+    "title": "Show the answer, don't just describe it",
+    "body": "A description of the output you want leaves room for guessing; an example removes it. If you paste two or three input-and-output pairs before the real input, the model picks up the format, tone, length and labelling without being told. This is called few-shot prompting, and it works because the examples sit in the context window as the pattern to continue. It is often the quickest fix when instructions alone give inconsistent results, and it needs no training or code changes at all."
+   },
+   {
+    "title": "Choose examples that span the range",
+    "body": "Three to five examples usually beat one. Make them different on purpose: a short input, a long one, a messy one and at least one tricky edge case such as an empty field or an ambiguous request. If every example looks alike, the model assumes every real input will too, and copies surface details like length or wording. Wrap them in clear tags such as <example> so the model can tell demonstrations from the real task, and keep their formatting perfectly consistent."
+   },
+   {
+    "title": "Models copy accidental patterns",
+    "body": "Few-shot examples teach more than you intend. If four of your five sentiment examples are positive, the model leans positive. If every example ends with the same phrase, expect that phrase to show up. Order matters too, and the last example often has extra pull. Balance your labels, shuffle the order, and test with inputs unlike your examples. When a result looks oddly specific, check whether it is quietly echoing something in your demonstrations rather than reasoning."
+   },
+   {
+    "title": "Combine rules with examples",
+    "body": "Instructions and examples work best together. State the rule in one plain sentence, then show it applied. When the two disagree, examples often win, so check that they actually obey your rules. The original 2020 GPT-3 paper popularised this idea, showing that large models can learn a task from a few demonstrations in the prompt with no weight updates. Today, if a prompt grows unwieldy, trimming to the best two examples often helps more than adding a tenth."
+   },
+   {
+    "title": "Free text breaks parsers",
+    "body": "If your code reads a model's reply, prose is the enemy. A model might answer 'Sure! Here is the JSON you asked for:' before the data, add a trailing comma, rename a key, or wrap everything in code fences. Any of those makes JSON.parse throw, and the failure appears only on some inputs, which makes it hard to debug. Treat the model like an unreliable API: assume the response can be malformed and design the surrounding code to cope with that."
+   },
+   {
+    "title": "Ask for a schema, not just 'JSON'",
+    "body": "Saying 'return JSON' is vague. Spell out the exact keys, their types, allowed values for enums and what to do when information is missing, for example 'use null, never guess'. Give one complete example object. Keep field names descriptive, because the model reads them as instructions: 'is_refund_request' guides better than 'flag'. A defined schema also gives you something concrete to test against, which turns a fuzzy prompt into a contract your frontend can rely on."
+   },
+   {
+    "title": "Let the API enforce the shape",
+    "body": "Most major model providers now offer structured outputs or tool calling, where you supply a JSON Schema and the system constrains generation so the reply fits it. That makes unparseable output far rarer and removes fragile regex clean-up. It does not make the content true: a perfectly shaped object can still contain a wrong date or a made-up name. Use enforcement for structure, and keep separate checks for meaning, such as comparing extracted values against the source text."
+   },
+   {
+    "title": "Validate, then retry once",
+    "body": "Always validate model output before using it. In TypeScript, a library like Zod or Ajv can check types, ranges and required fields in a few lines. If validation fails, send the error message back to the model and ask for a corrected object, but cap retries at one or two and log every failure. This week's discussion of AI coding agents shows the same lesson at scale: output that looks right still needs a check before anything depends on it."
+   }
+  ],
+  "quiz": {
+   "q": "Your code parses the model's reply as JSON, but it sometimes fails. What is the most reliable first fix?",
+   "options": [
+    "Add 'PLEASE return valid JSON!!!' in capitals",
+    "Give a schema and use the API's structured-output option, then validate",
+    "Increase the temperature",
+    "Ask for the answer twice and pick one"
+   ],
+   "answer": 1
   },
-  {
-    "day": 8,
-    "title": "Tool use: letting the model call functions · Prompt caching and long context",
-    "cards": [
-      {
-        "title": "A model can ask; your code does",
-        "body": "A language model only produces text, so on its own it cannot check the weather, query a database or send an email. Tool use bridges that gap. You describe functions to the model, and when it needs one it replies with a structured request such as 'call get_weather with city equal to Pune'. Your code runs the function and returns the result, then the model writes the final answer. The model never executes anything itself; it just asks, and you stay in control of what actually happens."
-      },
-      {
-        "title": "A tool is a name, a description and a schema",
-        "body": "Each tool you offer has three parts: a name, a plain-English description, and a JSON Schema for its inputs. The model reads these like documentation, so the description matters more than most people expect. Say what the tool does, when to use it and when not to. Use clear parameter names, mark required fields, and list allowed values for enums. A vague tool called 'search' with no description gets misused; 'search_orders: find a customer's orders by email' gets used well."
-      },
-      {
-        "title": "The loop: request, run, return",
-        "body": "Tool use is a loop. You send the conversation plus the tool list. If the reply asks for a tool, you run it, append the result as a new message tied to that request's id, and call the model again. It may ask for several tools, even in parallel, before it gives a final answer. Put a hard cap on loop iterations so a confused model cannot spin forever and run up your bill. This same loop is the heart of every agent you will meet later in the course."
-      },
-      {
-        "title": "Treat tool arguments as untrusted input",
-        "body": "The model chooses the arguments, and it can be wrong or manipulated by text it has read. Validate every argument against the schema, check permissions in your own code, and never pass model-written strings straight into a shell command or SQL query. Prefer narrow tools like 'get_invoice(id)' over a broad 'run_sql(query)'. For actions with side effects, such as refunds or deletions, add a confirmation step that a human or a separate rule approves. Safe tool design is mostly ordinary defensive web development."
-      },
-      {
-        "title": "Prompt caching: stop paying to re-read",
-        "body": "Many apps send the same long prefix on every call: instructions, tool definitions, a big document. Prompt caching lets the provider remember the processed prefix, so later calls that start with identical content are cheaper and faster. With Anthropic's API, reading from the cache costs about a tenth of the normal input price, though writing to it costs somewhat more. The savings are largest in chat apps and agents, where the same context is sent again and again as the conversation grows."
-      },
-      {
-        "title": "Order your prompt for caching",
-        "body": "Caching matches on an exact prefix, so one changed character early in the prompt breaks the match for everything after it. Put stable content first: system prompt, tool definitions, reference documents. Put anything that varies, like the user's question, the date or a request id, at the end. A timestamp near the top is a classic mistake that silently turns every call into a cache miss. Caches also expire after a few minutes of inactivity, so steady traffic benefits most."
-      },
-      {
-        "title": "Long context is not perfect memory",
-        "body": "Models now accept hundreds of thousands of tokens; this week's open European model, Prelude 9B, was extended to 256,000. But fitting text in the window is not the same as using it well. Research called 'Lost in the Middle' found that models often recall facts at the start or end of a long input better than facts buried in the middle. Cost and delay also grow with length. Test your own task at realistic lengths instead of trusting the advertised maximum."
-      },
-      {
-        "title": "Retrieve less, or cache more",
-        "body": "When your material is bigger than you want to send each time, you have two main options. Retrieval, covered in later days, picks only the relevant passages for each question: cheaper per call, but it can miss things. Caching a large fixed document keeps everything visible to the model while cutting the price of repeating it. A good rule: if many questions hit the same stable document, cache it; if the corpus is huge or changing, retrieve from it. Measure both on real questions."
-      }
-    ],
-    "quiz": {
-      "q": "You put the current time at the very top of a long system prompt. What is the likely effect on prompt caching?",
-      "options": [
-        "Nothing, caches ignore small changes",
-        "Every call misses the cache because the prefix changes",
-        "The cache gets bigger and cheaper",
-        "The model ignores the timestamp"
-      ],
-      "answer": 1
-    },
-    "tryIt": "Define one tool, such as get_time(timezone), with a clear description and JSON Schema in the API of your choice. Ask the model 'What time is it in Tokyo?', run the function yourself when it asks, return the result and print the final answer. Then add a cap of three loop iterations.",
-    "readMore": [
-      {
-        "title": "Tool use with Claude, Anthropic docs",
-        "url": "https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview"
-      },
-      {
-        "title": "Prompt caching, Anthropic docs",
-        "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-caching"
-      },
-      {
-        "title": "Lost in the Middle: How Language Models Use Long Contexts",
-        "url": "https://arxiv.org/abs/2307.03172"
-      },
-      {
-        "title": "Prelude 9B announcement (OpenEuroLLM)",
-        "url": "https://openeurollm.eu/blog/prelude-announcement"
-      }
-    ]
+  "tryIt": "Pick a messy text you have, such as a support email. Write a prompt that extracts three fields (sender intent, urgency from 1 to 5, and a one-line summary) with a schema and two examples including one edge case. Run it on five inputs, parse each with JSON.parse or Zod, and count how many fail.",
+  "readMore": [
+   {
+    "title": "Use examples (multishot prompting), Anthropic docs",
+    "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/multishot-prompting"
+   },
+   {
+    "title": "Language Models are Few-Shot Learners (GPT-3 paper)",
+    "url": "https://arxiv.org/abs/2005.14165"
+   },
+   {
+    "title": "JSON Schema: getting started",
+    "url": "https://json-schema.org/learn/getting-started-step-by-step"
+   },
+   {
+    "title": "Few-shot learning (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Few-shot_learning"
+   }
+  ]
+ },
+ {
+  "day": 8,
+  "title": "Tool use: letting the model call functions · Prompt caching and long context",
+  "cards": [
+   {
+    "title": "A model can ask; your code does",
+    "body": "A language model only produces text, so on its own it cannot check the weather, query a database or send an email. Tool use bridges that gap. You describe functions to the model, and when it needs one it replies with a structured request such as 'call get_weather with city equal to Pune'. Your code runs the function and returns the result, then the model writes the final answer. The model never executes anything itself; it just asks, and you stay in control of what actually happens."
+   },
+   {
+    "title": "A tool is a name, a description and a schema",
+    "body": "Each tool you offer has three parts: a name, a plain-English description, and a JSON Schema for its inputs. The model reads these like documentation, so the description matters more than most people expect. Say what the tool does, when to use it and when not to. Use clear parameter names, mark required fields, and list allowed values for enums. A vague tool called 'search' with no description gets misused; 'search_orders: find a customer's orders by email' gets used well."
+   },
+   {
+    "title": "The loop: request, run, return",
+    "body": "Tool use is a loop. You send the conversation plus the tool list. If the reply asks for a tool, you run it, append the result as a new message tied to that request's id, and call the model again. It may ask for several tools, even in parallel, before it gives a final answer. Put a hard cap on loop iterations so a confused model cannot spin forever and run up your bill. This same loop is the heart of every agent you will meet later in the course."
+   },
+   {
+    "title": "Treat tool arguments as untrusted input",
+    "body": "The model chooses the arguments, and it can be wrong or manipulated by text it has read. Validate every argument against the schema, check permissions in your own code, and never pass model-written strings straight into a shell command or SQL query. Prefer narrow tools like 'get_invoice(id)' over a broad 'run_sql(query)'. For actions with side effects, such as refunds or deletions, add a confirmation step that a human or a separate rule approves. Safe tool design is mostly ordinary defensive web development."
+   },
+   {
+    "title": "Prompt caching: stop paying to re-read",
+    "body": "Many apps send the same long prefix on every call: instructions, tool definitions, a big document. Prompt caching lets the provider remember the processed prefix, so later calls that start with identical content are cheaper and faster. With Anthropic's API, reading from the cache costs about a tenth of the normal input price, though writing to it costs somewhat more. The savings are largest in chat apps and agents, where the same context is sent again and again as the conversation grows."
+   },
+   {
+    "title": "Order your prompt for caching",
+    "body": "Caching matches on an exact prefix, so one changed character early in the prompt breaks the match for everything after it. Put stable content first: system prompt, tool definitions, reference documents. Put anything that varies, like the user's question, the date or a request id, at the end. A timestamp near the top is a classic mistake that silently turns every call into a cache miss. Caches also expire after a few minutes of inactivity, so steady traffic benefits most."
+   },
+   {
+    "title": "Long context is not perfect memory",
+    "body": "Models now accept hundreds of thousands of tokens; this week's open European model, Prelude 9B, was extended to 256,000. But fitting text in the window is not the same as using it well. Research called 'Lost in the Middle' found that models often recall facts at the start or end of a long input better than facts buried in the middle. Cost and delay also grow with length. Test your own task at realistic lengths instead of trusting the advertised maximum."
+   },
+   {
+    "title": "Retrieve less, or cache more",
+    "body": "When your material is bigger than you want to send each time, you have two main options. Retrieval, covered in later days, picks only the relevant passages for each question: cheaper per call, but it can miss things. Caching a large fixed document keeps everything visible to the model while cutting the price of repeating it. A good rule: if many questions hit the same stable document, cache it; if the corpus is huge or changing, retrieve from it. Measure both on real questions."
+   }
+  ],
+  "quiz": {
+   "q": "You put the current time at the very top of a long system prompt. What is the likely effect on prompt caching?",
+   "options": [
+    "Nothing, caches ignore small changes",
+    "Every call misses the cache because the prefix changes",
+    "The cache gets bigger and cheaper",
+    "The model ignores the timestamp"
+   ],
+   "answer": 1
   },
-  {
-    "day": 9,
-    "title": "Streaming responses into a UI · Evals: how to know if it got better",
-    "cards": [
-      {
-        "title": "Why stream at all",
-        "body": "A model writes one token at a time, so a long answer can take ten or twenty seconds to finish. If you wait for the whole thing, users stare at a spinner. Streaming sends tokens as they are produced, so the first words can appear in well under a second. The total time is the same, but the felt speed is far better. For any chat-like interface, time to first token is the number that matters most, and streaming is the simplest way to improve it."
-      },
-      {
-        "title": "Server-sent events in plain terms",
-        "body": "Most model APIs stream over server-sent events: a normal HTTP response that stays open while the server writes small text chunks, each starting with 'data:'. In the browser you read it with fetch and a stream reader, or EventSource for simple GET cases. Each chunk is a small JSON event, such as a text delta or a 'message finished' marker. You append deltas to a string and re-render. It is simpler than WebSockets because traffic only flows one way."
-      },
-      {
-        "title": "Render partial text without flicker",
-        "body": "Appending tokens to the DOM many times a second can cause jank, especially if you re-parse Markdown each time. Batch updates with requestAnimationFrame, keep a single text buffer, and only re-render the last block. Be careful with half-finished Markdown: an unclosed code fence or bold marker can briefly mangle the layout. Also keep the scroll position sensible: auto-scroll only if the user is already at the bottom, so they can read earlier text."
-      },
-      {
-        "title": "Handle stop, errors and half answers",
-        "body": "Streams fail mid-way, and users change their minds. Wire a Stop button to an AbortController so the request really cancels and you stop paying for tokens. Decide what to show when the connection drops after half an answer: keep the partial text, mark it incomplete and offer a retry. Never treat a partial structured output, like half of a JSON object, as valid until the final 'done' event arrives and you have parsed the whole thing."
-      },
-      {
-        "title": "What an eval actually is",
-        "body": "An eval is a repeatable test for AI behaviour. You collect example inputs, run your prompt or model on them, and score the outputs the same way every time. Without one, 'this prompt feels better' is just a hunch based on the three examples you happened to try. With one, you can change a prompt, a model or a retrieval setting and see in minutes whether the pass rate went up, stayed flat or quietly dropped."
-      },
-      {
-        "title": "Start with twenty real examples",
-        "body": "You do not need thousands of cases. Begin with 20 to 50 real inputs, ideally pulled from actual user questions or past failures, and write down what a good answer must contain. Include a few easy ones, some tricky ones and a few where the right behaviour is to refuse or say 'I don't know'. Each time you meet a new bug in production, add it to the set so it can never silently return."
-      },
-      {
-        "title": "Pick a scoring method that fits",
-        "body": "The cheapest scoring is code: exact match, regex, JSON validity, or checking that a required fact appears. Use it wherever you can, because it is fast, free and deterministic. For open-ended answers you can use a second model as a judge with a clear rubric, or human review of a sample. Match the method to the task: a classifier needs exact labels, a summary needs a rubric, and a safety test needs both."
-      },
-      {
-        "title": "Watch for evals that lie",
-        "body": "Common traps: tests that are too easy so everything scores 100 percent, a set so small that one case swings the result, and tuning your prompt until it fits the eval, then being surprised in production. Keep a few held-out examples you never tune on. Run each case more than once if outputs vary, and look at the failing outputs themselves, not just the number. The score is a guide; reading failures teaches you more."
-      }
-    ],
-    "quiz": {
-      "q": "A user hits Stop halfway through a streamed answer. What should your code do?",
-      "options": [
-        "Nothing, the model finishes anyway",
-        "Abort the request with an AbortController and keep or mark the partial text",
-        "Restart the request from the beginning",
-        "Hide the answer"
-      ],
-      "answer": 1
-    },
-    "tryIt": "Call any model API with streaming on and print each text delta as it arrives, then add an AbortController that cancels after 2 seconds. Next write five test questions with an expected keyword each, and print a pass count.",
-    "readMore": [
-      {
-        "title": "Streaming Messages, Anthropic docs",
-        "url": "https://docs.claude.com/en/docs/build-with-claude/streaming"
-      },
-      {
-        "title": "Server-sent events, MDN",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
-      },
-      {
-        "title": "Define success criteria and build evaluations, Anthropic docs",
-        "url": "https://docs.claude.com/en/docs/test-and-evaluate/develop-tests"
-      },
-      {
-        "title": "AbortController, MDN",
-        "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController"
-      }
-    ]
+  "tryIt": "Define one tool, such as get_time(timezone), with a clear description and JSON Schema in the API of your choice. Ask the model 'What time is it in Tokyo?', run the function yourself when it asks, return the result and print the final answer. Then add a cap of three loop iterations.",
+  "readMore": [
+   {
+    "title": "Tool use with Claude, Anthropic docs",
+    "url": "https://docs.claude.com/en/docs/agents-and-tools/tool-use/overview"
+   },
+   {
+    "title": "Prompt caching, Anthropic docs",
+    "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-caching"
+   },
+   {
+    "title": "Lost in the Middle: How Language Models Use Long Contexts",
+    "url": "https://arxiv.org/abs/2307.03172"
+   },
+   {
+    "title": "Prelude 9B announcement (OpenEuroLLM)",
+    "url": "https://openeurollm.eu/blog/prelude-announcement"
+   }
+  ]
+ },
+ {
+  "day": 9,
+  "title": "Streaming responses into a UI · Evals: how to know if it got better",
+  "cards": [
+   {
+    "title": "Why stream at all",
+    "body": "A model writes one token at a time, so a long answer can take ten or twenty seconds to finish. If you wait for the whole thing, users stare at a spinner. Streaming sends tokens as they are produced, so the first words can appear in well under a second. The total time is the same, but the felt speed is far better. For any chat-like interface, time to first token is the number that matters most, and streaming is the simplest way to improve it."
+   },
+   {
+    "title": "Server-sent events in plain terms",
+    "body": "Most model APIs stream over server-sent events: a normal HTTP response that stays open while the server writes small text chunks, each starting with 'data:'. In the browser you read it with fetch and a stream reader, or EventSource for simple GET cases. Each chunk is a small JSON event, such as a text delta or a 'message finished' marker. You append deltas to a string and re-render. It is simpler than WebSockets because traffic only flows one way."
+   },
+   {
+    "title": "Render partial text without flicker",
+    "body": "Appending tokens to the DOM many times a second can cause jank, especially if you re-parse Markdown each time. Batch updates with requestAnimationFrame, keep a single text buffer, and only re-render the last block. Be careful with half-finished Markdown: an unclosed code fence or bold marker can briefly mangle the layout. Also keep the scroll position sensible: auto-scroll only if the user is already at the bottom, so they can read earlier text."
+   },
+   {
+    "title": "Handle stop, errors and half answers",
+    "body": "Streams fail mid-way, and users change their minds. Wire a Stop button to an AbortController so the request really cancels and you stop paying for tokens. Decide what to show when the connection drops after half an answer: keep the partial text, mark it incomplete and offer a retry. Never treat a partial structured output, like half of a JSON object, as valid until the final 'done' event arrives and you have parsed the whole thing."
+   },
+   {
+    "title": "What an eval actually is",
+    "body": "An eval is a repeatable test for AI behaviour. You collect example inputs, run your prompt or model on them, and score the outputs the same way every time. Without one, 'this prompt feels better' is just a hunch based on the three examples you happened to try. With one, you can change a prompt, a model or a retrieval setting and see in minutes whether the pass rate went up, stayed flat or quietly dropped."
+   },
+   {
+    "title": "Start with twenty real examples",
+    "body": "You do not need thousands of cases. Begin with 20 to 50 real inputs, ideally pulled from actual user questions or past failures, and write down what a good answer must contain. Include a few easy ones, some tricky ones and a few where the right behaviour is to refuse or say 'I don't know'. Each time you meet a new bug in production, add it to the set so it can never silently return."
+   },
+   {
+    "title": "Pick a scoring method that fits",
+    "body": "The cheapest scoring is code: exact match, regex, JSON validity, or checking that a required fact appears. Use it wherever you can, because it is fast, free and deterministic. For open-ended answers you can use a second model as a judge with a clear rubric, or human review of a sample. Match the method to the task: a classifier needs exact labels, a summary needs a rubric, and a safety test needs both."
+   },
+   {
+    "title": "Watch for evals that lie",
+    "body": "Common traps: tests that are too easy so everything scores 100 percent, a set so small that one case swings the result, and tuning your prompt until it fits the eval, then being surprised in production. Keep a few held-out examples you never tune on. Run each case more than once if outputs vary, and look at the failing outputs themselves, not just the number. The score is a guide; reading failures teaches you more."
+   }
+  ],
+  "quiz": {
+   "q": "A user hits Stop halfway through a streamed answer. What should your code do?",
+   "options": [
+    "Nothing, the model finishes anyway",
+    "Abort the request with an AbortController and keep or mark the partial text",
+    "Restart the request from the beginning",
+    "Hide the answer"
+   ],
+   "answer": 1
   },
-  {
-    "day": 10,
-    "title": "Build a tiny eval set · LLM-as-judge and its traps",
-    "cards": [
-      {
-        "title": "Start with 20 real cases",
-        "body": "You do not need thousands of test cases to learn something. Collect around twenty real inputs your feature will see: the typical ones, a few odd ones, and every failure a user or teammate has already reported. Real examples beat invented ones because they carry the messiness of production, such as typos, vague questions and pasted junk. Store them in a plain file with the input and what a good answer must contain. Twenty well chosen cases already turn arguments about prompts into numbers."
-      },
-      {
-        "title": "Write the check before you run it",
-        "body": "For each case, decide how a pass is judged before looking at any output. The cheapest checks are code: does the answer contain a required word, parse as valid JSON, stay under a length, or avoid a banned phrase? These checks are fast, free and perfectly repeatable. Only when quality is about meaning or tone, such as whether a summary is faithful, should you move to a human or model judge. Always use the simplest check that can actually catch the failure you fear."
-      },
-      {
-        "title": "Include cases that should fail",
-        "body": "A good set tests both directions. Add inputs where the right behaviour is to refuse, say 'I don't know', or ask a clarifying question. If every case expects a confident answer, you will reward a model that bluffs. Also add a few near-duplicates phrased differently, since models can be brittle to wording. Tag each case with a category, such as billing, edge case or adversarial, so you can see which area got worse instead of just seeing one average that hides it."
-      },
-      {
-        "title": "Hold some cases back",
-        "body": "If you keep editing your prompt until every case passes, the prompt starts to memorise the test, and the score stops predicting real behaviour. Split your cases: tune on most of them, but keep a handful as a held-out set you only run before shipping. When the held-out score is much lower than the tuning score, you have overfit. The same idea underlies train and test sets in machine learning, and it applies to prompts as much as to models."
-      },
-      {
-        "title": "What LLM-as-judge means",
-        "body": "Sometimes the thing you want to grade cannot be checked with code, for example whether an answer is helpful and polite. An LLM-as-judge asks a strong model to grade the output against a rubric, returning a score or a pass or fail with a reason. It scales to thousands of cases at low cost. A 2023 study of GPT-4 as a judge found it agreed with human voters on over 80 percent of comparisons, about as often as humans agreed with each other."
-      },
-      {
-        "title": "Judges have biases",
-        "body": "That same research documented systematic quirks. Judges tend to prefer the answer shown first (position bias), prefer longer answers even when they are not better (verbosity bias), and favour text written by their own model family (self-preference). They also struggle to grade hard maths or reasoning they cannot solve themselves. None of this makes judges useless, but it means a judge's score is an opinion that needs checking, not a measurement you can trust blindly."
-      },
-      {
-        "title": "Make the judge more trustworthy",
-        "body": "Give the judge a narrow, written rubric with one question at a time, such as 'does the summary contain any claim not in the source?', rather than 'is this good?'. Ask for the reasoning before the verdict. When comparing two answers, run it twice with the order swapped and count only consistent wins. Use a different model family than the one being judged where you can, and keep the scale small, like pass or fail, because fine-grained scores are noisy."
-      },
-      {
-        "title": "Calibrate against a human",
-        "body": "Before relying on a judge, hand-label thirty or so outputs yourself, run the judge on the same ones, and compare. If it agrees with you on most and its mistakes are the harmless kind, use it. If not, rewrite the rubric and try again. Re-check every few weeks and whenever you change the judge model, since a silent model update can shift its scores. A small, regularly checked human sample is what keeps automated grading honest."
-      }
-    ],
-    "quiz": {
-      "q": "Your LLM judge compares two answers and always prefers whichever it saw first. What is a sensible fix?",
-      "options": [
-        "Trust it, first answers are usually better",
-        "Run each comparison twice with the order swapped and count only consistent wins",
-        "Ask it for a score out of 100 instead",
-        "Tell it to prefer longer answers"
-      ],
-      "answer": 1
-    },
-    "tryIt": "Write 10 test questions for any chatbot or prompt you use, each with one required keyword. Run them in a loop, print the pass count, then swap the prompt and compare scores.",
-    "readMore": [
-      {
-        "title": "Define success criteria and build evaluations, Anthropic docs",
-        "url": "https://docs.claude.com/en/docs/test-and-evaluate/develop-tests"
-      },
-      {
-        "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (Zheng et al., 2023)",
-        "url": "https://arxiv.org/abs/2306.05685"
-      },
-      {
-        "title": "Evaluation of machine learning models, Wikipedia",
-        "url": "https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets"
-      }
-    ]
+  "tryIt": "Call any model API with streaming on and print each text delta as it arrives, then add an AbortController that cancels after 2 seconds. Next write five test questions with an expected keyword each, and print a pass count.",
+  "readMore": [
+   {
+    "title": "Streaming Messages, Anthropic docs",
+    "url": "https://docs.claude.com/en/docs/build-with-claude/streaming"
+   },
+   {
+    "title": "Server-sent events, MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events"
+   },
+   {
+    "title": "Define success criteria and build evaluations, Anthropic docs",
+    "url": "https://docs.claude.com/en/docs/test-and-evaluate/develop-tests"
+   },
+   {
+    "title": "AbortController, MDN",
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController"
+   }
+  ]
+ },
+ {
+  "day": 10,
+  "title": "Build a tiny eval set · LLM-as-judge and its traps",
+  "cards": [
+   {
+    "title": "Start with 20 real cases",
+    "body": "You do not need thousands of test cases to learn something. Collect around twenty real inputs your feature will see: the typical ones, a few odd ones, and every failure a user or teammate has already reported. Real examples beat invented ones because they carry the messiness of production, such as typos, vague questions and pasted junk. Store them in a plain file with the input and what a good answer must contain. Twenty well chosen cases already turn arguments about prompts into numbers."
+   },
+   {
+    "title": "Write the check before you run it",
+    "body": "For each case, decide how a pass is judged before looking at any output. The cheapest checks are code: does the answer contain a required word, parse as valid JSON, stay under a length, or avoid a banned phrase? These checks are fast, free and perfectly repeatable. Only when quality is about meaning or tone, such as whether a summary is faithful, should you move to a human or model judge. Always use the simplest check that can actually catch the failure you fear."
+   },
+   {
+    "title": "Include cases that should fail",
+    "body": "A good set tests both directions. Add inputs where the right behaviour is to refuse, say 'I don't know', or ask a clarifying question. If every case expects a confident answer, you will reward a model that bluffs. Also add a few near-duplicates phrased differently, since models can be brittle to wording. Tag each case with a category, such as billing, edge case or adversarial, so you can see which area got worse instead of just seeing one average that hides it."
+   },
+   {
+    "title": "Hold some cases back",
+    "body": "If you keep editing your prompt until every case passes, the prompt starts to memorise the test, and the score stops predicting real behaviour. Split your cases: tune on most of them, but keep a handful as a held-out set you only run before shipping. When the held-out score is much lower than the tuning score, you have overfit. The same idea underlies train and test sets in machine learning, and it applies to prompts as much as to models."
+   },
+   {
+    "title": "What LLM-as-judge means",
+    "body": "Sometimes the thing you want to grade cannot be checked with code, for example whether an answer is helpful and polite. An LLM-as-judge asks a strong model to grade the output against a rubric, returning a score or a pass or fail with a reason. It scales to thousands of cases at low cost. A 2023 study of GPT-4 as a judge found it agreed with human voters on over 80 percent of comparisons, about as often as humans agreed with each other."
+   },
+   {
+    "title": "Judges have biases",
+    "body": "That same research documented systematic quirks. Judges tend to prefer the answer shown first (position bias), prefer longer answers even when they are not better (verbosity bias), and favour text written by their own model family (self-preference). They also struggle to grade hard maths or reasoning they cannot solve themselves. None of this makes judges useless, but it means a judge's score is an opinion that needs checking, not a measurement you can trust blindly."
+   },
+   {
+    "title": "Make the judge more trustworthy",
+    "body": "Give the judge a narrow, written rubric with one question at a time, such as 'does the summary contain any claim not in the source?', rather than 'is this good?'. Ask for the reasoning before the verdict. When comparing two answers, run it twice with the order swapped and count only consistent wins. Use a different model family than the one being judged where you can, and keep the scale small, like pass or fail, because fine-grained scores are noisy."
+   },
+   {
+    "title": "Calibrate against a human",
+    "body": "Before relying on a judge, hand-label thirty or so outputs yourself, run the judge on the same ones, and compare. If it agrees with you on most and its mistakes are the harmless kind, use it. If not, rewrite the rubric and try again. Re-check every few weeks and whenever you change the judge model, since a silent model update can shift its scores. A small, regularly checked human sample is what keeps automated grading honest."
+   }
+  ],
+  "quiz": {
+   "q": "Your LLM judge compares two answers and always prefers whichever it saw first. What is a sensible fix?",
+   "options": [
+    "Trust it, first answers are usually better",
+    "Run each comparison twice with the order swapped and count only consistent wins",
+    "Ask it for a score out of 100 instead",
+    "Tell it to prefer longer answers"
+   ],
+   "answer": 1
   },
-  {
-    "day": 11,
-    "title": "Retrieval-augmented generation · Chunking documents well",
-    "cards": [
-      {
-        "title": "The problem RAG solves",
-        "body": "A language model only knows what was in its training data and what you paste into the conversation. It has never seen your company handbook, last week's reports or your personal notes. Retrieval-augmented generation, or RAG, fixes this by looking up relevant material first and handing it to the model along with your question. The model then answers using those pages instead of guessing from memory, which usually makes answers more accurate and current."
-      },
-      {
-        "title": "The three steps of RAG",
-        "body": "RAG has a simple loop. First, your question is used to search a collection of documents. Second, the best few matching passages are copied into the prompt, usually with an instruction such as 'answer only from the text below'. Third, the model writes an answer from those passages. The term was introduced in a 2020 paper by Lewis and colleagues at Facebook AI Research, and the pattern now powers many chat-with-your-documents products."
-      },
-      {
-        "title": "Search by meaning, not keywords",
-        "body": "Classic search matches exact words, so 'car' misses 'automobile'. Most RAG systems use embeddings, which turn each passage into a list of numbers that captures its meaning. Passages about similar things end up close together, so a question can find relevant text even with no shared words. Many teams combine both approaches, keyword and meaning search, because exact matches such as product codes or names are still better found by keywords."
-      },
-      {
-        "title": "Why RAG is not magic",
-        "body": "RAG only helps if the right passage is actually found. If the search returns the wrong pages, the model may confidently answer from irrelevant text, or ignore the good page buried in the middle. Research from 2023 called 'Lost in the Middle' found models often use information at the start or end of a long prompt better than the middle. So quality depends as much on retrieval as on the model itself."
-      },
-      {
-        "title": "What chunking means",
-        "body": "Documents are too long to hand over whole, so they are cut into pieces called chunks before being searched. Each chunk is turned into an embedding and stored. When you ask a question, the system retrieves the few chunks that best match. How you cut the document therefore decides what the model gets to see. A bad cut can split a sentence from its explanation, and the answer then never gets retrieved."
-      },
-      {
-        "title": "Chunk size is a trade-off",
-        "body": "Small chunks, such as a few sentences, match questions precisely but may lack context, like a pronoun with no noun. Large chunks, such as several pages, keep context but dilute the meaning, so searches get vaguer and use more of the model's limited context window. Many teams start around a few hundred words per chunk and test from there. There is no universal best size; it depends on your documents and questions."
-      },
-      {
-        "title": "Cut along natural boundaries",
-        "body": "Instead of slicing every 500 words regardless of content, split at headings, paragraphs and sections, which already mark where ideas begin and end. For a contract, split by clause; for a help centre, by article and subheading. Keep the title or heading with each chunk so a passage reading 'Refunds take 5 days' still knows which product it belongs to. Tables and lists should stay in one piece, since half a table is hard to use."
-      },
-      {
-        "title": "Overlap and metadata",
-        "body": "A common trick is overlap: let neighbouring chunks share a sentence or two, so an idea that straddles a cut is still found whole in at least one chunk. Also store metadata with each chunk, such as the document name, date and section. This lets answers cite sources, so a reader can check them, and lets you filter, for example to only this year's policies. Always showing sources is the best defence against confident wrong answers."
-      }
-    ],
-    "quiz": {
-      "q": "In a RAG system, what is the main job of chunking?",
-      "options": [
-        "Compressing the model so it runs faster",
-        "Cutting documents into pieces that can be searched and handed to the model",
-        "Translating documents into another language",
-        "Training the model on your documents"
-      ],
-      "answer": 1
-    },
-    "tryIt": "Pick a long document you know well (a manual or an article). Split it by hand into 5 to 8 chunks at natural headings, then write 3 questions. For each, check whether one chunk alone has enough context to answer it. If not, note how you would re-cut the document.",
-    "readMore": [
-      {
-        "title": "Retrieval-augmented generation (Wikipedia)",
-        "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation"
-      },
-      {
-        "title": "Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)",
-        "url": "https://arxiv.org/abs/2005.11401"
-      },
-      {
-        "title": "Liu et al., Lost in the Middle (2023)",
-        "url": "https://arxiv.org/abs/2307.03172"
-      }
-    ]
-  }
+  "tryIt": "Write 10 test questions for any chatbot or prompt you use, each with one required keyword. Run them in a loop, print the pass count, then swap the prompt and compare scores.",
+  "readMore": [
+   {
+    "title": "Define success criteria and build evaluations, Anthropic docs",
+    "url": "https://docs.claude.com/en/docs/test-and-evaluate/develop-tests"
+   },
+   {
+    "title": "Judging LLM-as-a-Judge with MT-Bench and Chatbot Arena (Zheng et al., 2023)",
+    "url": "https://arxiv.org/abs/2306.05685"
+   },
+   {
+    "title": "Evaluation of machine learning models, Wikipedia",
+    "url": "https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets"
+   }
+  ]
+ },
+ {
+  "day": 11,
+  "title": "Retrieval-augmented generation · Chunking documents well",
+  "cards": [
+   {
+    "title": "The problem RAG solves",
+    "body": "A language model only knows what was in its training data and what you paste into the conversation. It has never seen your company handbook, last week's reports or your personal notes. Retrieval-augmented generation, or RAG, fixes this by looking up relevant material first and handing it to the model along with your question. The model then answers using those pages instead of guessing from memory, which usually makes answers more accurate and current."
+   },
+   {
+    "title": "The three steps of RAG",
+    "body": "RAG has a simple loop. First, your question is used to search a collection of documents. Second, the best few matching passages are copied into the prompt, usually with an instruction such as 'answer only from the text below'. Third, the model writes an answer from those passages. The term was introduced in a 2020 paper by Lewis and colleagues at Facebook AI Research, and the pattern now powers many chat-with-your-documents products."
+   },
+   {
+    "title": "Search by meaning, not keywords",
+    "body": "Classic search matches exact words, so 'car' misses 'automobile'. Most RAG systems use embeddings, which turn each passage into a list of numbers that captures its meaning. Passages about similar things end up close together, so a question can find relevant text even with no shared words. Many teams combine both approaches, keyword and meaning search, because exact matches such as product codes or names are still better found by keywords."
+   },
+   {
+    "title": "Why RAG is not magic",
+    "body": "RAG only helps if the right passage is actually found. If the search returns the wrong pages, the model may confidently answer from irrelevant text, or ignore the good page buried in the middle. Research from 2023 called 'Lost in the Middle' found models often use information at the start or end of a long prompt better than the middle. So quality depends as much on retrieval as on the model itself."
+   },
+   {
+    "title": "What chunking means",
+    "body": "Documents are too long to hand over whole, so they are cut into pieces called chunks before being searched. Each chunk is turned into an embedding and stored. When you ask a question, the system retrieves the few chunks that best match. How you cut the document therefore decides what the model gets to see. A bad cut can split a sentence from its explanation, and the answer then never gets retrieved."
+   },
+   {
+    "title": "Chunk size is a trade-off",
+    "body": "Small chunks, such as a few sentences, match questions precisely but may lack context, like a pronoun with no noun. Large chunks, such as several pages, keep context but dilute the meaning, so searches get vaguer and use more of the model's limited context window. Many teams start around a few hundred words per chunk and test from there. There is no universal best size; it depends on your documents and questions."
+   },
+   {
+    "title": "Cut along natural boundaries",
+    "body": "Instead of slicing every 500 words regardless of content, split at headings, paragraphs and sections, which already mark where ideas begin and end. For a contract, split by clause; for a help centre, by article and subheading. Keep the title or heading with each chunk so a passage reading 'Refunds take 5 days' still knows which product it belongs to. Tables and lists should stay in one piece, since half a table is hard to use."
+   },
+   {
+    "title": "Overlap and metadata",
+    "body": "A common trick is overlap: let neighbouring chunks share a sentence or two, so an idea that straddles a cut is still found whole in at least one chunk. Also store metadata with each chunk, such as the document name, date and section. This lets answers cite sources, so a reader can check them, and lets you filter, for example to only this year's policies. Always showing sources is the best defence against confident wrong answers."
+   }
+  ],
+  "quiz": {
+   "q": "In a RAG system, what is the main job of chunking?",
+   "options": [
+    "Compressing the model so it runs faster",
+    "Cutting documents into pieces that can be searched and handed to the model",
+    "Translating documents into another language",
+    "Training the model on your documents"
+   ],
+   "answer": 1
+  },
+  "tryIt": "Pick a long document you know well (a manual or an article). Split it by hand into 5 to 8 chunks at natural headings, then write 3 questions. For each, check whether one chunk alone has enough context to answer it. If not, note how you would re-cut the document.",
+  "readMore": [
+   {
+    "title": "Retrieval-augmented generation (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation"
+   },
+   {
+    "title": "Lewis et al., Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (2020)",
+    "url": "https://arxiv.org/abs/2005.11401"
+   },
+   {
+    "title": "Liu et al., Lost in the Middle (2023)",
+    "url": "https://arxiv.org/abs/2307.03172"
+   }
+  ]
+ },
+ {
+  "day": 12,
+  "title": "Vector search and similarity · Hybrid search and reranking",
+  "cards": [
+   {
+    "title": "What vector search does",
+    "body": "Vector search finds items by meaning instead of exact words. Each passage is turned into an embedding, a long list of numbers, and your question gets one too. The system then looks for passages whose numbers sit closest to the question's. Because similar meanings land near each other, a question about 'cheap flights' can find a page titled 'budget airfare deals' even though they share no words. It is the retrieval engine behind most chat-with-your-documents tools."
+   },
+   {
+    "title": "Measuring 'close' with cosine similarity",
+    "body": "The most common yardstick is cosine similarity, which compares the direction two lists of numbers point in rather than how long they are. A score near 1 means very similar meaning, near 0 means unrelated. Think of two arrows from the same starting point: the smaller the angle between them, the more alike they are. Many embedding services return vectors already scaled so a simple dot product gives the same ranking."
+   },
+   {
+    "title": "Why exact search gets slow",
+    "body": "Comparing your question with every stored passage is fine for a few thousand items but slow for millions, since each comparison involves hundreds or thousands of numbers. So databases use approximate nearest neighbour search, which builds a map of the data so it can jump to the likely neighbours and skip the rest. Popular methods include HNSW graphs. The trade-off is speed for a small chance of missing the very best match."
+   },
+   {
+    "title": "Where vectors live",
+    "body": "You do not need a special product to start. Open-source tools such as FAISS, and databases with vector features like PostgreSQL's pgvector extension, store and search embeddings. Dedicated vector databases add scaling and filtering. For a personal project with a few thousand notes, keeping vectors in a simple file and comparing them in memory works fine. Choose heavier infrastructure only when the data or traffic actually demands it."
+   },
+   {
+    "title": "Where vector search fails",
+    "body": "Embeddings blur exact details. Searching for an error code like 'E-4021', a person's surname or a product SKU may return passages that merely feel similar, because the model captured the topic, not the precise string. Vector search can also fail on rare jargon the embedding model has barely seen. Meaning-based search is powerful for concepts and weak for exact lookups, which is why a second method is often added."
+   },
+   {
+    "title": "Hybrid search: keywords plus meaning",
+    "body": "Hybrid search runs two searches at once: classic keyword search, often using a scoring method called BM25, and vector search. Each returns its own ranked list, and the lists are merged, commonly with reciprocal rank fusion, which rewards items that rank well in either list. Keywords catch exact names and codes; vectors catch paraphrases. Together they usually beat either alone, and many search products now offer hybrid mode built in."
+   },
+   {
+    "title": "Reranking: a second, smarter look",
+    "body": "Fast search returns, say, the top 50 candidates. A reranker then reads the question together with each candidate and scores how well they actually match, picking the best 5. Rerankers are slower, since they process each pair, but more accurate than comparing precomputed vectors. Cohere, Voyage and open models such as BGE offer them. Searching wide and then reranking narrow is a standard recipe for better answers."
+   },
+   {
+    "title": "Tuning without guessing",
+    "body": "Do not judge retrieval by feel. Write 20 real questions, note which passage should answer each, and measure how often the right one appears in the top 5. Change one thing at a time, such as chunk size, hybrid on or off, or adding a reranker, and re-measure. Often the cheapest win is better chunks, not a fancier database. Measured tweaks beat copying someone else's architecture."
+   }
+  ],
+  "quiz": {
+   "q": "Why do many search systems combine keyword search with vector search?",
+   "options": [
+    "Keywords catch exact names and codes that embeddings blur",
+    "Vectors cannot be stored in databases",
+    "Keyword search is always more accurate",
+    "It removes the need for a language model"
+   ],
+   "answer": 0
+  },
+  "tryIt": "Write 10 questions about a document set you know. For each, search it with your app's normal search and with an AI chat tool given the same text. Note which found the right passage, and which kind of question (exact name versus paraphrase) each approach handled better.",
+  "readMore": [
+   {
+    "title": "Vector database (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Vector_database"
+   },
+   {
+    "title": "Okapi BM25 (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Okapi_BM25"
+   },
+   {
+    "title": "Malkov & Yashunin, HNSW (2016)",
+    "url": "https://arxiv.org/abs/1603.09320"
+   }
+  ]
+ }
 ]

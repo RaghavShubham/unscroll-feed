@@ -1,0 +1,607 @@
+{
+ "version": 1,
+ "date": "2026-12-09",
+ "generatedAt": "2026-12-09T00:42:21Z",
+ "lesson": {
+  "day": 12,
+  "title": "Vector search and similarity · Hybrid search and reranking",
+  "cards": [
+   {
+    "title": "What vector search does",
+    "body": "Vector search finds items by meaning instead of exact words. Each passage is turned into an embedding, a long list of numbers, and your question gets one too. The system then looks for passages whose numbers sit closest to the question's. Because similar meanings land near each other, a question about 'cheap flights' can find a page titled 'budget airfare deals' even though they share no words. It is the retrieval engine behind most chat-with-your-documents tools."
+   },
+   {
+    "title": "Measuring 'close' with cosine similarity",
+    "body": "The most common yardstick is cosine similarity, which compares the direction two lists of numbers point in rather than how long they are. A score near 1 means very similar meaning, near 0 means unrelated. Think of two arrows from the same starting point: the smaller the angle between them, the more alike they are. Many embedding services return vectors already scaled so a simple dot product gives the same ranking."
+   },
+   {
+    "title": "Why exact search gets slow",
+    "body": "Comparing your question with every stored passage is fine for a few thousand items but slow for millions, since each comparison involves hundreds or thousands of numbers. So databases use approximate nearest neighbour search, which builds a map of the data so it can jump to the likely neighbours and skip the rest. Popular methods include HNSW graphs. The trade-off is speed for a small chance of missing the very best match."
+   },
+   {
+    "title": "Where vectors live",
+    "body": "You do not need a special product to start. Open-source tools such as FAISS, and databases with vector features like PostgreSQL's pgvector extension, store and search embeddings. Dedicated vector databases add scaling and filtering. For a personal project with a few thousand notes, keeping vectors in a simple file and comparing them in memory works fine. Choose heavier infrastructure only when the data or traffic actually demands it."
+   },
+   {
+    "title": "Where vector search fails",
+    "body": "Embeddings blur exact details. Searching for an error code like 'E-4021', a person's surname or a product SKU may return passages that merely feel similar, because the model captured the topic, not the precise string. Vector search can also fail on rare jargon the embedding model has barely seen. Meaning-based search is powerful for concepts and weak for exact lookups, which is why a second method is often added."
+   },
+   {
+    "title": "Hybrid search: keywords plus meaning",
+    "body": "Hybrid search runs two searches at once: classic keyword search, often using a scoring method called BM25, and vector search. Each returns its own ranked list, and the lists are merged, commonly with reciprocal rank fusion, which rewards items that rank well in either list. Keywords catch exact names and codes; vectors catch paraphrases. Together they usually beat either alone, and many search products now offer hybrid mode built in."
+   },
+   {
+    "title": "Reranking: a second, smarter look",
+    "body": "Fast search returns, say, the top 50 candidates. A reranker then reads the question together with each candidate and scores how well they actually match, picking the best 5. Rerankers are slower, since they process each pair, but more accurate than comparing precomputed vectors. Cohere, Voyage and open models such as BGE offer them. Searching wide and then reranking narrow is a standard recipe for better answers."
+   },
+   {
+    "title": "Tuning without guessing",
+    "body": "Do not judge retrieval by feel. Write 20 real questions, note which passage should answer each, and measure how often the right one appears in the top 5. Change one thing at a time, such as chunk size, hybrid on or off, or adding a reranker, and re-measure. Often the cheapest win is better chunks, not a fancier database. Measured tweaks beat copying someone else's architecture."
+   }
+  ],
+  "quiz": {
+   "q": "Why do many search systems combine keyword search with vector search?",
+   "options": [
+    "Keywords catch exact names and codes that embeddings blur",
+    "Vectors cannot be stored in databases",
+    "Keyword search is always more accurate",
+    "It removes the need for a language model"
+   ],
+   "answer": 0
+  },
+  "tryIt": "Write 10 questions about a document set you know. For each, search it with your app's normal search and with an AI chat tool given the same text. Note which found the right passage, and which kind of question (exact name versus paraphrase) each approach handled better.",
+  "readMore": [
+   {
+    "title": "Vector database (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Vector_database"
+   },
+   {
+    "title": "Okapi BM25 (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Okapi_BM25"
+   },
+   {
+    "title": "Malkov & Yashunin, HNSW (2016)",
+    "url": "https://arxiv.org/abs/1603.09320"
+   }
+  ]
+ },
+ "hn": [],
+ "ideas": [
+  {
+   "id": "idea-lock-in-the-plan-with-a-pre-mortem",
+   "title": "Lock in the plan with a pre-mortem",
+   "body": "Before a project starts, imagine it has already failed badly a year from now, then write down why. Kahneman describes this pre-mortem, credited to Gary Klein, as a way to unlock doubts that team members suppress when everyone is excited. Giving people permission to imagine failure surfaces risks early, when fixing them is cheap, and makes the plan sturdier without killing enthusiasm.",
+   "source": "Daniel Kahneman, Thinking, Fast and Slow",
+   "url": "https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow"
+  },
+  {
+   "id": "idea-a-map-is-not-the-territory",
+   "title": "A map is not the territory",
+   "body": "Korzybski's point is that every model, word, chart or forecast is a simplified picture, not reality itself. A metro map is useful precisely because it leaves out distances and curves. Trouble starts when we forget the simplification and treat the model as the truth. Ask what a model leaves out, and check it against the ground before betting anything big on it.",
+   "source": "Alfred Korzybski, Science and Sanity",
+   "url": "https://en.wikipedia.org/wiki/Map%E2%80%93territory_relation"
+  },
+  {
+   "id": "idea-why-the-poor-stay-busy-with-scarcity",
+   "title": "Why the poor stay busy with scarcity",
+   "body": "The authors argue that having too little, whether money, time or food, captures attention and leaves less mental bandwidth for everything else. People are not less capable; the pressure of the shortage taxes the same mind we use for planning. This reframes some bad decisions as predictable results of tunnel vision, and suggests designing systems with slack, reminders and forgiving rules.",
+   "source": "Sendhil Mullainathan and Eldar Shafir, Scarcity",
+   "url": "https://en.wikipedia.org/wiki/Scarcity_(book)"
+  },
+  {
+   "id": "idea-bad-is-stronger-than-good",
+   "title": "Bad is stronger than good",
+   "body": "Baumeister and colleagues reviewed research suggesting negative events tend to weigh more on us than positive ones of equal size: criticism lingers longer than praise, and a single betrayal can outweigh many kindnesses. In relationships, that implies avoiding harm matters more than adding delights. Many stable couples seem to keep good interactions well above bad ones.",
+   "source": "Roy Baumeister, Bad Is Stronger Than Good",
+   "url": "https://en.wikipedia.org/wiki/Negativity_bias"
+  },
+  {
+   "id": "idea-comparative-advantage-explains-trade",
+   "title": "Comparative advantage explains trade",
+   "body": "Ricardo showed that two countries can both gain from trade even if one is better at making everything. What matters is the opportunity cost: each should specialise in what it gives up least to produce, then swap. The same logic explains why a top lawyer may hire an assistant to type despite typing faster; her time is worth more elsewhere.",
+   "source": "David Ricardo, On the Principles of Political Economy and Taxation",
+   "url": "https://en.wikipedia.org/wiki/Comparative_advantage"
+  },
+  {
+   "id": "idea-history-is-the-work-of-structures-too",
+   "title": "History is the work of structures too",
+   "body": "Braudel urged historians to look beyond kings and battles at slower forces: geography, climate, trade routes and everyday habits that change over centuries. He split time into fast events, medium-term cycles and the almost still long duration. The lesson for anyone reading the news is to ask what slow forces make a dramatic headline possible.",
+   "source": "Fernand Braudel, The Mediterranean",
+   "url": "https://en.wikipedia.org/wiki/Fernand_Braudel"
+  },
+  {
+   "id": "idea-seeing-is-a-skill-you-can-train",
+   "title": "Seeing is a skill you can train",
+   "body": "Edwards taught that most people draw badly not from lack of talent but because the mind substitutes symbols, like a standard eye shape, for what is actually in front of it. Exercises such as copying a picture upside down block that shortcut and force careful looking. The broader idea is that better perception, not better hands, often comes first.",
+   "source": "Betty Edwards, Drawing on the Right Side of the Brain",
+   "url": "https://en.wikipedia.org/wiki/Drawing_on_the_Right_Side_of_the_Brain"
+  },
+  {
+   "id": "idea-satisficing-beats-endless-maximising",
+   "title": "Satisficing beats endless maximising",
+   "body": "Simon observed that real people rarely find the best option; they pick the first one that is good enough. He called this satisficing and argued it is rational when time and knowledge are limited. Setting your threshold in advance, say three must-haves for a flat, saves effort and often leaves you happier than comparing every possibility.",
+   "source": "Herbert Simon, Models of Man",
+   "url": "https://en.wikipedia.org/wiki/Satisficing"
+  },
+  {
+   "id": "idea-the-tale-of-the-blind-men-and-the-elephant",
+   "title": "The tale of the blind men and the elephant",
+   "body": "Several blind men touch different parts of an elephant, one the trunk, another the leg, and each confidently describes a different creature. Each is right about their part and wrong about the whole. The story warns that strong certainty from partial evidence is common in disputes, and that comparing notes with people who touched other parts yields a truer picture.",
+   "source": "Traditional Indian parable, in the Udana",
+   "url": "https://en.wikipedia.org/wiki/Blind_men_and_an_elephant"
+  },
+  {
+   "id": "idea-make-the-thing-then-judge-it",
+   "title": "Make the thing, then judge it",
+   "body": "A well-known story in this book describes a ceramics teacher who graded one half of a class on the quantity of pots and the other half on the quality of a single pot. The best work came from the quantity group, who learned from each attempt. Frequent practice, not waiting for perfect ideas, tends to produce the craft that makes good work possible.",
+   "source": "David Bayles and Ted Orland, Art & Fear",
+   "url": "https://en.wikipedia.org/wiki/Art_%26_Fear"
+  },
+  {
+   "id": "idea-gods-of-the-marketplace-the-lemons-problem",
+   "title": "Gods of the marketplace: the lemons problem",
+   "body": "Akerlof showed that when sellers know more than buyers, such as with used cars, buyers pay an average price, good sellers drop out and the market fills with poor products. Trust mechanisms like warranties, inspections and reviews exist to repair this information gap. It explains why certifications and brands carry real economic value.",
+   "source": "George Akerlof, The Market for Lemons",
+   "url": "https://en.wikipedia.org/wiki/The_Market_for_%22Lemons%22"
+  },
+  {
+   "id": "idea-rules-of-a-good-argument-steelmanning",
+   "title": "Rules of a good argument: steelmanning",
+   "body": "Dennett recommends, before criticising a view, restating it so well its holder says 'I wish I'd put it that way'. Only then list points of agreement, and what you learned, before offering your rebuttal. This reverses the usual habit of attacking the weakest version. It makes your critique fairer, and means you actually understood what you are rejecting.",
+   "source": "Daniel Dennett, Intuition Pumps and Other Tools for Thinking",
+   "url": "https://en.wikipedia.org/wiki/Straw_man"
+  }
+ ],
+ "unlock": [
+  {
+   "id": "unlock-vector-search-compares-angles-not-lengths",
+   "title": "Vector search compares angles",
+   "subtitle": "Cosine similarity ranks embeddings by direction.",
+   "body": "Cosine similarity scores two embedding vectors by the angle between them, from -1 to 1, ignoring their length. Typical text embedding models output vectors with hundreds to a few thousand numbers; OpenAI's text-embedding-3-small returns 1,536 by default. Because many are normalised to length 1, a plain dot product gives the same ranking, which is why search libraries can do millions of comparisons quickly.",
+   "source": "OpenAI embeddings documentation",
+   "url": "https://platform.openai.com/docs/guides/embeddings"
+  },
+  {
+   "id": "unlock-hnsw-searches-millions-of-vectors-fast",
+   "title": "HNSW skips most comparisons",
+   "subtitle": "A layered graph skips most comparisons.",
+   "body": "Hierarchical Navigable Small World, or HNSW, was published by Malkov and Yashunin in 2016. It builds layers of links among vectors so a search starts on a sparse top layer and zooms in, checking only a tiny fraction of the data. It typically finds the true nearest neighbours well over 95 percent of the time at a fraction of exact-search cost, and is used in many vector databases.",
+   "source": "Malkov & Yashunin, HNSW (2016)",
+   "url": "https://arxiv.org/abs/1603.09320"
+  },
+  {
+   "id": "unlock-bm25-dates-from-the-1990s-and-still-wins",
+   "title": "BM25, a 1990s formula, still wins",
+   "subtitle": "A keyword scorer rivals neural search.",
+   "body": "BM25 is a keyword ranking formula developed in the 1970s to 1990s by Stephen Robertson and colleagues, scoring documents by term frequency, rarity and length. On the BEIR benchmark of 18 datasets, published in 2021, BM25 stayed a strong baseline and beat several neural retrievers on zero-shot tests. That robustness is why hybrid search keeps it alongside vectors.",
+   "source": "Thakur et al., BEIR (2021)",
+   "url": "https://arxiv.org/abs/2104.08663"
+  },
+  {
+   "id": "unlock-rerankers-read-query-and-passage-together",
+   "title": "Rerankers read query and passage",
+   "subtitle": "Cross-encoders score pairs more accurately.",
+   "body": "A cross-encoder reranker feeds the question and a candidate passage into one model, letting every word attend to every other, instead of comparing separate precomputed embeddings. Nogueira and Cho showed in 2019 that BERT used this way sharply improved ranking on the MS MARCO passage benchmark, setting a new state of the art at the time. The cost is scoring each pair separately, so rerankers are applied only to a few dozen candidates from a fast first search.",
+   "source": "Nogueira & Cho, Passage Re-ranking with BERT (2019)",
+   "url": "https://arxiv.org/abs/1901.04085"
+  },
+  {
+   "id": "unlock-zipf-s-law-shapes-word-counts",
+   "title": "Zipf's law shapes word counts",
+   "subtitle": "The most common word is about twice the second.",
+   "body": "In English text, the most frequent word appears roughly twice as often as the second, three times as often as the third and so on. George Kingsley Zipf described this in 1935. In a million-word sample such as the Brown Corpus, 'the' accounts for about 7 percent of all words. This skew is why search engines downweight common words and reward rare ones.",
+   "source": "Zipf, The Psycho-Biology of Language (1935)",
+   "url": "https://en.wikipedia.org/wiki/Zipf%27s_law"
+  },
+  {
+   "id": "unlock-radio-waves-carry-wi-fi-at-2-4-and-5-ghz",
+   "title": "Wi-Fi runs on 2.4 and 5 GHz radio",
+   "subtitle": "Your router is a short-range radio.",
+   "body": "Wi-Fi sends data as radio waves, mainly at 2.4 GHz and 5 GHz, with newer Wi-Fi 6E and 7 adding 6 GHz. The 2.4 GHz band has only three non-overlapping 20 MHz channels in many regions, so it gets crowded. Higher bands carry more data but are blocked more by walls, which is why a distant room often gets slow speeds.",
+   "source": "IEEE 802.11 standards",
+   "url": "https://en.wikipedia.org/wiki/Wi-Fi"
+  },
+  {
+   "id": "unlock-a-phone-nearby-cut-test-scores-in-one-study",
+   "title": "A nearby phone cut test scores",
+   "subtitle": "Presence alone used up some attention.",
+   "body": "In a 2017 University of Texas experiment with 520 students, those who left phones in another room scored higher on tests of working memory and fluid intelligence than those whose phones sat on the desk, even when the phones were silent. The differences were modest but significant. The authors call it a brain drain effect; later replications have been mixed.",
+   "source": "Ward et al., J. Association for Consumer Research, 2017",
+   "url": "https://doi.org/10.1086/691462"
+  },
+  {
+   "id": "unlock-interrupted-work-23-minutes",
+   "title": "Resuming after interruption: 23 min",
+   "subtitle": "Gloria Mark's field studies timed it.",
+   "body": "Researchers led by Gloria Mark observed office workers and found it took an average of 23 minutes and 15 seconds to return to a task after an interruption, although people often resumed other tasks in between. In a later study, workers' average time on a screen before switching fell to about 47 seconds. Interruptions also raised self-reported stress.",
+   "source": "Mark, Gudith & Klocke, CHI 2008",
+   "url": "https://doi.org/10.1145/1357054.1357072"
+  }
+ ],
+ "facts": [
+  {
+   "id": "fact-dieter-rams-s-tenth-principle-as-little-design-as-possible",
+   "category": "Product",
+   "title": "Dieter Rams's tenth principle: as little design as possible",
+   "body": "German designer Dieter Rams, working at Braun, summarised good design in ten principles, the last being 'as little design as possible'. He meant that products should focus on the essentials and drop everything unnecessary, returning to purity and simplicity. The principles influenced later consumer electronics, and Apple designer Jony Ive has often cited Rams as an inspiration. Rams formulated them in the 1970s and 1980s.",
+   "source": "Vitsoe, Dieter Rams: ten principles for good design",
+   "url": "https://en.wikipedia.org/wiki/Dieter_Rams"
+  },
+  {
+   "id": "fact-gmail-launched-on-april-fools-day-2004",
+   "category": "Product",
+   "title": "Gmail launched on April Fools' Day 2004",
+   "body": "Google announced Gmail on 1 April 2004, and many people assumed it was a joke because it offered one gigabyte of storage when rivals gave a few megabytes. It was real, though initially invitation-only. The generous storage and fast search changed expectations for email, and invitations became a hot item. It left beta only in 2009.",
+   "source": "Google press release, 2004",
+   "url": "https://en.wikipedia.org/wiki/Gmail"
+  },
+  {
+   "id": "fact-the-marshmallow-test-s-lessons-were-later-revised",
+   "category": "Psychology",
+   "title": "The marshmallow test's lessons were later revised",
+   "body": "In the 1960s and 70s Walter Mischel tested whether young children could wait for a second marshmallow. Early follow-ups linked waiting to later success, but a 2018 replication with a larger and more diverse sample found the link much weaker once family background was accounted for. The episode is a good example of how striking psychology results can shrink under bigger studies.",
+   "source": "Watts, Duncan & Quan, Psychological Science, 2018",
+   "url": "https://en.wikipedia.org/wiki/Stanford_marshmallow_experiment"
+  },
+  {
+   "id": "fact-anchoring-random-numbers-can-sway-your-estimates",
+   "category": "Psychology",
+   "title": "Anchoring: random numbers can sway your estimates",
+   "body": "In experiments by Tversky and Kahneman, published in 1974, people spun a wheel rigged to land on 10 or 65, then estimated the share of African countries in the United Nations. Those who saw 10 guessed about 25 percent, those who saw 65 guessed about 45 percent. An obviously irrelevant number pulled their answers, a bias called anchoring.",
+   "source": "Tversky & Kahneman, Science, 1974",
+   "url": "https://en.wikipedia.org/wiki/Anchoring_effect"
+  },
+  {
+   "id": "fact-the-atacama-has-places-with-almost-no-recorded-rain",
+   "category": "Earth",
+   "title": "The Atacama has places with almost no recorded rain",
+   "body": "Chile's Atacama Desert is often called the driest non-polar desert on Earth. Some weather stations there have gone years, and in a few spots decades, without measurable rainfall. The dryness comes from the Andes blocking moisture from the east and a cold ocean current offshore suppressing rain. NASA has used its soils to test instruments for Mars.",
+   "source": "NASA; Encyclopaedia Britannica",
+   "url": "https://en.wikipedia.org/wiki/Atacama_Desert"
+  },
+  {
+   "id": "fact-the-pacific-ocean-covers-about-a-third-of-earth-s-surface",
+   "category": "Earth",
+   "title": "The Pacific Ocean covers about a third of Earth's surface",
+   "body": "The Pacific is the largest and deepest ocean, covering roughly 165 million square kilometres, about 32 percent of the planet. It holds more than half of the free water on Earth. Its deepest point, the Challenger Deep in the Mariana Trench, lies nearly 11 kilometres down. All of the world's land would fit in the Pacific with room to spare.",
+   "source": "NOAA",
+   "url": "https://en.wikipedia.org/wiki/Pacific_Ocean"
+  },
+  {
+   "id": "fact-euler-s-identity-links-five-famous-constants",
+   "category": "Maths",
+   "title": "Euler's identity links five famous constants",
+   "body": "The equation e raised to i times pi, plus 1, equals 0, ties together five fundamental numbers: e, i, pi, 1 and 0. It was derived from a formula by Leonhard Euler in the 18th century. Many mathematicians call it beautiful because such different ideas, from growth, imaginary numbers and circles, combine in one short statement.",
+   "source": "Euler, Introductio in analysin infinitorum, 1748",
+   "url": "https://en.wikipedia.org/wiki/Euler%27s_identity"
+  },
+  {
+   "id": "fact-a-graph-of-the-k-nigsberg-bridges-founded-graph-theory",
+   "category": "Maths",
+   "title": "A graph of the Königsberg bridges founded graph theory",
+   "body": "In 1736 Leonhard Euler showed that no walk could cross each of Königsberg's seven bridges exactly once. He treated land areas as points and bridges as links, ignoring distances, and proved the answer depends on how many points have an odd number of links. This sketch began graph theory, now used for networks, maps and the internet.",
+   "source": "Euler, 1736",
+   "url": "https://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg"
+  },
+  {
+   "id": "fact-nato-was-founded-in-1949-with-twelve-members",
+   "category": "Geopolitics",
+   "title": "NATO was founded in 1949 with twelve members",
+   "body": "The North Atlantic Treaty was signed in Washington on 4 April 1949 by twelve countries from North America and Europe. Its central commitment, Article 5, states that an armed attack on one member is considered an attack on all. The alliance has since grown to 32 members as of 2024, with Finland and Sweden the most recent to join.",
+   "source": "NATO",
+   "url": "https://en.wikipedia.org/wiki/NATO"
+  },
+  {
+   "id": "fact-the-strait-of-hormuz-carries-a-big-share-of-the-world-s-oil",
+   "category": "Geopolitics",
+   "title": "The Strait of Hormuz carries a big share of the world's oil",
+   "body": "Hormuz, a narrow waterway between Iran and Oman, links the Persian Gulf to the open ocean. The US Energy Information Administration has estimated that around a fifth of global petroleum consumption passed through it in recent years. At its narrowest the shipping lanes are only a few kilometres wide, which is why it is often watched as a chokepoint.",
+   "source": "US Energy Information Administration",
+   "url": "https://en.wikipedia.org/wiki/Strait_of_Hormuz"
+  },
+  {
+   "id": "fact-the-library-of-alexandria-was-part-of-a-research-institution",
+   "category": "Ancient",
+   "title": "The Library of Alexandria was part of a research institution",
+   "body": "Founded under the Ptolemies in the 3rd century BCE, the Library of Alexandria sat in a complex called the Mouseion, which hosted scholars. Researchers there included Eratosthenes, who estimated Earth's circumference with surprising accuracy. Its decline was gradual over centuries, with funding cuts, political upheaval and fires, rather than one single dramatic destruction.",
+   "source": "Encyclopaedia Britannica",
+   "url": "https://en.wikipedia.org/wiki/Library_of_Alexandria"
+  },
+  {
+   "id": "fact-roman-concrete-could-set-underwater",
+   "category": "Ancient",
+   "title": "Roman concrete could set underwater",
+   "body": "Roman builders mixed volcanic ash called pozzolana with lime to create concrete that hardened even in seawater. Harbour structures built two thousand years ago still survive. A 2023 study in Science Advances suggested small lime clasts in the mix help the material self-heal cracks over time, which may partly explain its durability.",
+   "source": "Seymour et al., Science Advances, 2023",
+   "url": "https://en.wikipedia.org/wiki/Roman_concrete"
+  },
+  {
+   "id": "fact-inflation-lowers-what-a-fixed-sum-of-money-can-buy",
+   "category": "Money",
+   "title": "Inflation lowers what a fixed sum of money can buy",
+   "body": "Inflation is a general rise in prices over time, so the same amount of money buys less. At 3 percent a year, prices roughly double in 24 years. Central banks in many countries aim for around 2 percent inflation as a target. Savings that earn less interest than inflation lose purchasing power even while the balance grows.",
+   "source": "Federal Reserve; Bank of England",
+   "url": "https://en.wikipedia.org/wiki/Inflation"
+  },
+  {
+   "id": "fact-the-rule-of-72-estimates-doubling-time",
+   "category": "Money",
+   "title": "The Rule of 72 estimates doubling time",
+   "body": "Divide 72 by an annual growth rate in percent to estimate years to double. At 6 percent, money doubles in about 12 years; at 9 percent, about 8. The shortcut is an approximation based on logarithms and works best for rates between roughly 6 and 10 percent. It applies equally to savings, debts and inflation.",
+   "source": "Standard financial mathematics",
+   "url": "https://en.wikipedia.org/wiki/Rule_of_72"
+  },
+  {
+   "id": "fact-a-piano-has-88-keys",
+   "category": "Music",
+   "title": "A piano has 88 keys",
+   "body": "A standard modern piano has 88 keys: 52 white and 36 black, spanning just over seven octaves. The range grew over the 18th and 19th centuries from earlier keyboard instruments with fewer notes. The extra keys let composers write for deeper bass and higher treble. Some Bösendorfer grand pianos add extra low keys, reaching 97.",
+   "source": "Encyclopaedia Britannica",
+   "url": "https://en.wikipedia.org/wiki/Piano"
+  },
+  {
+   "id": "fact-standard-concert-pitch-is-a-at-440-hertz",
+   "category": "Music",
+   "title": "Standard concert pitch is A at 440 hertz",
+   "body": "Orchestras and most instrument makers tune to an A of 440 vibrations per second, a standard adopted by international conference in 1939 and reaffirmed by ISO in 1955. Before that, pitch varied between cities and eras, with some 18th-century organs tuned noticeably lower. Some European orchestras today tune slightly higher, around 442 hertz, for a brighter sound.",
+   "source": "ISO 16",
+   "url": "https://en.wikipedia.org/wiki/A440_(pitch_standard)"
+  },
+  {
+   "id": "fact-the-epic-of-gilgamesh-is-among-the-oldest-surviving-stories",
+   "category": "Books",
+   "title": "The Epic of Gilgamesh is among the oldest surviving stories",
+   "body": "Written in Akkadian on clay tablets, the Epic of Gilgamesh follows a Mesopotamian king who seeks immortality after his friend Enkidu dies. The oldest Sumerian poems about him date to around 2100 BCE, and the best-known standard version was compiled around 1200 BCE. It includes a flood story that scholars often compare with later accounts.",
+   "source": "British Museum",
+   "url": "https://en.wikipedia.org/wiki/Epic_of_Gilgamesh"
+  },
+  {
+   "id": "fact-the-tale-of-genji-was-written-about-a-thousand-years-ago",
+   "category": "Books",
+   "title": "The Tale of Genji was written about a thousand years ago",
+   "body": "Murasaki Shikibu, a lady at the Japanese imperial court, wrote The Tale of Genji in the early 11th century. Spanning more than fifty chapters, it follows the life and loves of Prince Genji and his heirs. Many scholars regard it as an early, perhaps the first, novel in the modern sense, composed centuries before European novels.",
+   "source": "Encyclopaedia Britannica",
+   "url": "https://en.wikipedia.org/wiki/The_Tale_of_Genji"
+  },
+  {
+   "id": "fact-the-guggenheim-bilbao-helped-reshape-a-city",
+   "category": "Art",
+   "title": "The Guggenheim Bilbao helped reshape a city",
+   "body": "Frank Gehry's titanium-clad museum opened in 1997 in Bilbao, Spain, a declining industrial port. It drew around a million visitors in its first year, far more than expected, and became a model for culture-led urban renewal, called the 'Bilbao effect'. Later cities found copying it was harder than it looked.",
+   "source": "Guggenheim Museum Bilbao",
+   "url": "https://en.wikipedia.org/wiki/Guggenheim_Museum_Bilbao"
+  },
+  {
+   "id": "fact-vermeer-painted-only-about-three-dozen-known-works",
+   "category": "Art",
+   "title": "Vermeer painted only about three dozen known works",
+   "body": "The Dutch painter Johannes Vermeer, born in 1632 in Delft, left a small body of work, with around 34 to 37 paintings generally attributed to him. He worked slowly and was little known after his death, until a 19th-century critic revived interest. Girl with a Pearl Earring is now a symbol of Dutch art.",
+   "source": "Mauritshuis; Rijksmuseum",
+   "url": "https://en.wikipedia.org/wiki/Johannes_Vermeer"
+  },
+  {
+   "id": "fact-a-marathon-is-42-195-kilometres-because-of-london-1908",
+   "category": "Sport",
+   "title": "A marathon is 42.195 kilometres because of London 1908",
+   "body": "Early Olympic marathons were about 40 kilometres. At the 1908 London Games the course was set to run from Windsor Castle to the stadium, which came to 26 miles and 385 yards, or 42.195 kilometres. The distance was formally standardised in 1921 and has been used ever since.",
+   "source": "World Athletics",
+   "url": "https://en.wikipedia.org/wiki/Marathon"
+  },
+  {
+   "id": "fact-cricket-s-first-test-match-was-in-1877",
+   "category": "Sport",
+   "title": "Cricket's first Test match was in 1877",
+   "body": "The first official Test match took place at the Melbourne Cricket Ground in March 1877, between Australia and England. Australia won by 45 runs. Test cricket, played over up to five days, is the sport's oldest international format and the Ashes series between the same two teams began in 1882.",
+   "source": "International Cricket Council",
+   "url": "https://en.wikipedia.org/wiki/Test_cricket"
+  },
+  {
+   "id": "fact-descartes-i-think-therefore-i-am-was-a-response-to-doubt",
+   "category": "Philosophy",
+   "title": "Descartes' 'I think, therefore I am' was a response to doubt",
+   "body": "In his 1637 Discourse on Method and 1641 Meditations, René Descartes tried doubting everything he could. He realised that even a deceiving demon could not make him doubt that he, the doubter, existed. This sentence, 'cogito, ergo sum' in Latin, became the foundation for his philosophy and a landmark of modern Western thought.",
+   "source": "Descartes, Meditations on First Philosophy, 1641",
+   "url": "https://en.wikipedia.org/wiki/Cogito,_ergo_sum"
+  },
+  {
+   "id": "fact-occam-s-razor-favours-simpler-explanations",
+   "category": "Philosophy",
+   "title": "Occam's razor favours simpler explanations",
+   "body": "Attributed to the 14th-century English friar William of Ockham, the principle says not to multiply assumptions beyond necessity. Among explanations that fit the evidence equally well, prefer the one with fewer assumptions. It is a rule of thumb, not a law: simpler theories are easier to test, but nature is not obliged to be simple.",
+   "source": "Encyclopaedia Britannica",
+   "url": "https://en.wikipedia.org/wiki/Occam%27s_razor"
+  },
+  {
+   "id": "fact-albert-mehrabian-s-7-38-55-figure-is-widely-misused",
+   "category": "Communication",
+   "title": "Albert Mehrabian's '7-38-55' figure is widely misused",
+   "body": "Mehrabian's 1960s experiments found that when a person's words conflicted with their tone and facial expression about feelings, listeners relied more on tone and face. This was popularised as 'only 7 percent of communication is words'. Mehrabian himself has said the numbers apply only to those narrow situations of liking, not to communication in general.",
+   "source": "Mehrabian, Silent Messages",
+   "url": "https://en.wikipedia.org/wiki/Albert_Mehrabian"
+  },
+  {
+   "id": "fact-active-listening-means-reflecting-back-what-you-heard",
+   "category": "Communication",
+   "title": "Active listening means reflecting back what you heard",
+   "body": "Carl Rogers and Richard Farson described active listening in 1957 as restating the speaker's message and feelings in your own words, checking you understood before responding. The technique is taught in counselling, medicine and negotiation. It slows conversations slightly but reduces misunderstandings, because the speaker can correct you at once.",
+   "source": "Rogers & Farson, Active Listening, 1957",
+   "url": "https://en.wikipedia.org/wiki/Active_listening"
+  },
+  {
+   "id": "fact-habit-loops-have-a-cue-a-routine-and-a-reward",
+   "category": "Habits",
+   "title": "Habit loops have a cue, a routine and a reward",
+   "body": "Charles Duhigg popularised a three-part loop in The Power of Habit (2012), based on research by neuroscientists at MIT in the 1990s on rats in mazes. A cue triggers a routine, which earns a reward, and repetition makes the sequence automatic. Changing a habit is easier by keeping the cue and reward while swapping the routine.",
+   "source": "Graybiel et al., MIT; Duhigg, 2012",
+   "url": "https://en.wikipedia.org/wiki/Habit"
+  },
+  {
+   "id": "fact-if-then-plans-follow-through",
+   "category": "Habits",
+   "title": "If-then plans help people follow through",
+   "body": "Peter Gollwitzer found that stating plans in an 'if X happens, then I will do Y' format helps people act on goals. A 2006 meta-analysis of 94 studies by Gollwitzer and Sheeran found a medium-to-large effect on goal achievement. The plan hands the decision to a situation cue instead of leaving it to in-the-moment willpower.",
+   "source": "Gollwitzer & Sheeran, Advances in Experimental Social Psychology, 2006",
+   "url": "https://en.wikipedia.org/wiki/Implementation_intention"
+  },
+  {
+   "id": "fact-the-eisenhower-matrix-sorts-tasks-by-urgent-and-important",
+   "category": "Productivity",
+   "title": "The Eisenhower matrix sorts tasks by urgent and important",
+   "body": "Named after US President Dwight Eisenhower, who reportedly said the urgent are seldom important and the important seldom urgent, the matrix places tasks in four boxes: do now, schedule, delegate or drop. Stephen Covey popularised it in 1989. Its value is in forcing you to notice that important work often has no deadline pressure.",
+   "source": "Covey, The 7 Habits of Highly Effective People, 1989",
+   "url": "https://en.wikipedia.org/wiki/Time_management"
+  },
+  {
+   "id": "fact-git-was-created-in-two-weeks-by-linus-torvalds",
+   "category": "Programming",
+   "title": "Git was created in two weeks by Linus Torvalds",
+   "body": "Linus Torvalds began writing Git in April 2005 after the Linux kernel lost free access to its version-control tool, BitKeeper. Within days it could manage its own source code, and kernel 2.6.12 was released using it by June. Git is now the most widely used version control system in software.",
+   "source": "Linux kernel mailing list, 2005",
+   "url": "https://en.wikipedia.org/wiki/Git"
+  },
+  {
+   "id": "fact-javascript-was-written-in-ten-days-in-1995",
+   "category": "Programming",
+   "title": "JavaScript was written in ten days in 1995",
+   "body": "Brendan Eich, working at Netscape, created the first version of JavaScript in about ten days in May 1995, originally under the name Mocha. It was renamed for marketing reasons around Java's popularity, though the languages are unrelated. It now runs in every web browser and, with Node.js, on servers.",
+   "source": "Eich, interviews; Netscape",
+   "url": "https://en.wikipedia.org/wiki/JavaScript"
+  },
+  {
+   "id": "fact-the-first-smartphone-with-a-touchscreen-arrived-in-1994",
+   "category": "Gadgets",
+   "title": "The first smartphone with a touchscreen arrived in 1994",
+   "body": "IBM's Simon Personal Communicator, shown in 1992 and sold in 1994 by BellSouth, combined a cellular phone with a touchscreen, calendar and email. It cost about 900 US dollars with a contract and had under an hour of battery life. Around 50,000 were sold, and it is often called the first smartphone.",
+   "source": "Computer History Museum",
+   "url": "https://en.wikipedia.org/wiki/IBM_Simon"
+  },
+  {
+   "id": "fact-the-qwerty-layout-dates-to-the-1870s-typewriter",
+   "category": "Design",
+   "title": "The QWERTY layout dates to the 1870s typewriter",
+   "body": "The QWERTY keyboard arrived on the Sholes and Glidden typewriter sold from 1873. A popular story says it was to slow typists and prevent jams; historians think it was more about the mechanical arrangement and telegraph operators' needs. Once typists learned it, the layout stuck, an example of path dependence.",
+   "source": "Smithsonian",
+   "url": "https://en.wikipedia.org/wiki/QWERTY"
+  },
+  {
+   "id": "fact-the-london-underground-map-uses-a-diagram-not-geography",
+   "category": "Design",
+   "title": "The London Underground map uses a diagram, not geography",
+   "body": "Harry Beck, an engineering draughtsman, designed a schematic Tube map in 1931. He straightened lines, evened out station spacing and used only vertical, horizontal and 45-degree angles. London Transport first printed it in 1933 and it was a hit. Many metro maps worldwide copy the approach.",
+   "source": "London Transport Museum",
+   "url": "https://en.wikipedia.org/wiki/Tube_map"
+  },
+  {
+   "id": "fact-two-factor-login-blocked-bots",
+   "category": "Security",
+   "title": "Two-factor login blocked most bot attacks",
+   "body": "Google reported in 2019 that adding a basic SMS code to a password blocked 100 percent of automated bots and 96 percent of bulk phishing attacks in its tests. Hardware security keys and app-based codes did even better against targeted attacks. A second factor helps because a stolen password alone no longer opens the account.",
+   "source": "Google security blog, 2019",
+   "url": "https://en.wikipedia.org/wiki/Multi-factor_authentication"
+  },
+  {
+   "id": "fact-public-key-cryptography-lets-strangers-share-secrets",
+   "category": "Security",
+   "title": "Public-key cryptography lets strangers share secrets",
+   "body": "In 1976 Whitfield Diffie and Martin Hellman published a method letting two people agree on a secret key over an open channel. In 1977 Rivest, Shamir and Adleman devised RSA, the first widely used public-key system. Browsers use descendants of these ideas every time they open a secure website.",
+   "source": "Diffie & Hellman, 1976",
+   "url": "https://en.wikipedia.org/wiki/Public-key_cryptography"
+  },
+  {
+   "id": "fact-most-startups-need-more-than-one-try",
+   "category": "Startups",
+   "title": "Most startups need more than one try",
+   "body": "Studies of venture-backed companies, such as Harvard Business School's Shikhar Ghosh's 2012 research, found that about three in four did not return investors' capital. Many founders succeeded only after pivoting, as Slack did when its game company turned its internal chat tool into the product. Plans often change on contact with customers.",
+   "source": "Ghosh, Harvard Business School, 2012",
+   "url": "https://en.wikipedia.org/wiki/Startup_company"
+  },
+  {
+   "id": "fact-toyota-s-lean-production-inspired-the-five-whys",
+   "category": "Business & startups",
+   "title": "Toyota's lean production inspired the 'five whys'",
+   "body": "Taiichi Ohno, Toyota's production engineer, popularised asking 'why' five times to reach a root cause instead of a symptom. If a machine stopped, the first answer might be a blown fuse, but repeated questioning could reveal a lack of lubrication. The method is now used in manufacturing, software and healthcare.",
+   "source": "Ohno, Toyota Production System, 1988",
+   "url": "https://en.wikipedia.org/wiki/Five_whys"
+  },
+  {
+   "id": "fact-supply-and-demand-set-prices-in-a-simple-market",
+   "category": "Economics",
+   "title": "Supply and demand set prices in a simple market",
+   "body": "When more people want a good than there is supply, prices tend to rise, which encourages more production and discourages buying until the market clears. The diagram with two crossing lines was popularised by Alfred Marshall in his 1890 textbook. Real markets are messier, with regulation and imperfect information, but the model is a starting point.",
+   "source": "Marshall, Principles of Economics, 1890",
+   "url": "https://en.wikipedia.org/wiki/Supply_and_demand"
+  },
+  {
+   "id": "fact-gdp-measures-output-not-wellbeing",
+   "category": "Economics",
+   "title": "GDP measures output, not wellbeing",
+   "body": "Gross domestic product totals the value of final goods and services produced in a country in a year. Simon Kuznets, who helped design it in the 1930s, warned that the welfare of a nation can scarcely be inferred from a measure of national income. It leaves out unpaid work, leisure and environmental damage.",
+   "source": "Kuznets, National Income, 1934",
+   "url": "https://en.wikipedia.org/wiki/Gross_domestic_product"
+  },
+  {
+   "id": "fact-the-first-oscars-ceremony-lasted-about-fifteen-minutes",
+   "category": "Movies & TV",
+   "title": "The first Oscars ceremony lasted about fifteen minutes",
+   "body": "The first Academy Awards were held on 16 May 1929 at the Hollywood Roosevelt Hotel, with about 270 guests. The winners had been announced months earlier, so the ceremony itself was brief. Wings won the top prize for Outstanding Picture. The event was first broadcast on radio in 1930 and on television in 1953.",
+   "source": "Academy of Motion Picture Arts and Sciences",
+   "url": "https://en.wikipedia.org/wiki/1st_Academy_Awards"
+  },
+  {
+   "id": "fact-neutron-stars-pack-a-mountain-s-mass-into-a-teaspoon",
+   "category": "Space",
+   "title": "Neutron stars pack a mountain's mass into a teaspoon",
+   "body": "A neutron star is the collapsed core of a massive star, around 20 kilometres wide yet heavier than our Sun. A teaspoon of its material would weigh billions of tonnes on Earth. Some, called pulsars, spin hundreds of times per second, sweeping beams of radiation across space like a lighthouse.",
+   "source": "NASA",
+   "url": "https://en.wikipedia.org/wiki/Neutron_star"
+  },
+  {
+   "id": "fact-sound-travels-about-343-metres-per-second-in-air",
+   "category": "Physics",
+   "title": "Sound travels about 343 metres per second in air",
+   "body": "At 20 degrees Celsius, sound moves through air at about 343 metres per second, around 1,235 kilometres per hour. It is faster in water, about 1,480 metres per second, and faster still in steel. Because light travels almost a million times faster than sound, you see lightning before you hear thunder.",
+   "source": "NIST",
+   "url": "https://en.wikipedia.org/wiki/Speed_of_sound"
+  },
+  {
+   "id": "fact-sleep-has-repeating-cycles-of-about-90-minutes",
+   "category": "Human body & mind",
+   "title": "Sleep has repeating cycles of about 90 minutes",
+   "body": "During a night, the brain cycles through lighter sleep, deep slow-wave sleep and rapid eye movement (REM) sleep, each cycle lasting around 90 minutes. Deep sleep dominates early in the night, and REM periods lengthen toward morning. Most adults need seven or more hours, according to a 2015 consensus statement.",
+   "source": "Watson et al., Sleep, 2015",
+   "url": "https://en.wikipedia.org/wiki/Sleep_cycle"
+  },
+  {
+   "id": "fact-vatican-city-is-the-world-s-smallest-country",
+   "category": "Countries",
+   "title": "Vatican City is the world's smallest country",
+   "body": "Vatican City covers about 0.44 square kilometres, around a sixth the size of New York's Central Park, and has fewer than 1,000 residents. It became an independent state under the Lateran Treaty with Italy in 1929. It issues its own stamps and has its own postal service and radio.",
+   "source": "Holy See",
+   "url": "https://en.wikipedia.org/wiki/Vatican_City"
+  },
+  {
+   "id": "fact-mahatma-gandhi-led-the-1930-salt-march",
+   "category": "World leaders",
+   "title": "Mahatma Gandhi led the 1930 Salt March",
+   "body": "On 12 March 1930 Gandhi began a 24-day march of about 390 kilometres from Sabarmati to Dandi in Gujarat to protest the British salt tax. At the coast on 6 April he made salt from seawater, defying the law. Thousands joined and were arrested, and it became a landmark of nonviolent resistance.",
+   "source": "Encyclopaedia Britannica",
+   "url": "https://en.wikipedia.org/wiki/Salt_March"
+  },
+  {
+   "id": "fact-the-printing-press-arrived-in-europe-around-1450",
+   "category": "History",
+   "title": "The printing press arrived in Europe around 1450",
+   "body": "Johannes Gutenberg, a goldsmith in Mainz, developed movable-type printing in Europe around 1440 to 1450. His Bible, completed about 1455, is the first major book printed this way. Within fifty years, millions of books had been printed across Europe, cutting prices and spreading literacy and new ideas.",
+   "source": "British Library",
+   "url": "https://en.wikipedia.org/wiki/Printing_press"
+  },
+  {
+   "id": "fact-alphago-beat-lee-sedol-4-to-1-in-2016",
+   "category": "AI",
+   "title": "AlphaGo beat Lee Sedol 4 to 1 in 2016",
+   "body": "In March 2016, DeepMind's AlphaGo defeated 18-time world champion Lee Sedol 4-1 in a five-game Go match in Seoul. Experts had thought such a win was about a decade away because Go has far more possible positions than chess. Move 37 in game two surprised commentators with an unconventional idea.",
+   "source": "DeepMind; Silver et al., Nature, 2016",
+   "url": "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol"
+  }
+ ]
+}
