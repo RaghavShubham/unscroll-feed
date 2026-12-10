@@ -1,0 +1,611 @@
+{
+ "version": 1,
+ "date": "2026-12-10",
+ "generatedAt": "2026-12-10T06:25:07Z",
+ "lesson": {
+  "day": 13,
+  "title": "Citations and grounded answers · The Claude API: messages, models, limits",
+  "cards": [
+   {
+    "title": "Why grounded answers matter",
+    "body": "A grounded answer is one the model builds from text you supplied, rather than from its memory of training data. This matters because models can state wrong things confidently. When you paste in a policy, a contract or a manual and ask the model to answer only from it, you shrink the room for invention and make each claim checkable against a source a person can read."
+   },
+   {
+    "title": "What a citation is",
+    "body": "A citation ties a sentence in the answer to the exact passage that supports it. Instead of 'trust me', the model says 'this came from section 4, paragraph 2'. Anthropic's API has a citations feature: you attach documents and switch citations on, and the response comes back with the quoted passages and their locations alongside the text, so your app can show clickable evidence."
+   },
+   {
+    "title": "Citations can still be wrong",
+    "body": "A citation proves where a claim came from only if you check it. Models can paraphrase loosely, pick a passage that is related but does not really prove the point, or miss a contradicting passage elsewhere. Built-in citation features help because the quoted text is returned by the system, not retyped from memory. Still, for anything important, open the source and read the lines yourself."
+   },
+   {
+    "title": "Asking for 'I don't know'",
+    "body": "Grounding works best when the model is allowed to say the documents do not contain the answer. Tell it plainly: 'If the text does not answer this, say so.' Without that permission, models tend to fill gaps with plausible guesses. A useful test is to ask a question you know the documents cannot answer and see whether the model admits it."
+   },
+   {
+    "title": "The Messages API in one picture",
+    "body": "The Claude API's main endpoint is called Messages. You send a list of messages, each with a role, either user or assistant, plus an optional system prompt that sets behaviour. The model replies with one new assistant message. It is a plain web request: you need an API key, a model name, a maximum reply length and your list of messages."
+   },
+   {
+    "title": "The API remembers nothing",
+    "body": "Each request stands alone. If you want a conversation, your app must send the whole history again every time: earlier questions, earlier answers and any documents. That is why long chats cost more per turn, and why the context window, the most text the model can consider at once, is the limit that matters. Chat apps hide this bookkeeping; the API makes you do it."
+   },
+   {
+    "title": "Choosing a model",
+    "body": "Anthropic offers several models in a family, ranging from small and fast to large and most capable. Smaller ones cost less and answer quickly, which suits sorting, extracting or simple questions. Larger ones suit hard reasoning and long, tricky tasks. A sensible habit is to start with a cheaper model, test on real examples, and move up only where it fails. Model names change, so check the docs."
+   },
+   {
+    "title": "Limits you will meet",
+    "body": "Four limits appear quickly. The context window caps input plus output. A max_tokens setting, which you must provide, caps the reply, and the response's stop reason tells you if it was cut off. Rate limits cap requests and tokens per minute, returning an error you should retry after a pause. And you pay per token, counted on both input and output, shown in each response's usage field."
+   }
+  ],
+  "quiz": {
+   "q": "Why must an app send the full conversation with every Claude API request?",
+   "options": [
+    "The API does not remember earlier requests",
+    "It makes answers shorter",
+    "Rate limits require it",
+    "Citations only work that way"
+   ],
+   "answer": 0
+  },
+  "tryIt": "Pick a one-page document you know well, such as a rental agreement or a manual. Ask an AI chat tool three questions about it, telling it to quote the supporting sentence for each answer. Then add a fourth question the page cannot answer and see whether it says so honestly.",
+  "readMore": [
+   {
+    "title": "Citations in the Claude API (docs)",
+    "url": "https://docs.claude.com/en/docs/build-with-claude/citations"
+   },
+   {
+    "title": "Messages API reference",
+    "url": "https://docs.claude.com/en/api/messages"
+   },
+   {
+    "title": "Rate limits (docs)",
+    "url": "https://docs.claude.com/en/api/rate-limits"
+   },
+   {
+    "title": "Retrieval-augmented generation (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation"
+   }
+  ]
+ },
+ "hn": [],
+ "ideas": [
+  {
+   "id": "idea-hard-things-about-hard-things-wartime",
+   "title": "Peacetime and wartime leaders",
+   "body": "Ben Horowitz argues that a company in comfortable times needs a leader who sets broad goals and tolerates experiments, while one fighting for survival needs sharp focus, fast decisions and little debate. The same person must often switch styles as conditions change, and pretending it is always peacetime is how firms drift into trouble.",
+   "source": "Ben Horowitz, The Hard Thing About Hard Things",
+   "url": "https://en.wikipedia.org/wiki/Ben_Horowitz"
+  },
+  {
+   "id": "idea-gift-of-fear-intuition",
+   "title": "Treat unease as data",
+   "body": "Gavin de Becker claims that sudden unease about a person or place is often your mind quickly noticing small cues you could not name. His advice is to treat that feeling as information worth acting on, such as leaving a lift or changing route, instead of overriding it for politeness. You can be courteous and still be careful.",
+   "source": "Gavin de Becker, The Gift of Fear",
+   "url": "https://en.wikipedia.org/wiki/The_Gift_of_Fear"
+  },
+  {
+   "id": "idea-mind-of-a-mnemonist-memory-palace",
+   "title": "Memory loves places",
+   "body": "Cognitive writers describe the method of loci: to remember a list, imagine walking through a familiar building and leave each item at a distinct spot. Later you stroll the route and pick them up. It works because human memory for places and images is far stronger than for abstract sequences, so you borrow that strength for lists.",
+   "source": "Joshua Foer, Moonwalking with Einstein",
+   "url": "https://en.wikipedia.org/wiki/Moonwalking_with_Einstein"
+  },
+  {
+   "id": "idea-wealth-of-networks-commons-production",
+   "title": "Strangers can build together",
+   "body": "Yochai Benkler argued that the internet lets large groups of unpaid people produce valuable things, such as software and encyclopedias, without a firm directing them or prices steering them. Small contributions from many people, divided into modular pieces, can add up. He called this commons-based peer production, a third way of organising work beside markets and companies.",
+   "source": "Yochai Benkler, The Wealth of Networks",
+   "url": "https://en.wikipedia.org/wiki/Commons-based_peer_production"
+  },
+  {
+   "id": "idea-orientalism-who-describes-whom",
+   "title": "Who gets to describe whom",
+   "body": "Edward Said argued that Western scholars and writers long portrayed 'the East' through a lens that suited their own power and assumptions, treating it as exotic, static and in need of management. The lesson is broader than one region: when one group does all the describing of another, the description tells you as much about the describer.",
+   "source": "Edward Said, Orientalism",
+   "url": "https://en.wikipedia.org/wiki/Orientalism_(book)"
+  },
+  {
+   "id": "idea-ethics-of-ambiguity-freedom-with-others",
+   "title": "Your freedom needs others' freedom",
+   "body": "Simone de Beauvoir argued that people are not fixed by nature and must create meaning through chosen projects. But she added that my freedom is hollow if it rests on someone else's being denied theirs. Real freedom, in her view, means willing the freedom of others too, because our projects only matter within a world shared with other free people.",
+   "source": "Simone de Beauvoir, The Ethics of Ambiguity",
+   "url": "https://en.wikipedia.org/wiki/The_Ethics_of_Ambiguity"
+  },
+  {
+   "id": "idea-principles-of-scientific-management-time-study",
+   "title": "Measure the work, not the worker",
+   "body": "Frederick Taylor proposed timing each step of a task and redesigning it to remove wasted motion, which raised output on factory floors. Critics rightly note it could treat people as machines. The durable insight is that process, not effort alone, drives results: asking where time actually goes often reveals fixes nobody had noticed.",
+   "source": "Frederick Taylor, The Principles of Scientific Management",
+   "url": "https://en.wikipedia.org/wiki/The_Principles_of_Scientific_Management"
+  },
+  {
+   "id": "idea-things-fall-apart-clash-change",
+   "title": "Change arrives from outside and within",
+   "body": "Chinua Achebe's novel follows Okonkwo, a proud leader in a Igbo village, as missionaries and colonial administrators arrive and his society's certainties unravel. The story shows that a community is shaped by inner tensions as well as outside pressure, and that rigid pride makes people brittle when the world shifts around them.",
+   "source": "Chinua Achebe, Things Fall Apart",
+   "url": "https://en.wikipedia.org/wiki/Things_Fall_Apart"
+  },
+  {
+   "id": "idea-sleep-debt-why-we-sleep-caution",
+   "title": "Sleep is not optional maintenance",
+   "body": "Matthew Walker's popular book argues that sleep supports memory, mood and health, and that cutting it short has real costs. Some specific claims in it have been criticised as overstated, so take the broad point with care: regular, adequate sleep helps thinking, and treating it as the first thing to sacrifice usually backfires.",
+   "source": "Matthew Walker, Why We Sleep",
+   "url": "https://en.wikipedia.org/wiki/Why_We_Sleep"
+  },
+  {
+   "id": "idea-economy-of-esteem-signalling",
+   "title": "Spending can be a message",
+   "body": "Thorstein Veblen observed that some people buy things mainly to show status, not to enjoy them, a pattern he called conspicuous consumption. Luxury goods whose appeal rises with price are named after him as Veblen goods. Seeing purchases as signals explains why people pay for labels and why a price cut can sometimes lower demand.",
+   "source": "Thorstein Veblen, The Theory of the Leisure Class",
+   "url": "https://en.wikipedia.org/wiki/The_Theory_of_the_Leisure_Class"
+  },
+  {
+   "id": "idea-genius-of-design-form-follows-function",
+   "title": "Form follows function, mostly",
+   "body": "Architect Louis Sullivan wrote in 1896 that the shape of a building should follow what it is for. The phrase became a rallying cry for modern design: begin with purpose, then let appearance emerge from it. Later designers debated how strictly to apply it, but it still helps as a test: what is this ornament doing?",
+   "source": "Louis Sullivan, The Tall Office Building Artistically Considered",
+   "url": "https://en.wikipedia.org/wiki/Form_follows_function"
+  },
+  {
+   "id": "idea-grit-passion-perseverance",
+   "title": "Stamina can matter beside talent",
+   "body": "Angela Duckworth proposed that long-term success depends not only on talent but on grit, sustained effort toward a goal over years. Later studies found the effect smaller than first claimed and overlapping with general conscientiousness. A modest takeaway holds: picking a direction and staying with it through dull stretches usually beats frequent restarts.",
+   "source": "Angela Duckworth, Grit",
+   "url": "https://en.wikipedia.org/wiki/Grit_(personality_trait)"
+  }
+ ],
+ "unlock": [
+  {
+   "id": "unlock-citations-return-exact-quotes",
+   "title": "Citations return the exact quote",
+   "subtitle": "Claude's citations feature hands back quoted source text.",
+   "body": "Anthropic's API has a citations feature, launched in January 2025. You attach documents and enable citations, and the response includes the cited passages with their locations, such as page ranges for PDFs or character ranges for plain text. Because the system returns the quoted text itself, the quote is not retyped from the model's memory, which makes spot-checking an answer far quicker than hunting through a document by hand.",
+   "source": "Anthropic API docs, Citations",
+   "url": "https://docs.claude.com/en/docs/build-with-claude/citations"
+  },
+  {
+   "id": "unlock-api-is-stateless",
+   "title": "The API forgets between requests",
+   "subtitle": "Each Claude API call stands alone; you resend history.",
+   "body": "The Messages API is stateless: the server does not keep your conversation between calls. Your app sends the whole list of earlier user and assistant messages each time, and the model reads them as fresh input. That is why longer chats use more tokens per turn, and why the context window, which counts everything sent plus the reply, is the practical ceiling on a conversation's length.",
+   "source": "Anthropic API docs, Messages",
+   "url": "https://docs.claude.com/en/api/messages"
+  },
+  {
+   "id": "unlock-rag-paper-2020",
+   "title": "RAG was named in a 2020 paper",
+   "subtitle": "Retrieval-augmented generation came from Lewis et al.",
+   "body": "The term retrieval-augmented generation, or RAG, comes from a 2020 paper by Patrick Lewis and colleagues at Facebook AI Research, University College London and New York University. It combined a text generator with a search step over Wikipedia passages, and beat comparable models on several open-domain question tasks. The idea now underlies most chat-with-your-documents tools, which fetch relevant text first and answer from it.",
+   "source": "Lewis et al., Retrieval-Augmented Generation (NeurIPS 2020)",
+   "url": "https://arxiv.org/abs/2005.11401"
+  },
+  {
+   "id": "unlock-lost-in-the-middle",
+   "title": "Models miss facts in the middle",
+   "subtitle": "Accuracy dips when evidence sits mid-document.",
+   "body": "A 2023 Stanford study by Nelson Liu and colleagues tested language models on question answering with many documents. Performance was highest when the answer sat at the beginning or end of the input and dropped noticeably when it sat in the middle, a U-shaped curve. Newer models have improved, but the finding is why long prompts should put key material first or last, and why trimming irrelevant text helps.",
+   "source": "Liu et al., Lost in the Middle (2023)",
+   "url": "https://arxiv.org/abs/2307.03172"
+  },
+  {
+   "id": "unlock-how-gps-time-works",
+   "title": "GPS depends on relativity",
+   "subtitle": "Satellite clocks drift about 38 microseconds a day.",
+   "body": "GPS satellites orbit about 20,200 kilometres up, where clocks run slightly differently from clocks on the ground. Gravity makes them tick faster by roughly 45 microseconds a day, while their speed slows them by about 7, a net gain near 38 microseconds. Left uncorrected, position errors would grow by roughly 10 kilometres a day, so engineers build the correction into the system.",
+   "source": "Neil Ashby, Relativity in the Global Positioning System, Living Reviews in Relativity (2003)",
+   "url": "https://en.wikipedia.org/wiki/Error_analysis_for_the_Global_Positioning_System"
+  },
+  {
+   "id": "unlock-penicillin-ww2-scale",
+   "title": "Penicillin was scaled up in a war",
+   "subtitle": "Output went from lab scraps to millions of doses.",
+   "body": "Alexander Fleming noticed in 1928 that mould killed bacteria, but it took Howard Florey, Ernst Chain and colleagues to turn it into a drug around 1940 to 1941. Production was then scaled by American companies, and by D-Day in June 1944 the Allies had enough for about 2.3 million doses for wounded troops. Fleming, Florey and Chain shared the 1945 Nobel Prize in Physiology or Medicine.",
+   "source": "Nobel Prize 1945; Wikipedia, History of penicillin",
+   "url": "https://en.wikipedia.org/wiki/History_of_penicillin"
+  },
+  {
+   "id": "unlock-phone-presence-brain-drain",
+   "title": "A phone's presence can cost focus",
+   "subtitle": "Ward et al. (2017) tested 520 people.",
+   "body": "In a 2017 study by Adrian Ward and colleagues, 520 university students did attention and reasoning tasks with their phones on the desk, in a pocket or bag, or in another room. Those with the phone in another room scored best, and those with it on the desk worst, even though the phones were silent. The authors called this a 'brain drain', though later attempts to replicate it have had mixed results.",
+   "source": "Ward et al., Journal of the Association for Consumer Research (2017)",
+   "url": "https://www.journals.uchicago.edu/doi/10.1086/691462"
+  },
+  {
+   "id": "unlock-task-switching-23-minutes",
+   "title": "Interruptions take time to recover from",
+   "subtitle": "Mark's team measured about 23 minutes to return to a task.",
+   "body": "Gloria Mark and colleagues observed office workers in 2004 and reported that after an interruption it took on average about 23 minutes and 15 seconds to return to the original task, though people often did other work in between. The figure is a field average, not a rule for everyone, but it shows that the cost of a quick check is often larger than the seconds it seems to take.",
+   "source": "Mark, Gonzalez & Harris, Chi 2005, 'No task left behind?'",
+   "url": "https://dl.acm.org/doi/10.1145/1054972.1055017"
+  }
+ ],
+ "facts": [
+  {
+   "id": "fact-mitochondria-carry-their-own-dna",
+   "category": "Biology",
+   "title": "Mitochondria carry their own DNA",
+   "body": "Almost every human cell has mitochondria, the structures that make usable energy, and each carries a small ring of its own DNA of about 16,569 letters. It is inherited almost entirely from the mother. Scientists think mitochondria descend from bacteria engulfed by an ancestral cell over a billion years ago.",
+   "source": "Anderson et al., Nature, 1981; Wikipedia, Mitochondrion",
+   "url": "https://en.wikipedia.org/wiki/Mitochondrion"
+  },
+  {
+   "id": "fact-your-gut-holds-trillions-of-microbes",
+   "category": "Biology",
+   "title": "Your gut holds trillions of microbes",
+   "body": "The human gut hosts roughly as many bacterial cells as the body has human cells, on the order of 38 trillion each, according to a 2016 estimate by Sender, Fuchs and Milo. They help digest fibre and train the immune system. The old claim that bacteria outnumber us ten to one was revised downward.",
+   "source": "Sender, Fuchs & Milo, PLOS Biology, 2016",
+   "url": "https://en.wikipedia.org/wiki/Gut_microbiota"
+  },
+  {
+   "id": "fact-tardigrades-survive-extreme-conditions",
+   "category": "Biology",
+   "title": "Tardigrades survive extreme conditions",
+   "body": "Tardigrades, tiny animals about half a millimetre long, can dry out and curl into a dormant state called a tun. In that state they have survived temperatures near absolute zero and, in a 2007 satellite experiment, exposure to open space. They are not immortal, but they are among the toughest animals known.",
+   "source": "Jönsson et al., Current Biology, 2008",
+   "url": "https://en.wikipedia.org/wiki/Tardigrade"
+  },
+  {
+   "id": "fact-parkinson-s-law-of-work",
+   "category": "Productivity",
+   "title": "Parkinson's law of work",
+   "body": "Cyril Northcote Parkinson wrote in a 1955 essay that work expands to fill the time available for its completion. He drew it from observing growing civil-service staffs, but it applies to personal tasks too: an hour-long task given a whole afternoon tends to take the afternoon. Shorter, firm deadlines often tighten work.",
+   "source": "C. N. Parkinson, The Economist, 1955",
+   "url": "https://en.wikipedia.org/wiki/Parkinson%27s_law"
+  },
+  {
+   "id": "fact-getting-things-done-capture-everything",
+   "category": "Productivity",
+   "title": "Getting Things Done: capture everything",
+   "body": "David Allen's 2001 method starts by writing every open commitment into a trusted list so your mind stops holding them. His sorting rule is to do anything that takes under two minutes right away and schedule or delegate the rest. The claim is that unrecorded tasks nag at attention while recorded ones do not.",
+   "source": "David Allen, Getting Things Done, 2001",
+   "url": "https://en.wikipedia.org/wiki/Getting_Things_Done"
+  },
+  {
+   "id": "fact-hammurabi-s-code-was-carved-in-stone",
+   "category": "Ancient",
+   "title": "Hammurabi's code was carved in stone",
+   "body": "King Hammurabi of Babylon had about 282 laws inscribed on a tall black stone pillar around 1754 BCE. Many follow an 'if this, then that' pattern, such as setting penalties for specific harms. The stele was found at Susa in 1901 and is now in the Louvre in Paris.",
+   "source": "Louvre Museum; Wikipedia, Code of Hammurabi",
+   "url": "https://en.wikipedia.org/wiki/Code_of_Hammurabi"
+  },
+  {
+   "id": "fact-the-terracotta-army-was-found-by-farmers",
+   "category": "Ancient",
+   "title": "The Terracotta Army was found by farmers",
+   "body": "In 1974, farmers digging a well near Xi'an, China, struck fragments of clay soldiers. The site holds thousands of life-size figures buried with Qin Shi Huang, China's first emperor, who died in 210 BCE. Archaeologists estimate more than 8,000 soldiers, each with individual faces.",
+   "source": "UNESCO World Heritage listing, 1987",
+   "url": "https://en.wikipedia.org/wiki/Terracotta_Army"
+  },
+  {
+   "id": "fact-osamu-tezuka-shaped-modern-manga",
+   "category": "Anime & manga",
+   "title": "Osamu Tezuka shaped modern manga",
+   "body": "Osamu Tezuka, trained as a doctor, began publishing manga in the late 1940s and produced an enormous body of work. His cinematic framing and large expressive eyes influenced later artists. Works like Astro Boy and Kimba the White Lion made him known as the god of manga.",
+   "source": "Wikipedia, Osamu Tezuka",
+   "url": "https://en.wikipedia.org/wiki/Osamu_Tezuka"
+  },
+  {
+   "id": "fact-studio-ghibli-was-founded-in-1985",
+   "category": "Anime & manga",
+   "title": "Studio Ghibli was founded in 1985",
+   "body": "Hayao Miyazaki and Isao Takahata founded Studio Ghibli in 1985 with producer Toshio Suzuki. Spirited Away, released in 2001, won the Academy Award for Best Animated Feature in 2003, the only hand-drawn, non-English film to do so at that time. The name comes from an Italian word for a desert wind.",
+   "source": "Academy of Motion Picture Arts and Sciences; Wikipedia, Studio Ghibli",
+   "url": "https://en.wikipedia.org/wiki/Studio_Ghibli"
+  },
+  {
+   "id": "fact-cave-paintings-are-tens-of-thousands-of-years-old",
+   "category": "Art",
+   "title": "Cave paintings are tens of thousands of years old",
+   "body": "Paintings in the cave of Lascaux in France are about 17,000 years old, but older art exists. A 2018 study dated a red hand stencil and animal figures in Spanish caves to at least 64,000 years ago, which would mean Neanderthals made them. Dating methods are debated, so figures are estimates.",
+   "source": "Hoffmann et al., Science, 2018; Wikipedia, Lascaux",
+   "url": "https://en.wikipedia.org/wiki/Lascaux"
+  },
+  {
+   "id": "fact-impressionism-got-its-name-from-an-insult",
+   "category": "Art",
+   "title": "Impressionism got its name from an insult",
+   "body": "The name came from a critic's mocking review in 1874 of Claude Monet's painting Impression, Sunrise, shown in an independent exhibition by artists rejected by the official Paris Salon. The group adopted the label. Their loose brushwork and interest in changing light broke from polished academic painting.",
+   "source": "Wikipedia, Impression, Sunrise",
+   "url": "https://en.wikipedia.org/wiki/Impression,_Sunrise"
+  },
+  {
+   "id": "fact-frankenstein-was-written-by-a-teenager",
+   "category": "Books",
+   "title": "Frankenstein was written by a teenager",
+   "body": "Mary Shelley began writing Frankenstein in 1816, aged 18, during a rainy summer by Lake Geneva when she and friends challenged each other to write ghost stories. It was published anonymously in 1818. It is often called an early work of science fiction.",
+   "source": "British Library; Wikipedia, Frankenstein",
+   "url": "https://en.wikipedia.org/wiki/Frankenstein"
+  },
+  {
+   "id": "fact-the-gutenberg-bible-was-printed-around-1455",
+   "category": "Books",
+   "title": "The Gutenberg Bible was printed around 1455",
+   "body": "Johannes Gutenberg printed his Bible in Mainz around 1455, the first major book in Europe made with movable metal type. About 180 copies are thought to have been printed, and around 49 survive in whole or part. Each page has 42 lines, giving it the name 42-line Bible.",
+   "source": "Wikipedia, Gutenberg Bible",
+   "url": "https://en.wikipedia.org/wiki/Gutenberg_Bible"
+  },
+  {
+   "id": "fact-i-messages-were-popularised-in-the-1960s",
+   "category": "Communication",
+   "title": "'I-messages' were popularised in the 1960s",
+   "body": "Therapists such as Thomas Gordon popularised 'I-messages' in the 1960s: saying 'I feel worried when plans change late' instead of 'You never tell me anything'. The wording reports your experience without accusing, which tends to lower defensiveness. It is a technique, not a guarantee, and tone still matters.",
+   "source": "Thomas Gordon, Parent Effectiveness Training, 1970",
+   "url": "https://en.wikipedia.org/wiki/I-message"
+  },
+  {
+   "id": "fact-shannon-defined-information-in-1948",
+   "category": "Communication",
+   "title": "Shannon defined information in 1948",
+   "body": "Claude Shannon's 1948 paper A Mathematical Theory of Communication showed that messages can be measured in bits and sent reliably over noisy channels with the right coding. It founded information theory, which underlies compression, mobile networks and the internet. He also helped popularise the word 'bit'.",
+   "source": "Shannon, Bell System Technical Journal, 1948",
+   "url": "https://en.wikipedia.org/wiki/A_Mathematical_Theory_of_Communication"
+  },
+  {
+   "id": "fact-the-moho-separates-crust-from-mantle",
+   "category": "Earth",
+   "title": "The Moho separates crust from mantle",
+   "body": "In 1909, Croatian seismologist Andrija Mohorovičić noticed that earthquake waves speed up at a certain depth, revealing the boundary between Earth's crust and the mantle below. It sits about 5 to 10 kilometres under oceans and 30 to 50 under continents. It is now called the Moho.",
+   "source": "Wikipedia, Mohorovičić discontinuity",
+   "url": "https://en.wikipedia.org/wiki/Mohorovi%C4%8Di%C4%87_discontinuity"
+  },
+  {
+   "id": "fact-lightning-strikes-earth-about-40-times-a-second",
+   "category": "Earth",
+   "title": "Lightning strikes Earth about 40 times a second",
+   "body": "Satellite measurements suggest around 40 to 50 lightning flashes strike the ground every second worldwide, roughly 1.4 billion flashes a year including those within clouds. Venezuela's Lake Maracaibo has among the highest rates, with storms on over 200 nights a year, according to NASA observations.",
+   "source": "NASA Earth Observatory; Wikipedia, Lightning",
+   "url": "https://en.wikipedia.org/wiki/Lightning"
+  },
+  {
+   "id": "fact-fermentation-makes-yogurt-and-bread",
+   "category": "Food",
+   "title": "Fermentation makes yogurt and bread",
+   "body": "Fermentation uses microbes to turn sugars into other compounds. In yogurt, bacteria such as Lactobacillus turn milk sugar into lactic acid, which thickens milk and gives tang. In bread, yeast turns sugar into carbon dioxide, which makes dough rise. People have used it for thousands of years before knowing microbes existed.",
+   "source": "Wikipedia, Fermentation in food processing",
+   "url": "https://en.wikipedia.org/wiki/Fermentation_in_food_processing"
+  },
+  {
+   "id": "fact-tomatoes-came-from-the-americas",
+   "category": "Food",
+   "title": "Tomatoes came from the Americas",
+   "body": "Tomatoes were first cultivated in Mesoamerica and reached Europe after Spanish contact in the 1500s. Many Europeans first grew them as ornamental or suspected them to be poisonous, since they belong to the nightshade family. Italian cooking only built its famous tomato sauces over the following centuries.",
+   "source": "Wikipedia, Tomato",
+   "url": "https://en.wikipedia.org/wiki/Tomato"
+  },
+  {
+   "id": "fact-the-first-digital-camera-was-built-in-1975",
+   "category": "Gadgets",
+   "title": "The first digital camera was built in 1975",
+   "body": "Steven Sasson, an engineer at Kodak, built the first digital camera prototype in 1975. It weighed about 3.6 kilograms, captured 0.01 megapixel black-and-white images and took 23 seconds to record one onto a cassette tape. Kodak patented it but focused on film.",
+   "source": "Wikipedia, Steven Sasson",
+   "url": "https://en.wikipedia.org/wiki/Steven_Sasson"
+  },
+  {
+   "id": "fact-lithium-ion-batteries-won-a-nobel-prize",
+   "category": "Gadgets",
+   "title": "Lithium-ion batteries won a Nobel Prize",
+   "body": "The 2019 Nobel Prize in Chemistry went to John Goodenough, M. Stanley Whittingham and Akira Yoshino for developing lithium-ion batteries. Sony released the first commercial one in 1991. They now power phones, laptops and electric cars, and store a lot of energy for their weight.",
+   "source": "Nobel Prize in Chemistry 2019",
+   "url": "https://en.wikipedia.org/wiki/Lithium-ion_battery"
+  },
+  {
+   "id": "fact-the-treaty-of-westphalia-is-a-milestone",
+   "category": "Geopolitics",
+   "title": "The Treaty of Westphalia is a milestone",
+   "body": "The Peace of Westphalia in 1648 ended the Thirty Years' War in Europe. Historians often cite it as a milestone for the idea that states have sovereignty over their own territory, though some argue its role has been exaggerated. The settlement was negotiated in the towns of Münster and Osnabrück.",
+   "source": "Wikipedia, Peace of Westphalia",
+   "url": "https://en.wikipedia.org/wiki/Peace_of_Westphalia"
+  },
+  {
+   "id": "fact-the-antarctic-treaty-reserves-a-continent",
+   "category": "Geopolitics",
+   "title": "The Antarctic Treaty reserves a continent",
+   "body": "Signed in 1959 by twelve countries and in force since 1961, the Antarctic Treaty sets the continent aside for peaceful scientific use and bans military activity there. It also froze territorial claims. By the 2020s, more than 50 countries had joined it.",
+   "source": "Antarctic Treaty Secretariat",
+   "url": "https://en.wikipedia.org/wiki/Antarctic_Treaty_System"
+  },
+  {
+   "id": "fact-habit-stacking-links-a-new-habit-to-an-old-one",
+   "category": "Habits",
+   "title": "Habit stacking links a new habit to an old one",
+   "body": "Researchers on implementation intentions, such as Peter Gollwitzer, found that tying an action to a specific cue raises follow-through. Habit stacking applies this: 'after I pour my coffee, I will write one sentence.' The existing routine acts as the cue, so you do not rely on remembering or motivation alone.",
+   "source": "Gollwitzer, American Psychologist, 1999",
+   "url": "https://en.wikipedia.org/wiki/Implementation_intention"
+  },
+  {
+   "id": "fact-missing-once-barely-hurts-a-habit",
+   "category": "Habits",
+   "title": "Missing once barely hurts a habit",
+   "body": "In the 2009 University College London study of habit formation led by Phillippa Lally, missing a single day did not significantly derail the process of making an action automatic. Participants who slipped once returned to the track. The study also found wide variation in how long habits took to form.",
+   "source": "Lally et al., European Journal of Social Psychology, 2010",
+   "url": "https://en.wikipedia.org/wiki/Habit"
+  },
+  {
+   "id": "fact-languages-are-disappearing",
+   "category": "Language & culture",
+   "title": "Languages are disappearing",
+   "body": "UNESCO estimates that about 40 percent of the world's roughly 7,000 languages are endangered. Some have only a handful of elderly speakers. When a language disappears, so can oral histories, plant knowledge and distinct ways of describing the world. Revival projects, such as for Hawaiian and Welsh, have had success.",
+   "source": "UNESCO Atlas of the World's Languages in Danger",
+   "url": "https://en.wikipedia.org/wiki/Endangered_language"
+  },
+  {
+   "id": "fact-hangul-was-designed-on-purpose",
+   "category": "Language & culture",
+   "title": "Hangul was designed on purpose",
+   "body": "The Korean alphabet, Hangul, was created under King Sejong the Great and published in 1446. Unlike most writing systems that evolved over centuries, it was designed deliberately, with consonant shapes that mimic the mouth positions used to make them. South Korea marks Hangul Day each October.",
+   "source": "Wikipedia, Hangul",
+   "url": "https://en.wikipedia.org/wiki/Hangul"
+  },
+  {
+   "id": "fact-there-are-infinitely-many-primes",
+   "category": "Maths",
+   "title": "There are infinitely many primes",
+   "body": "Euclid proved around 300 BCE that prime numbers never run out. His argument: suppose you had a finite list of all primes, multiply them and add one. The result is divisible by none of them, so either it is a new prime or has a prime factor missing from your list, a contradiction. The proof is still taught.",
+   "source": "Euclid, Elements, Book IX",
+   "url": "https://en.wikipedia.org/wiki/Euclid%27s_theorem"
+  },
+  {
+   "id": "fact-pi-has-been-calculated-to-trillions-of-digits",
+   "category": "Maths",
+   "title": "Pi has been calculated to trillions of digits",
+   "body": "As of 2024, pi had been calculated to over 100 trillion decimal digits, a record using a supercomputer-class machine. Scientists need only about 40 digits to compute the circumference of the observable universe to the width of a hydrogen atom, so the records mostly test computers and algorithms.",
+   "source": "Wikipedia, Chronology of computation of pi",
+   "url": "https://en.wikipedia.org/wiki/Chronology_of_computation_of_%CF%80"
+  },
+  {
+   "id": "fact-credit-scores-predict-repayment-not-wealth",
+   "category": "Money",
+   "title": "Credit scores predict repayment, not wealth",
+   "body": "A credit score, such as the FICO score in the US, summarises how reliably you have repaid debts, using things like payment history and how much of your available credit you use. It does not measure income or savings. Scores range from 300 to 850 in the FICO model, and lenders use them to set interest rates.",
+   "source": "FICO; Wikipedia, Credit score in the United States",
+   "url": "https://en.wikipedia.org/wiki/Credit_score_in_the_United_States"
+  },
+  {
+   "id": "fact-an-emergency-fund-is-a-buffer-not-an-investment",
+   "category": "Money",
+   "title": "An emergency fund is a buffer, not an investment",
+   "body": "Many personal finance guides suggest keeping three to six months of essential expenses in an easily reached account. Its job is to cover shocks such as job loss or repairs without borrowing at high interest. The money earns little, and that is the trade for access and safety.",
+   "source": "Wikipedia, Emergency fund",
+   "url": "https://en.wikipedia.org/wiki/Emergency_fund"
+  },
+  {
+   "id": "fact-bach-wrote-six-brandenburg-concertos",
+   "category": "Music",
+   "title": "Bach wrote six Brandenburg Concertos",
+   "body": "Johann Sebastian Bach compiled six concertos in 1721 and sent them to Christian Ludwig, Margrave of Brandenburg, hence the name. Records suggest the Margrave never had them played. The manuscripts sat in an archive for years, yet the works are now among the best-known baroque music.",
+   "source": "Wikipedia, Brandenburg Concertos",
+   "url": "https://en.wikipedia.org/wiki/Brandenburg_Concertos"
+  },
+  {
+   "id": "fact-equal-temperament-splits-an-octave-into-twelve",
+   "category": "Music",
+   "title": "Equal temperament splits an octave into twelve",
+   "body": "Most modern keyboards use equal temperament, which divides the octave into 12 semitones with the same frequency ratio, about 1.0595. This lets music be played in any key with acceptable tuning, at the price of small deviations from pure intervals. Earlier tuning systems favoured some keys over others.",
+   "source": "Wikipedia, Equal temperament",
+   "url": "https://en.wikipedia.org/wiki/Equal_temperament"
+  },
+  {
+   "id": "fact-the-trolley-problem-was-posed-in-1967",
+   "category": "Philosophy",
+   "title": "The trolley problem was posed in 1967",
+   "body": "Philosopher Philippa Foot introduced the trolley problem in 1967 to explore the difference between doing and allowing harm: would you divert a runaway trolley to kill one person instead of five? Judith Jarvis Thomson later added the footbridge version. It remains a standard tool for studying moral intuition.",
+   "source": "Philippa Foot, 1967",
+   "url": "https://en.wikipedia.org/wiki/Trolley_problem"
+  },
+  {
+   "id": "fact-plato-s-academy-lasted-centuries",
+   "category": "Philosophy",
+   "title": "Plato's Academy lasted centuries",
+   "body": "Plato founded his Academy in Athens around 387 BCE, often seen as an early institution of higher learning in the West. Aristotle studied there for about twenty years. The school continued in various forms for centuries, until the Roman emperor Justinian ordered pagan schools in Athens closed in 529 CE.",
+   "source": "Wikipedia, Platonic Academy",
+   "url": "https://en.wikipedia.org/wiki/Platonic_Academy"
+  },
+  {
+   "id": "fact-entropy-tends-to-increase",
+   "category": "Physics",
+   "title": "Entropy tends to increase",
+   "body": "The second law of thermodynamics says that in an isolated system, entropy, a measure of disorder, does not decrease over time. It is why heat flows from hot to cold and why a dropped egg does not reassemble. The law gives time its apparent arrow.",
+   "source": "Wikipedia, Second law of thermodynamics",
+   "url": "https://en.wikipedia.org/wiki/Second_law_of_thermodynamics"
+  },
+  {
+   "id": "fact-superconductors-carry-current-without-resistance",
+   "category": "Physics",
+   "title": "Superconductors carry current without resistance",
+   "body": "In 1911, Dutch physicist Heike Kamerlingh Onnes cooled mercury to about 4 kelvin and found its electrical resistance dropped to zero. Superconductors power MRI scanners' magnets. Ordinary ones need extreme cold, and researchers are still hunting for materials that work near room temperature at practical pressures.",
+   "source": "Kamerlingh Onnes, 1911; Nobel Prize in Physics 1913",
+   "url": "https://en.wikipedia.org/wiki/Superconductivity"
+  },
+  {
+   "id": "fact-the-minimum-viable-product-tests-an-idea",
+   "category": "Product",
+   "title": "The minimum viable product tests an idea",
+   "body": "Eric Ries popularised the minimum viable product in The Lean Startup in 2011: the simplest version of a product that lets a team learn whether customers want it. The point is to learn quickly and cheaply, not to ship something poor. Dropbox famously tested demand with a demo video before building its full service.",
+   "source": "Eric Ries, The Lean Startup, 2011",
+   "url": "https://en.wikipedia.org/wiki/Minimum_viable_product"
+  },
+  {
+   "id": "fact-net-promoter-score-asks-one-question",
+   "category": "Product",
+   "title": "Net Promoter Score asks one question",
+   "body": "Fred Reichheld introduced the Net Promoter Score in a 2003 Harvard Business Review article. It asks how likely you are to recommend a company on a 0 to 10 scale. Scores 9 and 10 count as promoters and 0 to 6 as detractors, and NPS is the percentage of promoters minus detractors.",
+   "source": "Reichheld, Harvard Business Review, 2003",
+   "url": "https://en.wikipedia.org/wiki/Net_promoter"
+  },
+  {
+   "id": "fact-the-spotlight-effect-makes-us-feel-watched",
+   "category": "Psychology",
+   "title": "The spotlight effect makes us feel watched",
+   "body": "In a 2000 study by Thomas Gilovich and colleagues, students wore an embarrassing T-shirt into a room and estimated that about half the people would notice it. Only about a quarter did. People overestimate how much others notice their appearance and mistakes.",
+   "source": "Gilovich, Medvec & Savitsky, 2000",
+   "url": "https://en.wikipedia.org/wiki/Spotlight_effect"
+  },
+  {
+   "id": "fact-confirmation-bias-favours-what-we-already-think",
+   "category": "Psychology",
+   "title": "Confirmation bias favours what we already think",
+   "body": "Peter Wason's 1960 experiments showed that people tend to seek evidence confirming their rule instead of trying to disprove it. In his 2-4-6 task, participants proposed only examples fitting their guess and rarely tested alternatives. Actively asking 'what would prove me wrong?' is a simple counter.",
+   "source": "Wason, 1960",
+   "url": "https://en.wikipedia.org/wiki/Confirmation_bias"
+  },
+  {
+   "id": "fact-basketball-was-invented-with-peach-baskets",
+   "category": "Sport",
+   "title": "Basketball was invented with peach baskets",
+   "body": "James Naismith invented basketball in December 1891 at a YMCA training school in Springfield, Massachusetts, wanting an indoor game for winter. He hung two peach baskets as goals, and the ball had to be fetched by hand after each score. The first rules had 13 points.",
+   "source": "Naismith Hall of Fame; Wikipedia, Basketball",
+   "url": "https://en.wikipedia.org/wiki/Basketball"
+  },
+  {
+   "id": "fact-the-first-fifa-world-cup-was-in-1930",
+   "category": "Sport",
+   "title": "The first FIFA World Cup was in 1930",
+   "body": "Uruguay hosted and won the first FIFA World Cup in 1930, beating Argentina 4–2 in the final in Montevideo. Thirteen teams took part, many sailing across the Atlantic. The tournament has been held every four years since, apart from 1942 and 1946 owing to the Second World War.",
+   "source": "FIFA; Wikipedia, 1930 FIFA World Cup",
+   "url": "https://en.wikipedia.org/wiki/1930_FIFA_World_Cup"
+  },
+  {
+   "id": "fact-pivoting-means-changing-course",
+   "category": "Startups",
+   "title": "Pivoting means changing course",
+   "body": "Instagram began as Burbn, a check-in app with many features, and its founders noticed users liked the photo sharing most. They stripped the app down to photos in 2010 and sold to Facebook in 2012 for about a billion dollars. Pivoting means changing the core idea after learning from users.",
+   "source": "Wikipedia, Instagram",
+   "url": "https://en.wikipedia.org/wiki/Instagram"
+  },
+  {
+   "id": "fact-most-venture-returns-come-from-a-few-winners",
+   "category": "Startups",
+   "title": "Most venture returns come from a few winners",
+   "body": "Venture capital funds expect many investments to fail or return little and a small number to pay for the whole fund. This 'power law' shape explains why investors seek very large possible outcomes. It also explains why they may pass on solid businesses that cannot plausibly grow that big.",
+   "source": "Wikipedia, Venture capital",
+   "url": "https://en.wikipedia.org/wiki/Venture_capital"
+  },
+  {
+   "id": "fact-switzerland-has-four-national-languages",
+   "category": "Countries",
+   "title": "Switzerland has four national languages",
+   "body": "Switzerland recognises German, French, Italian and Romansh as national languages; the first three are official at federal level, and Romansh is used in dealings with Romansh speakers. German is the most widely spoken. Its federal system gives its 26 cantons substantial powers.",
+   "source": "Swiss Federal Constitution; Wikipedia, Switzerland",
+   "url": "https://en.wikipedia.org/wiki/Switzerland"
+  },
+  {
+   "id": "fact-indonesia-spans-more-than-17-000-islands",
+   "category": "Countries",
+   "title": "Indonesia spans more than 17,000 islands",
+   "body": "Indonesia is the world's largest island country, with over 17,000 islands, though only about 6,000 are inhabited. With around 280 million people in the 2020s it is among the most populous nations. Its capital is moving from Jakarta to a new city, Nusantara, on Borneo.",
+   "source": "Wikipedia, Indonesia",
+   "url": "https://en.wikipedia.org/wiki/Indonesia"
+  },
+  {
+   "id": "fact-the-golden-ratio-is-often-overstated",
+   "category": "Design",
+   "title": "The golden ratio is often overstated",
+   "body": "The golden ratio, about 1.618, appears in mathematics, but many claims that it shaped the Parthenon or the Mona Lisa are weak or untestable. Designers do sometimes use it, but there is little evidence people find it more beautiful than nearby ratios. Treat it as a tool, not a law.",
+   "source": "Mario Livio, The Golden Ratio, 2002",
+   "url": "https://en.wikipedia.org/wiki/Golden_ratio"
+  }
+ ]
+}

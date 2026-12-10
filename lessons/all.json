@@ -783,5 +783,72 @@
     "url": "https://arxiv.org/abs/1603.09320"
    }
   ]
+ },
+ {
+  "day": 13,
+  "title": "Citations and grounded answers · The Claude API: messages, models, limits",
+  "cards": [
+   {
+    "title": "Why grounded answers matter",
+    "body": "A grounded answer is one the model builds from text you supplied, rather than from its memory of training data. This matters because models can state wrong things confidently. When you paste in a policy, a contract or a manual and ask the model to answer only from it, you shrink the room for invention and make each claim checkable against a source a person can read."
+   },
+   {
+    "title": "What a citation is",
+    "body": "A citation ties a sentence in the answer to the exact passage that supports it. Instead of 'trust me', the model says 'this came from section 4, paragraph 2'. Anthropic's API has a citations feature: you attach documents and switch citations on, and the response comes back with the quoted passages and their locations alongside the text, so your app can show clickable evidence."
+   },
+   {
+    "title": "Citations can still be wrong",
+    "body": "A citation proves where a claim came from only if you check it. Models can paraphrase loosely, pick a passage that is related but does not really prove the point, or miss a contradicting passage elsewhere. Built-in citation features help because the quoted text is returned by the system, not retyped from memory. Still, for anything important, open the source and read the lines yourself."
+   },
+   {
+    "title": "Asking for 'I don't know'",
+    "body": "Grounding works best when the model is allowed to say the documents do not contain the answer. Tell it plainly: 'If the text does not answer this, say so.' Without that permission, models tend to fill gaps with plausible guesses. A useful test is to ask a question you know the documents cannot answer and see whether the model admits it."
+   },
+   {
+    "title": "The Messages API in one picture",
+    "body": "The Claude API's main endpoint is called Messages. You send a list of messages, each with a role, either user or assistant, plus an optional system prompt that sets behaviour. The model replies with one new assistant message. It is a plain web request: you need an API key, a model name, a maximum reply length and your list of messages."
+   },
+   {
+    "title": "The API remembers nothing",
+    "body": "Each request stands alone. If you want a conversation, your app must send the whole history again every time: earlier questions, earlier answers and any documents. That is why long chats cost more per turn, and why the context window, the most text the model can consider at once, is the limit that matters. Chat apps hide this bookkeeping; the API makes you do it."
+   },
+   {
+    "title": "Choosing a model",
+    "body": "Anthropic offers several models in a family, ranging from small and fast to large and most capable. Smaller ones cost less and answer quickly, which suits sorting, extracting or simple questions. Larger ones suit hard reasoning and long, tricky tasks. A sensible habit is to start with a cheaper model, test on real examples, and move up only where it fails. Model names change, so check the docs."
+   },
+   {
+    "title": "Limits you will meet",
+    "body": "Four limits appear quickly. The context window caps input plus output. A max_tokens setting, which you must provide, caps the reply, and the response's stop reason tells you if it was cut off. Rate limits cap requests and tokens per minute, returning an error you should retry after a pause. And you pay per token, counted on both input and output, shown in each response's usage field."
+   }
+  ],
+  "quiz": {
+   "q": "Why must an app send the full conversation with every Claude API request?",
+   "options": [
+    "The API does not remember earlier requests",
+    "It makes answers shorter",
+    "Rate limits require it",
+    "Citations only work that way"
+   ],
+   "answer": 0
+  },
+  "tryIt": "Pick a one-page document you know well, such as a rental agreement or a manual. Ask an AI chat tool three questions about it, telling it to quote the supporting sentence for each answer. Then add a fourth question the page cannot answer and see whether it says so honestly.",
+  "readMore": [
+   {
+    "title": "Citations in the Claude API (docs)",
+    "url": "https://docs.claude.com/en/docs/build-with-claude/citations"
+   },
+   {
+    "title": "Messages API reference",
+    "url": "https://docs.claude.com/en/api/messages"
+   },
+   {
+    "title": "Rate limits (docs)",
+    "url": "https://docs.claude.com/en/api/rate-limits"
+   },
+   {
+    "title": "Retrieval-augmented generation (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation"
+   }
+  ]
  }
 ]
