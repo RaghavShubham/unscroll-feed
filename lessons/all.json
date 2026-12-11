@@ -850,5 +850,72 @@
     "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation"
    }
   ]
+ },
+ {
+  "day": 14,
+  "title": "Building a chat UI the right way · Errors, retries and rate limits",
+  "cards": [
+   {
+    "title": "A chat UI is a list of messages",
+    "body": "Under the hood, a chat interface is a list of messages shown in order, each marked as coming from the user or the assistant. Your screen draws that list as bubbles. Keeping the list as plain data, rather than baking it into the screen, makes everything else easier: saving a conversation, editing an earlier message, or sending the history back to the model each turn."
+   },
+   {
+    "title": "Stream the reply as it arrives",
+    "body": "A long answer can take many seconds to finish, which feels slow if the screen stays blank. Streaming sends the reply in small pieces as the model produces them, so words appear almost immediately. The total time is the same, but people feel the app is responsive. Most chat products stream, and Claude's API supports it directly."
+   },
+   {
+    "title": "Show what is happening",
+    "body": "Good chat design tells people the state of things: a typing indicator while waiting, a stop button during a long reply, and a clear message if something fails. Without signals, users do not know whether to wait or retry, and often send the same question twice. Small cues cost little and prevent confusion and wasted requests."
+   },
+   {
+    "title": "Keep the user in control",
+    "body": "People should be able to stop a reply, copy it, regenerate it and edit their earlier message. They should also see when the assistant is unsure or cites a source. A chat that feels like a conversation partner you can steer is more trusted than one that simply produces blocks of text, especially for important tasks."
+   },
+   {
+    "title": "Errors are normal, not rare",
+    "body": "Any app that calls an online service will sometimes get failures: the network drops, the server is busy, or your request is malformed. Treat errors as an expected part of the design. Decide in advance which are worth trying again, which need a message to the user, and which mean your own code has a bug that needs fixing."
+   },
+   {
+    "title": "Read the error code",
+    "body": "Web services answer with a status number. Codes starting with 4, like 400 or 401, mean the request itself is wrong or unauthorised, so retrying will not help. 429 means you are sending too fast. Codes starting with 5, such as 500 or 529, mean a problem or overload on the server side, where waiting and trying again often works."
+   },
+   {
+    "title": "Retry with a growing pause",
+    "body": "If a request fails for a temporary reason, try again after waiting, and wait longer each time: for instance one second, two, four. This is called exponential backoff. Adding a little randomness stops many users retrying in lockstep. Set a limit on attempts, then show a clear message rather than looping forever. Anthropic's official libraries do this for you."
+   },
+   {
+    "title": "Rate limits protect everyone",
+    "body": "Providers cap how many requests and tokens you can use per minute, so no single customer can overwhelm the service. Hit the cap and you get a 429 reply, often with a hint about how long to wait. Plan for it: queue work, spread out bursts, keep prompts lean, and, for large batch jobs, use the cheaper batch option where offered."
+   }
+  ],
+  "quiz": {
+   "q": "Which response is usually worth retrying after a short wait?",
+   "options": [
+    "A 401 error for a wrong API key",
+    "A 429 rate-limit error",
+    "A 400 error for a malformed request",
+    "A 403 permission error"
+   ],
+   "answer": 1
+  },
+  "tryIt": "Pick a chat app you use. Open it, turn off your connection and send a message. Write down what it shows. Is the error clear, and does it let you retry safely? Note one improvement you would make (10 minutes).",
+  "readMore": [
+   {
+    "title": "Streaming Messages (Anthropic docs)",
+    "url": "https://docs.claude.com/en/api/messages-streaming"
+   },
+   {
+    "title": "Rate limits (Anthropic docs)",
+    "url": "https://docs.claude.com/en/api/rate-limits"
+   },
+   {
+    "title": "Exponential backoff (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Exponential_backoff"
+   },
+   {
+    "title": "List of HTTP status codes (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/List_of_HTTP_status_codes"
+   }
+  ]
  }
 ]
