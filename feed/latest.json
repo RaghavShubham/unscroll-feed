@@ -1,611 +1,616 @@
 {
  "version": 1,
- "date": "2026-12-11",
- "generatedAt": "2026-12-11T00:45:00Z",
+ "date": "2026-12-12",
+ "generatedAt": "2026-12-12T00:37:35Z",
  "lesson": {
-  "day": 14,
-  "title": "Building a chat UI the right way · Errors, retries and rate limits",
+  "day": 15,
+  "title": "Cost: tokens, caching and batching · Mini project: RAG over your notes",
   "cards": [
    {
-    "title": "A chat UI is a list of messages",
-    "body": "Under the hood, a chat interface is a list of messages shown in order, each marked as coming from the user or the assistant. Your screen draws that list as bubbles. Keeping the list as plain data, rather than baking it into the screen, makes everything else easier: saving a conversation, editing an earlier message, or sending the history back to the model each turn."
+    "title": "You pay for tokens, in and out",
+    "body": "AI services typically charge by the token, a small chunk of text, roughly three quarters of a word. You pay for the tokens you send, including instructions and history, and for the tokens the model writes back. Output usually costs several times more per token than input. Knowing this turns a vague bill into something you can estimate and control."
    },
    {
-    "title": "Stream the reply as it arrives",
-    "body": "A long answer can take many seconds to finish, which feels slow if the screen stays blank. Streaming sends the reply in small pieces as the model produces them, so words appear almost immediately. The total time is the same, but people feel the app is responsive. Most chat products stream, and Claude's API supports it directly."
+    "title": "Long chats cost more each turn",
+    "body": "A model remembers nothing between requests; apps resend the whole conversation each time. So a long chat means every new message carries all the earlier ones, and the cost per turn grows. Starting a fresh conversation for a new topic, trimming old history, or summarising it into a few lines are simple ways to keep both bills and answers sharp."
    },
    {
-    "title": "Show what is happening",
-    "body": "Good chat design tells people the state of things: a typing indicator while waiting, a stop button during a long reply, and a clear message if something fails. Without signals, users do not know whether to wait or retry, and often send the same question twice. Small cues cost little and prevent confusion and wasted requests."
+    "title": "Prompt caching reuses repeated text",
+    "body": "If many requests begin with the same long text, such as instructions or a big document, caching lets the provider store it so later requests reuse it at a steep discount, and often respond faster. Anthropic's cached reads cost about a tenth of normal input. It works best when the repeated part comes first and stays identical."
    },
    {
-    "title": "Keep the user in control",
-    "body": "People should be able to stop a reply, copy it, regenerate it and edit their earlier message. They should also see when the assistant is unsure or cites a source. A chat that feels like a conversation partner you can steer is more trusted than one that simply produces blocks of text, especially for important tasks."
+    "title": "Batching trades speed for savings",
+    "body": "Not every job needs an instant answer. Anthropic's Message Batches API processes many requests in the background, typically within 24 hours, at around half the normal price. It suits tasks like labelling thousands of reviews or summarising an archive overnight. Chat apps need speed; bulk work rarely does, so choose the cheaper route when time allows."
    },
    {
-    "title": "Errors are normal, not rare",
-    "body": "Any app that calls an online service will sometimes get failures: the network drops, the server is busy, or your request is malformed. Treat errors as an expected part of the design. Decide in advance which are worth trying again, which need a message to the user, and which mean your own code has a bug that needs fixing."
+    "title": "Pick the smallest model that works",
+    "body": "Larger models are more capable but slower and pricier. Smaller ones are often perfectly good at sorting, extracting or short rewrites. A practical habit is to start with a small model, test on a handful of real examples, and move up only where it fails. Matching model size to task difficulty is often the biggest single saving."
    },
    {
-    "title": "Read the error code",
-    "body": "Web services answer with a status number. Codes starting with 4, like 400 or 401, mean the request itself is wrong or unauthorised, so retrying will not help. 429 means you are sending too fast. Codes starting with 5, such as 500 or 529, mean a problem or overload on the server side, where waiting and trying again often works."
+    "title": "What RAG means",
+    "body": "Retrieval-augmented generation, or RAG, helps a model answer using your own material. First, your documents are split into passages. When you ask something, the system finds the few most relevant passages, then pastes them into the prompt with your question. The model answers from that supplied text rather than relying on memory alone, which reduces made-up answers."
    },
    {
-    "title": "Retry with a growing pause",
-    "body": "If a request fails for a temporary reason, try again after waiting, and wait longer each time: for instance one second, two, four. This is called exponential backoff. Adding a little randomness stops many users retrying in lockstep. Set a limit on attempts, then show a clear message rather than looping forever. Anthropic's official libraries do this for you."
+    "title": "Finding the right passages",
+    "body": "The retrieval step often uses embeddings, lists of numbers that capture meaning, so a question about refunds can match a passage about returns even without the same words. Passages are stored with their embeddings, and the closest matches to the question are fetched. Good chunk sizes, around a paragraph or two, usually work better than whole pages."
    },
    {
-    "title": "Rate limits protect everyone",
-    "body": "Providers cap how many requests and tokens you can use per minute, so no single customer can overwhelm the service. Hit the cap and you get a 429 reply, often with a hint about how long to wait. Plan for it: queue work, spread out bursts, keep prompts lean, and, for large batch jobs, use the cheaper batch option where offered."
+    "title": "A notes project you can try",
+    "body": "A simple RAG over your notes has four parts: split the notes into chunks, index them, retrieve the top three for each question, and ask the model to answer only from them while quoting which note it used. Telling it to say not found when the notes lack an answer is the most important line for trust."
    }
   ],
   "quiz": {
-   "q": "Which response is usually worth retrying after a short wait?",
+   "q": "What does prompt caching mainly help with?",
    "options": [
-    "A 401 error for a wrong API key",
-    "A 429 rate-limit error",
-    "A 400 error for a malformed request",
-    "A 403 permission error"
+    "Making the model smarter",
+    "Cheaper, faster requests that start with the same long text",
+    "Removing the need for tokens",
+    "Translating prompts"
    ],
    "answer": 1
   },
-  "tryIt": "Pick a chat app you use. Open it, turn off your connection and send a message. Write down what it shows. Is the error clear, and does it let you retry safely? Note one improvement you would make (10 minutes).",
+  "tryIt": "Pick five of your own notes or documents. Write three questions they can answer and one they cannot. Paste a relevant note into an AI chat with the instruction 'answer only from this text, otherwise say not found', and check how it handles all four (15 minutes).",
   "readMore": [
    {
-    "title": "Streaming Messages (Anthropic docs)",
-    "url": "https://docs.claude.com/en/api/messages-streaming"
+    "title": "Prompt caching (Anthropic docs)",
+    "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-caching"
    },
    {
-    "title": "Rate limits (Anthropic docs)",
-    "url": "https://docs.claude.com/en/api/rate-limits"
+    "title": "Message Batches (Anthropic docs)",
+    "url": "https://docs.claude.com/en/docs/build-with-claude/batch-processing"
    },
    {
-    "title": "Exponential backoff (Wikipedia)",
-    "url": "https://en.wikipedia.org/wiki/Exponential_backoff"
+    "title": "Retrieval-augmented generation (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation"
    },
    {
-    "title": "List of HTTP status codes (Wikipedia)",
-    "url": "https://en.wikipedia.org/wiki/List_of_HTTP_status_codes"
+    "title": "Lewis et al., RAG paper (arXiv)",
+    "url": "https://arxiv.org/abs/2005.11401"
    }
+  ],
+  "block": "RAG and building on the Claude API",
+  "topics": [
+   "Cost: tokens, caching and batching",
+   "Mini project: RAG over your notes"
   ]
  },
  "hn": [],
  "ideas": [
   {
-   "id": "idea-thinking-fast-slow-two-systems",
-   "title": "Two systems of thinking",
-   "body": "Daniel Kahneman describes the mind as two modes. One is quick, automatic and intuitive; the other is slow, effortful and deliberate. Most of the time the fast mode runs the show and usually works, but it can be fooled by patterns and stories. Knowing when a decision deserves slow thinking, such as big purchases, is the practical skill.",
-   "source": "Daniel Kahneman, Thinking, Fast and Slow",
-   "url": "https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow"
+   "id": "idea-d15-flow-state",
+   "title": "Flow comes from matched challenge",
+   "body": "Mihaly Csikszentmihalyi found that people feel most absorbed when a task is hard enough to stretch their skill but not so hard that it overwhelms them. Too easy bores; too hard causes anxiety. Adjusting the difficulty, by adding constraints or breaking tasks down, is how you move toward that sweet spot where time seems to vanish.",
+   "source": "Mihaly Csikszentmihalyi, Flow",
+   "url": "https://en.wikipedia.org/wiki/Flow_(psychology)"
   },
   {
-   "id": "idea-wealth-of-nations-pin-factory",
-   "title": "Dividing work multiplies output",
-   "body": "Adam Smith opened his famous book with a pin factory, arguing that ten workers each doing one step could make thousands of pins a day, while one person doing everything might make only a few. Specialisation lets people get faster and invent better tools. The bigger the market, the further work can be divided.",
-   "source": "Adam Smith, The Wealth of Nations",
-   "url": "https://en.wikipedia.org/wiki/The_Wealth_of_Nations"
+   "id": "idea-d15-black-swan",
+   "title": "Rare events shape history",
+   "body": "Nassim Taleb argues that the biggest events, like pandemics or market crashes, are those no model predicted, because they sit outside past experience. He calls them black swans. Instead of forecasting them, he suggests building resilience: keep reserves, avoid fragile bets and leave room for surprise, because ignorance of the unknown is more dangerous than being wrong about the likely.",
+   "source": "Nassim Nicholas Taleb, The Black Swan",
+   "url": "https://en.wikipedia.org/wiki/The_Black_Swan_(Taleb_book)"
   },
   {
-   "id": "idea-guns-pale-fire-veil-of-ignorance",
-   "title": "The veil of ignorance",
-   "body": "John Rawls proposed a test for fair rules: imagine designing a society without knowing which position you will hold in it, rich or poor, healthy or ill. Not knowing, you would want a system that protects the worst off. It turns fairness into a thought experiment anyone can run.",
-   "source": "John Rawls, A Theory of Justice",
-   "url": "https://en.wikipedia.org/wiki/Veil_of_ignorance"
+   "id": "idea-d15-guns-germs",
+   "title": "Geography steers history",
+   "body": "Jared Diamond proposes that societies differed in power largely because of environment, not innate ability. Eurasia had more plants and animals suitable for farming and a long east-west axis letting crops spread. Farming surpluses supported cities, writing and armies, and animals brought both labour and disease resistance. The argument is debated, but it shifted history toward ecology.",
+   "source": "Jared Diamond, Guns, Germs, and Steel",
+   "url": "https://en.wikipedia.org/wiki/Guns,_Germs,_and_Steel"
   },
   {
-   "id": "idea-overstory-trees-slow-time",
-   "title": "Seeing at the speed of trees",
-   "body": "Richard Powers's novel The Overstory follows people drawn to trees, arguing that humans struggle to notice processes that unfold over decades. A forest changes too slowly for our attention, so we ignore it until it is gone. The book asks readers to stretch their sense of time and value what is slow.",
-   "source": "Richard Powers, The Overstory",
-   "url": "https://en.wikipedia.org/wiki/The_Overstory"
+   "id": "idea-d15-omelas",
+   "title": "Comfort can rest on hidden suffering",
+   "body": "In a short story, Ursula K. Le Guin describes a radiant city whose happiness depends on one child kept in misery. Citizens learn this as they grow up; most accept it, but some walk away. The tale asks readers to consider which comforts in their own lives depend on unseen costs, and what refusing to take part would really mean.",
+   "source": "Ursula K. Le Guin, The Ones Who Walk Away from Omelas",
+   "url": "https://en.wikipedia.org/wiki/The_Ones_Who_Walk_Away_from_Omelas"
   },
   {
-   "id": "idea-structure-of-scientific-sensemaking-paradigm-shifts",
-   "title": "Science advances by jumps",
-   "body": "Thomas Kuhn argued that science does not simply pile up facts. Long calm periods under a shared framework are broken by crises, when anomalies pile up, and then a new framework replaces the old. Scientists on either side may barely understand each other. Progress is real but comes in revolutions.",
-   "source": "Thomas Kuhn, The Structure of Scientific Revolutions",
-   "url": "https://en.wikipedia.org/wiki/The_Structure_of_Scientific_Revolutions"
+   "id": "idea-d15-design-everyday",
+   "title": "Bad design blames the user",
+   "body": "Don Norman argues that when people struggle with a door or stove, the design is at fault, not the person. Good objects show what they allow, called affordances, and give feedback. A flat plate on a door says push; a handle says pull. Confusing products need labels, which signals the design has failed.",
+   "source": "Don Norman, The Design of Everyday Things",
+   "url": "https://en.wikipedia.org/wiki/The_Design_of_Everyday_Things"
   },
   {
-   "id": "idea-jane-jacobs-sidewalk-ballet",
-   "title": "The sidewalk ballet",
-   "body": "Jane Jacobs observed that lively neighbourhoods are kept safe and welcoming by ordinary people constantly present on the street: shopkeepers, parents, passers-by. Mixed uses and short blocks bring different people at different hours. Planners who separate homes, shops and work empty the streets and lose that quiet, informal watching.",
-   "source": "Jane Jacobs, The Death and Life of Great American Cities",
-   "url": "https://en.wikipedia.org/wiki/The_Death_and_Life_of_Great_American_Cities"
+   "id": "idea-d15-lean-startup",
+   "title": "Learn before you scale",
+   "body": "Eric Ries suggests that new ventures should treat plans as experiments: build the smallest version that tests a key assumption, measure what customers do, then adjust or change direction. The goal is validated learning rather than polished features. Many costly failures come from building a product nobody wanted, so cheap early tests protect time and money.",
+   "source": "Eric Ries, The Lean Startup",
+   "url": "https://en.wikipedia.org/wiki/The_Lean_Startup"
   },
   {
-   "id": "idea-talent-code-deep-practice",
-   "title": "Struggle is how skills form",
-   "body": "Daniel Coyle, drawing on research into myelin, says skills grow through deep practice: working at the edge of your ability, making errors and correcting them. Practice that feels slightly uncomfortable is more effective than smooth repetition. Short, focused attempts with quick feedback beat long hours of coasting.",
-   "source": "Daniel Coyle, The Talent Code",
-   "url": "https://en.wikipedia.org/wiki/The_Talent_Code"
+   "id": "idea-d15-sophie",
+   "title": "Stories can teach philosophy",
+   "body": "Jostein Gaarder's novel follows a teenager receiving mysterious letters that walk through Western philosophy, from Socrates to Sartre. By wrapping questions like who am I and where does the world come from in a mystery, it shows that wonder is where philosophy begins. Children ask such questions naturally; adults often stop asking.",
+   "source": "Jostein Gaarder, Sophie's World",
+   "url": "https://en.wikipedia.org/wiki/Sophie%27s_World"
   },
   {
-   "id": "idea-man-who-mistook-wife-hat-case-studies",
-   "title": "Brains differ in surprising ways",
-   "body": "Oliver Sacks wrote case histories of patients whose brain injuries produced strange gaps, such as failing to recognise faces or everyday objects. The stories show how much of ordinary perception depends on hidden machinery. They also insist on treating each patient as a whole person, not only a diagnosis.",
-   "source": "Oliver Sacks, The Man Who Mistook His Wife for a Hat",
-   "url": "https://en.wikipedia.org/wiki/The_Man_Who_Mistook_His_Wife_for_a_Hat"
+   "id": "idea-d15-bowling-alone",
+   "title": "Social ties are a kind of capital",
+   "body": "Robert Putnam documented how American participation in clubs, leagues and civic groups declined from the 1960s. He argued that these ties build trust, which helps communities solve problems, find work and stay healthy. Bowling leagues shrank even as bowling grew. The idea is that society's strength rests partly on small, regular, face-to-face groups.",
+   "source": "Robert Putnam, Bowling Alone",
+   "url": "https://en.wikipedia.org/wiki/Bowling_Alone"
   },
   {
-   "id": "idea-great-gatsby-green-light",
-   "title": "Longing for a receding future",
-   "body": "In The Great Gatsby, F. Scott Fitzgerald ends with Gatsby reaching for a green light across the bay, a dream that keeps moving beyond grasp. The image suggests that chasing an idealised past or future can blind us to the present. The book is short, but its closing lines have stayed in memory for a century.",
-   "source": "F. Scott Fitzgerald, The Great Gatsby",
-   "url": "https://en.wikipedia.org/wiki/The_Great_Gatsby"
+   "id": "idea-d15-cathedral-bazaar",
+   "title": "Many eyes make bugs shallow",
+   "body": "Eric Raymond contrasted building software like a cathedral, carefully planned by a few, with a bazaar, open to many contributors. Studying the Linux project, he observed that with enough people looking, most problems are found quickly and someone knows how to fix them. The essay helped persuade companies to embrace open-source development.",
+   "source": "Eric S. Raymond, The Cathedral and the Bazaar",
+   "url": "https://en.wikipedia.org/wiki/The_Cathedral_and_the_Bazaar"
   },
   {
-   "id": "idea-range-generalists-breadth",
-   "title": "Breadth can beat early focus",
-   "body": "David Epstein argues that in many fields, people who sample widely before specialising often do better than those who start narrow. Varied experience lets them borrow ideas across domains and adapt when problems change. Early specialisation helps in rigid, repetitive tasks like chess, but wide-ranging learners shine in messy, unpredictable ones.",
-   "source": "David Epstein, Range",
-   "url": "https://en.wikipedia.org/wiki/Range:_Why_Generalists_Triumph_in_a_Specialized_World"
+   "id": "idea-d15-silk-road-economics",
+   "title": "Specialisation makes everyone richer",
+   "body": "David Ricardo showed that countries gain from trade even if one is better at making everything, as long as each focuses on what it does at the lowest opportunity cost. If one nation spends less to give up cloth than wine, both gain by trading. The principle, comparative advantage, remains central to arguments about trade.",
+   "source": "David Ricardo, On the Principles of Political Economy and Taxation",
+   "url": "https://en.wikipedia.org/wiki/Comparative_advantage"
   },
   {
-   "id": "idea-annals-tacitus-empire",
-   "title": "Power writes the story",
-   "body": "Tacitus, writing in Rome around 100 CE, recorded how emperors shaped the official account and how writers learned to hedge their words. His histories show that who tells a story shapes what survives. Reading ancient sources means asking who wrote them, for whom, and what they left out.",
-   "source": "Tacitus, The Annals",
-   "url": "https://en.wikipedia.org/wiki/Tacitus"
+   "id": "idea-d15-mindset",
+   "title": "Beliefs about ability affect effort",
+   "body": "Carol Dweck contrasts a fixed mindset, believing talent is set, with a growth mindset, believing abilities develop through effort and strategy. In her studies, students praised for effort tended to take on harder tasks and persist after failure. Later replications show smaller effects than first reported, but the core point stands: how we frame setbacks changes what we try next.",
+   "source": "Carol Dweck, Mindset",
+   "url": "https://en.wikipedia.org/wiki/Mindset"
   },
   {
-   "id": "idea-poor-richard-franklin-virtues",
-   "title": "Track one virtue at a time",
-   "body": "Benjamin Franklin's autobiography describes a list of thirteen virtues, such as temperance and order. He worked on one each week, marking slips in a small book. The method accepts imperfection: he never reached all of them but felt better for trying. Focusing on a single thing avoids being overwhelmed.",
-   "source": "Benjamin Franklin, Autobiography",
-   "url": "https://en.wikipedia.org/wiki/Benjamin_Franklin"
+   "id": "idea-d15-origin-money",
+   "title": "Money is a shared belief",
+   "body": "Anthropologists such as David Graeber argue that debt and credit came before coins, not barter. Communities tracked who owed what long before currency existed. Money works because people trust that others will accept it. When that trust collapses, as in hyperinflation, even printed notes become paper, which shows how much of finance rests on social agreement.",
+   "source": "David Graeber, Debt: The First 5,000 Years",
+   "url": "https://en.wikipedia.org/wiki/Debt:_The_First_5,000_Years"
   }
  ],
  "facts": [
   {
-   "id": "fact-transformers-process-all-words-in-parallel",
-   "category": "AI",
-   "title": "Transformers process all words in parallel",
-   "body": "Before 2017, most language models read text one word at a time, which made training slow. The transformer design from the paper \"Attention Is All You Need\" lets a model look at every word in a passage at once and weigh how each relates to the others. This parallel approach made it practical to train on huge amounts of text using many chips, and it underlies nearly every major chatbot today.",
-   "source": "Vaswani et al., Attention Is All You Need, 2017",
-   "url": "https://arxiv.org/abs/1706.03762"
+   "id": "fact-stomach-acid-ph",
+   "category": "Human body & mind",
+   "title": "Stomach acid is strong enough to dissolve metal",
+   "body": "The fluid in an empty stomach has a pH of about 1.5 to 3.5, which is acidic enough to corrode some metals. The stomach avoids digesting itself because cells lining it secrete a thick layer of mucus and bicarbonate, and the lining replaces itself every few days. When that protective layer fails, the result can be an ulcer, often linked to the bacterium Helicobacter pylori.",
+   "source": "Standard physiology texts; Marshall and Warren, 1984 (H. pylori)",
+   "url": "https://en.wikipedia.org/wiki/Gastric_acid"
   },
   {
-   "id": "fact-chatbots-read-tokens-not-letters",
-   "category": "AI",
-   "title": "Chatbots read tokens, not letters",
-   "body": "A language model splits text into tokens, chunks that are often a short word or part of one. In English a token averages about four characters, so 1,000 tokens is roughly 750 words. This is why models can stumble on counting letters in a word: they never see the individual letters the way you do, only the chunks their tokenizer produced.",
-   "source": "OpenAI tokenizer documentation",
-   "url": "https://platform.openai.com/tokenizer"
+   "id": "fact-bones-renew",
+   "category": "Human body & mind",
+   "title": "Your skeleton is gradually replaced",
+   "body": "Bone is living tissue. Cells called osteoclasts dissolve old bone while osteoblasts build new bone, so adults remodel roughly 10 percent of their skeleton each year. Over about a decade, nearly all of it is replaced. Weight-bearing exercise, enough calcium and vitamin D support the process, while the balance tips toward loss with age, which is why bone density tends to fall later in life.",
+   "source": "Clarke, Clinical Journal of the American Society of Nephrology, 2008",
+   "url": "https://en.wikipedia.org/wiki/Bone_remodeling"
   },
   {
-   "id": "fact-the-first-programmer-wrote-code-in-1843",
-   "category": "Programming",
-   "title": "The first programmer wrote code in 1843",
-   "body": "Ada Lovelace published notes in 1843 describing how Charles Babbage's proposed Analytical Engine could compute Bernoulli numbers, a step-by-step procedure widely regarded as the first published computer program. The machine was never built in her lifetime, so her program was never run. She also suggested such engines might one day work with symbols beyond numbers, such as music.",
-   "source": "Lovelace, Notes on the Analytical Engine, 1843",
-   "url": "https://en.wikipedia.org/wiki/Ada_Lovelace"
+   "id": "fact-brain-energy",
+   "category": "Human body & mind",
+   "title": "The brain uses about 20% of your energy",
+   "body": "The human brain weighs roughly 2 percent of body mass but uses about 20 percent of the energy the body burns at rest, around 20 watts, similar to a dim light bulb. Most of it goes to signalling between neurons. Compared with other primates, humans devote an unusually large share of their energy budget to the brain, a trade-off that shaped our diet and evolution.",
+   "source": "Raichle and Gusnard, PNAS, 2002",
+   "url": "https://en.wikipedia.org/wiki/Brain#Metabolism"
   },
   {
-   "id": "fact-binary-search-finds-items-in-about-20-steps",
-   "category": "Programming",
-   "title": "Binary search finds items in about 20 steps",
-   "body": "If you search a sorted list of one million items by checking the middle and discarding half each time, you need at most 20 comparisons, because two to the power of 20 is just over a million. Doubling the list to two million adds only one extra step. This logarithmic growth is why sorted data and indexes make databases so fast.",
-   "source": "Knuth, The Art of Computer Programming, Vol. 3",
-   "url": "https://en.wikipedia.org/wiki/Binary_search"
-  },
-  {
-   "id": "fact-touchscreens-usually-sense-your-electric-charge",
-   "category": "Gadgets",
-   "title": "Touchscreens usually sense your electric charge",
-   "body": "Most phone screens are capacitive: a grid of tiny electrodes under the glass holds a weak electric field, and your finger, which conducts electricity, disturbs it where you touch. The chip locates the disturbance within a fraction of a millimetre. That is why ordinary gloves and plastic pens fail on many screens, while special conductive-tip styluses work.",
-   "source": "Wikipedia, Capacitive sensing",
-   "url": "https://en.wikipedia.org/wiki/Capacitive_sensing"
-  },
-  {
-   "id": "fact-wi-fi-is-not-short-for-anything",
+   "id": "fact-gps-relativity",
    "category": "Tech",
-   "title": "Wi-Fi is not short for anything",
-   "body": "Many people assume Wi-Fi stands for \"wireless fidelity\", but the name was invented in 1999 by a branding firm, Interbrand, hired by the industry group now called the Wi-Fi Alliance. The technical standard is IEEE 802.11, a name nobody wanted to say aloud. The \"Hi-Fi\" echo was deliberate, and the alliance later admitted the phrase \"wireless fidelity\" had no real meaning.",
-   "source": "Wi-Fi Alliance; Wikipedia, Wi-Fi",
-   "url": "https://en.wikipedia.org/wiki/Wi-Fi"
+   "title": "GPS must correct for Einstein's relativity",
+   "body": "Satellites in GPS orbit about 20,200 km up, where gravity is weaker and they move fast. Relativity makes their clocks run about 45 microseconds per day faster from gravity and 7 slower from speed, a net gain of roughly 38 microseconds per day. Left uncorrected, position errors would build up by about 10 kilometres each day, so the clocks are deliberately tuned before launch.",
+   "source": "Ashby, Living Reviews in Relativity, 2003",
+   "url": "https://en.wikipedia.org/wiki/Error_analysis_for_the_Global_Positioning_System#Relativity"
   },
   {
-   "id": "fact-fitts-s-law-explains-why-big-buttons-win",
-   "category": "Design",
-   "title": "Fitts's law explains why big buttons win",
-   "body": "In 1954 psychologist Paul Fitts showed that the time to reach a target depends on its distance and its size: bigger and closer targets are faster to hit. Interface designers use this to put frequent actions in large, easy-to-reach spots. It is also why screen corners are so quick to hit with a mouse: the cursor stops at the edge, so the target is effectively infinite in size.",
-   "source": "Fitts, Journal of Experimental Psychology, 1954",
-   "url": "https://en.wikipedia.org/wiki/Fitts%27s_law"
+   "id": "fact-qr-error-correction",
+   "category": "Tech",
+   "title": "QR codes still work when partly damaged",
+   "body": "A QR code stores extra data using Reed-Solomon error correction, a method also used in CDs and space probes. Depending on the level chosen, a code can be read even if about 7, 15, 25 or 30 percent of it is obscured. That is why logos placed in the middle of a code usually do not stop it from scanning. Denso Wave, a Toyota supplier, invented the format in 1994 to track car parts.",
+   "source": "Denso Wave; ISO/IEC 18004",
+   "url": "https://en.wikipedia.org/wiki/QR_code"
   },
   {
-   "id": "fact-hick-s-law-more-choices-mean-slower-decisions",
-   "category": "Product",
-   "title": "Hick's law: more choices mean slower decisions",
-   "body": "In 1952 William Hick and Ray Hyman found that the time to choose among options grows with the logarithm of how many there are. Doubling the menu adds a roughly constant delay rather than doubling the time. Product teams use this to group options and reveal them in stages, since a screen with fewer clear choices gets a quicker decision than one that shows everything at once.",
-   "source": "Hick, Quarterly Journal of Experimental Psychology, 1952",
-   "url": "https://en.wikipedia.org/wiki/Hick%27s_law"
+   "id": "fact-first-website",
+   "category": "Tech",
+   "title": "The first website is still online",
+   "body": "In 1991 Tim Berners-Lee, working at CERN, put the first website online. It described the World Wide Web project itself and explained how to create pages and set up a server. CERN placed the underlying web software in the public domain in April 1993, which let anyone build on it without paying royalties and helped the web spread so quickly.",
+   "source": "CERN, A short history of the Web",
+   "url": "https://en.wikipedia.org/wiki/History_of_the_World_Wide_Web"
   },
   {
-   "id": "fact-most-hacked-passwords-are-guessed-not-cracked",
-   "category": "Security",
-   "title": "Most hacked passwords are guessed, not cracked",
-   "body": "Attackers rarely break strong encryption directly. A common method is credential stuffing: trying email and password pairs leaked from one breached site on many others, betting that people reuse passwords. This is why security experts recommend a unique password per site, stored in a password manager, and turning on two-factor authentication so a leaked password alone is not enough.",
-   "source": "NIST SP 800-63B; OWASP Credential Stuffing",
-   "url": "https://owasp.org/www-community/attacks/Credential_stuffing"
-  },
-  {
-   "id": "fact-y-combinator-s-motto-is-make-something-people-want",
-   "category": "Startups",
-   "title": "Y Combinator's motto is \"make something people want\"",
-   "body": "Founded in 2005 by Paul Graham, Jessica Livingston, Robert Morris and Trevor Blackwell, Y Combinator funds early startups for a small stake in return. Its advice is deliberately simple: build something people want and talk to your users. Alumni include Dropbox, Airbnb, Stripe and Reddit. It popularised the batch model, with companies starting together and presenting at a Demo Day.",
-   "source": "Y Combinator; Wikipedia, Y Combinator",
-   "url": "https://en.wikipedia.org/wiki/Y_Combinator"
-  },
-  {
-   "id": "fact-kodak-invented-the-digital-camera-and-shelved-it",
-   "category": "Business & startups",
-   "title": "Kodak invented the digital camera and shelved it",
-   "body": "Engineer Steven Sasson built the first digital camera at Kodak in 1975. It weighed about 3.6 kilograms and took 23 seconds to record a 0.01-megapixel black-and-white image. Management worried it would hurt the profitable film business. Kodak filed for bankruptcy protection in 2012, a standard example of a company hesitating over its own breakthrough.",
-   "source": "Wikipedia, Steven Sasson; Kodak history",
-   "url": "https://en.wikipedia.org/wiki/Steven_Sasson"
-  },
-  {
-   "id": "fact-a-teaspoon-of-saturn-s-ring-ice-is-mostly-empty-space",
-   "category": "Space",
-   "title": "A teaspoon of Saturn's ring ice is mostly empty space",
-   "body": "Saturn's rings are between about 7,000 and 80,000 kilometres wide but typically only around ten metres thick. They are made of countless chunks of water ice ranging from dust grains to house-sized boulders. Their total mass is about half that of Saturn's moon Mimas, spread so thinly that a few centimetres of them would barely register on a scale.",
-   "source": "NASA Cassini mission, Saturn rings",
-   "url": "https://science.nasa.gov/saturn/rings/"
-  },
-  {
-   "id": "fact-venus-spins-backwards-compared-with-most-planets",
-   "category": "Space",
-   "title": "Venus spins backwards compared with most planets",
-   "body": "Seen from above the Sun's north pole, almost every planet rotates counterclockwise. Venus rotates clockwise, very slowly: one spin takes about 243 Earth days. Because of this retrograde rotation, the Sun rises in the west on Venus. Scientists still debate the cause, with collisions in the early solar system and the pull of its thick atmosphere both proposed.",
-   "source": "NASA Solar System Exploration, Venus",
-   "url": "https://science.nasa.gov/venus/"
-  },
-  {
-   "id": "fact-time-runs-slightly-faster-on-a-mountaintop",
-   "category": "Physics",
-   "title": "Time runs slightly faster on a mountaintop",
-   "body": "Einstein's general relativity says gravity slows clocks, so a clock higher up, where gravity is slightly weaker, ticks faster. In 2010 NIST physicists measured this with atomic clocks by raising one just 33 centimetres, and found the difference. Over a lifetime, a person living at sea level ages a few billionths of a second less than someone on a summit.",
-   "source": "Chou et al., Science, 2010",
-   "url": "https://en.wikipedia.org/wiki/Gravitational_time_dilation"
-  },
-  {
-   "id": "fact-rainbows-are-really-full-circles",
-   "category": "Physics",
-   "title": "Rainbows are really full circles",
-   "body": "A rainbow forms when sunlight enters raindrops, reflects inside them and exits, bending different colours by different amounts. Each colour leaves at a fixed angle, about 42 degrees for red, so the light forms a circle around the point opposite the Sun. From the ground the horizon cuts it off, but from an aeroplane or hilltop you can sometimes see the whole circle.",
-   "source": "Wikipedia, Rainbow",
-   "url": "https://en.wikipedia.org/wiki/Rainbow"
-  },
-  {
-   "id": "fact-gut-bacteria-match-human-cells-in-number",
-   "category": "Biology",
-   "title": "Gut bacteria match human cells in number",
-   "body": "The human gut contains roughly as many bacterial cells as the body has human cells, on the order of 38 trillion, according to a 2016 estimate. They help digest fibre, make some vitamins and train the immune system. Their weight is only about 200 grams in total. Diet shifts their mix within days, but a stable core of species tends to persist for years.",
-   "source": "Sender, Fuchs and Milo, PLOS Biology, 2016",
-   "url": "https://en.wikipedia.org/wiki/Gut_microbiota"
-  },
-  {
-   "id": "fact-trees-talk-through-underground-fungal-networks",
-   "category": "Biology",
-   "title": "Trees talk through underground fungal networks",
-   "body": "Many forest trees connect through mycorrhizal fungi that wrap around their roots and trade nutrients for sugars. Experiments by Suzanne Simard in the 1990s showed carbon moving between neighbouring trees through these links. How much this helps the forest overall is still debated by scientists, but the fungal partnership itself is well documented and found in about 90 percent of land plants.",
-   "source": "Simard et al., Nature, 1997",
-   "url": "https://en.wikipedia.org/wiki/Mycorrhiza"
-  },
-  {
-   "id": "fact-penicillin-was-nearly-lost-after-its-discovery",
+   "id": "fact-scientific-method-replication",
    "category": "Science",
-   "title": "Penicillin was nearly lost after its discovery",
-   "body": "Alexander Fleming noticed in 1928 that a mould killed bacteria on a dish, but he struggled to purify the active substance. It took Howard Florey, Ernst Chain and colleagues at Oxford, starting in 1939, to turn it into a usable drug. Fleming, Florey and Chain shared the 1945 Nobel Prize in Physiology or Medicine for the work.",
-   "source": "Nobel Prize, 1945 Physiology or Medicine",
-   "url": "https://www.nobelprize.org/prizes/medicine/1945/summary/"
+   "title": "Many results fail when other labs repeat them",
+   "body": "In a 2015 project, researchers tried to repeat 100 published psychology studies. Roughly 36 percent of the repeats found a statistically significant effect, versus 97 percent of the originals, and effect sizes were about half as large. The finding pushed many fields toward pre-registering plans and sharing data. It does not mean science fails, only that single studies are best treated as provisional.",
+   "source": "Open Science Collaboration, Science, 2015",
+   "url": "https://en.wikipedia.org/wiki/Replication_crisis"
   },
   {
-   "id": "fact-the-dunning-kruger-effect-is-often-overstated",
-   "category": "Psychology",
-   "title": "The Dunning-Kruger effect is often overstated",
-   "body": "In 1999 David Dunning and Justin Kruger reported that people scoring lowest on tests of skills tended to overestimate their performance. Later analyses suggest part of the pattern comes from statistical effects: everyone is imperfect at judging themselves, and regression to the mean exaggerates the gap. The honest summary is that self-assessment is noisy for all of us, not only for the unskilled.",
-   "source": "Kruger and Dunning, J. Personality and Social Psychology, 1999",
-   "url": "https://en.wikipedia.org/wiki/Dunning%E2%80%93Kruger_effect"
+   "id": "fact-periodic-table-prediction",
+   "category": "Science",
+   "title": "Mendeleev predicted elements nobody had found",
+   "body": "In 1869 Dmitri Mendeleev arranged the known elements by weight and chemical behaviour and left gaps where none fit. He predicted that missing elements would exist, including one he called eka-silicon. Germanium, discovered in 1886, matched his predicted properties closely, such as a density near 5.5 grams per cubic centimetre. The success convinced chemists that the periodic table captured a real pattern.",
+   "source": "Mendeleev, 1869; Winkler, 1886",
+   "url": "https://en.wikipedia.org/wiki/Periodic_table#History"
   },
   {
-   "id": "fact-the-dead-sea-shore-is-the-lowest-dry-land-on-earth",
-   "category": "Earth",
-   "title": "The Dead Sea shore is the lowest dry land on Earth",
-   "body": "The shore of the Dead Sea lies about 430 metres below sea level, and the lake is around ten times saltier than the ocean, at roughly 34 percent salinity. That density lets swimmers float with ease. The water level has been falling by more than a metre a year in recent decades because less water flows in from the Jordan River.",
-   "source": "Wikipedia, Dead Sea",
-   "url": "https://en.wikipedia.org/wiki/Dead_Sea"
+   "id": "fact-pixar-toy-story-cost",
+   "category": "Business & startups",
+   "title": "Toy Story made 10 times more than it cost",
+   "body": "Toy Story, released in 1995, was the first full-length film made entirely with computer animation. It cost about 30 million dollars to produce and earned over 370 million dollars worldwide. Pixar was then a small company, and the film's success funded its later hits and led to its purchase by Disney in 2006 for about 7.4 billion dollars.",
+   "source": "Box Office Mojo; Disney press release, 2006",
+   "url": "https://en.wikipedia.org/wiki/Toy_Story"
   },
   {
-   "id": "fact-earth-s-oceans-hold-about-97-percent-of-its-water",
-   "category": "Earth",
-   "title": "Earth's oceans hold about 97 percent of its water",
-   "body": "Roughly 97 percent of Earth's water is salty ocean, about 2 percent is locked in ice caps and glaciers, and under 1 percent is the freshwater in lakes, rivers and groundwater that people mostly use. If all water were gathered into one ball, it would be about 1,400 kilometres across, a small sphere compared with the planet itself.",
-   "source": "USGS, The Water Cycle",
-   "url": "https://www.usgs.gov/water-science-school/science/how-much-water-there-earth"
+   "id": "fact-walkman-sony",
+   "category": "Business & startups",
+   "title": "The Walkman was built for one executive",
+   "body": "Sony's Walkman launched in 1979 after co-founder Masaru Ibuka asked for a small player for listening to music on flights. Engineers modified an existing recorder, removing the recording function. Market research was lukewarm, yet the first batch sold out, and Sony went on to sell over 200 million cassette Walkman units, creating the category of personal portable music.",
+   "source": "Sony Group history",
+   "url": "https://en.wikipedia.org/wiki/Walkman"
   },
   {
-   "id": "fact-there-are-different-sizes-of-infinity",
-   "category": "Maths",
-   "title": "There are different sizes of infinity",
-   "body": "In 1874 Georg Cantor proved that the real numbers cannot be listed one after another, even with an infinite list, while the whole numbers can. This means some infinities are strictly larger than others. His diagonal argument builds a number that differs from every entry on any supposed list. The idea shocked many mathematicians but is now standard.",
-   "source": "Cantor, 1874; Wikipedia, Cantor's diagonal argument",
-   "url": "https://en.wikipedia.org/wiki/Cantor%27s_diagonal_argument"
+   "id": "fact-amazon-first-sale",
+   "category": "Business & startups",
+   "title": "Amazon began by selling books from a garage",
+   "body": "Jeff Bezos founded Amazon in 1994 in a rented house in Bellevue, Washington, choosing books because there were far more titles than any shop could stock. The company went public in 1997 at 18 dollars a share. Its first profitable year was not until 2003, after years of reinvesting revenue into warehouses and technology.",
+   "source": "Amazon SEC filings, 1997 and 2003",
+   "url": "https://en.wikipedia.org/wiki/Amazon_(company)#History"
   },
   {
-   "id": "fact-a-birthday-group-of-23-usually-has-a-shared-birthday",
-   "category": "Maths",
-   "title": "A birthday group of 23 usually has a shared birthday",
-   "body": "In a room of just 23 people, the chance that at least two share a birthday is a little over 50 percent, and at 70 people it is above 99.9 percent. It feels wrong because we compare ourselves to everyone else, but a group of 23 has 253 different pairs. Assumes 365 equally likely days.",
-   "source": "Wikipedia, Birthday problem",
-   "url": "https://en.wikipedia.org/wiki/Birthday_problem"
+   "id": "fact-first-feature-film",
+   "category": "Movies & TV",
+   "title": "The first feature film ran just 70 minutes",
+   "body": "The Story of the Kelly Gang, released in Australia in 1906, is generally considered the world's first feature-length narrative film, running about an hour. Before then, films lasted minutes. Only fragments, roughly 17 minutes, survive today, and in 2007 UNESCO added them to its Memory of the World register.",
+   "source": "UNESCO Memory of the World register",
+   "url": "https://en.wikipedia.org/wiki/The_Story_of_the_Kelly_Gang"
   },
   {
-   "id": "fact-cincinnatus-gave-up-absolute-power-to-farm",
+   "id": "fact-bollywood-output",
+   "category": "Movies & TV",
+   "title": "India makes more films than any other country",
+   "body": "India produces roughly 1,500 to 2,000 feature films a year in dozens of languages, usually the highest annual count in the world, ahead of Nigeria and the United States. Hindi cinema, nicknamed Bollywood, is only one part. Telugu, Tamil, Malayalam, Kannada and Bengali industries also release large numbers of films each year.",
+   "source": "UNESCO Institute for Statistics; Central Board of Film Certification",
+   "url": "https://en.wikipedia.org/wiki/Cinema_of_India"
+  },
+  {
+   "id": "fact-mandela-27",
    "category": "World leaders",
-   "title": "Cincinnatus gave up absolute power to farm",
-   "body": "According to the Roman historian Livy, Cincinnatus was made dictator in 458 BCE to rescue an army and defeated the enemy in about two weeks, then resigned and went back to his farm. He became a symbol of leaders surrendering power voluntarily. George Washington was later compared to him for stepping down after two terms.",
-   "source": "Livy, Ab Urbe Condita",
-   "url": "https://en.wikipedia.org/wiki/Cincinnatus"
+   "title": "Nelson Mandela spent 27 years in prison",
+   "body": "Nelson Mandela was jailed in South Africa in 1962 and released in February 1990, serving 27 years, much of it on Robben Island. In 1993 he shared the Nobel Peace Prize with F. W. de Klerk, and in 1994 he became the country's first president elected in fully democratic elections. He chose to serve a single term.",
+   "source": "Nobel Prize organisation; South African History Online",
+   "url": "https://en.wikipedia.org/wiki/Nelson_Mandela"
   },
   {
-   "id": "fact-vatican-city-is-the-smallest-country-by-area",
-   "category": "Countries",
-   "title": "Vatican City is the smallest country by area",
-   "body": "Vatican City covers about 0.44 square kilometres, smaller than most city parks, and has under 1,000 residents. It is an independent state with its own postal service, radio station and railway station. It became sovereign through the Lateran Treaty of 1929 with Italy. Its official language for many purposes is Latin and Italian.",
-   "source": "Wikipedia, Vatican City",
-   "url": "https://en.wikipedia.org/wiki/Vatican_City"
+   "id": "fact-thatcher-chemist",
+   "category": "World leaders",
+   "title": "Margaret Thatcher trained as a chemist",
+   "body": "Before entering law and politics, Margaret Thatcher studied chemistry at Oxford, graduating in 1947, and worked briefly as a research chemist. She became the United Kingdom's first female prime minister in 1979 and led the government for over 11 years, longer than any British prime minister of the 20th century.",
+   "source": "UK Parliament; Oxford records",
+   "url": "https://en.wikipedia.org/wiki/Margaret_Thatcher"
   },
   {
-   "id": "fact-english-borrowed-pyjamas-and-jungle-from-hindi-and-urdu",
+   "id": "fact-inflation-hyper-zimbabwe",
+   "category": "Economics",
+   "title": "Prices in Zimbabwe once doubled every day",
+   "body": "Zimbabwe suffered one of history's worst hyperinflations in 2008, when prices were estimated to double roughly every 24 hours at the peak, and the government printed notes of 100 trillion dollars. The currency was abandoned in 2009 in favour of foreign money such as the US dollar. It shows how fast confidence in money can collapse when supply outpaces output.",
+   "source": "Hanke and Kwok, Cato Journal, 2009",
+   "url": "https://en.wikipedia.org/wiki/Hyperinflation_in_Zimbabwe"
+  },
+  {
+   "id": "fact-gdp-simon-kuznets",
+   "category": "Economics",
+   "title": "The man who built GDP warned against using it as welfare",
+   "body": "Economist Simon Kuznets developed national income accounts in the 1930s for the US Congress. In his 1934 report he cautioned that the welfare of a nation can scarcely be inferred from a measure of national income, since it leaves out unpaid work, leisure and the quality of what is produced. GDP still became the standard yardstick of economic size.",
+   "source": "Kuznets, National Income, 1929-1932, 1934",
+   "url": "https://en.wikipedia.org/wiki/Gross_domestic_product#History"
+  },
+  {
+   "id": "fact-venus-day",
+   "category": "Space",
+   "title": "A day on Venus is longer than its year",
+   "body": "Venus rotates very slowly, and backwards compared with most planets, taking about 243 Earth days to turn once. It circles the Sun in about 225 Earth days. So a Venus day is longer than a Venus year. Its thick carbon dioxide atmosphere keeps the surface near 465 degrees Celsius, hotter than Mercury.",
+   "source": "NASA Venus fact sheet",
+   "url": "https://en.wikipedia.org/wiki/Venus#Rotation"
+  },
+  {
+   "id": "fact-voyager-distance",
+   "category": "Space",
+   "title": "Voyager 1 is over 24 billion kilometres away",
+   "body": "Launched in 1977, Voyager 1 crossed into interstellar space in 2012 and is the most distant human-made object, more than 160 astronomical units from the Sun in the mid 2020s, over 24 billion kilometres. A radio signal takes about 22 hours to reach it. Its power supply declines each year, and engineers have switched off instruments to keep it running.",
+   "source": "NASA Jet Propulsion Laboratory, Voyager mission status",
+   "url": "https://en.wikipedia.org/wiki/Voyager_1"
+  },
+  {
+   "id": "fact-neutron-star-density",
+   "category": "Space",
+   "title": "A teaspoon of neutron star would weigh billions of tonnes",
+   "body": "A neutron star packs about 1.4 times the Sun's mass into a ball roughly 20 kilometres across. Its density is on the order of a few hundred million tonnes per cubic centimetre, so a teaspoonful would weigh billions of tonnes on Earth. Some neutron stars spin hundreds of times a second and are seen as pulsars.",
+   "source": "NASA Goddard",
+   "url": "https://en.wikipedia.org/wiki/Neutron_star"
+  },
+  {
+   "id": "fact-printing-gutenberg",
+   "category": "History",
+   "title": "Gutenberg's press sparked a flood of books",
+   "body": "Around 1450, Johannes Gutenberg developed a movable-type printing press in Mainz using metal type and oil-based ink. By 1500, historians estimate that presses across Europe had produced more than 20 million volumes in thousands of editions. Books became far cheaper than hand-copied manuscripts, speeding up the spread of ideas, including those of the Reformation and the Scientific Revolution.",
+   "source": "Eisenstein, The Printing Press as an Agent of Change, 1979",
+   "url": "https://en.wikipedia.org/wiki/Johannes_Gutenberg"
+  },
+  {
+   "id": "fact-black-death-toll",
+   "category": "History",
+   "title": "The Black Death may have killed a third of Europe",
+   "body": "Plague swept across Europe between 1347 and 1351, probably killing 30 to 50 percent of the population, with tens of millions dead across Eurasia and North Africa. Labour became scarce afterwards, and in many places wages rose and feudal obligations weakened. DNA recovered from victims' teeth has confirmed the bacterium Yersinia pestis as the cause.",
+   "source": "Bos et al., Nature, 2011",
+   "url": "https://en.wikipedia.org/wiki/Black_Death"
+  },
+  {
+   "id": "fact-rosetta-stone-decode",
+   "category": "History",
+   "title": "The Rosetta Stone unlocked Egyptian hieroglyphs",
+   "body": "Found in 1799 by French soldiers, the Rosetta Stone carries one decree written in three scripts: hieroglyphs, Demotic and ancient Greek. Because scholars could read the Greek, they could compare the texts. Jean-Francois Champollion announced his decipherment of hieroglyphs in 1822. The stone, dated 196 BCE, is displayed in the British Museum.",
+   "source": "British Museum",
+   "url": "https://en.wikipedia.org/wiki/Rosetta_Stone"
+  },
+  {
+   "id": "fact-astro-boy",
+   "category": "Anime & manga",
+   "title": "Astro Boy launched Japan's TV anime tradition",
+   "body": "Osamu Tezuka's manga Astro Boy began in 1952, and its 1963 television adaptation was the first long-running anime series in Japan. To save money on weekly production, Tezuka's studio used limited animation, reusing frames and moving only parts of a picture. This cost-saving style became a hallmark of the medium.",
+   "source": "Tezuka Productions",
+   "url": "https://en.wikipedia.org/wiki/Astro_Boy"
+  },
+  {
+   "id": "fact-one-piece-sales",
+   "category": "Anime & manga",
+   "title": "One Piece is the best-selling manga series ever",
+   "body": "Eiichiro Oda's One Piece began in Weekly Shonen Jump in 1997, and by 2022 it had over 500 million copies in circulation worldwide, which Guinness World Records recognised as the most copies published for a comic series by a single author. Its chapter count passed 1,100 in the 2020s, and the long-running story follows a young pirate searching for a legendary treasure.",
+   "source": "Guinness World Records, 2022; Shueisha",
+   "url": "https://en.wikipedia.org/wiki/One_Piece"
+  },
+  {
+   "id": "fact-studio-ghibli-founding",
+   "category": "Anime & manga",
+   "title": "Studio Ghibli was named after a desert wind",
+   "body": "Hayao Miyazaki and Isao Takahata founded Studio Ghibli in 1985. Miyazaki chose the name from an Italian word for a hot Saharan wind, an aeroplane reference, hoping to blow a new wind through Japanese animation. Spirited Away won the Academy Award for Best Animated Feature in 2003 and long held Japan's box-office record.",
+   "source": "Studio Ghibli; Academy of Motion Picture Arts and Sciences",
+   "url": "https://en.wikipedia.org/wiki/Studio_Ghibli"
+  },
+  {
+   "id": "fact-tomato-fruit-court",
+   "category": "Food",
+   "title": "The US Supreme Court ruled tomatoes are vegetables",
+   "body": "Botanically a tomato is a fruit, a ripened ovary with seeds. In Nix v. Hedden in 1893, the US Supreme Court nonetheless ruled that tomatoes count as vegetables for import tariffs because people eat them with dinner rather than as dessert. The case turned on everyday usage rather than botany.",
+   "source": "Nix v. Hedden, 149 U.S. 304 (1893)",
+   "url": "https://en.wikipedia.org/wiki/Nix_v._Hedden"
+  },
+  {
+   "id": "fact-chilli-capsaicin",
+   "category": "Food",
+   "title": "Birds can't feel chilli heat, but mammals can",
+   "body": "Chillies contain capsaicin, which triggers the heat-sensing TRPV1 receptor on nerve endings. Birds have a version of the receptor that does not respond to capsaicin, so they eat the fruit and spread its seeds, while mammals that chew and destroy the seeds are deterred. Humans are unusual in enjoying the burn, possibly through a taste for mild thrill.",
+   "source": "Tewksbury and Nabhan, Nature, 2001",
+   "url": "https://en.wikipedia.org/wiki/Capsaicin"
+  },
+  {
+   "id": "fact-hindi-english-words",
    "category": "Language & culture",
-   "title": "English borrowed \"pyjamas\" and \"jungle\" from Hindi and Urdu",
-   "body": "English has absorbed words from many languages. Pyjamas comes from Persian and Hindi-Urdu for loose trousers, jungle from the Hindi \"jangal\" meaning forest or wasteland, and bungalow from \"bangla\" meaning in the Bengal style. These entered English during the British presence in South Asia, and the Oxford English Dictionary lists hundreds of such borrowings.",
-   "source": "Oxford English Dictionary; Hobson-Jobson, 1886",
+   "title": "English borrowed many everyday words from Hindi",
+   "body": "English contains many words from Indian languages, including shampoo from the Hindi chaampo, jungle, pyjamas, bungalow, loot and thug. Most arrived during contact between Britain and India from the 1600s onward. The Oxford English Dictionary adds Indian English terms regularly, such as in its 2017 update with words like chuddies and hartal.",
+   "source": "Oxford English Dictionary",
    "url": "https://en.wikipedia.org/wiki/Hobson-Jobson"
   },
   {
-   "id": "fact-the-united-nations-began-with-51-members",
-   "category": "Geopolitics",
-   "title": "The United Nations began with 51 members",
-   "body": "The UN was founded in October 1945 with 51 member states, after the Second World War. Membership has grown to 193 states as of the 2020s, largely through decolonisation after the 1950s. The Security Council has five permanent members, China, France, Russia, the United Kingdom and the United States, each holding a veto.",
-   "source": "United Nations, Charter and history",
-   "url": "https://www.un.org/en/about-us/history-of-the-un"
+   "id": "fact-languages-endangered",
+   "category": "Language & culture",
+   "title": "Around 40% of the world's languages are endangered",
+   "body": "Roughly 7,000 languages are spoken today, and linguists estimate that about 40 percent are endangered, with few or no young speakers. Just a few hundred languages are spoken by most of the world's population. UNESCO declared 2022 to 2032 the International Decade of Indigenous Languages to encourage documentation and teaching.",
+   "source": "Ethnologue; UNESCO",
+   "url": "https://en.wikipedia.org/wiki/Language_death"
   },
   {
-   "id": "fact-the-great-fire-of-london-killed-very-few",
-   "category": "History",
-   "title": "The Great Fire of London killed very few",
-   "body": "The 1666 Great Fire destroyed about 13,200 houses and 87 parish churches, including old St Paul's Cathedral, and left perhaps 70,000 people homeless. Recorded deaths were only a handful, though the true figure is uncertain. It started in a baker's shop in Pudding Lane. Rebuilding with brick and stone shaped the modern city.",
-   "source": "Museum of London; Wikipedia, Great Fire of London",
-   "url": "https://en.wikipedia.org/wiki/Great_Fire_of_London"
+   "id": "fact-emoji-origin",
+   "category": "Language & culture",
+   "title": "Emoji began on a Japanese phone in 1999",
+   "body": "Shigetaka Kurita designed the first set of 176 emoji in 1999 at NTT DoCoMo for its mobile internet service, drawing 12 by 12 pixel icons for weather, transport and feelings. The word joins Japanese e, picture, and moji, character. Unicode adopted emoji in 2010, and New York's Museum of Modern Art acquired the original set in 2016.",
+   "source": "Museum of Modern Art, 2016; Unicode Consortium",
+   "url": "https://en.wikipedia.org/wiki/Emoji"
   },
   {
-   "id": "fact-the-great-pyramid-was-the-tallest-building-for-3-800-years",
-   "category": "Ancient",
-   "title": "The Great Pyramid was the tallest building for 3,800 years",
-   "body": "Built around 2560 BCE for pharaoh Khufu, the Great Pyramid of Giza originally stood about 146.6 metres high. It remained the tallest human-made structure until Lincoln Cathedral's spire surpassed it around 1311 CE. It contains roughly 2.3 million stone blocks, and recent finds at Wadi al-Jarf include papyri from workers who hauled stone for it.",
-   "source": "Wikipedia, Great Pyramid of Giza",
-   "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+   "id": "fact-albert-mehrabian-myth",
+   "category": "Communication",
+   "title": "The '93% is body language' claim is a myth",
+   "body": "A popular claim says communication is 7 percent words, 38 percent tone and 55 percent body language. It comes from two small 1960s experiments by Albert Mehrabian about conflicting signals when judging feelings from single words. Mehrabian himself has said it does not apply to communication in general. Words carry most of the content, while tone and body language matter when they conflict.",
+   "source": "Mehrabian, Silent Messages, 1971",
+   "url": "https://en.wikipedia.org/wiki/Albert_Mehrabian"
   },
   {
-   "id": "fact-opportunity-cost-is-the-value-of-the-next-best-choice",
-   "category": "Economics",
-   "title": "Opportunity cost is the value of the next best choice",
-   "body": "Every choice has a price beyond money: the best alternative you gave up. If you spend a Saturday on a job paying 100 and could have earned 150 elsewhere, the cost of the first includes that 150 forgone. Economists treat this as the foundation of decision-making, from a government choosing between schools and roads to a person deciding how to spend an evening.",
-   "source": "Mankiw, Principles of Economics",
-   "url": "https://en.wikipedia.org/wiki/Opportunity_cost"
+   "id": "fact-active-listening-pause",
+   "category": "Communication",
+   "title": "Pauses in conversation average about 200 milliseconds",
+   "body": "Studies of conversation in ten languages found that people typically start speaking about 200 milliseconds after the other person finishes, a remarkably short gap since planning a sentence takes longer. This means listeners begin preparing replies while still hearing the speaker. Gaps vary slightly by culture, from Danish speakers being slower to Japanese speakers being quicker.",
+   "source": "Stivers et al., PNAS, 2009",
+   "url": "https://en.wikipedia.org/wiki/Turn-taking"
   },
   {
-   "id": "fact-credit-cards-charge-interest-that-compounds-daily",
-   "category": "Money",
-   "title": "Credit cards charge interest that compounds daily",
-   "body": "Many credit card issuers apply a nominal annual rate of, say, 24 percent divided by 365 to the balance every day. Because interest is added to what you owe, you then pay interest on the interest. If a balance is paid in full by the due date, a grace period usually means no interest is charged at all. General information, not advice.",
-   "source": "Consumer Financial Protection Bureau",
-   "url": "https://www.consumerfinance.gov/consumer-tools/credit-cards/"
-  },
-  {
-   "id": "fact-the-first-film-with-synchronised-dialogue-changed-cinema",
-   "category": "Movies & TV",
-   "title": "The first film with synchronised dialogue changed cinema",
-   "body": "The Jazz Singer, released in October 1927 by Warner Bros, is generally credited as the first feature film with synchronised speech and singing, though only part of it had sound. Within about three years almost all major Hollywood studios had switched to sound, and many silent-era stars faded as audiences wanted voices.",
-   "source": "Wikipedia, The Jazz Singer",
-   "url": "https://en.wikipedia.org/wiki/The_Jazz_Singer_(1927_film)"
-  },
-  {
-   "id": "fact-pok-mon-was-inspired-by-insect-collecting",
-   "category": "Anime & manga",
-   "title": "Pokémon was inspired by insect collecting",
-   "body": "Satoshi Tajiri, creator of Pokémon, loved collecting insects in the countryside near Tokyo as a boy, and he wanted children to share that feeling of finding and trading creatures. Pokémon Red and Green launched in Japan in February 1996 on the Game Boy. The franchise has since become one of the best-selling media series ever.",
-   "source": "Wikipedia, Satoshi Tajiri",
-   "url": "https://en.wikipedia.org/wiki/Satoshi_Tajiri"
-  },
-  {
-   "id": "fact-a-violin-s-sound-comes-from-vibrating-wood-not-just-strings",
-   "category": "Music",
-   "title": "A violin's sound comes from vibrating wood, not just strings",
-   "body": "A string alone is almost silent. Its vibration passes through the bridge into the violin's top plate and then the body, which move far more air. Stradivari instruments made in Cremona, Italy, in the early 1700s are famous, though blind tests in 2012 found players often preferred modern violins.",
-   "source": "Fritz et al., PNAS, 2014",
-   "url": "https://en.wikipedia.org/wiki/Violin"
-  },
-  {
-   "id": "fact-gutenberg-s-bible-was-printed-around-1455",
-   "category": "Books",
-   "title": "Gutenberg's Bible was printed around 1455",
-   "body": "Johannes Gutenberg's Bible, printed in Mainz around 1454 to 1455, is the first major book printed in Europe with movable metal type. About 180 copies were produced, and roughly 49 survive in whole or part. Printing spread quickly: by 1500 presses in more than 250 European towns had produced millions of books.",
-   "source": "Wikipedia, Gutenberg Bible",
-   "url": "https://en.wikipedia.org/wiki/Gutenberg_Bible"
-  },
-  {
-   "id": "fact-the-mona-lisa-has-no-eyebrows-probably-by-fashion-or-loss",
-   "category": "Art",
-   "title": "The Mona Lisa has no eyebrows, probably by fashion or loss",
-   "body": "Leonardo da Vinci painted the Mona Lisa from about 1503. A 2007 scan by engineer Pascal Cotte suggested she once had eyebrows and eyelashes that were lost through cleaning and wear over centuries. The painting hangs in the Louvre in Paris.",
-   "source": "Cotte, Lumiere Technology, 2007; Louvre",
-   "url": "https://en.wikipedia.org/wiki/Mona_Lisa"
-  },
-  {
-   "id": "fact-salt-was-once-used-as-currency",
-   "category": "Food",
-   "title": "Salt was once used as currency",
-   "body": "The word salary is often linked to the Latin \"salarium\", associated with salt, though historians debate whether Roman soldiers were actually paid in it. Salt was certainly valuable for preserving food before refrigeration, and caravans carried it across the Sahara. Trade routes and cities such as Salzburg and Venice grew rich on it.",
-   "source": "Kurlansky, Salt: A World History, 2002",
-   "url": "https://en.wikipedia.org/wiki/Salt"
-  },
-  {
-   "id": "fact-the-marathon-s-modern-distance-was-fixed-in-1921",
-   "category": "Sport",
-   "title": "The marathon's modern distance was fixed in 1921",
-   "body": "Early Olympic marathons varied in length. The 1908 London Games ran 26 miles 385 yards, reportedly so the race could start at Windsor Castle and finish in front of the royal box. The International Amateur Athletic Federation standardised that length in 1921, which is why the distance is the odd 42.195 kilometres.",
-   "source": "World Athletics history",
-   "url": "https://en.wikipedia.org/wiki/Marathon"
-  },
-  {
-   "id": "fact-zeno-s-paradoxes-challenged-the-idea-of-motion",
-   "category": "Philosophy",
-   "title": "Zeno's paradoxes challenged the idea of motion",
-   "body": "The Greek philosopher Zeno of Elea argued around 450 BCE that Achilles can never overtake a tortoise with a head start, because he must first reach where it was, by which time it has moved on. Modern mathematics resolves this with convergent infinite series: infinitely many shrinking steps can add up to a finite time.",
-   "source": "Aristotle, Physics; Wikipedia, Zeno's paradoxes",
-   "url": "https://en.wikipedia.org/wiki/Zeno%27s_paradoxes"
-  },
-  {
-   "id": "fact-phone-notifications-interrupt-more-than-you-notice",
-   "category": "Habits",
-   "title": "Phone notifications interrupt more than you notice",
-   "body": "A 2015 study of students by Cary Stothart and colleagues found that merely receiving a notification, without looking at the phone, reduced performance on an attention task about as much as actually using it. The sound or buzz alone pulls attention away. Turning off non-essential alerts is one of the simplest changes to improve focus.",
-   "source": "Stothart et al., J. Experimental Psychology: Human Perception, 2015",
-   "url": "https://pubmed.ncbi.nlm.nih.gov/25621874/"
-  },
-  {
-   "id": "fact-the-pomodoro-method-uses-25-minute-work-blocks",
+   "id": "fact-pomodoro-origin",
    "category": "Productivity",
-   "title": "The Pomodoro method uses 25-minute work blocks",
-   "body": "Francesco Cirillo devised the technique in the late 1980s, using a tomato-shaped kitchen timer. You work for 25 minutes, take a 5-minute break, and after four rounds take a longer rest. The fixed block makes starting easier and makes distractions something to note and postpone. Evidence for the exact 25 minutes is thin, but the structure helps many people.",
-   "source": "Cirillo, The Pomodoro Technique",
+   "title": "The Pomodoro technique was named after a tomato timer",
+   "body": "In the late 1980s, university student Francesco Cirillo used a tomato-shaped kitchen timer to work in focused 25 minute blocks with short breaks, and called the method Pomodoro, Italian for tomato. Research on breaks suggests short pauses can help sustain performance, though the ideal interval varies from person to person.",
+   "source": "Cirillo, The Pomodoro Technique, 2006",
    "url": "https://en.wikipedia.org/wiki/Pomodoro_Technique"
   },
   {
-   "id": "fact-early-chatbots-won-attention-with-simple-tricks",
-   "category": "AI",
-   "title": "Early chatbots won attention with simple tricks",
-   "body": "In 1966 Joseph Weizenbaum at MIT built ELIZA, which mimicked a therapist by rephrasing the user's statements as questions. Some users became emotionally attached despite knowing it was a program. Weizenbaum was disturbed by this reaction and wrote a book warning about over-trusting computers, still relevant to modern chatbots.",
-   "source": "Weizenbaum, Computer Power and Human Reason, 1976",
-   "url": "https://en.wikipedia.org/wiki/Joseph_Weizenbaum"
+   "id": "fact-parkinson-meetings",
+   "category": "Productivity",
+   "title": "Work expands to fill the time available",
+   "body": "Cyril Northcote Parkinson wrote in The Economist in 1955 that work expands to fill the time available for its completion. He illustrated it with a British bureaucracy that grew regardless of workload. Later studies of deadlines support a related effect: tasks given tighter limits are often finished faster with little drop in quality.",
+   "source": "Parkinson, The Economist, 1955",
+   "url": "https://en.wikipedia.org/wiki/Parkinson%27s_law"
   },
   {
-   "id": "fact-phishing-is-the-most-common-way-into-organisations",
+   "id": "fact-first-bug",
+   "category": "Programming",
+   "title": "The first computer bug was a real moth",
+   "body": "In September 1947, operators of Harvard's Mark II computer found a moth trapped in a relay and taped it into their logbook with the note first actual case of bug being found. Grace Hopper's team popularised the story, but engineers had used bug for faults since at least the 1870s, when Thomas Edison used it. The logbook page is held by the Smithsonian.",
+   "source": "Smithsonian National Museum of American History",
+   "url": "https://en.wikipedia.org/wiki/Software_bug#Etymology"
+  },
+  {
+   "id": "fact-y2k-two-digits",
+   "category": "Programming",
+   "title": "Y2K was real, and a lot of work prevented it",
+   "body": "Many old systems stored years as two digits, so 2000 could look like 1900. Governments and companies spent an estimated 300 billion dollars worldwide fixing code before 1 January 2000, and few serious failures followed. Some argue the quiet outcome shows the effort worked, while others think the risks were overstated.",
+   "source": "US Senate Special Committee on Y2K, 2000",
+   "url": "https://en.wikipedia.org/wiki/Year_2000_problem"
+  },
+  {
+   "id": "fact-unix-epoch",
+   "category": "Programming",
+   "title": "Computers count time from 1 January 1970",
+   "body": "Unix systems store time as the number of seconds since 1 January 1970 UTC, known as the epoch. Systems using a signed 32-bit integer will overflow on 19 January 2038, wrapping to a date in 1901. Most modern systems use 64-bit values, which last for roughly 292 billion years.",
+   "source": "POSIX specification",
+   "url": "https://en.wikipedia.org/wiki/Year_2038_problem"
+  },
+  {
+   "id": "fact-lithium-battery-nobel",
+   "category": "Gadgets",
+   "title": "Lithium-ion batteries won a 2019 Nobel Prize",
+   "body": "The 2019 Nobel Prize in Chemistry went to John Goodenough, M. Stanley Whittingham and Akira Yoshino for developing lithium-ion batteries. Sony released the first commercial cell in 1991. These batteries power phones, laptops and electric cars because they store much more energy per kilogram than older lead-acid or nickel-cadmium designs and can be recharged hundreds of times.",
+   "source": "Nobel Prize in Chemistry 2019 press release",
+   "url": "https://en.wikipedia.org/wiki/Lithium-ion_battery"
+  },
+  {
+   "id": "fact-touchscreen-capacitive",
+   "category": "Gadgets",
+   "title": "Your phone screen senses your finger's electricity",
+   "body": "Most smartphones use a capacitive touchscreen: a grid of tiny electrodes under the glass holds a weak electric field. A fingertip, which conducts electricity, disturbs the field at that spot, and the chip locates the change within a fraction of a millisecond. That is why ordinary gloves and plastic styluses do not work, while special conductive materials do.",
+   "source": "Display engineering references",
+   "url": "https://en.wikipedia.org/wiki/Touchscreen#Capacitive"
+  },
+  {
+   "id": "fact-first-mobile-call",
+   "category": "Gadgets",
+   "title": "The first mobile phone call was made in 1973",
+   "body": "On 3 April 1973, Martin Cooper of Motorola made the first handheld mobile phone call, from a street in New York to a rival engineer at Bell Labs. The prototype weighed about 1.1 kilograms and gave about 30 minutes of talk time after a ten-hour charge. The first commercial handheld, the DynaTAC 8000X, reached shoppers in 1983.",
+   "source": "Motorola; IEEE Spectrum",
+   "url": "https://en.wikipedia.org/wiki/Martin_Cooper_(inventor)"
+  },
+  {
+   "id": "fact-password-length",
    "category": "Security",
-   "title": "Phishing is the most common way into organisations",
-   "body": "The Verizon Data Breach Investigations Report has repeatedly found that the human element, including phishing and stolen credentials, features in roughly two thirds to three quarters of breaches. Attackers send convincing messages pushing urgency. Pausing to check the sender and typing the website address yourself defeats many attempts.",
-   "source": "Verizon DBIR, 2023",
-   "url": "https://www.verizon.com/business/resources/reports/dbir/"
+   "title": "Length beats complexity in passwords",
+   "body": "Each extra character in a random password multiplies the number of guesses needed. A random 12-character password using lowercase letters alone has about 95 trillion possibilities, while a 16-character one has about 43 sextillion. The US standards body NIST now advises favouring length and checking against lists of breached passwords over forcing symbol rules and frequent changes.",
+   "source": "NIST Special Publication 800-63B",
+   "url": "https://en.wikipedia.org/wiki/Password_strength"
   },
   {
-   "id": "fact-the-golden-ratio-in-logos-is-mostly-a-myth",
-   "category": "Design",
-   "title": "The golden ratio in logos is mostly a myth",
-   "body": "Many designers claim famous logos use the golden ratio, about 1.618, but most such overlays are drawn after the fact and fit loosely. Careful studies of art and nature find the ratio less common than popular books suggest. What designers do reliably use are grids, consistent proportions and visual balance.",
-   "source": "Mario Livio, The Golden Ratio, 2002",
-   "url": "https://en.wikipedia.org/wiki/Golden_ratio"
+   "id": "fact-two-factor-google",
+   "category": "Security",
+   "title": "Security keys stopped phishing at Google",
+   "body": "Google reported in 2018 that since requiring physical security keys for its roughly 85,000 employees in early 2017, none had been successfully phished. Keys work only with the genuine website, so a fake login page cannot capture them. Codes sent by text message or typed from an app can be tricked out of people.",
+   "source": "Krebs on Security, 2018",
+   "url": "https://en.wikipedia.org/wiki/Universal_2nd_Factor"
   },
   {
-   "id": "fact-superglue-was-found-by-accident-twice",
-   "category": "Physics",
-   "title": "Superglue was found by accident twice",
-   "body": "Harry Coover at Eastman Kodak first found cyanoacrylate in 1942 while seeking clear plastic for gun sights; it stuck to everything, so he discarded it. In 1951 he rediscovered it as an adhesive. It was sold as Super Glue from 1958. Moisture on surfaces triggers its rapid hardening.",
-   "source": "Wikipedia, Cyanoacrylate",
-   "url": "https://en.wikipedia.org/wiki/Cyanoacrylate"
+   "id": "fact-heartbleed",
+   "category": "Security",
+   "title": "A tiny coding error exposed much of the internet",
+   "body": "Heartbleed, disclosed in April 2014, was a bug in OpenSSL, software that secures websites. It let attackers read chunks of a server's memory, including passwords and encryption keys. Researchers estimated that around 17 percent of secure web servers, about half a million, were vulnerable. The flaw had been introduced in 2012 by a missing length check.",
+   "source": "Durumeric et al., Internet Measurement Conference, 2014",
+   "url": "https://en.wikipedia.org/wiki/Heartbleed"
   },
   {
-   "id": "fact-octopus-arms-have-a-mind-of-their-own",
-   "category": "Biology",
-   "title": "Octopus arms have a mind of their own",
-   "body": "An octopus has about 500 million neurons, and roughly two thirds are in its arms rather than its central brain. Each arm can taste, touch and react to stimuli semi-independently, even when detached for a short time. This distributed nervous system helps explain their agility, and they are famous escape artists.",
-   "source": "Hochner, Current Biology, 2012",
-   "url": "https://en.wikipedia.org/wiki/Octopus"
+   "id": "fact-airbnb-cereal",
+   "category": "Startups",
+   "title": "Airbnb founders funded themselves with cereal",
+   "body": "In 2008, Airbnb's founders created limited-edition cereal boxes themed on the US presidential candidates and sold them for 40 dollars each, raising about 30,000 dollars to keep the company alive. The stunt also attracted press coverage and caught the attention of Y Combinator, which accepted them in 2009. Airbnb went public in 2020.",
+   "source": "Y Combinator; Airbnb SEC filing, 2020",
+   "url": "https://en.wikipedia.org/wiki/Airbnb#History"
   },
   {
-   "id": "fact-earth-s-atmosphere-is-about-78-percent-nitrogen",
-   "category": "Earth",
-   "title": "Earth's atmosphere is about 78 percent nitrogen",
-   "body": "Nitrogen makes up about 78 percent of dry air, oxygen about 21 percent and argon about 0.93 percent. Carbon dioxide is just over 0.04 percent, around 420 parts per million in the 2020s, but it matters because it traps heat. Plants and bacteria cycle nitrogen so living things can use it.",
-   "source": "NASA Earth Fact Sheet; NOAA",
-   "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+   "id": "fact-startup-failure-rate",
+   "category": "Startups",
+   "title": "Most startups do not survive a decade",
+   "body": "US Bureau of Labor Statistics data show that roughly 20 percent of new businesses close within their first year and about half within five years, and around two thirds within ten. Venture-backed companies are even more skewed, with a few big winners returning most of the money. That is why investors spread bets over many companies.",
+   "source": "US Bureau of Labor Statistics, Business Employment Dynamics",
+   "url": "https://en.wikipedia.org/wiki/Startup_company"
   },
   {
-   "id": "fact-the-silk-road-was-a-network-not-a-single-road",
-   "category": "History",
-   "title": "The Silk Road was a network, not a single road",
-   "body": "The name Silk Road was coined in 1877 by German geographer Ferdinand von Richthofen. It describes interlinked routes across Eurasia connecting China with the Mediterranean from around the 2nd century BCE. Traders moved silk, spices, paper and ideas, and also diseases, with few merchants travelling the whole way.",
-   "source": "Wikipedia, Silk Road",
-   "url": "https://en.wikipedia.org/wiki/Silk_Road"
+   "id": "fact-y-combinator-dropbox",
+   "category": "Startups",
+   "title": "Dropbox was first shown as a demo video",
+   "body": "Drew Houston showed an early Dropbox demo video in 2007, a three-minute screencast, because the product was hard to demonstrate live. The Digg community loved it, and beta sign-ups jumped from 5,000 to 75,000 overnight. It illustrates a startup lesson: test demand before building everything. Dropbox went public in 2018.",
+   "source": "Houston, Y Combinator application notes; Dropbox S-1",
+   "url": "https://en.wikipedia.org/wiki/Dropbox"
+  },
+  {
+   "id": "fact-iceland-no-army",
+   "category": "Countries",
+   "title": "Iceland has no standing army",
+   "body": "Iceland has no regular armed forces, though it was a founding member of NATO in 1949 and has a coast guard. Its population of about 380,000 is among the smallest of any sovereign nation. The country generates nearly all of its electricity from hydropower and geothermal sources, and holds the world's oldest surviving parliament, the Althing, founded in 930.",
+   "source": "Government of Iceland; Statistics Iceland",
+   "url": "https://en.wikipedia.org/wiki/Iceland"
   }
  ],
  "unlock": [
   {
-   "id": "unlock-context-windows-grew-fast",
-   "title": "Context windows grew about 1,000x",
-   "subtitle": "GPT-3 in 2020 read about 2,000 tokens; some 2024 models read a million.",
-   "body": "GPT-3 launched in 2020 with a context window of 2,048 tokens, roughly 1,500 words. By 2024, Google announced Gemini 1.5 with a window of one million tokens, and Anthropic offered 200,000 tokens, enough for a long novel. Bigger windows let a model consider whole documents at once, but cost and speed rise with length, and models may still miss details buried in the middle.",
-   "source": "Brown et al., Language Models are Few-Shot Learners, 2020; Google Gemini 1.5 report",
-   "url": "https://arxiv.org/abs/2005.14165"
+   "id": "unlock-d15-caching-discount",
+   "title": "Cached input costs ~10% of normal",
+   "subtitle": "Anthropic bills cache reads at roughly a tenth of the base input price.",
+   "body": "When a prompt starts with the same long text, Anthropic's prompt caching stores it. Later requests that reuse it are billed as cache reads at about 10 percent of the normal input rate, while writing to the cache costs about 25 percent more once. The cache lasts around five minutes by default and refreshes each time it is used. For apps that resend the same instructions or documents, savings can be large.",
+   "source": "Anthropic docs, Prompt caching",
+   "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-caching"
   },
   {
-   "id": "unlock-rag-cuts-made-up-answers",
-   "title": "RAG was introduced in 2020",
-   "subtitle": "It lets a model look up documents before answering.",
-   "body": "Retrieval-augmented generation was described in a 2020 paper by Patrick Lewis and colleagues at Facebook AI Research. Instead of relying only on what a model memorised in training, the system first retrieves relevant passages from a collection and gives them to the model. The authors showed better results on open-domain question answering, and the approach is now a standard way to keep answers current and checkable.",
-   "source": "Lewis et al., Retrieval-Augmented Generation, NeurIPS 2020",
+   "id": "unlock-d15-batch-half",
+   "title": "Batch processing halves the price",
+   "subtitle": "Anthropic's Message Batches API charges 50% less for jobs done within 24 hours.",
+   "body": "Anthropic's Message Batches API accepts up to 100,000 requests, or 256 megabytes, in one batch and processes them asynchronously, usually finishing within 24 hours, at 50 percent of standard prices. It suits work no one is waiting on, such as classifying archives or running evaluations. Results can be fetched when ready, and each request in the batch is handled independently.",
+   "source": "Anthropic docs, Message Batches",
+   "url": "https://docs.claude.com/en/docs/build-with-claude/batch-processing"
+  },
+  {
+   "id": "unlock-d15-rag-paper",
+   "title": "RAG was named in a 2020 paper",
+   "subtitle": "Lewis et al. combined a retriever with a text generator and beat closed-book models.",
+   "body": "The term retrieval-augmented generation comes from a 2020 paper by Patrick Lewis and colleagues at Facebook AI Research. Their model paired a generator with a retriever that pulled passages from Wikipedia, and set state-of-the-art results on open-domain question answering at the time. It also made answers easier to trace, since the supporting passages can be shown to the reader.",
+   "source": "Lewis et al., NeurIPS, 2020",
    "url": "https://arxiv.org/abs/2005.11401"
   },
   {
-   "id": "unlock-retries-exponential-backoff",
-   "title": "Backoff retries double their wait",
-   "subtitle": "1s, 2s, 4s, 8s: how apps handle rate limits.",
-   "body": "When a service replies that you are sending requests too fast, a standard response is exponential backoff: wait one second, then two, then four, and so on, usually with a little randomness added. Doubling quickly spreads out retrying clients so they do not all hit the server at once. Anthropic's API returns a 429 status for rate limits and 529 when overloaded, and its official libraries retry automatically.",
-   "source": "Anthropic API docs, Errors and rate limits",
-   "url": "https://docs.claude.com/en/api/rate-limits"
+   "id": "unlock-d15-lost-middle",
+   "title": "Models miss facts mid-prompt",
+   "subtitle": "Accuracy dropped when the answer sat in the middle of a long context.",
+   "body": "In a 2023 study, Nelson Liu and colleagues tested language models on questions where the answer sat at different positions in a long list of documents. Accuracy was highest when the relevant document came first or last and fell when it was in the middle, in some cases below having no documents at all. This is why RAG systems choose and order passages carefully.",
+   "source": "Liu et al., Lost in the Middle, 2023",
+   "url": "https://arxiv.org/abs/2307.03172"
   },
   {
-   "id": "unlock-streaming-feels-faster",
-   "title": "Streaming cuts perceived wait time",
-   "subtitle": "Showing words as they arrive beats waiting for the full reply.",
-   "body": "Chat apps stream a model's reply token by token using server-sent events, so the first words appear in well under a second even when a long answer takes ten seconds or more to finish. Total time does not change, but research on response times, going back to Jakob Nielsen's 1993 guidance, finds that people feel a system is responsive when feedback appears within about one second.",
-   "source": "Nielsen, Usability Engineering, 1993; Anthropic API streaming docs",
-   "url": "https://docs.claude.com/en/api/messages-streaming"
-  },
-  {
-   "id": "unlock-ereader-delays-melatonin",
-   "title": "Evening e-readers delay melatonin",
-   "subtitle": "A 12-person lab study found a delay of about an hour and a half.",
-   "body": "In a 2015 study in PNAS, 12 adults spent two weeks in a sleep lab, reading either a light-emitting e-reader or a printed book for four hours before bed. With the e-reader, evening melatonin, the hormone that signals night, rose about 90 minutes later, and people took longer to fall asleep and felt sleepier the next morning. The sample was small, so results should be treated as suggestive.",
-   "source": "Chang et al., PNAS, 2015",
-   "url": "https://www.pnas.org/doi/10.1073/pnas.1418490112"
-  },
-  {
-   "id": "unlock-having-phone-nearby-costs-focus",
-   "title": "A phone nearby reduces thinking capacity",
-   "subtitle": "Even switched off and face down, it can cost working memory.",
-   "body": "In a 2017 experiment by Adrian Ward and colleagues with 520 smartphone users, people who left their phones in another room scored higher on tests of working memory and problem-solving than people who kept them on the desk, even switched off. The effect was strongest among the most phone-dependent. Later attempts to repeat it have found weaker results, so treat the size of the effect as uncertain.",
+   "id": "unlock-d15-phone-presence",
+   "title": "A nearby phone cut test scores",
+   "subtitle": "Ward et al. (2017) tested 520 people and found the effect even with phones off.",
+   "body": "In a 2017 study of 520 university students, those whose phones were in another room scored higher on tests of working memory and fluid intelligence than those whose phones sat on the desk, even when the phones were switched off. Researchers suggested that resisting the pull of the phone uses up limited attention. Later replications have had mixed results.",
    "source": "Ward et al., Journal of the Association for Consumer Research, 2017",
    "url": "https://www.journals.uchicago.edu/doi/10.1086/691462"
   },
   {
-   "id": "unlock-lightning-heat-30000",
-   "title": "Lightning reaches about 30,000 degrees",
-   "subtitle": "That is roughly five times the Sun's surface.",
-   "body": "A lightning bolt heats the air in its narrow channel to around 30,000 kelvin, about five times hotter than the Sun's surface at roughly 5,800 kelvin. The sudden heating makes the air expand faster than sound, creating a shock wave we hear as thunder. A flash lasts only a fraction of a second, and a typical bolt carries about 30,000 amperes of current.",
-   "source": "NOAA National Weather Service, Lightning Science",
-   "url": "https://www.weather.gov/safety/lightning-science-overview"
+   "id": "unlock-d15-refocus-23",
+   "title": "Refocusing takes about 23 minutes",
+   "subtitle": "Gloria Mark's observation studies measured it after interruptions.",
+   "body": "Gloria Mark's observation of office workers found that after an interruption it took on average about 23 minutes and 15 seconds to return to the original task, though people often did other work in between. Workers also compensated by working faster, at the cost of more stress. Her later work found the average time on a single screen fell to about 47 seconds.",
+   "source": "Mark, Gudith and Klocke, CHI, 2008; Mark, Attention Span, 2023",
+   "url": "https://en.wikipedia.org/wiki/Gloria_Mark"
   },
   {
-   "id": "unlock-magnetic-stripe-cards-1960",
-   "title": "Card stripes store about 80 characters",
-   "subtitle": "Magnetic tracks on credit cards date from the 1960s.",
-   "body": "The magnetic stripe on a bank card was developed by IBM engineer Forrest Parry around 1960, who famously melted a strip of tape onto a plastic card with his wife's iron. Track 2 on the stripe stores up to 40 digits, and Track 1 up to 79 characters. It is read by swiping, which is why chip-based cards, which generate a unique code per transaction, are harder to copy.",
-   "source": "Wikipedia, Magnetic stripe card",
-   "url": "https://en.wikipedia.org/wiki/Magnetic_stripe_card"
+   "id": "unlock-d15-ocean-salt",
+   "title": "Sea salt could bury land 150 m deep",
+   "subtitle": "If dried, ocean salt would form a layer about 153 metres thick.",
+   "body": "The oceans contain roughly 50 quadrillion tonnes of dissolved salt, about 3.5 percent of seawater by weight. Spread evenly over all land, it would form a layer around 150 metres deep, taller than a 40-storey building. The salt comes mostly from rocks weathered on land and carried by rivers, plus vents on the sea floor.",
+   "source": "US Geological Survey; NOAA",
+   "url": "https://en.wikipedia.org/wiki/Seawater"
+  },
+  {
+   "id": "unlock-d15-bits-bytes",
+   "title": "One photo holds millions of numbers",
+   "subtitle": "A 12-megapixel photo stores about 36 million colour values before compression.",
+   "body": "A 12-megapixel phone photo has 12 million pixels, and each pixel stores red, green and blue brightness, usually 8 bits each, totalling about 36 million bytes, or 36 megabytes, before compression. JPEG shrinks it by 5 to 10 times by discarding detail the eye notices least. This is also why video needs even smarter compression to stream over ordinary connections.",
+   "source": "JPEG standard, ISO/IEC 10918",
+   "url": "https://en.wikipedia.org/wiki/JPEG"
   }
  ]
 }

@@ -917,5 +917,77 @@
     "url": "https://en.wikipedia.org/wiki/List_of_HTTP_status_codes"
    }
   ]
+ },
+ {
+  "day": 15,
+  "title": "Cost: tokens, caching and batching · Mini project: RAG over your notes",
+  "cards": [
+   {
+    "title": "You pay for tokens, in and out",
+    "body": "AI services typically charge by the token, a small chunk of text, roughly three quarters of a word. You pay for the tokens you send, including instructions and history, and for the tokens the model writes back. Output usually costs several times more per token than input. Knowing this turns a vague bill into something you can estimate and control."
+   },
+   {
+    "title": "Long chats cost more each turn",
+    "body": "A model remembers nothing between requests; apps resend the whole conversation each time. So a long chat means every new message carries all the earlier ones, and the cost per turn grows. Starting a fresh conversation for a new topic, trimming old history, or summarising it into a few lines are simple ways to keep both bills and answers sharp."
+   },
+   {
+    "title": "Prompt caching reuses repeated text",
+    "body": "If many requests begin with the same long text, such as instructions or a big document, caching lets the provider store it so later requests reuse it at a steep discount, and often respond faster. Anthropic's cached reads cost about a tenth of normal input. It works best when the repeated part comes first and stays identical."
+   },
+   {
+    "title": "Batching trades speed for savings",
+    "body": "Not every job needs an instant answer. Anthropic's Message Batches API processes many requests in the background, typically within 24 hours, at around half the normal price. It suits tasks like labelling thousands of reviews or summarising an archive overnight. Chat apps need speed; bulk work rarely does, so choose the cheaper route when time allows."
+   },
+   {
+    "title": "Pick the smallest model that works",
+    "body": "Larger models are more capable but slower and pricier. Smaller ones are often perfectly good at sorting, extracting or short rewrites. A practical habit is to start with a small model, test on a handful of real examples, and move up only where it fails. Matching model size to task difficulty is often the biggest single saving."
+   },
+   {
+    "title": "What RAG means",
+    "body": "Retrieval-augmented generation, or RAG, helps a model answer using your own material. First, your documents are split into passages. When you ask something, the system finds the few most relevant passages, then pastes them into the prompt with your question. The model answers from that supplied text rather than relying on memory alone, which reduces made-up answers."
+   },
+   {
+    "title": "Finding the right passages",
+    "body": "The retrieval step often uses embeddings, lists of numbers that capture meaning, so a question about refunds can match a passage about returns even without the same words. Passages are stored with their embeddings, and the closest matches to the question are fetched. Good chunk sizes, around a paragraph or two, usually work better than whole pages."
+   },
+   {
+    "title": "A notes project you can try",
+    "body": "A simple RAG over your notes has four parts: split the notes into chunks, index them, retrieve the top three for each question, and ask the model to answer only from them while quoting which note it used. Telling it to say not found when the notes lack an answer is the most important line for trust."
+   }
+  ],
+  "quiz": {
+   "q": "What does prompt caching mainly help with?",
+   "options": [
+    "Making the model smarter",
+    "Cheaper, faster requests that start with the same long text",
+    "Removing the need for tokens",
+    "Translating prompts"
+   ],
+   "answer": 1
+  },
+  "tryIt": "Pick five of your own notes or documents. Write three questions they can answer and one they cannot. Paste a relevant note into an AI chat with the instruction 'answer only from this text, otherwise say not found', and check how it handles all four (15 minutes).",
+  "readMore": [
+   {
+    "title": "Prompt caching (Anthropic docs)",
+    "url": "https://docs.claude.com/en/docs/build-with-claude/prompt-caching"
+   },
+   {
+    "title": "Message Batches (Anthropic docs)",
+    "url": "https://docs.claude.com/en/docs/build-with-claude/batch-processing"
+   },
+   {
+    "title": "Retrieval-augmented generation (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Retrieval-augmented_generation"
+   },
+   {
+    "title": "Lewis et al., RAG paper (arXiv)",
+    "url": "https://arxiv.org/abs/2005.11401"
+   }
+  ],
+  "block": "RAG and building on the Claude API",
+  "topics": [
+   "Cost: tokens, caching and batching",
+   "Mini project: RAG over your notes"
+  ]
  }
 ]
