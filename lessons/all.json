@@ -989,5 +989,73 @@
    "Cost: tokens, caching and batching",
    "Mini project: RAG over your notes"
   ]
+ },
+ {
+  "day": 16,
+  "title": "What makes something an agent · The agent loop: think, act, observe",
+  "cards": [
+   {
+    "title": "An agent acts, not just answers",
+    "body": "A chatbot replies to your message and stops. An AI agent is given a goal and then takes steps toward it on its own: searching the web, reading files, running a calculation, sending a request. The key difference is autonomy over the steps. You describe the destination, and the agent decides the route, checking its progress along the way instead of waiting for your next instruction."
+   },
+   {
+    "title": "Model plus tools plus a loop",
+    "body": "Most agents have three ingredients. A language model does the reasoning. Tools let it affect the world, such as a search function, a spreadsheet, or a calendar. And a loop keeps it going until the job is done. Remove the tools and you have a chatbot; remove the loop and you have a single answer. The combination is what makes software feel like it is working for you."
+   },
+   {
+    "title": "Workflows versus agents",
+    "body": "Not every AI system with several steps is an agent. In a workflow, a human designs a fixed path: summarise this, then translate it, then email it. In an agent, the model chooses the path as it goes. Anthropic's engineering guidance suggests starting with the simplest option, because fixed workflows are cheaper, faster and more predictable, and only reaching for agents when the steps genuinely cannot be known in advance."
+   },
+   {
+    "title": "Why agents can go wrong",
+    "body": "Giving a model independence has a cost. Each step can contain a small mistake, and later steps build on earlier ones, so errors can compound. Agents also run many model calls, which makes them slower and more expensive than a single answer. That is why good agent design adds limits, such as a maximum number of steps, and keeps a person in charge of anything risky or irreversible."
+   },
+   {
+    "title": "The loop: think, act, observe",
+    "body": "Nearly every agent runs the same cycle. First it thinks: given the goal and what it knows, what should happen next? Then it acts, usually by calling a tool. Then it observes the result, which is fed back into its context. The cycle repeats with that new information. A simple task may take two turns around the loop; a research task may take dozens."
+   },
+   {
+    "title": "Thinking out loud improves actions",
+    "body": "A well-known 2022 research paper called ReAct showed that letting a model write short reasoning notes between actions helped it plan, recover from surprises and use fewer wrong guesses. The notes are not magic; they simply give the model a scratchpad. Seeing the reasoning also helps you, because when an agent goes astray you can read where its logic first slipped."
+   },
+   {
+    "title": "Observations ground the model",
+    "body": "A language model alone can only guess about the world, which is where made-up facts come from. The observe step fixes this. When the agent runs a search and reads the actual result, or runs code and sees the real output, its next move rests on evidence rather than memory. Good agents lean on observations, and treat tool results as the source of truth."
+   },
+   {
+    "title": "Knowing when to stop",
+    "body": "A loop needs an exit. The agent stops when it judges the goal is met, when it hits a step or cost limit, or when it needs a human decision. Without a clear stopping rule, agents can wander, repeat themselves, or burn money. When you give an agent a task, state what done looks like: the more specific the finish line, the better it behaves."
+   }
+  ],
+  "quiz": {
+   "q": "What turns a language model into an agent?",
+   "options": [
+    "A bigger model",
+    "Tools plus a loop of think, act, observe",
+    "A longer prompt",
+    "A faster computer"
+   ],
+   "answer": 1
+  },
+  "tryIt": "Pick a small errand, like planning a weekend trip. Write down the loop a person would follow: the goal, three actions, and what you would check after each. Then ask an AI chat to do just the first action and report back, so you play the 'observe' step yourself (15 minutes).",
+  "readMore": [
+   {
+    "title": "Building effective agents (Anthropic)",
+    "url": "https://www.anthropic.com/engineering/building-effective-agents"
+   },
+   {
+    "title": "ReAct: Synergizing Reasoning and Acting (arXiv)",
+    "url": "https://arxiv.org/abs/2210.03629"
+   },
+   {
+    "title": "Intelligent agent (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Intelligent_agent"
+   }
+  ],
+  "block": "Agents and MCP",
+  "topics": [
+   "What makes something an agent",
+   "The agent loop: think, act, observe"
+  ]
  }
 ]
