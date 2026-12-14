@@ -1,0 +1,612 @@
+{
+ "version": 1,
+ "date": "2026-12-14",
+ "generatedAt": "2026-12-14T00:37:57Z",
+ "lesson": {
+  "day": 17,
+  "title": "MCP: plugging tools into any model · Write your first MCP server",
+  "cards": [
+   {
+    "title": "The problem MCP solves",
+    "body": "Before 2024, every AI app that wanted to reach your files, calendar or database needed its own custom connection, written separately for each model and each tool. That is a lot of duplicated work. The Model Context Protocol, or MCP, is an open standard that Anthropic released in November 2024 to fix this. Build a connection once, and any app that speaks MCP can use it, much like one charger fitting many devices."
+   },
+   {
+    "title": "Clients, servers and hosts",
+    "body": "MCP has three roles. The host is the AI application you use, such as a chat app or coding assistant. Inside it lives a client, which keeps a connection open to a server. The server is a small program that exposes something useful: your notes, a weather service, a company database. The model never talks to the server directly; the host passes requests along and returns results, so it can ask you first."
+   },
+   {
+    "title": "Tools, resources and prompts",
+    "body": "A server can offer three kinds of things. Tools are actions the model may choose to run, like create a ticket or search an inventory. Resources are read-only material, like a document or a database record, that the app can load into the conversation. Prompts are reusable templates that a person picks, such as summarise this meeting. Most beginner servers start with just tools, because they are the most useful part."
+   },
+   {
+    "title": "How they talk: a shared language",
+    "body": "MCP messages use JSON-RPC 2.0, a simple, long-established format for asking a program to do something and getting an answer back. When a client connects, the two sides first say hello and list what they support. Then the client asks the server which tools exist. Each tool arrives with a name, a plain-English description and a list of inputs, and the model reads those descriptions to decide when to use it."
+   },
+   {
+    "title": "Two ways to connect",
+    "body": "MCP servers can run in two ways. A local server starts on your own computer, and the app talks to it through standard input and output, so nothing crosses the internet. A remote server runs on the web and the app reaches it over HTTP, which lets many people share one service. Local suits personal files and experiments; remote suits company-wide tools that need sign-in and central updates."
+   },
+   {
+    "title": "Your first server, in outline",
+    "body": "Writing a basic server is shorter than people expect. Official software kits exist for Python, TypeScript and several other languages. You create a server, then describe one function as a tool: give it a name, say what it does, and list its inputs. A weather lookup or a note-taker is typical. The kit handles the messaging for you. Even with an AI assistant writing the code, your job is to decide what the tool should do."
+   },
+   {
+    "title": "Descriptions are the real interface",
+    "body": "The model chooses tools by reading their descriptions, so wording matters more than cleverness. Say plainly what the tool does, what each input means and what comes back. Prefer a few well-named tools over many vague ones; models can get confused when offered dozens. If your assistant keeps ignoring a tool or using it wrongly, rewrite the description first, before you change anything else."
+   },
+   {
+    "title": "Test it and stay safe",
+    "body": "The MCP project provides an Inspector, a free tool that lets you call your server by hand and see exactly what it returns, before any model is involved. Safety matters too. A server acts with your permissions, so only install ones from sources you trust, and read what a tool can do. Text a tool returns can contain hidden instructions aimed at the model, so keep a person in the loop for anything risky."
+   }
+  ],
+  "quiz": {
+   "q": "What is the main benefit of the Model Context Protocol?",
+   "options": [
+    "It makes models faster",
+    "One tool connection can work with any app that supports the standard",
+    "It removes the need for internet access",
+    "It replaces the model's training"
+   ],
+   "answer": 1
+  },
+  "tryIt": "Open an AI app that supports connectors or MCP servers (many chat and coding assistants do). Browse its list of available servers, pick one that reads something harmless, such as a public documents or weather service, and ask a question that needs it. Note what the assistant asked permission to do (15 minutes).",
+  "readMore": [
+   {
+    "title": "Model Context Protocol: introduction",
+    "url": "https://modelcontextprotocol.io/introduction"
+   },
+   {
+    "title": "Introducing the Model Context Protocol (Anthropic)",
+    "url": "https://www.anthropic.com/news/model-context-protocol"
+   },
+   {
+    "title": "Model Context Protocol (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Model_Context_Protocol"
+   }
+  ],
+  "block": "Agents and MCP",
+  "topics": [
+   "MCP: plugging tools into any model",
+   "Write your first MCP server"
+  ]
+ },
+ "hn": [],
+ "ideas": [
+  {
+   "id": "idea-d17-kahneman-s-what-you-see-is-all-there-is",
+   "title": "Kahneman's 'what you see is all there is'",
+   "body": "Daniel Kahneman describes how the mind builds a confident story from whatever information happens to be in front of it, without noticing what is missing. Quick judgments feel certain precisely because the story is coherent, not because the evidence is complete. Before a big decision, ask what you have not seen, and who might disagree.",
+   "source": "Daniel Kahneman, Thinking, Fast and Slow",
+   "url": "https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow"
+  },
+  {
+   "id": "idea-d17-geography-shaped-which-societies-advance",
+   "title": "Geography shaped which societies advanced",
+   "body": "Jared Diamond argues that Eurasia's long east-west axis let crops, animals and ideas spread across similar climates, while Africa and the Americas ran north-south, with harsher barriers. Food surplus fed specialists, writing and armies. On this view, differences between societies come from environment and luck, not from any difference in people's ability.",
+   "source": "Jared Diamond, Guns, Germs, and Steel",
+   "url": "https://en.wikipedia.org/wiki/Guns,_Germs,_and_Steel"
+  },
+  {
+   "id": "idea-d17-division-of-labour-makes-pins-cheaper",
+   "title": "Division of labour makes pins cheaper",
+   "body": "Adam Smith describes a pin factory where splitting the job into about eighteen small steps lets ten workers make thousands of pins a day, far more than they could alone. Specialisation builds skill, saves switching time and invites inventing better tools. His point: wealth grows when people do narrow tasks and trade with each other.",
+   "source": "Adam Smith, The Wealth of Nations",
+   "url": "https://en.wikipedia.org/wiki/The_Wealth_of_Nations"
+  },
+  {
+   "id": "idea-d17-find-meaning-in-the-push-itself",
+   "title": "Find meaning in the push itself",
+   "body": "Albert Camus pictures Sisyphus endlessly rolling a boulder uphill and concludes we must imagine him happy. Life offers no final answer, he says, yet the struggle itself can be enough to fill a heart. The idea is not resignation but defiance: fully engage with the task in front of you without waiting for a cosmic reward.",
+   "source": "Albert Camus, The Myth of Sisyphus",
+   "url": "https://en.wikipedia.org/wiki/The_Myth_of_Sisyphus"
+  },
+  {
+   "id": "idea-d17-vague-writing-hides-weak-thinking",
+   "title": "Vague writing hides weak thinking",
+   "body": "George Orwell argues that stale phrases and fuzzy words let writers avoid thinking, and let people hide unpleasant facts behind comfortable language. His fix is practical: prefer the short word, cut what you can, and use plain active sentences. If you cannot picture what a phrase means, rewrite it until you can.",
+   "source": "George Orwell, Politics and the English Language",
+   "url": "https://en.wikipedia.org/wiki/Politics_and_the_English_Language"
+  },
+  {
+   "id": "idea-d17-good-companies-can-lose-by-listening",
+   "title": "Good companies can lose by listening",
+   "body": "Clayton Christensen found that successful firms often fail not through bad management but by serving their best customers well. Cheaper, simpler products start in small, overlooked markets, improve steadily, and then overtake the leaders. Leaders ignore them because the early profits look tiny. Watch the edges, not just your biggest clients.",
+   "source": "Clayton Christensen, The Innovator's Dilemma",
+   "url": "https://en.wikipedia.org/wiki/The_Innovator%27s_Dilemma"
+  },
+  {
+   "id": "idea-d17-busy-sidewalks-keep-streets-safe",
+   "title": "Busy sidewalks keep streets safe",
+   "body": "Jane Jacobs argued that safe city streets come from many ordinary people watching them: shopkeepers, residents on stoops, passers-by at all hours. Mixed uses, short blocks and old buildings create that steady foot traffic. Emptying areas into single-purpose zones removes the watchers and, she said, makes neighbourhoods less safe, not more.",
+   "source": "Jane Jacobs, The Death and Life of Great American Cities",
+   "url": "https://en.wikipedia.org/wiki/The_Death_and_Life_of_Great_American_Cities"
+  },
+  {
+   "id": "idea-d17-don-quixote-and-the-power-of-perspective",
+   "title": "Don Quixote and the power of perspective",
+   "body": "Cervantes sends a man who has read too many chivalry romances to fight windmills he sees as giants. His squire sees only windmills, and the novel lets both views stand. Much of the humour and humanity comes from how reality looks different from each position, and how imagination can be both foolish and noble.",
+   "source": "Miguel de Cervantes, Don Quixote",
+   "url": "https://en.wikipedia.org/wiki/Don_Quixote"
+  },
+  {
+   "id": "idea-d17-creators-answer-for-what-they-create",
+   "title": "Creators answer for what they create",
+   "body": "In Mary Shelley's novel, Victor Frankenstein builds a living being and then abandons it in horror. The creature turns violent only after repeated rejection. The story's lasting question is about responsibility: people who bring powerful new things into the world cannot walk away from the consequences, however unexpected they were.",
+   "source": "Mary Shelley, Frankenstein",
+   "url": "https://en.wikipedia.org/wiki/Frankenstein"
+  },
+  {
+   "id": "idea-d17-good-design-shows-what-to-do",
+   "title": "Good design shows what to do",
+   "body": "Don Norman says well-designed objects signal how they should be used. A flat plate on a door says push; a handle says pull. When people blame themselves for fumbling a door or an app, the design usually failed. Clear cues, immediate feedback and forgiving mistakes beat instruction manuals every time.",
+   "source": "Don Norman, The Design of Everyday Things",
+   "url": "https://en.wikipedia.org/wiki/The_Design_of_Everyday_Things"
+  },
+  {
+   "id": "idea-d17-a-speck-of-dust-and-our-humility",
+   "title": "A speck of dust and our humility",
+   "body": "Looking at a 1990 photograph of Earth from billions of kilometres away, Carl Sagan saw every human story on a single pale dot in a sunbeam. He took from it a call for kindness and care for the only home we know. Cosmic perspective, he suggests, makes quarrels over borders look small.",
+   "source": "Carl Sagan, Pale Blue Dot",
+   "url": "https://en.wikipedia.org/wiki/Pale_Blue_Dot_(book)"
+  },
+  {
+   "id": "idea-d17-hold-back-the-tide-of-luck",
+   "title": "Hold back the tide of luck",
+   "body": "Nassim Taleb warns that we explain rare, huge events only after they happen, and so wrongly believe we saw them coming. Planning around averages leaves us fragile to the surprises that matter most. He advises limiting exposure to catastrophic downsides and keeping room to benefit from good surprises.",
+   "source": "Nassim Nicholas Taleb, The Black Swan",
+   "url": "https://en.wikipedia.org/wiki/The_Black_Swan:_The_Impact_of_the_Highly_Improbable"
+  }
+ ],
+ "facts": [
+  {
+   "id": "fact-d17-the-post-it-note-began-as-a-failed-adhesive",
+   "category": "Product",
+   "title": "The Post-it Note began as a failed adhesive",
+   "body": "In 1968 chemist Spencer Silver at 3M created a glue that stuck weakly and could be peeled off and reused, which seemed useless. In 1974 colleague Art Fry used it to keep bookmarks from falling out of his hymnbook. After years of testing, 3M sold the notes across the United States in 1980. Many successful products start as a solution waiting for its problem.",
+   "source": "3M company history",
+   "url": "https://en.wikipedia.org/wiki/Post-it_note"
+  },
+  {
+   "id": "fact-d17-the-iphone-launched-in-2007-with-no-app-store",
+   "category": "Product",
+   "title": "The iPhone launched in 2007 with no app store",
+   "body": "Apple announced the iPhone in January 2007 and released it on 29 June that year, with only built-in apps. Outside developers could build web pages for it, but not apps. The App Store opened in July 2008 with about 500 apps. Today it carries millions, which shows how a platform can grow far beyond the first product.",
+   "source": "Apple press releases, 2007 and 2008",
+   "url": "https://en.wikipedia.org/wiki/App_Store_(Apple)"
+  },
+  {
+   "id": "fact-d17-sunlight-takes-about-8-minutes-to-reach-earth",
+   "category": "Physics",
+   "title": "Sunlight takes about 8 minutes to reach Earth",
+   "body": "Light travels at 299,792 kilometres per second in empty space. The Sun is about 149.6 million kilometres away on average, so its light needs roughly 8 minutes and 20 seconds to arrive. When you look at the Sun, you see it as it was a little over eight minutes earlier. The same delay applies to every distant object, just much longer.",
+   "source": "International definition of the metre, 1983",
+   "url": "https://en.wikipedia.org/wiki/Speed_of_light"
+  },
+  {
+   "id": "fact-d17-absolute-zero-is-minus-273-15-degrees-celsius",
+   "category": "Physics",
+   "title": "Absolute zero is minus 273.15 degrees Celsius",
+   "body": "Temperature measures how fast particles move. At absolute zero, 0 kelvin or minus 273.15 degrees Celsius, a system has the least energy quantum physics allows. Nothing can actually be cooled all the way there, but laboratories have come within a tiny fraction of a degree. The kelvin scale starts there, which is why it has no negative numbers.",
+   "source": "International System of Units, kelvin",
+   "url": "https://en.wikipedia.org/wiki/Absolute_zero"
+  },
+  {
+   "id": "fact-d17-octopuses-have-three-hearts",
+   "category": "Biology",
+   "title": "Octopuses have three hearts",
+   "body": "An octopus has one heart that pumps blood around the body and two smaller ones that send blood through its gills. Its blood is blue, because it carries oxygen with a copper-based protein called hemocyanin, not iron-based haemoglobin. The main heart even pauses when the animal swims, which may be one reason octopuses prefer crawling to swimming.",
+   "source": "Encyclopaedia Britannica, Octopus",
+   "url": "https://en.wikipedia.org/wiki/Octopus"
+  },
+  {
+   "id": "fact-d17-two-people-share-about-99-9-of-their-dna",
+   "category": "Biology",
+   "title": "Two people share about 99.9% of their DNA",
+   "body": "The human genome has about 3 billion base pairs, the letters of DNA. Between any two unrelated people, roughly 0.1 percent of those letters differ. That still amounts to millions of small differences, which are enough to explain variations in height, disease risk and appearance. Most of what makes us different lies in a tiny slice of our code.",
+   "source": "National Human Genome Research Institute",
+   "url": "https://en.wikipedia.org/wiki/Human_genome"
+  },
+  {
+   "id": "fact-d17-oceans-cover-about-71-of-earth-s-surface",
+   "category": "Earth",
+   "title": "Oceans cover about 71% of Earth's surface",
+   "body": "Roughly 71 percent of Earth's surface is water, and almost all of it is ocean. The average depth is around 3,700 metres, and the deepest point, the Challenger Deep in the Mariana Trench, is nearly 11,000 metres down. That is deeper than Mount Everest is tall. Large parts of the seafloor remain less mapped than the surface of Mars.",
+   "source": "NOAA, Ocean facts",
+   "url": "https://en.wikipedia.org/wiki/Ocean"
+  },
+  {
+   "id": "fact-d17-antarctica-holds-about-90-of-the-world-s-ice",
+   "category": "Earth",
+   "title": "Antarctica holds about 90% of the world's ice",
+   "body": "Antarctica's ice sheet holds roughly 90 percent of all the ice on Earth and about 70 percent of its fresh water. In places the ice is more than 4,000 metres thick. If all of it melted, global sea levels would rise by about 58 metres, which is why scientists watch its slow changes so closely.",
+   "source": "British Antarctic Survey; NASA",
+   "url": "https://en.wikipedia.org/wiki/Antarctica"
+  },
+  {
+   "id": "fact-d17-the-united-nations-began-with-51-members",
+   "category": "Geopolitics",
+   "title": "The United Nations began with 51 members",
+   "body": "The UN charter was signed in San Francisco in June 1945 and took effect that October, with 51 founding member states. Its membership has grown to 193 countries, mostly through decolonisation in the 1950s to 1970s and the breakup of the Soviet Union and Yugoslavia. Its Security Council has five permanent members, each with a veto.",
+   "source": "United Nations Charter, 1945",
+   "url": "https://en.wikipedia.org/wiki/United_Nations"
+  },
+  {
+   "id": "fact-d17-the-antarctic-treaty-sets-a-continent-aside-for-science",
+   "category": "Geopolitics",
+   "title": "The Antarctic Treaty sets a continent aside for science",
+   "body": "Signed on 1 December 1959 by 12 countries and in force from 1961, the Antarctic Treaty reserves the continent for peaceful purposes and scientific work. It bans military bases and nuclear tests there, and freezes territorial claims. A 1991 protocol added a ban on mining. More than 50 countries have now joined it.",
+   "source": "Antarctic Treaty Secretariat",
+   "url": "https://en.wikipedia.org/wiki/Antarctic_Treaty_System"
+  },
+  {
+   "id": "fact-d17-the-rosetta-stone-unlocked-egyptian-hieroglyphs",
+   "category": "Ancient",
+   "title": "The Rosetta Stone unlocked Egyptian hieroglyphs",
+   "body": "The Rosetta Stone, found in 1799, carries one decree from 196 BCE written in hieroglyphs, Demotic script and ancient Greek. Because scholars could read Greek, they could compare the texts. In 1822 Jean-François Champollion announced he had worked out how hieroglyphs functioned, as a mix of sound signs and meaning signs. It has been in the British Museum since 1802.",
+   "source": "British Museum",
+   "url": "https://en.wikipedia.org/wiki/Rosetta_Stone"
+  },
+  {
+   "id": "fact-d17-the-pantheon-s-concrete-dome-is-still-standing",
+   "category": "Ancient",
+   "title": "The Pantheon's concrete dome is still standing",
+   "body": "Completed around 126 CE under Emperor Hadrian, the Pantheon in Rome has a dome 43.3 metres across. It remains the largest unreinforced concrete dome in the world. Roman builders made the concrete lighter near the top by using lighter stone, and they thinned the dome as it rose. After nearly 1,900 years it is still in use.",
+   "source": "Archaeological studies of the Pantheon",
+   "url": "https://en.wikipedia.org/wiki/Pantheon,_Rome"
+  },
+  {
+   "id": "fact-d17-rule-of-72-money-doubles-in-roughly-72-divided-by-the-r",
+   "category": "Money",
+   "title": "Rule of 72: money doubles in roughly 72 divided by the rate",
+   "body": "A quick way to estimate how fast savings grow is to divide 72 by the yearly interest rate. At 7 percent, money roughly doubles in about 10 years, because 72 divided by 7 is just over 10. At 4 percent it takes about 18 years. It is an approximation, not an exact law, and returns on real investments can rise and fall.",
+   "source": "Standard financial mathematics",
+   "url": "https://en.wikipedia.org/wiki/Rule_of_72"
+  },
+  {
+   "id": "fact-d17-two-percent-inflation-halves-buying-power-in-about-36-y",
+   "category": "Money",
+   "title": "Two percent inflation halves buying power in about 36 years",
+   "body": "Inflation is the general rise in prices. At 2 percent a year, which many central banks aim for, the same rule of 72 says prices double in around 36 years. So money kept under a mattress buys about half as much after that time. That is why cash savings usually need to earn interest at least close to inflation.",
+   "source": "Rule of 72; central bank inflation targets",
+   "url": "https://en.wikipedia.org/wiki/Inflation"
+  },
+  {
+   "id": "fact-d17-a-modern-piano-has-88-keys",
+   "category": "Music",
+   "title": "A modern piano has 88 keys",
+   "body": "A standard piano has 88 keys: 52 white and 36 black, covering just over seven octaves. The instrument was invented around 1700 by Bartolomeo Cristofori in Florence, who called it the gravicembalo col piano e forte, meaning harpsichord with soft and loud. Unlike a harpsichord, its hammers let players vary volume by touch. The 88-key range became standard in the late 1800s.",
+   "source": "Metropolitan Museum of Art, Cristofori piano",
+   "url": "https://en.wikipedia.org/wiki/Piano"
+  },
+  {
+   "id": "fact-d17-beethoven-was-nearly-deaf-when-he-wrote-his-ninth-symph",
+   "category": "Music",
+   "title": "Beethoven was nearly deaf when he wrote his Ninth Symphony",
+   "body": "Ludwig van Beethoven began losing his hearing in his late twenties, and by the time of his Ninth Symphony he could barely hear. It premiered in Vienna in May 1824. According to accounts, he stood facing the orchestra and had to be turned around to see the audience applauding. Its final movement, Ode to Joy, later became the European anthem.",
+   "source": "Beethoven biographies; Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)"
+  },
+  {
+   "id": "fact-d17-the-gutenberg-bible-was-printed-around-1455",
+   "category": "Books",
+   "title": "The Gutenberg Bible was printed around 1455",
+   "body": "Johannes Gutenberg's printing press in Mainz produced a Latin Bible around 1455, with roughly 180 copies made. Fewer than 50 survive in whole or part. His real innovation was movable metal type, which made books far cheaper than copying them by hand. Within 50 years, millions of printed books circulated across Europe.",
+   "source": "British Library, Gutenberg Bible",
+   "url": "https://en.wikipedia.org/wiki/Gutenberg_Bible"
+  },
+  {
+   "id": "fact-d17-don-quixote-is-often-called-the-first-modern-novel",
+   "category": "Books",
+   "title": "Don Quixote is often called the first modern novel",
+   "body": "Miguel de Cervantes published the first part of Don Quixote in 1605 and the second in 1615. It follows an old man who reads so many knight stories that he sets out to be a knight himself. Many critics call it the first modern novel, because of its realistic characters, humour and its awareness that it is a book. It is one of the most translated books ever.",
+   "source": "Cervantes, Don Quixote, 1605 and 1615",
+   "url": "https://en.wikipedia.org/wiki/Don_Quixote"
+  },
+  {
+   "id": "fact-d17-the-mona-lisa-is-smaller-than-most-people-expect",
+   "category": "Art",
+   "title": "The Mona Lisa is smaller than most people expect",
+   "body": "Leonardo da Vinci's Mona Lisa measures about 77 by 53 centimetres, painted on a poplar wood panel in the early 1500s. It became far more famous after it was stolen from the Louvre in 1911 and recovered in 1913. Today it hangs behind protective glass, and millions of visitors a year file past it.",
+   "source": "Louvre Museum",
+   "url": "https://en.wikipedia.org/wiki/Mona_Lisa"
+  },
+  {
+   "id": "fact-d17-van-gogh-made-about-2-100-artworks-in-roughly-ten-years",
+   "category": "Art",
+   "title": "Van Gogh made about 2,100 artworks in roughly ten years",
+   "body": "Vincent van Gogh began to paint seriously in his late twenties and died in 1890 at 37. In about a decade he produced roughly 2,100 artworks, including around 860 oil paintings. Many came in his last two years, including The Starry Night in 1889. During his life he sold very few, and his fame grew mainly after his death.",
+   "source": "Van Gogh Museum",
+   "url": "https://en.wikipedia.org/wiki/Vincent_van_Gogh"
+  },
+  {
+   "id": "fact-d17-chili-heat-is-measured-in-scoville-units",
+   "category": "Food",
+   "title": "Chili heat is measured in Scoville units",
+   "body": "In 1912 pharmacist Wilbur Scoville devised a test that diluted pepper extract until people could no longer taste the heat. Today heat is measured by lab equipment, but results are still given in Scoville heat units. A jalapeño measures roughly 2,500 to 8,000, while pure capsaicin, the chemical responsible, reaches about 16 million.",
+   "source": "Wilbur Scoville, 1912; Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Scoville_scale"
+  },
+  {
+   "id": "fact-d17-pasteurisation-was-first-aimed-at-spoiled-wine",
+   "category": "Food",
+   "title": "Pasteurisation was first aimed at spoiled wine",
+   "body": "Louis Pasteur studied microbes in the 1860s, and found that gently heating wine killed the organisms that spoiled it, without ruining the taste. The method later spread to milk and other drinks. Modern milk is typically heated to about 72 degrees Celsius for 15 seconds, which cuts the number of harmful bacteria dramatically.",
+   "source": "Louis Pasteur, 1860s",
+   "url": "https://en.wikipedia.org/wiki/Pasteurization"
+  },
+  {
+   "id": "fact-d17-the-marathon-is-42-195-km-because-of-london-1908",
+   "category": "Sport",
+   "title": "The marathon is 42.195 km because of London 1908",
+   "body": "Early Olympic marathons varied in length, around 40 kilometres. At the 1908 London Games the course was set to run from Windsor Castle to the stadium, which measured 26 miles 385 yards. That distance, 42.195 kilometres, was officially adopted as the standard by the sport's governing body in 1921.",
+   "source": "World Athletics history",
+   "url": "https://en.wikipedia.org/wiki/Marathon"
+  },
+  {
+   "id": "fact-d17-basketball-began-with-peach-baskets-in-1891",
+   "category": "Sport",
+   "title": "Basketball began with peach baskets in 1891",
+   "body": "In December 1891 James Naismith, a teacher at a training school in Springfield, Massachusetts, needed an indoor game for winter. He nailed two peach baskets to the balcony rails and wrote 13 rules. The baskets still had bottoms, so someone had to fetch the ball after every score. The bottoms were cut out later.",
+   "source": "Naismith Memorial Basketball Hall of Fame",
+   "url": "https://en.wikipedia.org/wiki/James_Naismith"
+  },
+  {
+   "id": "fact-d17-socrates-wrote-nothing-down",
+   "category": "Philosophy",
+   "title": "Socrates wrote nothing down",
+   "body": "Socrates, who lived in Athens and died in 399 BCE, left no writings. What we know of his thinking comes from others, mainly his student Plato and the soldier Xenophon, and from the playwright Aristophanes. His method of asking probing questions until a belief collapses is still taught as the Socratic method. He was sentenced to death after being convicted of impiety and corrupting young people.",
+   "source": "Plato, Apology",
+   "url": "https://en.wikipedia.org/wiki/Socrates"
+  },
+  {
+   "id": "fact-d17-occam-s-razor-favours-fewer-assumptions",
+   "category": "Philosophy",
+   "title": "Occam's razor favours fewer assumptions",
+   "body": "Named after the 14th-century friar William of Ockham, the principle says that when two explanations fit the facts equally well, prefer the one that makes fewer assumptions. It is a rule of thumb, not a proof, and the simpler explanation is not guaranteed to be right. Scientists use it to decide which theory to test first.",
+   "source": "William of Ockham, 14th century",
+   "url": "https://en.wikipedia.org/wiki/Occam%27s_razor"
+  },
+  {
+   "id": "fact-d17-forming-a-habit-took-a-median-of-66-days-in-one-study",
+   "category": "Habits",
+   "title": "Forming a habit took a median of 66 days in one study",
+   "body": "In 2009 Phillippa Lally and colleagues at University College London followed 96 volunteers who picked a daily behaviour, like eating fruit. The time for it to feel automatic ranged from 18 to 254 days, with a median of 66. Missing a single day did not significantly harm progress. The popular claim of 21 days has no basis in this research.",
+   "source": "Lally et al., 2009, European Journal of Social Psychology",
+   "url": "https://en.wikipedia.org/wiki/Habit"
+  },
+  {
+   "id": "fact-d17-if-then-plans-make-goals-more-likely-to-happen",
+   "category": "Habits",
+   "title": "If-then plans make goals more likely to happen",
+   "body": "Psychologist Peter Gollwitzer showed that plans in the form 'if situation X comes up, I will do Y' help people follow through. A 2006 analysis of 94 studies by Gollwitzer and Paschal Sheeran found a medium-to-large benefit, with an effect size of 0.65. The plan links a cue to an action, so you decide in advance rather than in the moment.",
+   "source": "Gollwitzer and Sheeran, 2006, Advances in Experimental Social Psychology",
+   "url": "https://en.wikipedia.org/wiki/Implementation_intention"
+  },
+  {
+   "id": "fact-d17-the-pomodoro-technique-uses-25-minute-work-blocks",
+   "category": "Productivity",
+   "title": "The Pomodoro Technique uses 25-minute work blocks",
+   "body": "Francesco Cirillo developed the method as a university student in the late 1980s, using a tomato-shaped kitchen timer, hence pomodoro, the Italian word for tomato. You work for 25 minutes, take a five-minute break, and after four rounds take a longer rest. The fixed time box makes starting easier and makes distractions visible.",
+   "source": "Francesco Cirillo, The Pomodoro Technique",
+   "url": "https://en.wikipedia.org/wiki/Pomodoro_Technique"
+  },
+  {
+   "id": "fact-d17-parkinson-s-law-work-expands-to-fill-the-time",
+   "category": "Productivity",
+   "title": "Parkinson's law: work expands to fill the time",
+   "body": "In 1955 the writer C. Northcote Parkinson opened an essay in The Economist with the line that work expands to fill the time available for its completion. He used the British civil service as a humorous example. The idea survives as a practical tip: setting a shorter deadline often cuts wasted effort without hurting the result.",
+   "source": "C. Northcote Parkinson, The Economist, 1955",
+   "url": "https://en.wikipedia.org/wiki/Parkinson%27s_law"
+  },
+  {
+   "id": "fact-d17-alphago-beat-lee-sedol-4-games-to-1-in-2016",
+   "category": "AI",
+   "title": "AlphaGo beat Lee Sedol 4 games to 1 in 2016",
+   "body": "In March 2016 DeepMind's AlphaGo played Lee Sedol, one of the world's best Go players, in Seoul and won four of five games. Go has far more possible positions than chess, so brute-force search alone was not enough. AlphaGo combined neural networks with tree search, and its unusual move 37 in game two surprised experts.",
+   "source": "Silver et al., 2016, Nature",
+   "url": "https://en.wikipedia.org/wiki/AlphaGo_versus_Lee_Sedol"
+  },
+  {
+   "id": "fact-d17-the-first-computer-bug-was-a-real-moth",
+   "category": "Programming",
+   "title": "The first computer 'bug' was a real moth",
+   "body": "On 9 September 1947 operators of the Harvard Mark II computer found a moth stuck in a relay and taped it into the logbook with the note first actual case of bug being found. The word bug for a technical glitch was already used by engineers well before then, and Grace Hopper's team enjoyed the joke. The logbook page is kept at the Smithsonian.",
+   "source": "Smithsonian National Museum of American History",
+   "url": "https://en.wikipedia.org/wiki/Software_bug"
+  },
+  {
+   "id": "fact-d17-the-first-handheld-mobile-call-was-made-in-1973",
+   "category": "Gadgets",
+   "title": "The first handheld mobile call was made in 1973",
+   "body": "On 3 April 1973 Martin Cooper of Motorola made a call from a New York street using a prototype handset to a rival engineer at Bell Labs. The device, the DynaTAC, weighed about 1.1 kilograms and gave around 30 minutes of talking time. The first commercial version went on sale in 1983 at nearly 4,000 US dollars.",
+   "source": "Motorola; Martin Cooper interviews",
+   "url": "https://en.wikipedia.org/wiki/Mobile_phone"
+  },
+  {
+   "id": "fact-d17-helvetica-started-life-as-neue-haas-grotesk",
+   "category": "Design",
+   "title": "Helvetica started life as Neue Haas Grotesk",
+   "body": "Swiss designer Max Miedinger drew the typeface in 1957 for the Haas foundry in Münchenstein, and it was first called Neue Haas Grotesk. It was renamed Helvetica in 1960, from Helvetia, the Latin name for Switzerland, to help sales abroad. Its neutral look made it a favourite for signs, logos and transport maps.",
+   "source": "Haas Type Foundry; Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Helvetica"
+  },
+  {
+   "id": "fact-d17-the-morris-worm-hit-about-10-of-the-early-internet-in-1",
+   "category": "Security",
+   "title": "The Morris worm hit about 10% of the early internet in 1988",
+   "body": "On 2 November 1988 a program written by student Robert Tappan Morris spread across the early internet, replicating faster than he intended and slowing machines to a crawl. Estimates say it infected around 6,000 of the roughly 60,000 connected computers. It led to the first felony conviction under the US Computer Fraud and Abuse Act and the creation of the first computer emergency response team.",
+   "source": "Eichin and Rochlis, 1989; US v. Morris",
+   "url": "https://en.wikipedia.org/wiki/Morris_worm"
+  },
+  {
+   "id": "fact-d17-airbnb-began-by-renting-out-air-mattresses",
+   "category": "Startups",
+   "title": "Airbnb began by renting out air mattresses",
+   "body": "In 2007 Brian Chesky and Joe Gebbia in San Francisco, unable to pay rent, put air mattresses in their flat and offered rooms plus breakfast to conference guests. The idea became Airbnb, launched in 2008. It shows how a small, scrappy test can reveal a large market, even when the idea at first sounds odd.",
+   "source": "Airbnb company history; press interviews",
+   "url": "https://en.wikipedia.org/wiki/Airbnb"
+  },
+  {
+   "id": "fact-d17-a-day-on-venus-is-longer-than-its-year",
+   "category": "Space",
+   "title": "A day on Venus is longer than its year",
+   "body": "Venus spins very slowly, and backwards compared with most planets. One full turn takes about 243 Earth days, while its trip around the Sun takes about 225 Earth days. So its day is longer than its year. Because of its thick atmosphere, its surface temperature is around 465 degrees Celsius, hot enough to melt lead.",
+   "source": "NASA Solar System Exploration",
+   "url": "https://en.wikipedia.org/wiki/Venus"
+  },
+  {
+   "id": "fact-d17-the-stroop-effect-reading-is-hard-to-switch-off",
+   "category": "Psychology",
+   "title": "The Stroop effect: reading is hard to switch off",
+   "body": "In 1935 psychologist John Ridley Stroop showed that people name the ink colour of a word more slowly when the word spells a different colour, such as the word red printed in green. Reading is so automatic that it interferes with the task. The test is still used to measure attention and mental control.",
+   "source": "J. R. Stroop, 1935, Journal of Experimental Psychology",
+   "url": "https://en.wikipedia.org/wiki/Stroop_effect"
+  },
+  {
+   "id": "fact-d17-brahmagupta-wrote-rules-for-zero-in-628-ce",
+   "category": "Maths",
+   "title": "Brahmagupta wrote rules for zero in 628 CE",
+   "body": "The Indian mathematician Brahmagupta, in his work Brahmasphutasiddhanta in 628 CE, set out rules for using zero as a number, including that adding zero changes nothing and subtracting a number from itself gives zero. He also dealt with negative numbers as debts. Dividing by zero remained unresolved, and his statement about it was unclear.",
+   "source": "Brahmagupta, Brahmasphutasiddhanta, 628 CE",
+   "url": "https://en.wikipedia.org/wiki/Brahmagupta"
+  },
+  {
+   "id": "fact-d17-nelson-mandela-spent-27-years-in-prison",
+   "category": "World leaders",
+   "title": "Nelson Mandela spent 27 years in prison",
+   "body": "Nelson Mandela was jailed in 1962 and convicted in 1964 of sabotage and related charges for his role in opposing South Africa's apartheid system. He was released on 11 February 1990 after 27 years. In 1994 he became South Africa's first president elected in fully democratic elections, serving one term until 1999.",
+   "source": "Nelson Mandela Foundation",
+   "url": "https://en.wikipedia.org/wiki/Nelson_Mandela"
+  },
+  {
+   "id": "fact-d17-indonesia-is-made-of-more-than-17-000-islands",
+   "category": "Countries",
+   "title": "Indonesia is made of more than 17,000 islands",
+   "body": "Indonesia is the world's largest island country, with a count of more than 17,000 islands, around 6,000 of them inhabited. It stretches over 5,000 kilometres from west to east. With about 280 million people in 2024, it has the fourth-largest population of any country, and hundreds of local languages.",
+   "source": "Statistics Indonesia; CIA World Factbook",
+   "url": "https://en.wikipedia.org/wiki/Indonesia"
+  },
+  {
+   "id": "fact-d17-over-40-of-the-world-s-languages-are-endangered",
+   "category": "Language & culture",
+   "title": "Over 40% of the world's languages are endangered",
+   "body": "Roughly 7,000 languages are spoken today. Linguists at Ethnologue estimate that over 40 percent are endangered, having fewer than 1,000 speakers. Most are spoken by small communities, and when the last fluent speaker dies, an entire way of describing the world goes with them. Around half the world speaks just a few dozen.",
+   "source": "Ethnologue, 2023",
+   "url": "https://en.wikipedia.org/wiki/Language_death"
+  },
+  {
+   "id": "fact-d17-the-black-death-killed-a-large-share-of-europe",
+   "category": "History",
+   "title": "The Black Death killed a large share of Europe",
+   "body": "The plague pandemic reached Europe in 1347 and swept across it by 1351. Historians' estimates vary, but a commonly cited range is that a third to a half of Europe's people died. It was caused by the bacterium Yersinia pestis, spread by fleas on rats. Labour shortages afterwards pushed wages up and weakened feudal systems.",
+   "source": "Benedictow, The Black Death 1346-1353",
+   "url": "https://en.wikipedia.org/wiki/Black_Death"
+  },
+  {
+   "id": "fact-d17-gdp-was-invented-in-the-1930s",
+   "category": "Economics",
+   "title": "GDP was invented in the 1930s",
+   "body": "Economist Simon Kuznets developed national income accounts for the US Congress, presented in 1934, in the middle of the Great Depression. These became the basis of gross domestic product, the total value of goods and services a country produces. Kuznets himself warned that it is a poor measure of welfare, because it counts activity but not happiness or fairness.",
+   "source": "Simon Kuznets, 1934, National Income, 1929-1932",
+   "url": "https://en.wikipedia.org/wiki/Gross_domestic_product"
+  },
+  {
+   "id": "fact-d17-the-jazz-singer-in-1927-popularised-talking-films",
+   "category": "Movies & TV",
+   "title": "The Jazz Singer, in 1927, popularised talking films",
+   "body": "Premiering in New York on 6 October 1927, The Jazz Singer starring Al Jolson combined recorded songs with a few lines of spoken dialogue, using Warner Bros's Vitaphone sound system. Though mostly silent, it was a huge hit and convinced studios that sound was the future. Within a few years silent films had nearly disappeared.",
+   "source": "Warner Bros. archive",
+   "url": "https://en.wikipedia.org/wiki/The_Jazz_Singer"
+  },
+  {
+   "id": "fact-d17-astro-boy-was-japan-s-first-hit-tv-anime-series",
+   "category": "Anime & manga",
+   "title": "Astro Boy was Japan's first hit TV anime series",
+   "body": "Osamu Tezuka, often called the god of manga, adapted his own comic Astro Boy for television, and it first aired on Fuji TV on 1 January 1963. Its 30-minute weekly episodes used limited animation to save money, a technique that shaped the style of Japanese animation. It was broadcast in the US from 1963 too.",
+   "source": "Osamu Tezuka; Mushi Production",
+   "url": "https://en.wikipedia.org/wiki/Astro_Boy"
+  },
+  {
+   "id": "fact-d17-the-7-38-55-rule-is-widely-misquoted",
+   "category": "Communication",
+   "title": "The '7-38-55' rule is widely misquoted",
+   "body": "People often say only 7 percent of communication is words, 38 percent tone and 55 percent body language. Albert Mehrabian's 1960s experiments looked at a narrow case: judging a speaker's feelings from a single word when tone and facial expression conflicted. He himself has said it does not apply to communication in general.",
+   "source": "Albert Mehrabian, 1967 studies",
+   "url": "https://en.wikipedia.org/wiki/Albert_Mehrabian"
+  },
+  {
+   "id": "fact-d17-the-first-website-was-about-the-web-itself",
+   "category": "Tech",
+   "title": "The first website was about the web itself",
+   "body": "Tim Berners-Lee built the first web server and browser at CERN in 1990, and the first website went live there in 1991. It was a plain page explaining what the World Wide Web was and how to set up your own site. CERN put the web software into the public domain in April 1993, which helped it spread freely.",
+   "source": "CERN, The birth of the Web",
+   "url": "https://en.wikipedia.org/wiki/World_Wide_Web"
+  }
+ ],
+ "unlock": [
+  {
+   "id": "unlock-d17-mcp-launched-in-november-2024",
+   "title": "MCP launched in November 2024",
+   "subtitle": "Anthropic released it as an open standard for connecting AI apps to tools and data.",
+   "body": "Anthropic announced the Model Context Protocol on 25 November 2024 as an open standard. Instead of building a custom connection for every pairing of app and tool, developers write one MCP server that any compatible app can use. It uses JSON-RPC 2.0 messages and offers software kits in languages including Python and TypeScript. The aim is to turn many tangled one-off integrations into one shared plug.",
+   "source": "Anthropic, Introducing the Model Context Protocol, Nov 2024",
+   "url": "https://www.anthropic.com/news/model-context-protocol"
+  },
+  {
+   "id": "unlock-d17-transformers-trained-in-3-5-da",
+   "title": "Transformers trained in 3.5 days",
+   "subtitle": "The 2017 paper behind modern AI reached top translation scores on modest hardware.",
+   "body": "The 2017 paper Attention Is All You Need introduced the transformer, the design behind today's chatbots. Its large model was trained on eight NVIDIA P100 GPUs for 3.5 days and scored 28.4 BLEU on English-to-German translation, beating earlier systems, including ensembles. Instead of reading words one by one, it lets every word look at every other word at once, which makes training far easier to run in parallel.",
+   "source": "Vaswani et al., 2017, Attention Is All You Need",
+   "url": "https://arxiv.org/abs/1706.03762"
+  },
+  {
+   "id": "unlock-d17-chinchilla-70b-beat-a-280b-mod",
+   "title": "Chinchilla: 70B beat a 280B model",
+   "subtitle": "Training a smaller model on more data beat a model four times its size.",
+   "body": "In 2022 DeepMind researchers tested how to spend a fixed computing budget. They trained Chinchilla, with 70 billion parameters, on 1.4 trillion tokens of text. It outperformed Gopher, which had 280 billion parameters but saw only 300 billion tokens. Their finding was that most large models then were undertrained: size and training data should grow together, roughly twenty tokens per parameter.",
+   "source": "Hoffmann et al., 2022, Training Compute-Optimal Large Language Models",
+   "url": "https://arxiv.org/abs/2203.15556"
+  },
+  {
+   "id": "unlock-d17-models-miss-facts-in-the-middl",
+   "title": "Models miss facts in the middle",
+   "subtitle": "Accuracy dips when the answer sits mid-prompt, not at the start or end.",
+   "body": "In a 2023 study, Nelson Liu and colleagues at Stanford gave language models long documents and asked questions whose answer sat at different positions. Performance was highest when the relevant passage came first or last, and dropped when it was in the middle, forming a U shape. This held even for models built for long contexts. Practical tip: put the key information at the start or end of a long prompt.",
+   "source": "Liu et al., 2023, Lost in the Middle",
+   "url": "https://arxiv.org/abs/2307.03172"
+  },
+  {
+   "id": "unlock-d17-gps-clocks-gain-38-microsecond",
+   "title": "GPS clocks gain 38 microseconds a day",
+   "subtitle": "Relativity makes satellite clocks run differently from clocks on the ground.",
+   "body": "GPS satellites orbit at about 20,200 km. Because gravity is weaker there, their clocks run faster by about 45 microseconds a day, according to general relativity. Their speed slows them by about 7 microseconds, according to special relativity. The net gain is about 38 microseconds a day. Without correcting for it, position errors would grow by roughly 10 kilometres per day.",
+   "source": "Ashby, 2003, Relativity in the Global Positioning System, Living Reviews in Relativity",
+   "url": "https://en.wikipedia.org/wiki/Error_analysis_for_the_Global_Positioning_System"
+  },
+  {
+   "id": "unlock-d17-fertiliser-feeds-about-half-of",
+   "title": "Fertiliser feeds about half of us",
+   "subtitle": "The Haber-Bosch process turns air into the nitrogen that crops need.",
+   "body": "In 1909 Fritz Haber showed that nitrogen from the air could be combined with hydrogen to make ammonia, and Carl Bosch scaled it up at BASF by 1913. Ammonia becomes fertiliser. Vaclav Smil estimates that about 40 to 50 percent of people alive today depend on food grown with it. It uses roughly 1 to 2 percent of the world's energy.",
+   "source": "Vaclav Smil, Enriching the Earth, 2001",
+   "url": "https://en.wikipedia.org/wiki/Haber_process"
+  },
+  {
+   "id": "unlock-d17-a-phone-in-view-cut-test-score",
+   "title": "A phone in view cut test scores",
+   "subtitle": "Just having your phone visible, even silent, reduced thinking capacity in a 2017 experiment.",
+   "body": "In a University of Texas study, 520 students took tests of memory and reasoning with their phone on the desk, in a pocket or bag, or in another room. All phones were silenced and face down. People with phones in another room did best, and those with phones on the desk did worst. The authors call this brain drain: part of your attention is used to resist checking.",
+   "source": "Ward et al., 2017, Journal of the Association for Consumer Research",
+   "url": "https://en.wikipedia.org/wiki/Attention_span"
+  },
+  {
+   "id": "unlock-d17-a-week-of-alerts-raised-distra",
+   "title": "A week of alerts raised distraction",
+   "subtitle": "Switching phone notifications off lowered inattention in a controlled experiment.",
+   "body": "In a 2016 experiment, Kostadin Kushlev and colleagues asked people to have phone alerts on for one week and off for another, in random order. During the alerts-on week, participants reported more symptoms of inattention and hyperactivity, similar to those of attention-deficit disorders. The alerts-off week reduced them. The study suggests that batching when you check your phone helps.",
+   "source": "Kushlev, Proulx and Dunn, 2016, CHI Conference, Silence Your Phones",
+   "url": "https://en.wikipedia.org/wiki/Attention"
+  }
+ ]
+}

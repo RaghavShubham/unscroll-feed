@@ -1057,5 +1057,73 @@
    "What makes something an agent",
    "The agent loop: think, act, observe"
   ]
+ },
+ {
+  "day": 17,
+  "title": "MCP: plugging tools into any model · Write your first MCP server",
+  "cards": [
+   {
+    "title": "The problem MCP solves",
+    "body": "Before 2024, every AI app that wanted to reach your files, calendar or database needed its own custom connection, written separately for each model and each tool. That is a lot of duplicated work. The Model Context Protocol, or MCP, is an open standard that Anthropic released in November 2024 to fix this. Build a connection once, and any app that speaks MCP can use it, much like one charger fitting many devices."
+   },
+   {
+    "title": "Clients, servers and hosts",
+    "body": "MCP has three roles. The host is the AI application you use, such as a chat app or coding assistant. Inside it lives a client, which keeps a connection open to a server. The server is a small program that exposes something useful: your notes, a weather service, a company database. The model never talks to the server directly; the host passes requests along and returns results, so it can ask you first."
+   },
+   {
+    "title": "Tools, resources and prompts",
+    "body": "A server can offer three kinds of things. Tools are actions the model may choose to run, like create a ticket or search an inventory. Resources are read-only material, like a document or a database record, that the app can load into the conversation. Prompts are reusable templates that a person picks, such as summarise this meeting. Most beginner servers start with just tools, because they are the most useful part."
+   },
+   {
+    "title": "How they talk: a shared language",
+    "body": "MCP messages use JSON-RPC 2.0, a simple, long-established format for asking a program to do something and getting an answer back. When a client connects, the two sides first say hello and list what they support. Then the client asks the server which tools exist. Each tool arrives with a name, a plain-English description and a list of inputs, and the model reads those descriptions to decide when to use it."
+   },
+   {
+    "title": "Two ways to connect",
+    "body": "MCP servers can run in two ways. A local server starts on your own computer, and the app talks to it through standard input and output, so nothing crosses the internet. A remote server runs on the web and the app reaches it over HTTP, which lets many people share one service. Local suits personal files and experiments; remote suits company-wide tools that need sign-in and central updates."
+   },
+   {
+    "title": "Your first server, in outline",
+    "body": "Writing a basic server is shorter than people expect. Official software kits exist for Python, TypeScript and several other languages. You create a server, then describe one function as a tool: give it a name, say what it does, and list its inputs. A weather lookup or a note-taker is typical. The kit handles the messaging for you. Even with an AI assistant writing the code, your job is to decide what the tool should do."
+   },
+   {
+    "title": "Descriptions are the real interface",
+    "body": "The model chooses tools by reading their descriptions, so wording matters more than cleverness. Say plainly what the tool does, what each input means and what comes back. Prefer a few well-named tools over many vague ones; models can get confused when offered dozens. If your assistant keeps ignoring a tool or using it wrongly, rewrite the description first, before you change anything else."
+   },
+   {
+    "title": "Test it and stay safe",
+    "body": "The MCP project provides an Inspector, a free tool that lets you call your server by hand and see exactly what it returns, before any model is involved. Safety matters too. A server acts with your permissions, so only install ones from sources you trust, and read what a tool can do. Text a tool returns can contain hidden instructions aimed at the model, so keep a person in the loop for anything risky."
+   }
+  ],
+  "quiz": {
+   "q": "What is the main benefit of the Model Context Protocol?",
+   "options": [
+    "It makes models faster",
+    "One tool connection can work with any app that supports the standard",
+    "It removes the need for internet access",
+    "It replaces the model's training"
+   ],
+   "answer": 1
+  },
+  "tryIt": "Open an AI app that supports connectors or MCP servers (many chat and coding assistants do). Browse its list of available servers, pick one that reads something harmless, such as a public documents or weather service, and ask a question that needs it. Note what the assistant asked permission to do (15 minutes).",
+  "readMore": [
+   {
+    "title": "Model Context Protocol: introduction",
+    "url": "https://modelcontextprotocol.io/introduction"
+   },
+   {
+    "title": "Introducing the Model Context Protocol (Anthropic)",
+    "url": "https://www.anthropic.com/news/model-context-protocol"
+   },
+   {
+    "title": "Model Context Protocol (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Model_Context_Protocol"
+   }
+  ],
+  "block": "Agents and MCP",
+  "topics": [
+   "MCP: plugging tools into any model",
+   "Write your first MCP server"
+  ]
  }
 ]
