@@ -1193,5 +1193,73 @@
       "The Claude Agent SDK",
       "Computer use and browser agents"
     ]
+  },
+  {
+    "day": 19,
+    "title": "Multi-agent patterns · Memory for agents",
+    "cards": [
+      {
+        "title": "Why use more than one agent",
+        "body": "Sometimes one AI agent is not enough. A big task, such as researching a topic from many angles, can overflow a single agent's context window, the limited amount of text it can keep in mind at once. A multi-agent system splits the work between several agents, each with its own focus and fresh working space. The cost is more complexity, so the advice from builders is to start with one agent and add more only when the job needs it."
+      },
+      {
+        "title": "The orchestrator and workers pattern",
+        "body": "The most common design has a lead agent, sometimes called the orchestrator, that reads the goal, breaks it into pieces and hands each piece to a worker agent. The workers run, often at the same time, and report back short results. The lead then combines them into one answer. It resembles an editor commissioning reporters: the editor holds the big picture while each reporter digs deeply into one story."
+      },
+      {
+        "title": "Other patterns: chains, routers and critics",
+        "body": "Not every system needs a boss. In a chain, one agent's output feeds the next, such as drafting then fact-checking then polishing. A router reads a request and sends it to the best specialist, for instance billing or technical help. A critic pattern has one agent produce work and another review it, which catches mistakes. Pick the simplest shape that fits, because every extra agent adds cost and room for error."
+      },
+      {
+        "title": "The costs and risks of many agents",
+        "body": "Teams of agents can do more, but they use far more computing. Anthropic reported its multi-agent research system used about fifteen times the tokens of an ordinary chat. Agents can also duplicate work, misunderstand each other or pass along one agent's mistake as fact. Clear instructions for each worker, limits on how many run, and a human check on important results keep things under control."
+      },
+      {
+        "title": "Why agents need memory",
+        "body": "A language model starts every conversation from scratch. It knows what is in its context window right now, and nothing from yesterday unless someone supplies it. For a one-off question that is fine. For an agent working on a long project or helping the same person for months, forgetting is a real problem. Memory is the set of techniques that let an agent carry useful information from one step, or one session, to the next."
+      },
+      {
+        "title": "Short-term memory: the context window",
+        "body": "Short-term memory is simply what sits in the context window: the conversation so far, tool results and instructions. It is fast and exact, but limited in size, and long tasks eventually fill it. Common fixes include summarising older parts of the conversation, dropping tool outputs that are no longer needed, and keeping a running list of key decisions so the important facts stay in view."
+      },
+      {
+        "title": "Long-term memory: notes outside the model",
+        "body": "Long-term memory means storing information outside the model, such as in a text file, a note or a database, and loading the relevant part when needed. A coding agent might keep a file of project rules, and an assistant might save your preferences. A common method is retrieval: search the stored notes for what relates to the current task and place only those in the context window. The agent's memory is then as persistent as the files it can read."
+      },
+      {
+        "title": "Memory needs care: privacy and accuracy",
+        "body": "What an agent remembers can be wrong, out of date or private. A note saved from a misunderstanding will keep misleading the agent until it is fixed. Stored personal details raise privacy questions about who can see them and how to delete them. Good systems let you view, edit and erase what is remembered, store only what is useful, and treat remembered facts as hints to be checked rather than as certain truth."
+      }
+    ],
+    "quiz": {
+      "q": "In an orchestrator-and-workers design, what does the lead agent do?",
+      "options": [
+        "It runs all the tools itself and ignores other agents",
+        "It breaks the goal into pieces, hands them to workers and combines their results",
+        "It only checks spelling at the end",
+        "It deletes the workers' memories after each step"
+      ],
+      "answer": 1
+    },
+    "tryIt": "Pick a research question you care about, such as comparing three laptops. On paper, split it into three sub-questions that different helpers could answer at the same time, then write one sentence on how you would combine their answers. Next, list three facts about you that an assistant should remember for this task and three it should forget (15 minutes).",
+    "readMore": [
+      {
+        "title": "Anthropic: How we built our multi-agent research system",
+        "url": "https://www.anthropic.com/engineering/built-multi-agent-research-system"
+      },
+      {
+        "title": "Anthropic: Building effective agents",
+        "url": "https://www.anthropic.com/engineering/building-effective-agents"
+      },
+      {
+        "title": "Anthropic: Effective context engineering for AI agents",
+        "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"
+      }
+    ],
+    "block": "Agents and MCP",
+    "topics": [
+      "Multi-agent patterns",
+      "Memory for agents"
+    ]
   }
 ]
