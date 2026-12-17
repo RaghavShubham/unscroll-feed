@@ -1,7 +1,7 @@
 {
   "version": 1,
   "date": "2026-12-17",
-  "generatedAt": "2026-12-17T00:37:51Z",
+  "generatedAt": "2026-12-17T00:38:03Z",
   "lesson": {
     "day": 20,
     "title": "Guardrails and permissions · Mini project: an agent that does a chore",
@@ -255,17 +255,17 @@
       "url": "https://en.wikipedia.org/wiki/United_Nations_Security_Council"
     },
     {
-      "id": "fact-d20-the-antarctic-treaty-has-kept-the-continent-demilitarised-si",
+      "id": "fact-d20-the-antarctic-treaty-bans-military-use-since-1961",
       "category": "Geopolitics",
-      "title": "The Antarctic Treaty has kept the continent demilitarised since 1961",
+      "title": "The Antarctic Treaty bans military use since 1961",
       "body": "The Antarctic Treaty, signed in 1959 and in force since 1961, reserves Antarctica for peaceful and scientific use. It bans military activity, nuclear tests and waste disposal, and it sets aside competing territorial claims. Starting with twelve signatories, it now has over fifty parties. It is often cited as a rare example of countries agreeing to share a whole continent.",
       "source": "Antarctic Treaty, 1959",
       "url": "https://en.wikipedia.org/wiki/Antarctic_Treaty_System"
     },
     {
-      "id": "fact-d20-the-great-pyramid-was-the-tallest-structure-for-about-3-800-",
+      "id": "fact-d20-the-great-pyramid-topped-the-world-for-3-800-years",
       "category": "Ancient",
-      "title": "The Great Pyramid was the tallest structure for about 3,800 years",
+      "title": "The Great Pyramid topped the world for ~3,800 years",
       "body": "The Great Pyramid of Giza, built around 2560 BCE for Pharaoh Khufu, originally stood about 146 metres high. It is thought to have remained the tallest human-made structure in the world for nearly 3,800 years, until Lincoln Cathedral's spire passed it in England around the 14th century. Roughly 2.3 million stone blocks were used.",
       "source": "Wikipedia: Great Pyramid of Giza",
       "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
@@ -375,9 +375,9 @@
       "url": "https://en.wikipedia.org/wiki/Nelson_Mandela"
     },
     {
-      "id": "fact-d20-cleopatra-lived-closer-to-the-moon-landing-than-to-the-pyram",
+      "id": "fact-d20-cleopatra-lived-nearer-the-moon-landing-than-the-pyramids",
       "category": "World leaders",
-      "title": "Cleopatra lived closer to the Moon landing than to the pyramids' building",
+      "title": "Cleopatra lived nearer the Moon landing than the pyramids",
       "body": "Cleopatra VII ruled Egypt until 30 BCE, roughly 2,500 years after the Great Pyramid was built around 2560 BCE. She lived only about 2,000 years before the 1969 Moon landing. She also belonged to the Ptolemaic dynasty, founded by a Macedonian Greek general, and was reportedly the first of her family to learn the Egyptian language.",
       "source": "Wikipedia: Cleopatra",
       "url": "https://en.wikipedia.org/wiki/Cleopatra"
@@ -439,9 +439,9 @@
       "url": "https://en.wikipedia.org/wiki/Gross_domestic_product"
     },
     {
-      "id": "fact-d20-the-lumi-re-brothers-screened-films-for-a-paying-audience-in",
+      "id": "fact-d20-the-lumi-re-brothers-screened-films-in-1895",
       "category": "Movies & TV",
-      "title": "The Lumière brothers screened films for a paying audience in 1895",
+      "title": "The Lumière brothers screened films in 1895",
       "body": "On 28 December 1895, brothers Auguste and Louis Lumière showed short films to a paying audience at the Grand Café in Paris. Many historians mark this as the public birth of cinema. Their programme included 'Workers Leaving the Lumière Factory', which lasts under a minute. Their device, the Cinématographe, both filmed and projected.",
       "source": "Wikipedia: Auguste and Louis Lumière",
       "url": "https://en.wikipedia.org/wiki/Auguste_and_Louis_Lumi%C3%A8re"
@@ -471,9 +471,9 @@
       "url": "https://en.wikipedia.org/wiki/Venus"
     },
     {
-      "id": "fact-d20-light-from-the-sun-takes-about-8-minutes-20-seconds-to-reach",
+      "id": "fact-d20-sunlight-takes-about-8-minutes-20-seconds-to-reach-earth",
       "category": "Space",
-      "title": "Light from the Sun takes about 8 minutes 20 seconds to reach Earth",
+      "title": "Sunlight takes about 8 minutes 20 seconds to reach Earth",
       "body": "The Sun is about 150 million kilometres from Earth on average. Light travels at roughly 300,000 kilometres per second, so sunlight takes about 499 seconds, or 8 minutes 20 seconds, to arrive. We always see the Sun as it was a little over eight minutes ago.",
       "source": "NASA",
       "url": "https://en.wikipedia.org/wiki/Sunlight"
