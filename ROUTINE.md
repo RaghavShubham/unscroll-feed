@@ -22,6 +22,10 @@ fix is setting the environment's network access to Full. So:
   invent Hacker News stories. If links can't be checked, use only well-known
   stable URLs (official pages, the specific Wikipedia article) and say in the
   commit message that links were not checked.
+- **News needs the web.** If WebFetch is blocked, still try **WebSearch** for
+  this week's AI news (step 2b): it often works when fetching doesn't. Never
+  write "news" from memory. If neither works, say so in the commit message
+  (`AI news: none, web unreachable`).
 - `git push` works (GitHub is allowed).
 
 ## Steps
@@ -56,13 +60,44 @@ fix is setting the environment's network access to Full. So:
    The app shows these cards only to people who picked a tech, AI or startup
    topic, so there's no need to make them fit everyone.
 
+2b. **This week's AI news (decided 19 Dec 2026).** The app's "AI news" topic
+   is filled by fact cards labelled `AI`, so those cards must be **news**, not
+   textbook knowledge. Find the 4 biggest AI stories of the last 7 days that a
+   normal person would care about: a new model or feature people can use, a
+   price change, a lawsuit or law, a big company move, a jobs or school story,
+   a safety incident, a striking real-world use. Sources, in order:
+   - AI stories in today's Hacker News front page (step 2),
+   - `https://hn.algolia.com/api/v1/search?query=AI&tags=story&numericFilters=created_at_i><unix time 7 days ago>,points>150`,
+   - WebSearch, e.g. "AI news this week", "OpenAI announced", "Google Gemini
+     launch", "Anthropic Claude", "AI regulation", plus the official news pages
+     (openai.com/news, anthropic.com/news, blog.google/technology/ai,
+     ai.meta.com/blog) and major outlets (Reuters, The Verge, BBC, AP).
+   Skip: research papers, benchmarks, funding rounds no one has heard of,
+   model internals (parameters, bits, fine-tuning methods), and anything
+   already used as an `AI` fact in the last 14 days of `feed/`.
+   Each story becomes one `AI` fact card:
+   - `title` ≤ 60 chars: what happened, in plain words ("Google's Gemini can
+     now book restaurants for you"), not a product code name alone.
+   - `body` 60–90 words: what happened (with the date or day), who it affects,
+     and one line on why it matters to an ordinary person. No jargon; if a
+     technical word is unavoidable, explain it in the same sentence.
+   - `source`: the outlet or company and the date ("Reuters, 17 Dec 2026");
+     `url`: that article or announcement.
+   Only report what a source you actually read says. If you find fewer than 4
+   real stories, write fewer `AI` cards (give the slots to other labels); never
+   fill the gap with history or explainers.
+
 3. **Lessons (kept 3 days ahead).** Lessons live in `lessons/all.json` (an array,
    one object per day, same shape as `feed/latest.json`'s `lesson`). The
    curriculum is 30 days; each day combines the two topics listed for it in
    `profile/curriculum.json` (`topics`). Each run, write exactly one new lesson:
    day = `profile/state.json` `nextLessonDay` (skip if over 30). Write 8 cards
    (4 per topic, title ≤ 60 chars, body 60–90 words), plain English for a curious reader who
-   wants to understand and use AI (no coding background assumed), practical, current (use this week's news when it fits). Add
+   wants to understand and use AI (no coding background assumed), practical, current (use this week's news when it fits).
+   `profile/curriculum.md` was first written for an engineer: keep each day's
+   topics but teach them as a user would meet them (what it means for the
+   chatbot or app you use, what to do differently), not how to build or run
+   models. Explain any technical word in the same sentence or drop it. Add
    one `quiz` (2–4 options, `answer` is the 0-based index), a `tryIt` (one task
    of 15 minutes or less) and `readMore`: 2–4 `{title, url}` links (an explainer
    plus primary sources; check each loads). Append it to `lessons/all.json`,
@@ -93,7 +128,10 @@ fix is setting the environment's network access to Full. So:
    Music · Books · Art [Art & architecture] · Food · Sport · Philosophy ·
    Communication · Habits [Habits & focus] · Productivity.
    Rules:
-   - At least 18 different labels, at most 3 cards per label.
+   - At least 18 different labels, at most 3 cards per label, except `AI`,
+     which gets up to 4 and holds only this week's news from step 2b. AI
+     history ("AlexNet's 2012 win…") goes under `History` or `Tech`, and how-AI-
+     works explainers go under `Tech`, at most one a day.
    - **Rotate so every topic is fed.** Count each label's cards in the last 3
      days of `feed/` and give today's cards to the labels with the fewest
      first; no topic should go 3 days without a card. Prefer the specific
@@ -110,7 +148,12 @@ fix is setting the environment's network access to Full. So:
 
 5. **Unlock cards.** Write 8 cards that appear on the app's block screen. Each
    one teaches **one concrete, true fact** the reader will be glad to know:
-   - 4 AI facts for a general reader (tie them to this week's lessons and HN picks),
+   - 4 AI facts for a general reader: 2 from this week's news (step 2b) and
+     2 about AI tools people already use (chatbots, photo tools, assistants,
+     translation). Write them for someone who has never heard of a
+     "parameter", "7B", "16-bit", "LoRA" or "fine-tuning": no model sizes, no
+     training methods, no hardware specs. Good: "Most chatbots forget a chat
+     once you close it". Bad: "A 7B model needs ~14 GB at 16-bit".
    - 2 facts from science, history or how everyday technology works,
    - 2 evidence-based facts about attention, phones or focus, with real
      numbers from a named study.
