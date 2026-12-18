@@ -1329,5 +1329,77 @@
         "url": "https://en.wikipedia.org/wiki/Principle_of_least_privilege"
       }
     ]
+  },
+  {
+    "day": 21,
+    "title": "Open-weight models · Running models on your laptop",
+    "block": "Open models, on-device and fine-tuning",
+    "topics": [
+      "Open-weight models",
+      "Running models on your laptop"
+    ],
+    "cards": [
+      {
+        "title": "What 'open-weight' means",
+        "body": "A model's weights are the billions of numbers it learned during training. An open-weight model publishes those numbers, so anyone can download them and run the model on their own machine. This is different from a chatbot you can only reach through a company's website. Open-weight is not always the same as open-source: you often get the finished model but not the training data or the full recipe, and a licence may limit how you can use it."
+      },
+      {
+        "title": "Why people choose open weights",
+        "body": "There are practical reasons to want the files yourself. Your data never leaves your computer, which matters for private notes or company documents. There are no per-message fees once you own the hardware. It works offline, you can pin a version so it never changes under you, and you can adapt it to your own needs. The trade-off is that you handle setup and updates, and the biggest models still need serious hardware."
+      },
+      {
+        "title": "Where to find them",
+        "body": "Most open-weight models are shared on Hugging Face, a website that works like a library for AI models, with descriptions, licences and download counts. Well-known families include Llama from Meta, Mistral, Gemma from Google, Qwen and DeepSeek. Always read the model card, the short page that explains what the model is good at, its licence and known limits, before you rely on it."
+      },
+      {
+        "title": "Size, parameters and quality",
+        "body": "Models are described by parameter count, such as 8B or 70B, meaning billions of weights. More parameters usually mean better answers but more memory and slower replies. A modern 7B to 14B model can handle everyday drafting, summaries and Q&A reasonably well, while the largest models are better at hard reasoning. Newer small models often beat older big ones, so a recent small model is often the best place to start."
+      },
+      {
+        "title": "What your laptop needs",
+        "body": "The main limit is memory. A model has to fit in RAM, or in a graphics card's memory, with extra room to work. As a rough guide, a 7B model compressed to 4-bit needs about 4 to 5 gigabytes, so it can run on a laptop with 16 GB of memory. Apple laptops are good at this because the processor and graphics share one pool of memory. Speed depends on your chip."
+      },
+      {
+        "title": "Easy tools to run one",
+        "body": "You do not need to code. Apps such as Ollama and LM Studio let you search for a model, download it and chat with it in a window within minutes. They handle the technical steps and choose a compressed version that suits your machine. Both are free to use. Start with a small model so the first download is quick, and try a bigger one only if you want better answers."
+      },
+      {
+        "title": "What to expect in practice",
+        "body": "Local models are surprisingly capable for writing help, summarising text, brainstorming and answering general questions. They can be slower than a cloud service, and small ones may make more mistakes or forget details in long documents. Like all language models, they can state wrong things confidently, so check anything important. Think of local models as a private, always-available helper, not a replacement for every task."
+      },
+      {
+        "title": "Check the licence and safety",
+        "body": "Before using an open-weight model for work, read its licence. Some allow almost any use, some restrict commercial use or very large companies, and some forbid certain uses. Download models only from the official page of the publisher, since files from unknown accounts could be tampered with. Open weights also mean anyone can remove built-in safeguards, which is why responsible use matters."
+      }
+    ],
+    "quiz": {
+      "q": "What is the main limit on running a model on your own laptop?",
+      "options": [
+        "Memory (RAM) big enough to hold the model",
+        "Having an internet connection",
+        "The colour of the screen",
+        "A paid subscription"
+      ],
+      "answer": 0
+    },
+    "tryIt": "Install Ollama or LM Studio (both free), download a small model of around 3 to 8 billion parameters, and ask it to summarise a paragraph from a news article. Then ask the same question to a cloud chatbot and note two differences in speed and quality.",
+    "readMore": [
+      {
+        "title": "Hugging Face: browse open models",
+        "url": "https://huggingface.co/models"
+      },
+      {
+        "title": "Ollama: run models locally",
+        "url": "https://ollama.com/"
+      },
+      {
+        "title": "LM Studio: a friendly desktop app",
+        "url": "https://lmstudio.ai/"
+      },
+      {
+        "title": "Wikipedia: Large language model",
+        "url": "https://en.wikipedia.org/wiki/Large_language_model"
+      }
+    ]
   }
 ]

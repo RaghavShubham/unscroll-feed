@@ -1,0 +1,616 @@
+{
+  "version": 1,
+  "date": "2026-12-18",
+  "generatedAt": "2026-12-18T00:38:35Z",
+  "lesson": {
+    "day": 21,
+    "title": "Open-weight models · Running models on your laptop",
+    "block": "Open models, on-device and fine-tuning",
+    "topics": [
+      "Open-weight models",
+      "Running models on your laptop"
+    ],
+    "cards": [
+      {
+        "title": "What 'open-weight' means",
+        "body": "A model's weights are the billions of numbers it learned during training. An open-weight model publishes those numbers, so anyone can download them and run the model on their own machine. This is different from a chatbot you can only reach through a company's website. Open-weight is not always the same as open-source: you often get the finished model but not the training data or the full recipe, and a licence may limit how you can use it."
+      },
+      {
+        "title": "Why people choose open weights",
+        "body": "There are practical reasons to want the files yourself. Your data never leaves your computer, which matters for private notes or company documents. There are no per-message fees once you own the hardware. It works offline, you can pin a version so it never changes under you, and you can adapt it to your own needs. The trade-off is that you handle setup and updates, and the biggest models still need serious hardware."
+      },
+      {
+        "title": "Where to find them",
+        "body": "Most open-weight models are shared on Hugging Face, a website that works like a library for AI models, with descriptions, licences and download counts. Well-known families include Llama from Meta, Mistral, Gemma from Google, Qwen and DeepSeek. Always read the model card, the short page that explains what the model is good at, its licence and known limits, before you rely on it."
+      },
+      {
+        "title": "Size, parameters and quality",
+        "body": "Models are described by parameter count, such as 8B or 70B, meaning billions of weights. More parameters usually mean better answers but more memory and slower replies. A modern 7B to 14B model can handle everyday drafting, summaries and Q&A reasonably well, while the largest models are better at hard reasoning. Newer small models often beat older big ones, so a recent small model is often the best place to start."
+      },
+      {
+        "title": "What your laptop needs",
+        "body": "The main limit is memory. A model has to fit in RAM, or in a graphics card's memory, with extra room to work. As a rough guide, a 7B model compressed to 4-bit needs about 4 to 5 gigabytes, so it can run on a laptop with 16 GB of memory. Apple laptops are good at this because the processor and graphics share one pool of memory. Speed depends on your chip."
+      },
+      {
+        "title": "Easy tools to run one",
+        "body": "You do not need to code. Apps such as Ollama and LM Studio let you search for a model, download it and chat with it in a window within minutes. They handle the technical steps and choose a compressed version that suits your machine. Both are free to use. Start with a small model so the first download is quick, and try a bigger one only if you want better answers."
+      },
+      {
+        "title": "What to expect in practice",
+        "body": "Local models are surprisingly capable for writing help, summarising text, brainstorming and answering general questions. They can be slower than a cloud service, and small ones may make more mistakes or forget details in long documents. Like all language models, they can state wrong things confidently, so check anything important. Think of local models as a private, always-available helper, not a replacement for every task."
+      },
+      {
+        "title": "Check the licence and safety",
+        "body": "Before using an open-weight model for work, read its licence. Some allow almost any use, some restrict commercial use or very large companies, and some forbid certain uses. Download models only from the official page of the publisher, since files from unknown accounts could be tampered with. Open weights also mean anyone can remove built-in safeguards, which is why responsible use matters."
+      }
+    ],
+    "quiz": {
+      "q": "What is the main limit on running a model on your own laptop?",
+      "options": [
+        "Memory (RAM) big enough to hold the model",
+        "Having an internet connection",
+        "The colour of the screen",
+        "A paid subscription"
+      ],
+      "answer": 0
+    },
+    "tryIt": "Install Ollama or LM Studio (both free), download a small model of around 3 to 8 billion parameters, and ask it to summarise a paragraph from a news article. Then ask the same question to a cloud chatbot and note two differences in speed and quality.",
+    "readMore": [
+      {
+        "title": "Hugging Face: browse open models",
+        "url": "https://huggingface.co/models"
+      },
+      {
+        "title": "Ollama: run models locally",
+        "url": "https://ollama.com/"
+      },
+      {
+        "title": "LM Studio: a friendly desktop app",
+        "url": "https://lmstudio.ai/"
+      },
+      {
+        "title": "Wikipedia: Large language model",
+        "url": "https://en.wikipedia.org/wiki/Large_language_model"
+      }
+    ]
+  },
+  "hn": [],
+  "ideas": [
+    {
+      "id": "idea-d21-sun-tzu-win-before-the-fight",
+      "title": "Sun Tzu: the best win avoids the battle",
+      "body": "The Art of War argues that fighting is costly even for the victor, so the highest skill is to defeat an opponent's plan before it turns into a clash: through preparation, alliances, timing and knowing both your own strengths and the other side's. The same logic applies to negotiations and competition, where spending effort to shape the situation early beats winning through exhausting struggle.",
+      "source": "Sun Tzu, The Art of War",
+      "url": "https://en.wikipedia.org/wiki/The_Art_of_War"
+    },
+    {
+      "id": "idea-d21-epictetus-sort-what-you-control",
+      "title": "Epictetus: separate what you control from what you don't",
+      "body": "The Stoic teacher Epictetus began his handbook with a simple split. Some things are up to us, such as our opinions, choices and efforts, and others are not, such as our reputation, other people's actions and the weather. He argued that peace comes from putting energy only into the first group and accepting the second. It is a practical tool for stress.",
+      "source": "Epictetus, Enchiridion",
+      "url": "https://en.wikipedia.org/wiki/Enchiridion_of_Epictetus"
+    },
+    {
+      "id": "idea-d21-cialdini-reciprocity-shapes-choices",
+      "title": "Cialdini: a small favour creates a feeling of debt",
+      "body": "In Influence, Robert Cialdini describes reciprocity: people feel obliged to repay what they are given, even when the first gift was small or unrequested. Charities include free labels and shops offer free samples for that reason. Knowing the pattern helps you notice when a gift is meant to steer your decision, and lets you offer help freely in ways that build trust.",
+      "source": "Robert Cialdini, Influence: The Psychology of Persuasion",
+      "url": "https://en.wikipedia.org/wiki/Influence:_The_Psychology_of_Persuasion"
+    },
+    {
+      "id": "idea-d21-olson-small-groups-organise-easier",
+      "title": "Olson: big groups struggle to act together",
+      "body": "In The Logic of Collective Action, Mancur Olson argued that people with a shared interest do not automatically work together. In a large group each person can enjoy the benefit without paying their share, so contributions fall, while small, concentrated groups organise easily. That helps explain why a few industries can lobby effectively while millions of consumers with scattered interests mostly cannot.",
+      "source": "Mancur Olson, The Logic of Collective Action",
+      "url": "https://en.wikipedia.org/wiki/The_Logic_of_Collective_Action"
+    },
+    {
+      "id": "idea-d21-arthur-early-luck-can-lock-in-winners",
+      "title": "W. Brian Arthur: early luck can lock in a winner",
+      "body": "Economist W. Brian Arthur showed that when products become more valuable as more people use them, small early advantages snowball. The result may not be the best option: the QWERTY keyboard and certain video formats won partly through timing and chance. Markets with such feedback can lock in a standard, which makes the first steps unusually important, and it is a reminder that today's dominant product is not always the best one.",
+      "source": "W. Brian Arthur, Increasing Returns and Path Dependence in the Economy",
+      "url": "https://en.wikipedia.org/wiki/Path_dependence"
+    },
+    {
+      "id": "idea-d21-tolstoy-a-life-lived-for-appearances",
+      "title": "Tolstoy: a respectable life can still be empty",
+      "body": "In The Death of Ivan Ilyich, a successful judge faces a terminal illness and realises he spent his life chasing status and comfort and following what was expected. Tolstoy shows that ordinary success can hide a lack of real connection. The story is a short, striking prompt to ask which of your daily efforts you would still endorse when stepping back from the crowd.",
+      "source": "Leo Tolstoy, The Death of Ivan Ilyich",
+      "url": "https://en.wikipedia.org/wiki/The_Death_of_Ivan_Ilyich"
+    },
+    {
+      "id": "idea-d21-elster-bind-yourself-in-advance",
+      "title": "Elster: tie your own hands in advance",
+      "body": "In the Odyssey, Ulysses has himself tied to the ship's mast so he can hear the Sirens without steering toward them. Philosopher Jon Elster used the story to explain precommitment: knowing your future self may be weak, you set up rules or barriers beforehand. Examples include saving automatically from your pay or leaving the phone in another room before you start work.",
+      "source": "Jon Elster, Ulysses and the Sirens",
+      "url": "https://en.wikipedia.org/wiki/Precommitment"
+    },
+    {
+      "id": "idea-d21-rams-less-but-better",
+      "title": "Rams: take away until only the essential remains",
+      "body": "Dieter Rams, the designer at Braun, argued that good design is as little design as possible. Each feature, button or decoration should earn its place by helping people use the thing. Removing the unnecessary makes objects calmer, easier to understand and longer-lasting. The idea applies beyond products, to documents, presentations and even a daily schedule, where every extra item competes for your limited attention.",
+      "source": "Dieter Rams, Ten Principles for Good Design",
+      "url": "https://en.wikipedia.org/wiki/Dieter_Rams"
+    },
+    {
+      "id": "idea-d21-frankl-a-reason-makes-hardship-bearable",
+      "title": "Frankl: a purpose makes hardship bearable",
+      "body": "Viktor Frankl, a psychiatrist who survived Nazi concentration camps, wrote in Man's Search for Meaning that people can endure almost any 'how' if they have a 'why'. He observed that those who kept a sense of purpose, such as a person to see again or work to finish, coped better. His therapy, logotherapy, helps people look for meaning rather than only comfort.",
+      "source": "Viktor Frankl, Man's Search for Meaning",
+      "url": "https://en.wikipedia.org/wiki/Man%27s_Search_for_Meaning"
+    },
+    {
+      "id": "idea-d21-margulis-cooperation-built-complex-cells",
+      "title": "Margulis: complex cells formed by merging",
+      "body": "Biologist Lynn Margulis argued that mitochondria, the energy-making parts of animal and plant cells, were once free-living bacteria that were swallowed by another cell and stayed to live inside it. Her endosymbiosis theory was widely doubted in the 1960s, but DNA evidence later supported it. It shows evolution is not only competition but also partnership, and that some of life's biggest leaps came from cooperation between very different organisms.",
+      "source": "Lynn Margulis, Origin of Eukaryotic Cells",
+      "url": "https://en.wikipedia.org/wiki/Endosymbiont"
+    },
+    {
+      "id": "idea-d21-thucydides-fear-drives-rivalry",
+      "title": "Thucydides: fear of a rising rival can cause war",
+      "body": "Writing about the war between Athens and Sparta, Thucydides said the real cause was the growth of Athenian power and the fear this caused in Sparta. Political scientist Graham Allison later called this pattern the 'Thucydides trap'. The lesson is that conflict may come from fear and mistrust as well as aggression, so reassurance, clear communication and ways to verify intentions matter as much as strength, whether between countries, companies or rivals at work.",
+      "source": "Thucydides, History of the Peloponnesian War",
+      "url": "https://en.wikipedia.org/wiki/History_of_the_Peloponnesian_War"
+    },
+    {
+      "id": "idea-d21-wittgenstein-language-sets-the-limits",
+      "title": "Wittgenstein: your words set the limits of your world",
+      "body": "In the Tractatus, Ludwig Wittgenstein wrote that the limits of my language mean the limits of my world. If you lack words for a feeling, a distinction or a concept, it is harder to notice or discuss it. Learning precise vocabulary, whether in cooking, music or science, widens what you can see and communicate, which is one reason experts in any field seem to notice details that beginners walk straight past.",
+      "source": "Ludwig Wittgenstein, Tractatus Logico-Philosophicus",
+      "url": "https://en.wikipedia.org/wiki/Tractatus_Logico-Philosophicus"
+    }
+  ],
+  "facts": [
+    {
+      "id": "fact-d21-1-the-trolley-problem-got-its",
+      "category": "Philosophy",
+      "title": "The trolley problem got its name in 1976",
+      "body": "Philippa Foot raised the dilemma in a 1967 paper about the ethics of abortion, imagining a driver who can steer a runaway tram toward one person instead of five. Judith Jarvis Thomson later gave it the name 'trolley problem' in 1976 and added the footbridge version, where you must push someone off a bridge. Most people say they would flip the switch but not push, and philosophers still argue about why those cases feel so different.",
+      "source": "Foot (1967); Thomson, Killing, Letting Die, and the Trolley Problem (1976)",
+      "url": "https://en.wikipedia.org/wiki/Trolley_problem"
+    },
+    {
+      "id": "fact-d21-2-socrates-never-wrote-a-book",
+      "category": "Philosophy",
+      "title": "Socrates never wrote a book",
+      "body": "Almost everything we know about Socrates, who was put on trial and executed with hemlock in Athens in 399 BC, comes from other people. Plato wrote dialogues starring him, Xenophon wrote memoirs, and the playwright Aristophanes mocked him on stage. Because each of them portrays him differently, scholars still debate which ideas truly belonged to Socrates and which were the authors' own, a puzzle known as the Socratic problem.",
+      "source": "Plato, Apology; Wikipedia: Socrates",
+      "url": "https://en.wikipedia.org/wiki/Socrates"
+    },
+    {
+      "id": "fact-d21-3-the-ship-of-theseus-asks",
+      "category": "Philosophy",
+      "title": "The Ship of Theseus asks what stays the same",
+      "body": "The Greek writer Plutarch described how Athenians preserved the ship of the hero Theseus for centuries, replacing rotten planks one by one until little original wood remained. Was it still the same ship? In the 1600s Thomas Hobbes added a twist: if someone gathered the discarded planks and rebuilt them into a second ship, which one is the real Theseus's ship? The puzzle is still used to discuss identity, including that of people.",
+      "source": "Plutarch, Life of Theseus; Hobbes, De Corpore",
+      "url": "https://en.wikipedia.org/wiki/Ship_of_Theseus"
+    },
+    {
+      "id": "fact-d21-4-helvetica-began-life-under-a",
+      "category": "Design",
+      "title": "Helvetica began life under a different name",
+      "body": "The typeface was designed in 1957 by Max Miedinger with Eduard Hoffmann at the Haas foundry in Switzerland and first called Neue Haas Grotesk. In 1960 its German parent company renamed it Helvetica, from the Latin name for Switzerland, to help it sell abroad. Its neutral, tidy letters spread to signs, logos and transit systems worldwide, and a 2007 documentary about the font marked its 50th birthday.",
+      "source": "Wikipedia: Helvetica; Gary Hustwit, Helvetica (2007)",
+      "url": "https://en.wikipedia.org/wiki/Helvetica"
+    },
+    {
+      "id": "fact-d21-5-dieter-rams-summed-up-good",
+      "category": "Design",
+      "title": "Dieter Rams summed up good design as 'less but better'",
+      "body": "The German designer Dieter Rams, who led design at the appliance company Braun from 1961 to 1995, wrote ten principles of good design. They say good design is innovative, useful, aesthetic, understandable, unobtrusive, honest, long-lasting, thorough, environmentally friendly and as little design as possible. His radios and calculators strongly influenced later consumer electronics, and Apple's designer Jony Ive has often named him as an inspiration.",
+      "source": "Vitsoe: Dieter Rams, ten principles for good design",
+      "url": "https://en.wikipedia.org/wiki/Dieter_Rams"
+    },
+    {
+      "id": "fact-d21-6-the-london-tube-map-is",
+      "category": "Design",
+      "title": "The London Tube map is a diagram, not a map",
+      "body": "In 1931 an engineering draughtsman named Harry Beck redrew the London Underground map in his spare time. He ignored true distances and geography, using only horizontal, vertical and 45-degree lines and evenly spaced stations, like an electrical circuit diagram. London Underground first printed it in 1933 and it was an immediate hit. Its approach is now copied by metro maps around the world.",
+      "source": "London Transport Museum; Wikipedia: Tube map",
+      "url": "https://en.wikipedia.org/wiki/Tube_map"
+    },
+    {
+      "id": "fact-d21-7-post-it-notes-came-from-a",
+      "category": "Product",
+      "title": "Post-it notes came from a failed glue",
+      "body": "In 1968 Spencer Silver, a chemist at 3M, made an adhesive that stuck lightly and could be peeled off, which seemed useless. Around 1974 colleague Art Fry used it to keep bookmarks in his church hymn book from falling out. After tests in offices, 3M launched the product across the United States in 1980 as Post-it Notes. The famous canary-yellow colour was reportedly chosen because the lab next door had only yellow scrap paper.",
+      "source": "3M company history; Wikipedia: Post-it Note",
+      "url": "https://en.wikipedia.org/wiki/Post-it_Note"
+    },
+    {
+      "id": "fact-d21-8-the-walkman-went-on-sale",
+      "category": "Product",
+      "title": "The Walkman went on sale in July 1979",
+      "body": "Sony's TPS-L2 Walkman launched in Japan on 1 July 1979 as a small cassette player with headphones, and it let people carry their own music through the day for the first time at scale. Sony's co-founder Akio Morita reportedly worried it would not sell, since it could not even record. Instead, the cassette Walkman line sold more than 200 million units by 2010 and made the word 'Walkman' a household name.",
+      "source": "Sony corporate history; Wikipedia: Walkman",
+      "url": "https://en.wikipedia.org/wiki/Walkman"
+    },
+    {
+      "id": "fact-d21-9-the-first-kindle-sold-out",
+      "category": "Product",
+      "title": "The first Kindle sold out in about five hours",
+      "body": "Amazon launched the Kindle e-reader on 19 November 2007 at $399, with around 90,000 titles available to download over a built-in wireless connection, with no computer needed. According to Amazon, the first batch sold out in roughly five and a half hours and stayed out of stock until April 2008. Its e-ink screen reflects light like paper instead of glowing, which made long reading easier on the eyes and helped the battery last for weeks.",
+      "source": "Amazon press release (2007); Wikipedia: Amazon Kindle",
+      "url": "https://en.wikipedia.org/wiki/Amazon_Kindle"
+    },
+    {
+      "id": "fact-d21-10-airbnb-once-sold-cereal-to",
+      "category": "Business & startups",
+      "title": "Airbnb once sold cereal to stay alive",
+      "body": "In 2008, the founders of Airbnb were short of money, so they designed limited-edition cereal boxes, 'Obama O's' and 'Cap'n McCain's', during the US presidential election and sold them for $40 each. The boxes brought in about $30,000 and a lot of press coverage. The founders later joined the startup accelerator Y Combinator, and Airbnb went on to become a company worth tens of billions of dollars after it listed on the stock market in 2020.",
+      "source": "Wikipedia: Airbnb; Y Combinator founder interviews",
+      "url": "https://en.wikipedia.org/wiki/Airbnb"
+    },
+    {
+      "id": "fact-d21-11-nokia-began-as-a-paper",
+      "category": "Business & startups",
+      "title": "Nokia began as a paper mill",
+      "body": "Nokia was founded in 1865 by Fredrik Idestam, a mining engineer who built a wood-pulp mill in southern Finland and later named it after the nearby Nokianvirta river. Over the next century it also made rubber boots, cables and tyres before turning to electronics. By the late 1990s it was the world's largest maker of mobile phones, a position it held until about 2011, after which it sold its phone business to Microsoft in 2014.",
+      "source": "Nokia corporate history; Wikipedia: Nokia",
+      "url": "https://en.wikipedia.org/wiki/Nokia"
+    },
+    {
+      "id": "fact-d21-12-amazon-was-first-called-cadabra",
+      "category": "Business & startups",
+      "title": "Amazon was first called Cadabra",
+      "body": "Jeff Bezos left a hedge-fund job in 1994 and started an online bookseller from a rented house in Bellevue, Washington, with early work in the garage. He first registered the company as Cadabra, short for abracadabra, but a lawyer misheard it as 'cadaver' and he changed it within months. He chose Amazon after the world's largest river, thinking the name suggested size, and the site opened to the public in July 1995.",
+      "source": "Wikipedia: History of Amazon; Brad Stone, The Everything Store",
+      "url": "https://en.wikipedia.org/wiki/History_of_Amazon"
+    },
+    {
+      "id": "fact-d21-13-the-un-security-council-has",
+      "category": "Geopolitics",
+      "title": "The UN Security Council has 15 members and five vetoes",
+      "body": "The United Nations Security Council has five permanent members, which are China, France, Russia, the United Kingdom and the United States, plus ten others elected for two-year terms. Each permanent member can veto a substantive resolution, so a single 'no' blocks it even when the other fourteen agree. The five were the main victorious powers of the Second World War when the UN Charter was written in 1945.",
+      "source": "UN Charter, Chapter V; United Nations Security Council website",
+      "url": "https://en.wikipedia.org/wiki/United_Nations_Security_Council"
+    },
+    {
+      "id": "fact-d21-14-nato-began-with-12-countries",
+      "category": "Geopolitics",
+      "title": "NATO began with 12 countries and now has 32",
+      "body": "The North Atlantic Treaty was signed in Washington on 4 April 1949 by twelve countries: the United States, Canada, Belgium, Denmark, France, Iceland, Italy, Luxembourg, the Netherlands, Norway, Portugal and the United Kingdom. Its central promise, in Article 5, is that an armed attack on one member is treated as an attack on all. Finland joined in 2023 and Sweden in 2024, bringing the total to 32 members.",
+      "source": "NATO: The North Atlantic Treaty; NATO member countries page",
+      "url": "https://en.wikipedia.org/wiki/NATO"
+    },
+    {
+      "id": "fact-d21-15-antarctica-is-governed-by-a",
+      "category": "Geopolitics",
+      "title": "Antarctica is governed by a 1959 treaty",
+      "body": "The Antarctic Treaty was signed in 1959 by twelve countries and took effect in 1961. It sets the continent aside for peaceful purposes and science, bans military bases and weapons tests, and freezes disputed territorial claims in place instead of resolving them. A 1991 protocol, in force since 1998, also bans mining. More than 50 countries have now joined the treaty, which is often cited as a rare success of cooperation during the Cold War.",
+      "source": "Antarctic Treaty Secretariat; Wikipedia: Antarctic Treaty System",
+      "url": "https://en.wikipedia.org/wiki/Antarctic_Treaty_System"
+    },
+    {
+      "id": "fact-d21-16-the-great-pyramid-was-the",
+      "category": "Ancient",
+      "title": "The Great Pyramid was the tallest structure for 3,800 years",
+      "body": "Built around 2560 BC as a tomb for the Egyptian pharaoh Khufu at Giza, the Great Pyramid stood about 146.6 metres tall when finished. It remained the tallest human-made structure on Earth for roughly 3,800 years, until the spire of Lincoln Cathedral in England was completed in the early 1300s. Its builders were organised paid labourers, not slaves, according to excavations of workers' towns near the site.",
+      "source": "Wikipedia: Great Pyramid of Giza; Mark Lehner and Zahi Hawass excavations at Giza",
+      "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
+    },
+    {
+      "id": "fact-d21-17-the-antikythera-mechanism-was-an",
+      "category": "Ancient",
+      "title": "The Antikythera mechanism was an ancient gear computer",
+      "body": "In 1901 sponge divers found a corroded bronze device in a Roman-era shipwreck off the Greek island of Antikythera. X-ray scans showed dozens of precisely cut gears that, when turned, tracked the movements of the Sun and Moon, predicted eclipses and counted the Olympic Games cycle. It dates from roughly the second or first century BC, and nothing comparably complex is known in Europe for about another thousand years.",
+      "source": "Freeth et al., Nature (2006); Wikipedia: Antikythera mechanism",
+      "url": "https://en.wikipedia.org/wiki/Antikythera_mechanism"
+    },
+    {
+      "id": "fact-d21-18-hammurabis-laws-were-carved-in",
+      "category": "Ancient",
+      "title": "Hammurabi's laws were carved in stone around 1754 BC",
+      "body": "The Code of Hammurabi, written for the Babylonian king Hammurabi, lists 282 laws on a black basalt pillar about 2.25 metres tall. Its famous principle of proportionate punishment, 'an eye for an eye', applied mainly among equals, while penalties differed by social class. It also covered wages, trade, debt, and the duties of builders. The pillar was found in Iran in 1901 and is now displayed in the Louvre museum in Paris.",
+      "source": "Louvre Museum; Wikipedia: Code of Hammurabi",
+      "url": "https://en.wikipedia.org/wiki/Code_of_Hammurabi"
+    },
+    {
+      "id": "fact-d21-19-the-rule-of-72-estimates",
+      "category": "Money",
+      "title": "The Rule of 72 estimates how fast money doubles",
+      "body": "To roughly find how many years it takes money to double at a fixed yearly return, divide 72 by the percentage rate. At 6 percent it takes about 12 years, and at 9 percent about 8 years. It is an approximation that works best for rates between about 6 and 10 percent. The same shortcut explains why costs growing at 3 percent a year double in around 24 years.",
+      "source": "Wikipedia: Rule of 72; Luca Pacioli, Summa de arithmetica (1494)",
+      "url": "https://en.wikipedia.org/wiki/Rule_of_72"
+    },
+    {
+      "id": "fact-d21-20-inflation-quietly-shrinks-the-value",
+      "category": "Money",
+      "title": "Inflation quietly shrinks the value of cash",
+      "body": "Inflation is the general rise in prices, and it means a fixed amount of cash buys less over time. At 3 percent annual inflation, prices roughly double in 24 years, so 100 rupees or dollars today would buy only about half as much then. This is why central banks in many countries aim for low, stable inflation, often around 2 percent, rather than zero. This is an explanation of how things work, not advice.",
+      "source": "Wikipedia: Inflation; US Bureau of Labor Statistics CPI overview",
+      "url": "https://en.wikipedia.org/wiki/Inflation"
+    },
+    {
+      "id": "fact-d21-21-us-bank-deposits-are-insured",
+      "category": "Money",
+      "title": "US bank deposits are insured up to $250,000",
+      "body": "The US Federal Deposit Insurance Corporation was created in 1933 after thousands of banks failed in the Great Depression, wiping out savings. Today it insures deposits up to $250,000 per depositor, per insured bank, for each account ownership category, a limit set in 2008. Since the FDIC began, no depositor has lost insured money. Many other countries run similar schemes, with different limits set by law.",
+      "source": "FDIC: Deposit Insurance FAQs; Wikipedia: Federal Deposit Insurance Corporation",
+      "url": "https://en.wikipedia.org/wiki/Federal_Deposit_Insurance_Corporation"
+    },
+    {
+      "id": "fact-d21-22-orchestras-tune-to-a-at",
+      "category": "Music",
+      "title": "Orchestras tune to A at 440 hertz",
+      "body": "Concert pitch, the note most instruments tune to, has been set at A above middle C vibrating 440 times per second. An international conference in London agreed this in 1939, and the International Organization for Standardization confirmed it in 1955 as ISO 16. Before that, pitch varied between cities and eras, and some historical orchestras tuned noticeably lower or higher. Some European orchestras today tune slightly higher, around 442 hertz, for a brighter sound.",
+      "source": "ISO 16:1975; Wikipedia: A440 (pitch standard)",
+      "url": "https://en.wikipedia.org/wiki/A440_(pitch_standard)"
+    },
+    {
+      "id": "fact-d21-23-a-standard-piano-has-88",
+      "category": "Music",
+      "title": "A standard piano has 88 keys",
+      "body": "A modern full-size piano has 88 keys, 52 white and 36 black, spanning a little over seven octaves from A0 to C8. Earlier pianos had fewer, and Mozart's instruments had about 61. Manufacturers extended the range through the 1800s as composers wanted deeper bass and brighter treble. Some concert grand pianos add extra bass keys, reaching 97 keys on specially built models.",
+      "source": "Wikipedia: Piano; Steinway & Sons historical notes",
+      "url": "https://en.wikipedia.org/wiki/Piano"
+    },
+    {
+      "id": "fact-d21-24-beethoven-wrote-his-ninth-symphony",
+      "category": "Music",
+      "title": "Beethoven wrote his Ninth Symphony almost deaf",
+      "body": "Ludwig van Beethoven began losing his hearing in his late twenties and by the 1820s was nearly deaf. The Ninth Symphony premiered in Vienna on 7 May 1824, and it was the first major symphony to include solo voices and a chorus, singing Schiller's 'Ode to Joy'. An often-told story says a singer turned him around at the end to see the applause. The 'Ode to Joy' theme is now the anthem of the European Union.",
+      "source": "Wikipedia: Symphony No. 9 (Beethoven); Beethoven-Haus Bonn",
+      "url": "https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)"
+    },
+    {
+      "id": "fact-d21-25-the-mona-lisa-became-famous",
+      "category": "Art",
+      "title": "The Mona Lisa became famous partly because it was stolen",
+      "body": "Leonardo da Vinci painted the Mona Lisa in the early 1500s, and it hung in the Louvre in Paris for a long time as one celebrated work among many. On 21 August 1911 a museum worker, Vincenzo Peruggia, hid in the building and carried it out under his coat. Newspapers worldwide covered the theft for two years until the painting was recovered in Florence in 1913. The scandal turned it into the world's most recognised painting.",
+      "source": "Louvre Museum; Wikipedia: Theft of the Mona Lisa",
+      "url": "https://en.wikipedia.org/wiki/Mona_Lisa"
+    },
+    {
+      "id": "fact-d21-26-van-gogh-made-about-2100",
+      "category": "Art",
+      "title": "Van Gogh made about 2,100 works in roughly ten years",
+      "body": "Vincent van Gogh began painting seriously around 1880 and died in 1890 at 37. In that short decade he produced about 2,100 artworks, including more than 860 oil paintings and over 1,100 drawings and sketches. He sold very few during his lifetime. A large part of his output came in his last two years, in Arles and Saint-Rémy, where he painted 'The Starry Night' in 1889.",
+      "source": "Van Gogh Museum, Amsterdam; Wikipedia: Vincent van Gogh",
+      "url": "https://en.wikipedia.org/wiki/Vincent_van_Gogh"
+    },
+    {
+      "id": "fact-d21-27-the-taj-mahal-took-about",
+      "category": "Art",
+      "title": "The Taj Mahal took about two decades to build",
+      "body": "The Mughal emperor Shah Jahan commissioned the Taj Mahal in 1632 in Agra, India, as a tomb for his wife Mumtaz Mahal, who died in 1631. The white marble main building was largely finished by about 1643 and the surrounding complex around 1653, using thousands of workers and elephants to haul material. Its four minarets lean slightly outward, which is commonly explained as a safeguard so that they would fall away from the tomb in an earthquake.",
+      "source": "UNESCO World Heritage Centre; Wikipedia: Taj Mahal",
+      "url": "https://en.wikipedia.org/wiki/Taj_Mahal"
+    },
+    {
+      "id": "fact-d21-28-vanilla-is-pollinated-by-hand",
+      "category": "Food",
+      "title": "Vanilla is pollinated by hand almost everywhere",
+      "body": "Vanilla comes from an orchid native to Mexico, where a specific bee pollinates it. Outside Mexico, the flowers must be pollinated by hand, because each flower opens for only about a day. In 1841 Edmond Albius, a 12-year-old enslaved boy on the island of Réunion, found a quick method using a thin stick and thumb, and it is still used. That labour is why real vanilla is one of the most expensive spices by weight.",
+      "source": "Wikipedia: Vanilla; Edmond Albius",
+      "url": "https://en.wikipedia.org/wiki/Edmond_Albius"
+    },
+    {
+      "id": "fact-d21-29-the-scoville-scale-rates-chilli",
+      "category": "Food",
+      "title": "The Scoville scale rates chilli heat",
+      "body": "In 1912 the American pharmacist Wilbur Scoville devised a test that diluted a chilli extract in sugar water until tasters no longer felt heat. The number of dilutions gave its rating in Scoville heat units. A bell pepper scores 0, a jalapeño roughly 2,500 to 8,000, and a Carolina Reaper over 1.6 million. Pure capsaicin, the molecule behind the burn, rates about 16 million. Today, labs measure capsaicin directly using liquid chromatography instead of tasters.",
+      "source": "Wikipedia: Scoville scale; Guinness World Records (Carolina Reaper)",
+      "url": "https://en.wikipedia.org/wiki/Scoville_scale"
+    },
+    {
+      "id": "fact-d21-30-potatoes-were-first-farmed-in",
+      "category": "Food",
+      "title": "Potatoes were first farmed in the Andes 8,000 years ago",
+      "body": "People in the highlands around Lake Titicaca in present-day Peru and Bolivia domesticated potatoes roughly 8,000 years ago, and Andean farmers still grow thousands of varieties. Spanish explorers brought the crop to Europe in the 1500s. By the 1800s it had become a staple in places such as Ireland, where reliance on one variety made the 1845 potato blight catastrophic. Today, the potato is the world's fourth most important food crop after rice, wheat and maize.",
+      "source": "International Potato Center (CIP); Wikipedia: Potato",
+      "url": "https://en.wikipedia.org/wiki/Potato"
+    },
+    {
+      "id": "fact-d21-31-the-marathon-is-42.195-km",
+      "category": "Sport",
+      "title": "The marathon is 42.195 km because of a royal start",
+      "body": "The ancient legend of a runner from Marathon to Athens is the origin of the race, but its precise length comes from the 1908 London Olympics. The course reportedly ran from Windsor Castle to the royal box in the stadium, measuring 26 miles and 385 yards, or 42.195 kilometres. The International Amateur Athletic Federation made that distance the official standard in 1921, and it has stayed the same since.",
+      "source": "World Athletics; Wikipedia: Marathon",
+      "url": "https://en.wikipedia.org/wiki/Marathon"
+    },
+    {
+      "id": "fact-d21-32-the-first-modern-olympics-had",
+      "category": "Sport",
+      "title": "The first modern Olympics had about 240 athletes",
+      "body": "The first modern Olympic Games opened in Athens in April 1896, organised by Pierre de Coubertin and others. Roughly 240 men from 14 nations competed in 43 events, and women were not allowed to compete. The marathon was won by the Greek runner Spyridon Louis, which delighted the home crowd. By contrast, the Paris 2024 Games hosted about 10,500 athletes from 206 delegations, with near-equal numbers of men and women.",
+      "source": "International Olympic Committee; Wikipedia: 1896 Summer Olympics",
+      "url": "https://en.wikipedia.org/wiki/1896_Summer_Olympics"
+    },
+    {
+      "id": "fact-d21-33-the-world-cup-grew-from",
+      "category": "Sport",
+      "title": "The World Cup grew from 13 teams to 48",
+      "body": "The first FIFA World Cup in 1930 in Uruguay had just 13 teams, and many European sides declined because the sea voyage took weeks. The field grew to 16 teams by 1954, 24 in 1982, and 32 in 1998. The 2026 tournament, shared by the United States, Canada and Mexico, was the first with 48 teams and the first hosted by three countries. Brazil has won the most titles, five, between 1958 and 2002.",
+      "source": "FIFA; Wikipedia: FIFA World Cup",
+      "url": "https://en.wikipedia.org/wiki/FIFA_World_Cup"
+    },
+    {
+      "id": "fact-d21-34-forming-a-habit-took-66",
+      "category": "Habits",
+      "title": "Forming a habit took 66 days on average in one study",
+      "body": "In a 2009 study at University College London, led by Phillippa Lally, 96 volunteers picked a new daily behaviour such as drinking water or doing sit-ups and tracked how automatic it felt. The average time to reach a plateau of automaticity was 66 days, but individuals ranged from 18 to 254 days. Missing one day did not noticeably damage the process. The popular '21 days' figure has no solid research behind it.",
+      "source": "Lally et al., European Journal of Social Psychology (2010)",
+      "url": "https://doi.org/10.1002/ejsp.674"
+    },
+    {
+      "id": "fact-d21-35-planning-when-and-where-makes",
+      "category": "Habits",
+      "title": "Planning 'when and where' makes follow-through more likely",
+      "body": "Psychologist Peter Gollwitzer studied 'implementation intentions', plans written as 'If situation X happens, I will do Y'. A 2006 analysis of 94 studies by Gollwitzer and Paschal Sheeran found such plans had a medium-to-large effect on reaching goals, with an effect size of about 0.65. The plan works by linking an action to a specific cue, such as 'after I pour my morning coffee, I will stretch for two minutes'.",
+      "source": "Gollwitzer & Sheeran, Advances in Experimental Social Psychology (2006)",
+      "url": "https://doi.org/10.1016/S0065-2601(06)38002-1"
+    },
+    {
+      "id": "fact-d21-36-about-43-percent-of-daily",
+      "category": "Habits",
+      "title": "About 43 percent of daily actions are repeated habits",
+      "body": "Psychologist Wendy Wood and colleagues asked students to record what they were doing at random moments through the day. About 43 percent of the actions were performed almost daily in the same place, and often while the person was thinking about something else. The finding, published in 2002, suggests that a large share of daily behaviour is driven by context and routine rather than fresh decisions, which is why changing the environment can change habits.",
+      "source": "Wood, Quinn & Kashy, Journal of Personality and Social Psychology (2002)",
+      "url": "https://doi.org/10.1037/0022-3514.83.6.1281"
+    },
+    {
+      "id": "fact-d21-37-the-pomodoro-technique-was-named",
+      "category": "Productivity",
+      "title": "The Pomodoro Technique was named after a tomato timer",
+      "body": "In the late 1980s Francesco Cirillo, then a university student in Italy, used a tomato-shaped kitchen timer to time himself. He turned this into a method: work for 25 minutes with full focus, take a 5-minute break, and after four rounds take a longer break of 15 to 30 minutes. 'Pomodoro' is Italian for tomato. Cirillo published the technique in the 1990s, and it is now built into many timer and planner apps.",
+      "source": "Francesco Cirillo, The Pomodoro Technique",
+      "url": "https://en.wikipedia.org/wiki/Pomodoro_Technique"
+    },
+    {
+      "id": "fact-d21-38-a-stanford-trial-found-home",
+      "category": "Productivity",
+      "title": "A Stanford trial found home working raised output 13%",
+      "body": "In a randomised experiment at Ctrip, a Chinese travel company with about 16,000 employees, economist Nicholas Bloom and colleagues let call-centre staff work from home for nine months. Their performance rose by 13 percent, partly from fewer sick days and breaks and partly from a quieter environment, and quit rates fell by about half. Afterwards the company let staff choose, and the gains grew when it applied the policy more widely.",
+      "source": "Bloom et al., Quarterly Journal of Economics (2015)",
+      "url": "https://doi.org/10.1093/qje/qju032"
+    },
+    {
+      "id": "fact-d21-39-the-two-minute-rule-comes-from",
+      "category": "Productivity",
+      "title": "The two-minute rule comes from Getting Things Done",
+      "body": "David Allen's 2001 book 'Getting Things Done' proposed a simple rule for the pile of small tasks in life: if a task takes less than two minutes, do it as soon as you see it, because recording and tracking it would take longer. Anything bigger goes on a list to be sorted by next action. Allen's wider idea is that minds work better when open loops are written down in a trusted place.",
+      "source": "David Allen, Getting Things Done (2001)",
+      "url": "https://en.wikipedia.org/wiki/Getting_Things_Done"
+    },
+    {
+      "id": "fact-d21-40-alexnets-2012-win-kicked-off",
+      "category": "AI",
+      "title": "AlexNet's 2012 win kicked off the deep learning boom",
+      "body": "In 2012 a neural network called AlexNet, built by Alex Krizhevsky, Ilya Sutskever and Geoffrey Hinton, won the ImageNet image-recognition contest with a top-5 error of 15.3 percent. The runner-up, which used older methods, managed 26.2 percent. AlexNet ran on two graphics cards, showing that GPUs could train large networks fast. Within a few years nearly every top entry used deep learning.",
+      "source": "Krizhevsky, Sutskever & Hinton, NeurIPS 2012; Wikipedia: AlexNet",
+      "url": "https://en.wikipedia.org/wiki/AlexNet"
+    },
+    {
+      "id": "fact-d21-41-heartbleed-let-attackers-read-server",
+      "category": "Security",
+      "title": "Heartbleed let attackers read server memory in 2014",
+      "body": "Heartbleed, disclosed in April 2014, was a bug in OpenSSL, software that secures a large share of websites. A missing length check let anyone ask a server for up to 64 kilobytes of its memory at a time, which could contain passwords and private keys. The flawed code had shipped in version 1.0.1 since March 2012. Hundreds of thousands of servers had to be patched, and the incident led to new funding for open-source security.",
+      "source": "CVE-2014-0160; Wikipedia: Heartbleed",
+      "url": "https://en.wikipedia.org/wiki/Heartbleed"
+    },
+    {
+      "id": "fact-d21-42-y-combinators-first-batch-had",
+      "category": "Startups",
+      "title": "Y Combinator's first batch had just eight startups",
+      "body": "Paul Graham, Jessica Livingston, Trevor Blackwell and Robert Morris founded Y Combinator in 2005 in Cambridge, Massachusetts. Its first summer batch had eight startups, including the news site Reddit, and each got a small investment in exchange for a share of the company. Later alumni include Dropbox, Stripe, Airbnb and Coinbase. YC now funds hundreds of companies a year, and its three-month program is widely copied.",
+      "source": "Y Combinator; Wikipedia: Y Combinator",
+      "url": "https://en.wikipedia.org/wiki/Y_Combinator"
+    },
+    {
+      "id": "fact-d21-43-your-heart-beats-about-100000",
+      "category": "Human body & mind",
+      "title": "Your heart beats about 100,000 times a day",
+      "body": "A resting adult heart beats roughly 60 to 100 times a minute, which works out to around 100,000 beats a day and more than two billion in an average lifetime. With each beat it pushes out about 70 millilitres of blood, so the heart moves about 5 litres a minute at rest, roughly the body's entire blood volume. During hard exercise, output can rise to five times that.",
+      "source": "American Heart Association; Wikipedia: Heart",
+      "url": "https://en.wikipedia.org/wiki/Heart"
+    },
+    {
+      "id": "fact-d21-44-75%-of-people-conformed-to",
+      "category": "Psychology",
+      "title": "75% of people conformed to a wrong answer at least once",
+      "body": "In the 1950s, psychologist Solomon Asch asked students to match the length of a line, a task with an obvious answer. But the other people in the room, who were actors, deliberately gave the wrong answer. About one third of real participants' answers followed the group's mistake, and roughly 75 percent conformed at least once in 12 trials. When just one actor gave the right answer, conformity dropped sharply.",
+      "source": "Asch, Scientific American (1955); Wikipedia: Asch conformity experiments",
+      "url": "https://en.wikipedia.org/wiki/Asch_conformity_experiments"
+    },
+    {
+      "id": "fact-d21-45-in-a-room-of-23",
+      "category": "Maths",
+      "title": "In a room of 23 people, two likely share a birthday",
+      "body": "The birthday paradox says that with just 23 people, there is a better than 50 percent chance, about 50.7 percent, that at least two share a birthday, ignoring leap days. It feels surprising because we compare ourselves with others, but 23 people make 253 possible pairs. With 70 people the chance passes 99.9 percent. The same maths explains why digital security systems must use long codes to avoid accidental matches.",
+      "source": "Wikipedia: Birthday problem",
+      "url": "https://en.wikipedia.org/wiki/Birthday_problem"
+    },
+    {
+      "id": "fact-d21-46-the-world-has-about-7000",
+      "category": "Language & culture",
+      "title": "The world has about 7,000 languages",
+      "body": "The linguistics database Ethnologue lists about 7,100 living languages, and roughly 40 percent are endangered, with fewer than 1,000 speakers. Papua New Guinea alone has over 800 languages, more than any other country. At the other end, just 23 languages account for more than half of the world's population. About one language is estimated to fall silent every few months as the last fluent speakers die.",
+      "source": "Ethnologue (SIL International), 2023; Wikipedia: List of languages by number of speakers",
+      "url": "https://en.wikipedia.org/wiki/Language"
+    },
+    {
+      "id": "fact-d21-47-cinemas-first-paid-screening-was",
+      "category": "Movies & TV",
+      "title": "Cinema's first paid screening was on 28 December 1895",
+      "body": "The brothers Auguste and Louis Lumière held the first public, ticketed film screening in the basement of the Grand Café in Paris on 28 December 1895. About 33 people attended, and the programme was ten short films, each roughly 50 seconds long, including workers leaving the Lumière factory. Their Cinématographe both filmed and projected, so it was lighter than Edison's rival machines. A story that the train film made the audience flee is probably exaggerated.",
+      "source": "Institut Lumière; Wikipedia: Auguste and Louis Lumière",
+      "url": "https://en.wikipedia.org/wiki/Auguste_and_Louis_Lumi%C3%A8re"
+    },
+    {
+      "id": "fact-d21-48-the-gutenberg-bible-survives-in",
+      "category": "Books",
+      "title": "The Gutenberg Bible survives in about 49 copies",
+      "body": "Johannes Gutenberg printed his Latin Bible in Mainz, Germany, around 1455, using movable metal type. About 180 copies were made, some on paper and some on vellum, and around 49 survive in whole or in part. Each copy is two volumes and over 1,200 pages. It is regarded as the first major book printed in Europe with movable type, and the technology allowed knowledge to spread far faster than hand-copying.",
+      "source": "British Library; Wikipedia: Gutenberg Bible",
+      "url": "https://en.wikipedia.org/wiki/Gutenberg_Bible"
+    }
+  ],
+  "unlock": [
+    {
+      "id": "unlock-d21-seven-billion-parameters-need-14gb",
+      "title": "A 7B model needs ~14 GB at 16-bit",
+      "subtitle": "Each parameter takes 2 bytes, so size is simple to estimate.",
+      "body": "A language model's weights are just numbers. At 16-bit precision each takes 2 bytes, so a model with 7 billion parameters needs about 14 gigabytes of memory before any working space. Quantization stores each number in 4 bits instead, cutting that to roughly 3.5 gigabytes, which fits on many laptops and some phones. The trade-off is a small loss of accuracy, which is usually modest at 8-bit and noticeable at lower precisions.",
+      "source": "Hugging Face docs: Quantization",
+      "url": "https://huggingface.co/docs/transformers/main/en/quantization/overview"
+    },
+    {
+      "id": "unlock-d21-gpt3-had-175-billion-parameters",
+      "title": "GPT-3 had 175 billion parameters",
+      "subtitle": "The 2020 paper showed that scale lets a model learn from examples.",
+      "body": "OpenAI's 2020 paper 'Language Models are Few-Shot Learners' described GPT-3, with 175 billion parameters, about ten times more than any earlier non-sparse language model. It showed that a big enough model could do new tasks from a few examples in the prompt, without being retrained. The weights were never released openly, which is a key contrast with the open-weight models of today that people can download and run themselves.",
+      "source": "Brown et al., Language Models are Few-Shot Learners, NeurIPS 2020",
+      "url": "https://arxiv.org/abs/2005.14165"
+    },
+    {
+      "id": "unlock-d21-chinchilla-70b-beat-280b",
+      "title": "A 70B model beat one four times bigger",
+      "subtitle": "DeepMind's 2022 Chinchilla work: more data beat more parameters.",
+      "body": "In 2022 DeepMind trained a 70-billion-parameter model, Chinchilla, on 1.4 trillion tokens and found it beat Gopher, a 280-billion-parameter model trained on far less text. Their analysis suggested that for a fixed compute budget, parameters and training tokens should grow together, at roughly 20 tokens per parameter. This pushed the field toward smaller models trained longer, which are cheaper to run and easier to host locally.",
+      "source": "Hoffmann et al., Training Compute-Optimal Large Language Models (2022)",
+      "url": "https://arxiv.org/abs/2203.15556"
+    },
+    {
+      "id": "unlock-d21-lora-cuts-trainable-weights-10000x",
+      "title": "LoRA trains 10,000x fewer weights",
+      "subtitle": "Low-rank adapters make fine-tuning big models affordable.",
+      "body": "The 2021 LoRA paper froze a large model's original weights and trained only small add-on matrices. For GPT-3 175B the authors reported cutting the number of trainable parameters by 10,000 times and GPU memory needs by about three times, while matching full fine-tuning quality on their tests. The small adapter file can be shared and swapped, which is why hobbyists can customise open-weight models on a single graphics card.",
+      "source": "Hu et al., LoRA: Low-Rank Adaptation of Large Language Models (2021)",
+      "url": "https://arxiv.org/abs/2106.09685"
+    },
+    {
+      "id": "unlock-d21-gps-clocks-need-relativity-fix",
+      "title": "GPS clocks gain 38 microseconds a day",
+      "subtitle": "Without Einstein's corrections, positions would drift by ~10 km daily.",
+      "body": "GPS satellites orbit about 20,200 km up. Weaker gravity there makes their clocks run about 45 microseconds a day faster than on the ground, while their speed slows them by about 7, a net gain of roughly 38 microseconds per day. Left uncorrected, position errors would grow by around 10 kilometres each day. Engineers set the clocks slightly slow before launch, so the maths of relativity runs inside every phone map.",
+      "source": "Neil Ashby, Relativity in the Global Positioning System, Living Reviews in Relativity (2003)",
+      "url": "https://doi.org/10.12942/lrr-2003-1"
+    },
+    {
+      "id": "unlock-d21-smallpox-eradicated-in-1980",
+      "title": "Smallpox was declared eradicated in 1980",
+      "subtitle": "It killed an estimated 300 million people in the 20th century alone.",
+      "body": "The World Health Organization declared smallpox eradicated on 8 May 1980, after the last natural case in Somalia in 1977. It is the only human disease eliminated so far. Smallpox is estimated to have killed around 300 million people in the 20th century. A worldwide campaign of vaccination and tracking each outbreak made it possible, because the virus infects only humans and has no animal hiding place.",
+      "source": "WHO, Smallpox eradication; Wikipedia: Smallpox",
+      "url": "https://en.wikipedia.org/wiki/Smallpox"
+    },
+    {
+      "id": "unlock-d21-phone-in-another-room-boosts-capacity",
+      "title": "A phone in view cut test scores",
+      "subtitle": "520 people did better with the phone in another room.",
+      "body": "In a 2017 University of Texas study by Adrian Ward and colleagues, 520 participants took tests of working memory and problem solving. Those whose phones were in another room scored best, those with phones in a pocket or bag came next, and those with the phone face down on the desk scored worst, even with the phone silent and switched off. The authors call this 'brain drain', because part of your attention is used to resist checking it.",
+      "source": "Ward et al., Journal of the Association for Consumer Research (2017)",
+      "url": "https://doi.org/10.1086/691462"
+    },
+    {
+      "id": "unlock-d21-thirty-minutes-social-media-less-loneliness",
+      "title": "30 minutes a day lowered loneliness",
+      "subtitle": "143 students cut social media for three weeks in a 2018 trial.",
+      "body": "In a 2018 University of Pennsylvania experiment, Melissa Hunt and colleagues assigned 143 students either to use Facebook, Instagram and Snapchat as usual or to limit each to ten minutes a day, 30 in total, for three weeks. The limited group reported significantly lower loneliness and depression than the control group. Both groups showed less anxiety and fear of missing out, which suggests that simply being more mindful of use helped.",
+      "source": "Hunt et al., Journal of Social and Clinical Psychology 37(10), 2018",
+      "url": "https://doi.org/10.1521/jscp.2018.37.10.751"
+    }
+  ]
+}
