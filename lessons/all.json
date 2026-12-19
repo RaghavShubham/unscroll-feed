@@ -1469,5 +1469,73 @@
         "url": "https://www.apple.com/apple-intelligence/"
       }
     ]
+  },
+  {
+    "day": 23,
+    "title": "Fine-tuning vs prompting · LoRA in plain words",
+    "block": "Open models, on-device and fine-tuning",
+    "topics": [
+      "Fine-tuning vs prompting",
+      "LoRA in plain words"
+    ],
+    "cards": [
+      {
+        "title": "Prompting: giving better instructions",
+        "body": "Prompting means changing what you type to the chatbot, with no change to the AI itself. You can give it a role, an example of the style you want, or a list of rules, and the answer changes straight away. It is free, instant and reversible, so it is the first thing to try whenever an AI answer is not quite right."
+      },
+      {
+        "title": "Fine-tuning: retraining a model a little",
+        "body": "Fine-tuning means taking an existing AI and giving it extra training on examples from a narrow job, such as your company's support replies or a medical style of writing. The AI itself changes, so it behaves that way every time without being reminded. It costs more than prompting and needs good examples, but it can make a model consistent at one task."
+      },
+      {
+        "title": "Which one should you use?",
+        "body": "Start with prompting: write clearer instructions and add two or three examples. If you still need the same long instructions pasted into every chat, or the style is hard to describe, fine-tuning may help. For new facts, such as this week's prices or your own documents, neither is ideal: it is usually better to give the AI the documents to read."
+      },
+      {
+        "title": "Why you rarely need to fine-tune",
+        "body": "Modern chatbots are already trained to follow instructions well, so a careful prompt covers most everyday needs: writing, summarising, tutoring or planning. Fine-tuning mostly matters for companies running the same task thousands of times. As an ordinary user, your best tools are a clear request, a sample of what good looks like, and a follow-up message asking for changes."
+      },
+      {
+        "title": "LoRA: a small add-on, not a rebuild",
+        "body": "Retraining every number inside a big AI model is slow and expensive. LoRA, short for low-rank adaptation, avoids this: it leaves the original model alone and trains a small add-on layer that nudges its behaviour. Think of a pair of clip-on lenses on a pair of glasses: the glasses stay the same, and the lenses adjust the view."
+      },
+      {
+        "title": "Why LoRA matters to you",
+        "body": "Because the add-on is small, often a tiny fraction of the original file, it is cheap to train and easy to share. This is why you can download a style add-on for an image generator or a specialised version of a chatbot without downloading the whole model again. Many apps that offer custom styles or personalities are using add-ons like this."
+      },
+      {
+        "title": "What it can and can't do",
+        "body": "A LoRA or other fine-tune can change style, tone and habits: how an AI writes, which format it uses, what words it prefers. It is poor at adding large amounts of new knowledge reliably, and it can still make mistakes. It also adds risk: a tuned model may be less careful about safety rules, so check where it came from before trusting it."
+      },
+      {
+        "title": "A simple checklist",
+        "body": "Ask three questions. Can clearer instructions fix this? Try prompting first. Do I need the AI to read my own documents? Give it the files in the chat. Do I need one very consistent style at large scale? Then look at fine-tuning or a LoRA. Most people will stop at the first question, and that is perfectly fine."
+      }
+    ],
+    "quiz": {
+      "q": "You want a chatbot to answer in a friendlier tone today. What should you try first?",
+      "options": [
+        "Fine-tune the model",
+        "Add a line to your prompt asking for a friendly tone",
+        "Download a bigger model",
+        "Wait for a new version"
+      ],
+      "answer": 1
+    },
+    "tryIt": "Take a task you often give a chatbot. Run it once with a plain request, then again with a role, a two-line example of the style you want and three rules. Compare the two answers and note what changed.",
+    "readMore": [
+      {
+        "title": "Prompt engineering overview (Anthropic docs)",
+        "url": "https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/overview"
+      },
+      {
+        "title": "Fine-tuning (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Fine-tuning_(deep_learning)"
+      },
+      {
+        "title": "Low-rank adaptation (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Low-rank_adaptation"
+      }
+    ]
   }
 ]
