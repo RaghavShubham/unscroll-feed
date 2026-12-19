@@ -70,7 +70,44 @@
       }
     ]
   },
-  "hn": [],
+  "hn": [
+    {
+      "id": 50966598,
+      "title": "MIT + NO CLAUDE License (MITNC-1.0)",
+      "url": "https://github.com/the-shop/mitnc",
+      "points": 878,
+      "why": "Tech: a protest software license that bans one AI company from using the code, a sign of rising tension over who may train on public work.",
+      "summary": "A developer group published a new open-source license that works like the popular MIT license, which lets anyone reuse code freely, with one exception: it forbids Anthropic, the maker of the Claude chatbot, and its crawlers and training systems from using the work. The project's page says it was prompted by Anthropic's 18 December announcement of new limits on what public users can research with its models, such as how AI systems are trained. Commenters doubted it could be enforced and noted that other AI firms already train on copyrighted material. Others called it a joke or a poor licence design. It shows how angry some builders are about AI companies and their training data.",
+      "hnUrl": "https://news.ycombinator.com/item?id=50966598"
+    },
+    {
+      "id": 50968353,
+      "title": "Tell HN: Opus 5.5 refuses to work on any \"biology-adjacent\" code",
+      "url": "https://news.ycombinator.com/item?id=50968353",
+      "points": 133,
+      "why": "AI: a researcher says a chatbot's new safety filter blocks ordinary biology work, which is why AI limits are being argued over today.",
+      "summary": "A postdoctoral researcher who analyses human blood-cell data says Anthropic's Opus 5.5 model suddenly began refusing to touch their code, showing only a message that a safeguard had flagged the session as biology-related. Their data comes from healthy donors, so they see no safety risk. Anthropic's other model, Fable 5.2, still worked. This is a text post, so there is no article; the summary comes from the post and discussion. Other commenters said they had hit similar blocks and suggested the filters are broad, with some switching to rival tools. The thread shows the tension between stopping misuse of AI for dangerous biology and keeping it useful to legitimate scientists. Nobody from the company had replied in the thread.",
+      "hnUrl": "https://news.ycombinator.com/item?id=50968353"
+    },
+    {
+      "id": 50967977,
+      "title": "Brilliant Computer Chip Diné Weaving",
+      "url": "http://www.righto.com/2026/12/navajo-chip-weaving-lm100.html",
+      "points": 40,
+      "why": "Science: an artist weaves a 1967 microchip into a Navajo rug, blending tradition and electronics history.",
+      "summary": "Ken Shirriff, who studies old chips, writes about Marilou Schultz, a fourth-generation Navajo (Diné) weaver and former maths teacher. Intel commissioned her in 1994 to weave its Pentium chip. Her newest piece shows the LM100, a 1967 chip magnified a thousand times. The LM100 was the first voltage regulator on one chip: it keeps electricity at a steady level, replacing a clumsy circuit of many parts. Weaving the very fine thread took a couple of months, and she used bright dyes, so a background that looks red in photos is hot pink in person. The author took part in the discussion, answering questions about the chip and the weaving.",
+      "hnUrl": "https://news.ycombinator.com/item?id=50967977"
+    },
+    {
+      "id": 50962809,
+      "title": "Wix refunded my com domain transfer, locked my account, and now claims ownership",
+      "url": "https://news.ycombinator.com/item?id=50962809",
+      "points": 882,
+      "why": "Tech: a person says a website builder kept their web address after a refund, a warning about where you register domains.",
+      "summary": "Someone who had owned a web address, called a domain, for years moved it to Wix, the website-building company. They say Wix then refunded the payment, locked their new account, and asked for photos of their ID and bank card by ordinary email. Even after they sent them, Wix reportedly would not give the transfer code needed to move the domain away, and now says that because the payment was refunded, the domain belongs to Wix. A complaint to the internet's naming authority, ICANN, has had slow replies. This is a text post, so the summary comes from the post and discussion. Commenters advised using a dedicated domain registrar and keeping hosting and domains with different companies.",
+      "hnUrl": "https://news.ycombinator.com/item?id=50962809"
+    }
+  ],
   "ideas": [
     {
       "id": "idea-d23-harari-shared-stories-let-strangers-cooperate",
