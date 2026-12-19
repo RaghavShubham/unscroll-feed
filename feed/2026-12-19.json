@@ -1,0 +1,612 @@
+{
+  "version": 1,
+  "date": "2026-12-19",
+  "generatedAt": "2026-12-19T00:38:08Z",
+  "lesson": {
+    "day": 22,
+    "title": "On-device AI on phones · Quantization: big models in small spaces",
+    "block": "Open models, on-device and fine-tuning",
+    "topics": [
+      "On-device AI on phones",
+      "Quantization: big models in small spaces"
+    ],
+    "cards": [
+      {
+        "title": "AI that runs on your phone",
+        "body": "Some AI features work entirely inside your phone, without sending anything over the internet. Examples are dictation, photo clean-up, live translation and suggested replies on recent phones. This is called on-device AI. It works in aeroplane mode and is usually quicker, since there is no round trip to a faraway computer. The bigger chatbots still run in company data centres, which is why they need a connection."
+      },
+      {
+        "title": "Why on-device matters to you",
+        "body": "Running AI on your own device helps in three ways. Privacy: your voice, photos and messages need not leave the phone. Speed: results appear instantly without waiting on a network. Cost and reliability: it keeps working on a train with no signal, and the company pays no server bill per request. The price is that the phone's small chip and battery limit how capable the model can be."
+      },
+      {
+        "title": "The catch: small models",
+        "body": "A phone has far less memory and power than a data-centre computer, so on-device features use compact models: much smaller versions built for one narrow job. They handle summarising a short note, fixing grammar or recognising speech well. They are weaker at long reasoning or obscure facts. Many apps therefore combine both: simple jobs stay on the phone, harder ones go to a bigger model online."
+      },
+      {
+        "title": "How to tell where it runs",
+        "body": "Companies usually say whether a feature runs locally. Look for wording like 'on-device' or 'private', or test it by switching on aeroplane mode: if the feature still works, it ran on your phone. If it fails or says you are offline, your request was sent to a server. Reading the privacy settings of an AI feature also tells you whether your input may be stored or used for improvement."
+      },
+      {
+        "title": "Quantization: shrinking a model",
+        "body": "A model is a huge list of numbers. Quantization stores each number with fewer digits of precision, like rounding 3.14159265 to 3.14. The file becomes much smaller, often a quarter of the size or less, and runs faster and uses less battery. That is how a model that once needed a powerful computer can fit on a laptop or phone."
+      },
+      {
+        "title": "What you lose when it shrinks",
+        "body": "Rounding costs a little accuracy. A mildly shrunk model is almost as good as the original, while very aggressive shrinking can cause more mistakes, odd wording or failing at harder tasks. Developers test the trade-off and pick a level that is good enough for the job. The same idea is behind smaller photo and music files: you give up a little quality for big savings in space."
+      },
+      {
+        "title": "Reading model names and sizes",
+        "body": "If you download local AI apps you will see labels such as '4-bit' or 'Q4'. These describe how heavily the model was shrunk: lower numbers mean smaller files and slightly lower quality. A rule of thumb is that a 4-bit version is a good starting point for ordinary laptops. A larger number, such as 8-bit, is closer to the original but needs more memory, so pick what your device can run smoothly."
+      },
+      {
+        "title": "What to do with this",
+        "body": "Check your phone's settings for features marked on-device, such as live captions, voice typing or photo editing, and use them for private material. For sensitive notes, prefer tools that say they run locally. If a local assistant seems less clever than an online one, that is the small, shrunk model at work, not a fault. Choose the tool by the job: quick and private on the phone, hard and broad in the cloud."
+      }
+    ],
+    "quiz": {
+      "q": "How can you quickly check whether an AI feature runs on your phone?",
+      "options": [
+        "Look at the battery colour",
+        "Turn on aeroplane mode and see whether it still works",
+        "Count the app's stars",
+        "Restart the phone"
+      ],
+      "answer": 1
+    },
+    "tryIt": "Switch on aeroplane mode, then try voice typing, live captions or a photo-editing feature. Note which ones still work, and read the privacy setting of one of them.",
+    "readMore": [
+      {
+        "title": "Quantization (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Quantization_(signal_processing)"
+      },
+      {
+        "title": "Google AI Edge: on-device AI",
+        "url": "https://ai.google.dev/edge"
+      },
+      {
+        "title": "Apple Intelligence overview",
+        "url": "https://www.apple.com/apple-intelligence/"
+      }
+    ]
+  },
+  "hn": [],
+  "ideas": [
+    {
+      "id": "idea-d22-kahneman-fast-intuition-and-slow-reasoning",
+      "title": "Kahneman: fast intuition and slow reasoning",
+      "body": "Daniel Kahneman describes two modes of thought: a quick, automatic one that jumps to conclusions, and a slower, effortful one that checks them. The fast mode is usually right but falls for biases, such as judging by whatever example comes to mind first. Slow thinking is lazy and tires easily, so we often accept the quick answer. Knowing which mode is running helps you pause before big decisions.",
+      "source": "Daniel Kahneman, Thinking, Fast and Slow",
+      "url": "https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow"
+    },
+    {
+      "id": "idea-d22-taleb-some-things-get-stronger-from",
+      "title": "Taleb: some things get stronger from stress",
+      "body": "Nassim Taleb coins 'antifragile' for systems that gain from shocks, unlike fragile things that break and robust things that merely survive. Muscles grow after strain, and airlines improve after every crash investigation. He argues that we should design lives and organisations with small, survivable failures and spare capacity, instead of protecting everything from every disturbance, which only hides risk until it arrives all at once.",
+      "source": "Nassim Nicholas Taleb, Antifragile",
+      "url": "https://en.wikipedia.org/wiki/Antifragile"
+    },
+    {
+      "id": "idea-d22-jared-diamond-geography-shaped-history",
+      "title": "Jared Diamond: geography shaped history",
+      "body": "Jared Diamond argues that differences between societies owe less to biology than to environment. Eurasia had many large animals and grains that could be domesticated, and its east-west axis let crops and ideas spread across similar climates. Societies with farming surplus built cities, writing and armies, and also met germs that later devastated people without immunity. His thesis stresses luck of geography over inherent ability.",
+      "source": "Jared Diamond, Guns, Germs, and Steel",
+      "url": "https://en.wikipedia.org/wiki/Guns,_Germs,_and_Steel"
+    },
+    {
+      "id": "idea-d22-adam-smith-a-pin-factory-shows",
+      "title": "Adam Smith: a pin factory shows division of labour",
+      "body": "Smith describes a pin factory where ten workers, each doing one narrow step, could make thousands of pins a day, while one person doing everything might manage a handful. Splitting a job into specialised steps builds skill, saves switching time and invites machines. The same logic explains why trade between people and countries raises output, and why growing markets support finer specialisation.",
+      "source": "Adam Smith, The Wealth of Nations",
+      "url": "https://en.wikipedia.org/wiki/The_Wealth_of_Nations"
+    },
+    {
+      "id": "idea-d22-jane-jacobs-lively-streets-keep-cities",
+      "title": "Jane Jacobs: lively streets keep cities safe",
+      "body": "Jane Jacobs argued that busy sidewalks, with shops, homes and people at different hours, make neighbourhoods safer through 'eyes on the street', not empty plazas or large planned blocks. Short blocks, a mix of old and new buildings and varied uses create constant activity. Her book shaped modern thinking that cities work best when planned around how people actually move and meet, and not imposed from above.",
+      "source": "Jane Jacobs, The Death and Life of Great American Cities",
+      "url": "https://en.wikipedia.org/wiki/The_Death_and_Life_of_Great_American_Cities"
+    },
+    {
+      "id": "idea-d22-kuhn-science-moves-in-revolutions",
+      "title": "Kuhn: science moves in revolutions",
+      "body": "Thomas Kuhn argued that science does not just add facts steadily. Long periods of 'normal science' follow an accepted framework, called a paradigm. When puzzles it cannot solve pile up, a crisis arrives and a rival framework takes over, as when Copernicus replaced an Earth-centred view. Because supporters of old and new frameworks often disagree on what counts as evidence, change is gradual, social and sometimes slow to be accepted.",
+      "source": "Thomas Kuhn, The Structure of Scientific Revolutions",
+      "url": "https://en.wikipedia.org/wiki/The_Structure_of_Scientific_Revolutions"
+    },
+    {
+      "id": "idea-d22-orwell-clear-writing-resists-bad-thinking",
+      "title": "Orwell: clear writing resists bad thinking",
+      "body": "George Orwell argued that vague, padded language lets people hide poor thinking and sometimes deceive. He advised choosing the short word over the long, cutting any word you can, preferring active verbs and avoiding stale phrases you have read a hundred times. If you can't picture what a sentence means, he said, rewrite it. Plain prose, in his view, protects both the writer and the reader from nonsense.",
+      "source": "George Orwell, Politics and the English Language",
+      "url": "https://en.wikipedia.org/wiki/Politics_and_the_English_Language"
+    },
+    {
+      "id": "idea-d22-clayton-christensen-good-firms-miss-disruption",
+      "title": "Clayton Christensen: good firms miss disruption",
+      "body": "Christensen observed that successful companies often fail not through poor management but by listening to their best customers. A cheaper, simpler product starts in a neglected corner of the market, improves steadily, and eventually beats the leaders, as small disk drives and later digital cameras did. Incumbents ignore the newcomer because its early margins look unattractive, so they act only when it is too late.",
+      "source": "Clayton Christensen, The Innovator's Dilemma",
+      "url": "https://en.wikipedia.org/wiki/The_Innovator%27s_Dilemma"
+    },
+    {
+      "id": "idea-d22-rachel-carson-natures-links-matter",
+      "title": "Rachel Carson: nature's links matter",
+      "body": "In Silent Spring, Rachel Carson documented how pesticides such as DDT moved through food chains, weakening birds' eggshells and harming other wildlife far from where they were sprayed. She asked people to consider side effects of chemicals before widespread use. The book sparked public debate, led to a ban on DDT for farm use in the United States in 1972, and helped launch the modern environmental movement.",
+      "source": "Rachel Carson, Silent Spring",
+      "url": "https://en.wikipedia.org/wiki/Silent_Spring"
+    },
+    {
+      "id": "idea-d22-hannah-arendt-harm-can-be-ordinary",
+      "title": "Hannah Arendt: harm can be ordinary",
+      "body": "Reporting on the 1961 trial of Adolf Eichmann, Hannah Arendt described a man who was not a monster but a dutiful official who stopped thinking about what his work did. She called this the 'banality of evil'. Her point was that terrible acts can come from ordinary people following orders and routines, so each person has a duty to think, question and take responsibility.",
+      "source": "Hannah Arendt, Eichmann in Jerusalem",
+      "url": "https://en.wikipedia.org/wiki/Eichmann_in_Jerusalem"
+    },
+    {
+      "id": "idea-d22-chekhov-show-dont-tell",
+      "title": "Chekhov: show, don't tell",
+      "body": "Anton Chekhov is often credited with advice to writers: don't tell me the moon is shining; show me the glint of light on broken glass. Specific, concrete details let readers reach feelings and conclusions themselves, which is more convincing than stating them. Another Chekhov rule says that if a gun hangs on the wall in act one, it must fire in a later act: every element in a story should have a purpose.",
+      "source": "Anton Chekhov, letters and plays",
+      "url": "https://en.wikipedia.org/wiki/Chekhov%27s_gun"
+    },
+    {
+      "id": "idea-d22-ibn-khaldun-societies-rise-and-fall",
+      "title": "Ibn Khaldun: societies rise and fall in cycles",
+      "body": "In his 1377 work the Muqaddimah, Ibn Khaldun described how groups bound by strong solidarity, which he called asabiyyah, conquer and found dynasties. Over a few generations comfort and luxury weaken that unity, taxes rise and the rulers become vulnerable to a new, more cohesive group. He is often considered a founder of sociology and economics because he looked for general patterns behind events, and not just lists of kings.",
+      "source": "Ibn Khaldun, Muqaddimah",
+      "url": "https://en.wikipedia.org/wiki/Muqaddimah"
+    }
+  ],
+  "facts": [
+    {
+      "id": "fact-d22-1-osamu-tezukas-astro-boy-began-as",
+      "category": "Anime & manga",
+      "title": "Osamu Tezuka's Astro Boy began as a 1952 manga",
+      "body": "Osamu Tezuka started the manga Astro Boy in 1952, about a robot boy with a human heart. In 1963 it became Japan's first long-running weekly animated TV series, which helped set the look of modern anime with big eyes and expressive faces. To keep costs low, the studio used limited animation, reusing frames and moving only parts of a picture. That shortcut became a defining style of Japanese television animation and shaped the industry for decades afterwards.",
+      "source": "Tezuka Productions; Encyclopaedia Britannica",
+      "url": "https://en.wikipedia.org/wiki/Astro_Boy"
+    },
+    {
+      "id": "fact-d22-2-spirited-away-won-an-oscar-in",
+      "category": "Anime & manga",
+      "title": "Spirited Away won an Oscar in 2003",
+      "body": "Hayao Miyazaki's film Spirited Away, released in Japan in 2001, won the Academy Award for Best Animated Feature at the 2003 ceremony. It remains the only hand-drawn, non-English-language film to win that category. It also became the highest-grossing film in Japanese history at the time, earning roughly 30 billion yen at home. The story follows a ten-year-old girl who must work in a bathhouse for spirits to free her parents, and it helped introduce Studio Ghibli to audiences worldwide.",
+      "source": "Academy of Motion Picture Arts and Sciences; Studio Ghibli",
+      "url": "https://en.wikipedia.org/wiki/Spirited_Away"
+    },
+    {
+      "id": "fact-d22-3-one-piece-is-the-bestselling-manga",
+      "category": "Anime & manga",
+      "title": "One Piece is the best-selling manga series ever",
+      "body": "Eiichiro Oda's pirate adventure One Piece began in Weekly Shonen Jump in 1997 and has since passed 500 million copies in circulation worldwide, according to its publisher Shueisha. Guinness World Records lists it as the best-selling single-author comic series. Oda has kept a weekly or near-weekly schedule for over two decades, planning the plot years ahead. The story follows a young pirate, Luffy, and his crew searching for a legendary treasure, and it has more than a hundred collected volumes.",
+      "source": "Shueisha; Guinness World Records",
+      "url": "https://en.wikipedia.org/wiki/One_Piece"
+    },
+    {
+      "id": "fact-d22-4-the-first-software-bug-was-a",
+      "category": "Programming",
+      "title": "The first software 'bug' was a real moth in 1947",
+      "body": "On 9 September 1947 operators of the Harvard Mark II computer found a moth stuck in a relay and taped it into the logbook with the note 'first actual case of bug being found'. The word 'bug' for a machine fault was already used by engineers, including Thomas Edison in the 1870s, so the moth did not invent it. The joke made the logbook famous, and the page is now kept at the Smithsonian's National Museum of American History.",
+      "source": "Smithsonian National Museum of American History",
+      "url": "https://en.wikipedia.org/wiki/Software_bug"
+    },
+    {
+      "id": "fact-d22-5-python-is-named-after-monty-python",
+      "category": "Programming",
+      "title": "Python is named after Monty Python, not the snake",
+      "body": "Guido van Rossum began writing Python in December 1989 as a hobby project during the Christmas holidays. He named it after the British comedy group Monty Python's Flying Circus, which he was reading scripts from at the time, wanting a name that was short, unique and slightly mysterious. The first public release came in 1991. Python's documentation still contains in-jokes about spam and eggs, a nod to a famous Monty Python sketch, and the language is now among the most widely used in the world.",
+      "source": "Python Software Foundation FAQ; Guido van Rossum",
+      "url": "https://en.wikipedia.org/wiki/Python_(programming_language)"
+    },
+    {
+      "id": "fact-d22-6-the-first-website-is-still-online",
+      "category": "Programming",
+      "title": "The first website is still online",
+      "body": "In 1991 Tim Berners-Lee published the first website at CERN, the European physics laboratory, explaining what the World Wide Web was and how to build pages. The original page was not preserved by chance, but CERN restored a copy in 2013, and it is again served at its original address. In 1993 CERN also released the web's underlying software into the public domain, with no fees, which is a key reason the web spread so quickly instead of staying a proprietary product.",
+      "source": "CERN",
+      "url": "https://en.wikipedia.org/wiki/First_website"
+    },
+    {
+      "id": "fact-d22-7-the-first-iphone-launched-on-29",
+      "category": "Gadgets",
+      "title": "The first iPhone launched on 29 June 2007",
+      "body": "Apple's first iPhone went on sale in the United States on 29 June 2007, after Steve Jobs unveiled it that January. It had a 3.5-inch touchscreen, a 2-megapixel camera and no App Store: outside developers could not make apps for it until 2008. It was sold with a two-year contract, and Apple reported selling about 1.4 million units in 2007. By stripping away the physical keyboard, it set the pattern for the glass-slab smartphone design used today.",
+      "source": "Apple Newsroom, 2007",
+      "url": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)"
+    },
+    {
+      "id": "fact-d22-8-the-game-boy-ran-on-four",
+      "category": "Gadgets",
+      "title": "The Game Boy ran on four AA batteries for about 30 hours",
+      "body": "Nintendo's Game Boy, released in Japan in April 1989, used four AA batteries and could play roughly 30 hours before they ran out. Its screen was a four-shade green-grey LCD with no backlight, a deliberate choice that kept power use low and the price down. Rival handhelds with colour screens lasted only a few hours. Cheap, long-lasting and sold with Tetris, it sold over 118 million units together with its Game Boy Color successor.",
+      "source": "Nintendo; Encyclopaedia Britannica",
+      "url": "https://en.wikipedia.org/wiki/Game_Boy"
+    },
+    {
+      "id": "fact-d22-9-lithiumion-batteries-won-the-2019-chemistry",
+      "category": "Gadgets",
+      "title": "Lithium-ion batteries won the 2019 Chemistry Nobel",
+      "body": "The 2019 Nobel Prize in Chemistry went to John Goodenough, M. Stanley Whittingham and Akira Yoshino for developing lithium-ion batteries. Whittingham built an early version in the 1970s, Goodenough doubled its voltage in 1980, and Yoshino made a safer commercial cell in 1985. Sony released the first commercial lithium-ion battery in 1991. Today the same technology powers phones, laptops and electric cars, which is why the prize committee said it laid the foundation of a wireless, fossil-fuel-free society.",
+      "source": "Nobel Prize committee, 2019",
+      "url": "https://en.wikipedia.org/wiki/Lithium-ion_battery"
+    },
+    {
+      "id": "fact-d22-10-the-morris-worm-crashed-much-of",
+      "category": "Security",
+      "title": "The 'Morris worm' crashed much of the internet in 1988",
+      "body": "On 2 November 1988 a graduate student, Robert Tappan Morris, released a self-copying program onto the early internet. A bug made it re-infect machines over and over, slowing them to a crawl. It hit about 6,000 of the roughly 60,000 connected computers. It led to the first US conviction under the Computer Fraud and Abuse Act and to the creation of the first computer emergency response team, CERT, at Carnegie Mellon University.",
+      "source": "Eugene Spafford, 'The Internet Worm Incident' (1989)",
+      "url": "https://en.wikipedia.org/wiki/Morris_worm"
+    },
+    {
+      "id": "fact-d22-11-123456-is-among-the-most-common",
+      "category": "Security",
+      "title": "'123456' is among the most common passwords every year",
+      "body": "Password-analysis reports, such as NordPass's yearly lists built from leaked databases, regularly place '123456' and 'password' at or near the top of the most common passwords worldwide. Leaked-password breaches show millions of accounts using them, and attackers simply try these first because it works. Security guidance from NIST recommends long passphrases, checking new passwords against lists of known leaked ones, and using a password manager and two-step sign-in instead of memorising many complicated strings.",
+      "source": "NordPass annual research; NIST SP 800-63B",
+      "url": "https://pages.nist.gov/800-63-3/sp800-63b.html"
+    },
+    {
+      "id": "fact-d22-12-phishing-starts-with-the-person-not",
+      "category": "Security",
+      "title": "Phishing starts with the person, not the computer",
+      "body": "Verizon's yearly Data Breach Investigations Report has found that the human element, such as clicking a phishing link, reusing a password or making a mistake, features in roughly two-thirds to three-quarters of breaches. Attackers favour tricking people because it is cheaper than breaking strong encryption. Simple habits help most: check the sender's real address, never act on urgent requests without verifying through another channel, and turn on two-step verification, which blocks many stolen-password attacks.",
+      "source": "Verizon Data Breach Investigations Report",
+      "url": "https://en.wikipedia.org/wiki/Phishing"
+    },
+    {
+      "id": "fact-d22-13-whatsapp-was-sold-for-19-billion",
+      "category": "Startups",
+      "title": "WhatsApp was sold for $19 billion with 55 employees",
+      "body": "In February 2014 Facebook agreed to buy the messaging app WhatsApp for about $19 billion in cash and stock. WhatsApp then had around 450 million monthly users and only 55 employees, including about 32 engineers. Founders Jan Koum and Brian Acton had charged a small yearly fee instead of showing ads. The deal showed how a tiny team using simple software can reach a vast audience, and it remains one of the largest acquisitions of a start-up.",
+      "source": "Facebook press release, Feb 2014; Reuters",
+      "url": "https://en.wikipedia.org/wiki/WhatsApp"
+    },
+    {
+      "id": "fact-d22-14-most-startups-fail-because-nobody-needs",
+      "category": "Startups",
+      "title": "Most start-ups fail because nobody needs the product",
+      "body": "CB Insights reviewed post-mortems of failed start-ups and found 'no market need' was the most-cited reason, mentioned in about 35 to 42 percent of cases depending on the edition, ahead of running out of cash. The finding fits the advice of investor Paul Graham to 'make something people want'. It is why many founders now talk to potential users before building, and release a small first version to test whether anyone will actually use or pay for it.",
+      "source": "CB Insights, 'The Top Reasons Startups Fail'",
+      "url": "https://en.wikipedia.org/wiki/Startup_company"
+    },
+    {
+      "id": "fact-d22-15-instagram-had-13-employees-when-facebook",
+      "category": "Startups",
+      "title": "Instagram had 13 employees when Facebook bought it",
+      "body": "In April 2012 Facebook announced it would buy the photo-sharing app Instagram for about $1 billion in cash and stock. Instagram had launched only in October 2010, had about 30 million users and just 13 employees. Founders Kevin Systrom and Mike Krieger built it after pivoting from an earlier check-in app called Burbn, keeping only the photo feature people liked. The purchase is a textbook example of a start-up finding its product by dropping most of its first idea.",
+      "source": "Facebook press release, April 2012",
+      "url": "https://en.wikipedia.org/wiki/Instagram"
+    },
+    {
+      "id": "fact-d22-16-albert-mehrabians-73855-rule-is-widely",
+      "category": "Communication",
+      "title": "Albert Mehrabian's '7-38-55 rule' is widely misquoted",
+      "body": "In studies from the late 1960s, psychologist Albert Mehrabian found that when someone's words and tone clash on feelings, listeners lean on tone and facial expression: 7 percent words, 38 percent tone, 55 percent face. Many speakers wrongly claim that 93 percent of all communication is non-verbal. Mehrabian himself has said the numbers apply only to ambiguous messages about feelings and liking, not to talks in general. The useful lesson: make your voice and face match what you say.",
+      "source": "Mehrabian & Wiener (1967); Mehrabian's own website",
+      "url": "https://en.wikipedia.org/wiki/Albert_Mehrabian"
+    },
+    {
+      "id": "fact-d22-17-active-listening-means-restating-what-you",
+      "category": "Communication",
+      "title": "Active listening means restating what you heard",
+      "body": "Carl Rogers and Richard Farson described 'active listening' in 1957: instead of planning your reply, you repeat back, in your own words, what the other person said and the feeling behind it. This lets them correct misunderstandings straight away and signals that you take them seriously. It is now taught in counselling, medicine and negotiation. A simple version is to say, 'So what you're saying is…' before giving your own view, which often reveals the real problem.",
+      "source": "Rogers & Farson, 'Active Listening' (1957)",
+      "url": "https://en.wikipedia.org/wiki/Active_listening"
+    },
+    {
+      "id": "fact-d22-18-languages-trade-speed-for-detail-at",
+      "category": "Communication",
+      "title": "Languages trade speed for detail, at ~39 bits a second",
+      "body": "A 2019 study of 17 languages by Christophe Coupé and colleagues found that languages with fewer information per syllable are spoken faster, and those packing more information per syllable are spoken slower. Japanese was spoken at about 7.8 syllables per second and Vietnamese at about 5.3, yet the information carried per second came out nearly the same, around 39 bits. It suggests all human languages balance speed and detail to fit the limits of the brain.",
+      "source": "Coupé et al., Science Advances (2019)",
+      "url": "https://www.science.org/doi/10.1126/sciadv.aaw2594"
+    },
+    {
+      "id": "fact-d22-19-octopuses-have-three-hearts-and-blue",
+      "category": "Biology",
+      "title": "Octopuses have three hearts and blue blood",
+      "body": "An octopus has three hearts: two pump blood through the gills, and one sends it round the rest of the body. Its blood is blue because it carries oxygen with a copper-based protein called haemocyanin instead of iron-based haemoglobin, which works better in cold, low-oxygen water. The main heart stops beating while the octopus swims, which is one reason it prefers crawling and tires quickly when it swims. An octopus also has about 500 million neurons, many of them in its arms.",
+      "source": "Smithsonian Ocean; Encyclopaedia Britannica",
+      "url": "https://en.wikipedia.org/wiki/Octopus"
+    },
+    {
+      "id": "fact-d22-20-human-dna-is-about-999-the",
+      "category": "Biology",
+      "title": "Human DNA is about 99.9% the same between any two people",
+      "body": "The Human Genome Project, finished in 2003, found that any two people share about 99.9 percent of their DNA sequence. The remaining 0.1 percent, which amounts to millions of letters among roughly three billion, accounts for differences in traits and disease risk. Humans also share about 98 to 99 percent of their DNA with chimpanzees. Scientists use the small differences to trace ancestry, study inherited illnesses and, in forensics, tell individuals apart.",
+      "source": "National Human Genome Research Institute",
+      "url": "https://en.wikipedia.org/wiki/Human_Genome_Project"
+    },
+    {
+      "id": "fact-d22-21-a-bacterium-can-divide-every-20",
+      "category": "Biology",
+      "title": "A bacterium can divide every 20 minutes",
+      "body": "In ideal conditions, the gut bacterium E. coli can split into two about every 20 minutes. If nothing limited it, one cell would become over a billion in 10 hours, and more than the number of atoms in Earth within a few days. In reality, food and space run out quickly. This rapid growth is why infections can take hold fast, why food left warm spoils, and why bacteria evolve resistance to antibiotics so quickly.",
+      "source": "Encyclopaedia Britannica; Madigan, Brock Biology of Microorganisms",
+      "url": "https://en.wikipedia.org/wiki/Escherichia_coli"
+    },
+    {
+      "id": "fact-d22-22-zero-was-treated-as-a-number",
+      "category": "Maths",
+      "title": "Zero was treated as a number in India by 628 CE",
+      "body": "The Indian mathematician Brahmagupta, in his 628 CE book Brahmasphutasiddhanta, was among the first to set out rules for using zero as a number in its own right, including that a number minus itself is zero. Earlier cultures used a zero as a placeholder, for instance Babylonians, but not as a quantity that could be added or subtracted. The idea travelled through the Arab world to Europe, and it makes our place-value system, where 10 differs from 1, possible.",
+      "source": "Brahmagupta, Brahmasphutasiddhanta (628 CE)",
+      "url": "https://en.wikipedia.org/wiki/0"
+    },
+    {
+      "id": "fact-d22-23-pi-has-been-computed-to-over",
+      "category": "Maths",
+      "title": "Pi has been computed to over 100 trillion digits",
+      "body": "Pi, the ratio of a circle's circumference to its diameter, never ends and never repeats. Computers have calculated it to over 100 trillion decimal digits, a record set in 2022 by Emma Haruka Iwao at Google using cloud servers, taking about 158 days. For real-world work, far fewer digits suffice: NASA says 15 or so digits are enough to calculate the circumference of a circle the size of the Solar System to within the width of a hydrogen atom.",
+      "source": "Google Cloud blog (2022); NASA/JPL",
+      "url": "https://en.wikipedia.org/wiki/Pi"
+    },
+    {
+      "id": "fact-d22-24-there-are-infinitely-many-prime-numbers",
+      "category": "Maths",
+      "title": "There are infinitely many prime numbers, proved by Euclid",
+      "body": "Around 300 BCE, Euclid proved in his Elements that primes, the numbers divisible only by 1 and themselves, never run out. His argument is short: assume there is a finite list, multiply them all together and add 1; the result is not divisible by any number on the list, so there must be another prime. This proof by contradiction is still taught today. Primes now protect online payments, because multiplying huge primes is easy but splitting the result back is very hard.",
+      "source": "Euclid, Elements, Book IX",
+      "url": "https://en.wikipedia.org/wiki/Euclid%27s_theorem"
+    },
+    {
+      "id": "fact-d22-25-the-stroop-effect-reading-is-hard",
+      "category": "Psychology",
+      "title": "The Stroop effect: reading is hard to switch off",
+      "body": "In 1935 John Ridley Stroop showed that people take noticeably longer to name the ink colour of a word when the word names a different colour, such as 'green' printed in red. Reading is so automatic that it interferes with the task. The test is still used in psychology to measure attention and self-control, and it is a popular classroom demonstration. You can try it yourself with a handful of colour words printed in mismatched ink.",
+      "source": "J. R. Stroop, Journal of Experimental Psychology (1935)",
+      "url": "https://en.wikipedia.org/wiki/Stroop_effect"
+    },
+    {
+      "id": "fact-d22-26-the-marshmallow-test-is-less-clearcut",
+      "category": "Psychology",
+      "title": "The marshmallow test is less clear-cut than it seemed",
+      "body": "In 1960s-70s experiments, Walter Mischel offered children one marshmallow now or two if they waited about 15 minutes. Early follow-ups linked waiting to better later outcomes. But a 2018 replication by Tyler Watts and colleagues, using a larger and more varied group of 900 children, found the link was about half as strong and mostly vanished once family background was accounted for. It shows how a famous result can shrink when tested more widely.",
+      "source": "Watts, Duncan & Quan, Psychological Science (2018)",
+      "url": "https://en.wikipedia.org/wiki/Stanford_marshmallow_experiment"
+    },
+    {
+      "id": "fact-d22-27-losing-hurts-about-twice-as-much",
+      "category": "Psychology",
+      "title": "Losing hurts about twice as much as winning feels good",
+      "body": "Daniel Kahneman and Amos Tversky's prospect theory, published in 1979, showed that people feel losses more strongly than equal gains. Later work estimated the ratio at about 2 to 1: losing £10 feels about as bad as winning £20 feels good. This helps explain why people hold on to losing investments, dislike trial subscriptions that end, and prefer the status quo. Kahneman won the 2002 Nobel Memorial Prize in Economics for this work.",
+      "source": "Kahneman & Tversky, Econometrica (1979)",
+      "url": "https://en.wikipedia.org/wiki/Loss_aversion"
+    },
+    {
+      "id": "fact-d22-28-english-borrowed-pyjamas-and-shampoo-from",
+      "category": "Language & culture",
+      "title": "English borrowed 'pyjamas' and 'shampoo' from Hindi",
+      "body": "English has taken many everyday words from Indian languages. 'Shampoo' comes from the Hindi 'champo', meaning to massage, 'pyjamas' from the Persian-Hindustani 'pae-jama', loose trousers, and 'bungalow' from 'bangla', a house in the Bengal style. 'Jungle', 'loot', 'cot' and 'veranda' arrived the same way during centuries of contact. Every language borrows like this, and the words show what passed between cultures: here clothing, grooming and housing.",
+      "source": "Oxford English Dictionary",
+      "url": "https://en.wikipedia.org/wiki/List_of_English_words_of_Hindi_or_Urdu_origin"
+    },
+    {
+      "id": "fact-d22-29-emoji-began-in-japan-in-1999",
+      "category": "Language & culture",
+      "title": "Emoji began in Japan in 1999",
+      "body": "The first set of 176 emoji were designed in 1999 by Shigetaka Kurita for NTT DoCoMo's mobile internet service in Japan, each on a 12-by-12 pixel grid. 'Emoji' means 'picture character' in Japanese. They spread worldwide after Apple and Google added them to phones around 2010 and the Unicode Consortium standardised them. Unicode now defines well over 3,700 emoji, and a committee reviews new proposals each year. The original set is in the permanent collection of New York's Museum of Modern Art.",
+      "source": "Museum of Modern Art; Unicode Consortium",
+      "url": "https://en.wikipedia.org/wiki/Emoji"
+    },
+    {
+      "id": "fact-d22-30-the-rosetta-stone-unlocked-egyptian-hieroglyphs",
+      "category": "Language & culture",
+      "title": "The Rosetta Stone unlocked Egyptian hieroglyphs",
+      "body": "The Rosetta Stone, found by French soldiers in Egypt in 1799, carries the same decree written in three scripts: hieroglyphic, Demotic and ancient Greek, dating to 196 BCE. Because scholars could read Greek, they could compare the texts. Jean-François Champollion announced in 1822 that he had cracked the hieroglyphic code, showing the symbols could represent sounds as well as ideas. The stone has been in the British Museum since 1802 and is among its most visited objects.",
+      "source": "British Museum",
+      "url": "https://en.wikipedia.org/wiki/Rosetta_Stone"
+    },
+    {
+      "id": "fact-d22-31-a-day-on-venus-is-longer",
+      "category": "Space",
+      "title": "A day on Venus is longer than its year",
+      "body": "Venus turns very slowly on its axis, taking about 243 Earth days to rotate once, while it orbits the Sun in about 225 Earth days. So its day is longer than its year. It also spins backwards compared with most planets, so the Sun rises in the west. Thick clouds of carbon dioxide trap heat, giving a surface temperature of about 465 degrees Celsius, hot enough to melt lead, making it the hottest planet in the Solar System.",
+      "source": "NASA Solar System Exploration",
+      "url": "https://en.wikipedia.org/wiki/Venus"
+    },
+    {
+      "id": "fact-d22-32-sunlight-takes-about-8-minutes-20",
+      "category": "Space",
+      "title": "Sunlight takes about 8 minutes 20 seconds to reach Earth",
+      "body": "The Sun is about 150 million kilometres away, and light travels at roughly 300,000 kilometres per second, so sunlight takes about 499 seconds, or 8 minutes 20 seconds, to arrive. When you look at the Sun, you see it as it was a little over eight minutes ago. Light from other stars takes years: from Proxima Centauri, the nearest, it takes 4.2 years. Looking into space is always looking back in time.",
+      "source": "NASA",
+      "url": "https://en.wikipedia.org/wiki/Sunlight"
+    },
+    {
+      "id": "fact-d22-33-voyager-1-has-been-travelling-since",
+      "category": "Space",
+      "title": "Voyager 1 has been travelling since 1977",
+      "body": "NASA launched Voyager 1 on 5 September 1977 to study Jupiter and Saturn. In 2012 it became the first human-made object to enter interstellar space, beyond the Sun's bubble of solar wind. In 2024 it was over 24 billion kilometres from Earth, and radio signals took more than 22 hours to reach it. It carries a golden record of sounds and images from Earth, and still sends data from its small nuclear power source, which weakens each year.",
+      "source": "NASA Jet Propulsion Laboratory",
+      "url": "https://en.wikipedia.org/wiki/Voyager_1"
+    },
+    {
+      "id": "fact-d22-34-mandela-spent-27-years-in-prison",
+      "category": "World leaders",
+      "title": "Mandela spent 27 years in prison before the presidency",
+      "body": "Nelson Mandela was jailed in South Africa in 1962 for opposing apartheid, the system of racial segregation, and spent 27 years in prison, much of it on Robben Island. He was released on 11 February 1990. In 1993 he shared the Nobel Peace Prize with then president F. W. de Klerk, and in 1994 he became the country's first president elected in a vote open to all races. He served one term and stepped down in 1999.",
+      "source": "Nobel Prize; Nelson Mandela Foundation",
+      "url": "https://en.wikipedia.org/wiki/Nelson_Mandela"
+    },
+    {
+      "id": "fact-d22-35-angela-merkel-led-germany-for-16",
+      "category": "World leaders",
+      "title": "Angela Merkel led Germany for 16 years",
+      "body": "Angela Merkel, trained as a physicist with a doctorate in quantum chemistry, became Germany's first female chancellor in November 2005 and left office in December 2021 after four terms. Her 16 years matched the post-war record of Helmut Kohl. She led the country through the 2008 financial crisis, the euro-zone debt crisis and the COVID-19 pandemic. She chose not to seek another term in 2021 and remained a member of the CDU party.",
+      "source": "Bundesregierung (German Federal Government)",
+      "url": "https://en.wikipedia.org/wiki/Angela_Merkel"
+    },
+    {
+      "id": "fact-d22-36-jacinda-ardern-became-new-zealands-pm",
+      "category": "World leaders",
+      "title": "Jacinda Ardern became New Zealand's PM at 37",
+      "body": "Jacinda Ardern became prime minister of New Zealand in October 2017 at the age of 37, making her the world's youngest female head of government at the time. In 2018 she gave birth in office, and was the second elected leader in modern history to do so after Benazir Bhutto in 1990. She led the country through the 2019 Christchurch attacks and the COVID-19 pandemic and resigned in January 2023, saying she no longer had enough energy for the job.",
+      "source": "New Zealand Parliament; BBC News",
+      "url": "https://en.wikipedia.org/wiki/Jacinda_Ardern"
+    },
+    {
+      "id": "fact-d22-37-the-scientific-method-was-shaped-by",
+      "category": "Science",
+      "title": "The scientific method was shaped by Ibn al-Haytham",
+      "body": "Ibn al-Haytham, known in Europe as Alhazen, worked in Cairo around 1011 to 1021 CE and wrote the seven-volume Book of Optics. He argued that vision works by light entering the eye, not leaving it, and he tested his claims by experiment, such as using a dark room with a small hole to show light travels in straight lines. His insistence on repeatable tests and doubt toward earlier authorities is seen as an early form of the scientific method.",
+      "source": "Book of Optics (c. 1021); Encyclopaedia Britannica",
+      "url": "https://en.wikipedia.org/wiki/Ibn_al-Haytham"
+    },
+    {
+      "id": "fact-d22-38-penicillin-was-discovered-by-accident-in",
+      "category": "Science",
+      "title": "Penicillin was discovered by accident in 1928",
+      "body": "In September 1928 Alexander Fleming returned to his London laboratory and noticed that a mould had contaminated one of his dishes of Staphylococcus bacteria and that the bacteria around it had died. The mould was Penicillium. A decade later, Howard Florey and Ernst Chain turned it into a usable drug, and mass production during the Second World War saved many lives. All three shared the 1945 Nobel Prize in Physiology or Medicine.",
+      "source": "Nobel Prize, 1945",
+      "url": "https://en.wikipedia.org/wiki/Penicillin"
+    },
+    {
+      "id": "fact-d22-39-the-black-death-killed-an-estimated",
+      "category": "History",
+      "title": "The Black Death killed an estimated third of Europe",
+      "body": "The plague pandemic known as the Black Death reached Europe in 1347 and, over about five years, killed an estimated 30 to 50 percent of the population, roughly 25 million people. Spread by fleas on rats, it caused labour shortages that raised wages for surviving workers and weakened feudal systems in places. The cause, the bacterium Yersinia pestis, was identified only in 1894 by Alexandre Yersin, over five centuries later.",
+      "source": "Encyclopaedia Britannica; Benedictow, The Black Death (2004)",
+      "url": "https://en.wikipedia.org/wiki/Black_Death"
+    },
+    {
+      "id": "fact-d22-40-the-berlin-wall-stood-for-28",
+      "category": "History",
+      "title": "The Berlin Wall stood for 28 years",
+      "body": "East Germany began building the Berlin Wall on 13 August 1961 to stop its citizens fleeing to the West; about 3.5 million people had left between 1949 and 1961. The barrier ran about 155 kilometres around West Berlin. At least 140 people died at or near the wall trying to cross. On 9 November 1989, after weeks of protests, East Germany announced the borders were open, and Germany was reunified on 3 October 1990.",
+      "source": "Berlin Wall Foundation; Encyclopaedia Britannica",
+      "url": "https://en.wikipedia.org/wiki/Berlin_Wall"
+    },
+    {
+      "id": "fact-d22-41-red-blood-cells-live-about-120",
+      "category": "Human body & mind",
+      "title": "Red blood cells live about 120 days",
+      "body": "Red blood cells carry oxygen, and each lives for about 120 days before being removed by the spleen and liver. Your bone marrow makes around two million new ones every second to replace them. The iron from old cells is recycled into new ones. This is why giving blood is safe for healthy adults: the body rebuilds the red cells within weeks, although iron stores need longer to recover.",
+      "source": "NIH, National Heart, Lung, and Blood Institute",
+      "url": "https://en.wikipedia.org/wiki/Red_blood_cell"
+    },
+    {
+      "id": "fact-d22-42-the-adult-brain-uses-about-20",
+      "category": "Human body & mind",
+      "title": "The adult brain uses about 20% of the body's energy",
+      "body": "The human brain makes up only about 2 percent of body weight but uses roughly 20 percent of the body's resting energy, about 20 watts, similar to a dim light bulb. Most of that powers the signalling between neurons, of which there are about 86 billion. The brain does not use extra energy to do hard maths; its baseline use is high even at rest. It runs mainly on glucose, which is why low blood sugar quickly affects thinking.",
+      "source": "Herculano-Houzel, Frontiers in Human Neuroscience (2012)",
+      "url": "https://en.wikipedia.org/wiki/Human_brain"
+    },
+    {
+      "id": "fact-d22-43-adam-smith-used-invisible-hand-just",
+      "category": "Economics",
+      "title": "Adam Smith used 'invisible hand' just once in his big book",
+      "body": "Adam Smith used the phrase 'invisible hand' only once in his 1776 book The Wealth of Nations, describing how a merchant seeking his own gain can end up supporting the public good without meaning to. It became a shorthand for how markets coordinate millions of people through prices. Smith was also a moral philosopher who thought markets needed justice and rules, and he wrote about the dangers of monopolies and of employers acting together against workers.",
+      "source": "Adam Smith, The Wealth of Nations (1776)",
+      "url": "https://en.wikipedia.org/wiki/Invisible_hand"
+    },
+    {
+      "id": "fact-d22-44-gdp-counts-what-a-country-produces",
+      "category": "Economics",
+      "title": "GDP counts what a country produces, not how happy it is",
+      "body": "Gross domestic product, GDP, is the total market value of goods and services produced in a country in a year. Economist Simon Kuznets, who helped design it in the 1930s, warned that the welfare of a nation can scarcely be inferred from it. It leaves out unpaid work such as childcare, and it counts activities like rebuilding after disasters as growth. Because of this, economists often add measures like life expectancy, education and inequality alongside GDP.",
+      "source": "US Bureau of Economic Analysis; Kuznets (1934)",
+      "url": "https://en.wikipedia.org/wiki/Gross_domestic_product"
+    },
+    {
+      "id": "fact-d22-45-the-jazz-singer-in-1927-popularised",
+      "category": "Movies & TV",
+      "title": "The Jazz Singer in 1927 popularised talking pictures",
+      "body": "Warner Bros.' The Jazz Singer, released in October 1927, was the first feature-length film with synchronised spoken dialogue and songs, though most of it was still silent. Its box-office success persuaded Hollywood studios to switch to sound within a few years. Many silent-era actors lost their careers when their voices did not suit the new medium. By 1930 almost all major American films were being made with sound.",
+      "source": "Library of Congress; Encyclopaedia Britannica",
+      "url": "https://en.wikipedia.org/wiki/The_Jazz_Singer"
+    },
+    {
+      "id": "fact-d22-46-toy-story-was-the-first-fully",
+      "category": "Movies & TV",
+      "title": "Toy Story was the first fully computer-animated feature film",
+      "body": "Pixar's Toy Story, released in November 1995, was the first feature film made entirely with computer animation. It took about four years to make, and each frame needed hours to render on a farm of about 100 powerful computers. It earned over $360 million worldwide and a special Academy Award for its creators. Its success pushed the industry away from hand-drawn animation, and Pixar has been making computer-animated films ever since.",
+      "source": "Pixar; Encyclopaedia Britannica",
+      "url": "https://en.wikipedia.org/wiki/Toy_Story"
+    },
+    {
+      "id": "fact-d22-47-russia-spans-11-time-zones",
+      "category": "Countries",
+      "title": "Russia spans 11 time zones",
+      "body": "Russia covers about 17 million square kilometres, about 11 percent of Earth's land, and spans 11 time zones, more than any other country when counted by contiguous land. France has more time zones overall, 12, if its overseas territories are counted. Russia's day begins in Kamchatka, in the east, while it is still the previous evening in Kaliningrad in the west, a gap of 10 hours. The Trans-Siberian railway takes about a week to cross it.",
+      "source": "Encyclopaedia Britannica; CIA World Factbook",
+      "url": "https://en.wikipedia.org/wiki/Time_in_Russia"
+    },
+    {
+      "id": "fact-d22-48-bhutan-measures-gross-national-happiness",
+      "category": "Countries",
+      "title": "Bhutan measures Gross National Happiness",
+      "body": "Bhutan's king Jigme Singye Wangchuck said in 1972 that 'Gross National Happiness is more important than Gross National Product'. The Himalayan country, home to about 780,000 people, now uses a Gross National Happiness index with nine areas including health, education, living standards, good governance and cultural diversity. It surveys citizens regularly. The idea has influenced a 2011 United Nations resolution calling on countries to pay more attention to wellbeing alongside economic growth.",
+      "source": "Centre for Bhutan & GNH Studies; UN General Assembly, 2011",
+      "url": "https://en.wikipedia.org/wiki/Gross_National_Happiness"
+    }
+  ],
+  "unlock": [
+    {
+      "id": "unlock-d22-chatbots-read-in-chunks-called-tokens",
+      "title": "Chatbots read in chunks called tokens",
+      "subtitle": "A token is about four letters, or three-quarters of a word.",
+      "body": "Chatbots do not read letter by letter or word by word. They split text into pieces called tokens. For ordinary English, OpenAI's documentation says one token is about four characters, or roughly three-quarters of a word, so 100 tokens is about 75 words. Every chatbot has a limit on how many tokens it can handle in one conversation, and paid services often charge by the token. That is why a very long chat can start to forget its beginning.",
+      "source": "OpenAI documentation, 'What are tokens'",
+      "url": "https://platform.openai.com/tokenizer"
+    },
+    {
+      "id": "unlock-d22-lawyers-fined-5000-over-fake-ai",
+      "title": "Lawyers fined $5,000 over fake AI cases",
+      "subtitle": "In 2023 a chatbot invented court cases, and a judge noticed.",
+      "body": "In Mata v. Avianca, decided in June 2023, two New York lawyers filed a legal brief containing six court cases that did not exist; ChatGPT had made them up, complete with realistic-looking quotes. Judge P. Kevin Castel fined the lawyers and their firm $5,000 in total. The case is a clear example of 'hallucination', where a chatbot produces confident but false details. The practical rule is to verify names, numbers and sources before relying on an answer.",
+      "source": "Mata v. Avianca, S.D.N.Y., June 2023",
+      "url": "https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc."
+    },
+    {
+      "id": "unlock-d22-whisper-heard-680000-hours-of-audio",
+      "title": "Whisper heard 680,000 hours of audio",
+      "subtitle": "One speech tool learned from the equivalent of 77 years of audio.",
+      "body": "OpenAI's speech-to-text system Whisper, released in 2022, was trained on 680,000 hours of audio gathered from the internet, which is about 77 years of non-stop listening. About a third of it was not English, so it can transcribe roughly 99 languages and translate many into English. Tools like this power automatic subtitles and voice notes. Accuracy is still lower for rare languages, strong accents and noisy rooms, so important transcripts need checking.",
+      "source": "Radford et al., 'Robust Speech Recognition via Large-Scale Weak Supervision' (2022)",
+      "url": "https://arxiv.org/abs/2212.04356"
+    },
+    {
+      "id": "unlock-d22-google-translate-supports-243-languages",
+      "title": "Google Translate supports 243 languages",
+      "subtitle": "A 2024 update added 110 languages in one go.",
+      "body": "In June 2024 Google announced that Google Translate had added 110 new languages, bringing the total to 243. The addition used its PaLM 2 language model and was the largest expansion in the product's history. The new languages are spoken by about 614 million people, around 8 percent of the world. Quality varies a lot: languages with plenty of written text online translate far better than rarer ones, so treat results for small languages as a rough guide.",
+      "source": "Google, 'Google Translate adds 110 languages' (June 2024)",
+      "url": "https://blog.google/products/translate/google-translate-new-languages-2024/"
+    },
+    {
+      "id": "unlock-d22-gps-clocks-need-relativity-corrections",
+      "title": "GPS clocks need relativity corrections",
+      "subtitle": "Without fixes, GPS would drift by about 10 km every day.",
+      "body": "GPS satellites carry atomic clocks that run differently from clocks on the ground. Because they move fast, special relativity slows them by about 7 microseconds a day, while weaker gravity at altitude speeds them up by about 45 microseconds, a net gain of roughly 38 microseconds daily. Left uncorrected, position errors would grow by about 10 kilometres each day. Engineers build the correction into the satellite clocks, so your phone map works.",
+      "source": "Neil Ashby, 'Relativity in the Global Positioning System', Living Reviews in Relativity (2003)",
+      "url": "https://en.wikipedia.org/wiki/Error_analysis_for_the_Global_Positioning_System"
+    },
+    {
+      "id": "unlock-d22-the-first-text-message-was-sent",
+      "title": "The first text message was sent in 1992",
+      "subtitle": "'Merry Christmas' went from a computer to a phone on 3 December.",
+      "body": "On 3 December 1992, engineer Neil Papworth sent the first SMS, reading 'Merry Christmas', from a computer to the phone of Vodafone director Richard Jarvis in the UK. SMS messages are limited to 160 characters, a figure chosen by Friedhelm Hillebrand after he counted that most postcards and telexes were shorter than that. The limit is still used in standard text messages today, and the technology predates modern smartphones by 15 years.",
+      "source": "Vodafone; Hillebrand, 'Short Message Service' history",
+      "url": "https://en.wikipedia.org/wiki/SMS"
+    },
+    {
+      "id": "unlock-d22-a-nearby-phone-cut-memory-test",
+      "title": "A nearby phone cut memory test scores",
+      "subtitle": "Even a silent, face-down phone had a measurable effect in a 2017 study.",
+      "body": "In a 2017 experiment by Adrian Ward and colleagues at the University of Texas, 520 students took tests of memory and reasoning with their phone either on the desk, in a pocket or bag, or in another room. Those with the phone in another room scored best, and those with it on the desk worst, even though all phones were silenced. The researchers called the effect 'brain drain'. A later attempt to repeat it found smaller effects, so the size of the effect is debated.",
+      "source": "Ward et al., Journal of the Association for Consumer Research (2017)",
+      "url": "https://www.journals.uchicago.edu/doi/10.1086/691462"
+    },
+    {
+      "id": "unlock-d22-it-takes-about-23-minutes-to",
+      "title": "It takes about 23 minutes to refocus",
+      "subtitle": "After an interruption, people took 23 minutes 15 seconds to return to a task.",
+      "body": "Gloria Mark of the University of California, Irvine, observed office workers and found that, once interrupted, they needed on average 23 minutes and 15 seconds to get back to the original task, often after dealing with two other tasks first. Her team also found that interrupted people worked faster but reported more stress and frustration. Silencing notifications for set periods is one simple way to avoid paying this recovery cost.",
+      "source": "Mark, Gudith & Klocke, CHI 2008 proceedings",
+      "url": "https://dl.acm.org/doi/10.1145/1357054.1357072"
+    }
+  ]
+}

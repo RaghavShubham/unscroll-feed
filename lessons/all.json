@@ -1401,5 +1401,73 @@
         "url": "https://en.wikipedia.org/wiki/Large_language_model"
       }
     ]
+  },
+  {
+    "day": 22,
+    "title": "On-device AI on phones · Quantization: big models in small spaces",
+    "block": "Open models, on-device and fine-tuning",
+    "topics": [
+      "On-device AI on phones",
+      "Quantization: big models in small spaces"
+    ],
+    "cards": [
+      {
+        "title": "AI that runs on your phone",
+        "body": "Some AI features work entirely inside your phone, without sending anything over the internet. Examples are dictation, photo clean-up, live translation and suggested replies on recent phones. This is called on-device AI. It works in aeroplane mode and is usually quicker, since there is no round trip to a faraway computer. The bigger chatbots still run in company data centres, which is why they need a connection."
+      },
+      {
+        "title": "Why on-device matters to you",
+        "body": "Running AI on your own device helps in three ways. Privacy: your voice, photos and messages need not leave the phone. Speed: results appear instantly without waiting on a network. Cost and reliability: it keeps working on a train with no signal, and the company pays no server bill per request. The price is that the phone's small chip and battery limit how capable the model can be."
+      },
+      {
+        "title": "The catch: small models",
+        "body": "A phone has far less memory and power than a data-centre computer, so on-device features use compact models: much smaller versions built for one narrow job. They handle summarising a short note, fixing grammar or recognising speech well. They are weaker at long reasoning or obscure facts. Many apps therefore combine both: simple jobs stay on the phone, harder ones go to a bigger model online."
+      },
+      {
+        "title": "How to tell where it runs",
+        "body": "Companies usually say whether a feature runs locally. Look for wording like 'on-device' or 'private', or test it by switching on aeroplane mode: if the feature still works, it ran on your phone. If it fails or says you are offline, your request was sent to a server. Reading the privacy settings of an AI feature also tells you whether your input may be stored or used for improvement."
+      },
+      {
+        "title": "Quantization: shrinking a model",
+        "body": "A model is a huge list of numbers. Quantization stores each number with fewer digits of precision, like rounding 3.14159265 to 3.14. The file becomes much smaller, often a quarter of the size or less, and runs faster and uses less battery. That is how a model that once needed a powerful computer can fit on a laptop or phone."
+      },
+      {
+        "title": "What you lose when it shrinks",
+        "body": "Rounding costs a little accuracy. A mildly shrunk model is almost as good as the original, while very aggressive shrinking can cause more mistakes, odd wording or failing at harder tasks. Developers test the trade-off and pick a level that is good enough for the job. The same idea is behind smaller photo and music files: you give up a little quality for big savings in space."
+      },
+      {
+        "title": "Reading model names and sizes",
+        "body": "If you download local AI apps you will see labels such as '4-bit' or 'Q4'. These describe how heavily the model was shrunk: lower numbers mean smaller files and slightly lower quality. A rule of thumb is that a 4-bit version is a good starting point for ordinary laptops. A larger number, such as 8-bit, is closer to the original but needs more memory, so pick what your device can run smoothly."
+      },
+      {
+        "title": "What to do with this",
+        "body": "Check your phone's settings for features marked on-device, such as live captions, voice typing or photo editing, and use them for private material. For sensitive notes, prefer tools that say they run locally. If a local assistant seems less clever than an online one, that is the small, shrunk model at work, not a fault. Choose the tool by the job: quick and private on the phone, hard and broad in the cloud."
+      }
+    ],
+    "quiz": {
+      "q": "How can you quickly check whether an AI feature runs on your phone?",
+      "options": [
+        "Look at the battery colour",
+        "Turn on aeroplane mode and see whether it still works",
+        "Count the app's stars",
+        "Restart the phone"
+      ],
+      "answer": 1
+    },
+    "tryIt": "Switch on aeroplane mode, then try voice typing, live captions or a photo-editing feature. Note which ones still work, and read the privacy setting of one of them.",
+    "readMore": [
+      {
+        "title": "Quantization (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Quantization_(signal_processing)"
+      },
+      {
+        "title": "Google AI Edge: on-device AI",
+        "url": "https://ai.google.dev/edge"
+      },
+      {
+        "title": "Apple Intelligence overview",
+        "url": "https://www.apple.com/apple-intelligence/"
+      }
+    ]
   }
 ]
