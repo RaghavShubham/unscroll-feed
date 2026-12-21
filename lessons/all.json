@@ -1537,5 +1537,73 @@
         "url": "https://en.wikipedia.org/wiki/Low-rank_adaptation"
       }
     ]
+  },
+  {
+    "day": 24,
+    "title": "Making a small dataset · Latency: making AI feel fast",
+    "block": "Open models, on-device and fine-tuning",
+    "topics": [
+      "Making a small dataset",
+      "Latency: making AI feel fast"
+    ],
+    "cards": [
+      {
+        "title": "A dataset is just a pile of examples",
+        "body": "A dataset is a collection of examples that shows an AI what you want: questions paired with good answers, emails paired with the replies you would write, or messy notes paired with tidy summaries. If you ever customise an AI, or even just write a long prompt, the examples you pick teach it your standards. Think of it as a training folder for a new colleague, and you are the one who decides what goes in."
+      },
+      {
+        "title": "Quality beats quantity",
+        "body": "A 2023 research paper called LIMA showed that an AI model taught with only 1,000 carefully chosen examples could answer well, and in some tests rivalled models trained on far more data. The lesson for ordinary users is that a few excellent examples usually teach more than hundreds of sloppy ones. Be careful to pick answers you would be proud of, because the AI copies mistakes as faithfully as strengths."
+      },
+      {
+        "title": "How to build a small set yourself",
+        "body": "Start with 20 real tasks you do often. For each, write the input and the ideal output by hand, in your own voice, and keep the format consistent. Include a couple of tricky cases, not just easy ones. Then use a handful of them as examples inside your prompt and test on the rest. If answers improve, you have a working starter dataset, and you can keep adding to it as you notice mistakes."
+      },
+      {
+        "title": "Watch out for privacy and bias",
+        "body": "Before you put anything into an example set, remove names, account numbers and other private details, and check your employer's rules on sharing data with AI tools. Also look at the balance: if every example reflects one kind of customer or one style, the AI will treat that as the norm. A small set is easy to review with fresh eyes, which is a good reason to keep it short."
+      },
+      {
+        "title": "Latency is the wait before you see an answer",
+        "body": "Latency means the delay between pressing enter and seeing a reply. With chatbots it has two parts: the time before the first words appear, and how fast the rest flows out. A tool can feel fast when words start streaming almost immediately, even if the whole answer takes ten seconds. Studies of web use have long found that delays of a second or more break people's flow, so AI products work hard on this."
+      },
+      {
+        "title": "Why some answers are slow",
+        "body": "Three things make an AI reply slower: a bigger model, a longer question, and a longer answer. The model produces its reply one small chunk at a time, so a 600-word reply takes much longer than a 60-word one. Modes that make a chatbot 'think' before answering add more time on purpose, because the model writes out its reasoning first. Busy servers at peak times slow things too."
+      },
+      {
+        "title": "How to get faster answers",
+        "body": "Ask for shorter outputs, such as 'answer in three bullet points'. Use the faster, smaller model in your chatbot's model picker for easy jobs like rewriting or summarising, and save the heavier modes for hard problems. Keep chats focused rather than continuing a very long one, since long histories take more time to process. Splitting a big task into smaller steps also lets you start using the first result sooner."
+      },
+      {
+        "title": "Speed on your own device",
+        "body": "Some AI features now run on your phone or laptop instead of in a data centre. These can answer without internet delay and keep your text on the device, which also helps privacy. The trade-off is that they use smaller models, so they are better at short, simple jobs like autocomplete or summarising a message. A good rule: use local for quick, private tasks, and cloud models when quality matters most."
+      }
+    ],
+    "quiz": {
+      "q": "You want a chatbot summary right now, and the task is simple. What is the best way to get a quicker reply?",
+      "options": [
+        "Use a heavier 'deep thinking' mode",
+        "Ask for a short answer and pick the faster, smaller model",
+        "Paste your whole chat history in as well",
+        "Ask the same question five times"
+      ],
+      "answer": 1
+    },
+    "tryIt": "Pick a simple task you repeat, such as turning notes into a polite email. Write three ideal examples by hand. Paste them into a chatbot as 'examples of what I want', then give it a fourth set of notes and compare the result with what you would have written. Time it with a stopwatch, then repeat on the faster model to compare speed.",
+    "readMore": [
+      {
+        "title": "LIMA: Less Is More for Alignment (research paper)",
+        "url": "https://arxiv.org/abs/2305.11206"
+      },
+      {
+        "title": "Latency (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Latency_(engineering)"
+      },
+      {
+        "title": "Reducing latency (Anthropic docs)",
+        "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-latency"
+      }
+    ]
   }
 ]
