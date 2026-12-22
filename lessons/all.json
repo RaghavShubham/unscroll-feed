@@ -1605,5 +1605,73 @@
         "url": "https://docs.anthropic.com/en/docs/test-and-evaluate/strengthen-guardrails/reduce-latency"
       }
     ]
+  },
+  {
+    "day": 25,
+    "title": "Picking a model: quality, speed, price · Mini project: fine-tune a tiny model",
+    "block": "Open models, on-device and fine-tuning",
+    "topics": [
+      "Picking a model: quality, speed, price",
+      "Mini project: fine-tune a tiny model"
+    ],
+    "cards": [
+      {
+        "title": "Every AI maker sells a ladder of models",
+        "body": "Most chatbot companies offer several models at once. A top-tier one such as Anthropic's Opus 5.6 is the strongest at hard, multi-step work, a mid-tier one such as Sonnet 5.6 is faster and cheaper, and small ones are quickest of all. Free plans usually give you the middle rung: on 21 December 2026 Sonnet 5.6 became Claude's free default. Knowing the ladder exists lets you choose, rather than using one setting for everything."
+      },
+      {
+        "title": "Quality, speed and price pull against each other",
+        "body": "Better answers usually take longer and cost more. Anthropic lists Opus 5.6 at $4 per million input tokens and Sonnet 5.6 at $2, so the top model costs about double for the same text. A token is a small chunk of text, around three-quarters of a word. You rarely pay per token in a chatbot app, but the same trade-off appears as usage limits: hard questions on the biggest model use up your allowance sooner."
+      },
+      {
+        "title": "Match the model to the job",
+        "body": "Use a fast, cheaper model for summaries, rewriting, brainstorming and quick lookups, where a good answer is easy to spot. Switch to the strongest model, or turn on its extended thinking mode, for tasks where errors are costly or the steps are long: a detailed budget, a contract comparison, or a tricky bug. A good habit is to start small and move up only if the answer disappoints you."
+      },
+      {
+        "title": "Benchmarks are the maker's marking of its own homework",
+        "body": "Announcements are full of scores, such as Anthropic's claim that Opus 5.6 passes 57.6% of a coding test where the older model passed 47.3%. These tests are useful for rough comparison, but companies pick the tests, and they may not match your work. The most reliable method is simple: give two models the same three real tasks of yours, then compare. Ten minutes of your own testing beats a chart."
+      },
+      {
+        "title": "Fine-tuning means teaching an existing AI a bit more",
+        "body": "Fine-tuning takes a model that already knows language and trains it a little further on your own examples, so it picks up a style or a narrow job. Think of taking on a skilled writer and handing them a folder of your past work. It is how companies build specialised assistants, such as one that answers in a brand's tone. You do not need it for everyday use, because showing examples in your prompt often gets you most of the way."
+      },
+      {
+        "title": "A tiny model can beat a giant at one narrow job",
+        "body": "A small model trained on good examples of a single task, such as sorting support emails into five categories, can match a much larger model on that task while running faster and cheaper. It may even run on your own phone or laptop. The catch is that it gets worse at everything else. Small and specialised is good for repetitive jobs, while big and general is better for open-ended questions."
+      },
+      {
+        "title": "A mini project has four steps",
+        "body": "A tiny fine-tuning project follows a simple recipe. First pick one narrow, repetitive job. Second, collect 20 to 50 examples of the right input and output. Third, set some aside to test, and give the rest to the model as training or as prompt examples. Fourth, compare the results with and without your examples. Several free tools can do this without code, and you will learn how much good examples matter."
+      },
+      {
+        "title": "Quality of examples beats quantity",
+        "body": "People are surprised by how few examples work. A 2023 research paper called LIMA showed a model trained on only 1,000 carefully chosen examples could behave well, because the base model already knew most of what it needed. Messy, inconsistent or wrong examples teach messy behaviour. Before collecting more, read your examples and ask whether you would be happy if the AI copied each one exactly."
+      }
+    ],
+    "quiz": {
+      "q": "You need to turn rough meeting notes into a tidy email, quickly and often. What is the sensible first choice?",
+      "options": [
+        "Always use the biggest, most expensive model",
+        "A fast, mid-tier model, moving up only if results disappoint",
+        "Fine-tune a model before trying anything",
+        "Pick whichever model has the highest benchmark score"
+      ],
+      "answer": 1
+    },
+    "tryIt": "Pick one task you repeat, like summarising notes. Run it on a fast model and on the strongest model your chatbot offers, using the same three real inputs. Note which answers you would send without changes, and how long each took. Then add two of your own good examples to the prompt and see if the fast model catches up.",
+    "readMore": [
+      {
+        "title": "Claude Opus 5.6 and Sonnet 5.6 announcement (prices and models)",
+        "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+      },
+      {
+        "title": "Fine-tuning (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Fine-tuning_(deep_learning)"
+      },
+      {
+        "title": "LIMA: Less Is More for Alignment (research paper)",
+        "url": "https://arxiv.org/abs/2305.11206"
+      }
+    ]
   }
 ]
