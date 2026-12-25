@@ -1813,5 +1813,77 @@
         "url": "https://pair.withgoogle.com/guidebook/"
       }
     ]
+  },
+  {
+    "day": 28,
+    "title": "Privacy: what not to send a model · Finding an AI startup idea",
+    "block": "AI products and startups",
+    "topics": [
+      "Privacy: what not to send a model",
+      "Finding an AI startup idea"
+    ],
+    "cards": [
+      {
+        "title": "Treat a chatbot like a postcard, not a diary",
+        "body": "When you type into a chatbot, your words go to a company's computers. Depending on the product and your settings, they may be stored, reviewed by staff or used to improve future models. Many services offer a switch to turn that off, but the default is not always private. A useful rule is to type only what you would be fine seeing in a company's records, and to check the privacy settings before you start."
+      },
+      {
+        "title": "What never to paste in",
+        "body": "Leave out passwords, bank and card numbers, ID numbers, medical records, and other people's private details. Also avoid confidential work files. In 2023 Samsung restricted staff use of ChatGPT after engineers pasted company source code into it. If a task needs the content, strip names and numbers first, or replace them with placeholders such as 'Client A', and put the real details back yourself afterwards."
+      },
+      {
+        "title": "Check the three settings that matter",
+        "body": "Most chat apps hide three useful controls. First, whether your conversations are used to train models. Second, how long chats are kept and whether you can delete them. Third, whether there is a temporary or incognito chat that is not saved. Look in the app's settings or privacy page. Work and school accounts often have stricter, separate rules, so ask your IT team which tool is approved."
+      },
+      {
+        "title": "Open models can keep data on your machine",
+        "body": "This week Meta released Muse Glimmer 1.5, an open model that it says can run on a Mac or a PC with one gaming graphics card. Running a model on your own computer means your text does not need to be sent to a company's servers, which helps with privacy. The trade-offs are setup effort and that small models are usually less capable than the biggest ones online."
+      },
+      {
+        "title": "A startup idea starts with a problem, not a model",
+        "body": "Beginners often start with the technology: 'what can I do with AI?' Successful founders usually start with a person who has a painful, repeated problem and then ask whether AI helps. Good places to look are tasks you or people you know do again and again, that take hours, and that have clear right and wrong answers. If you cannot name the person who would pay, the idea is not ready."
+      },
+      {
+        "title": "Test it by hand before building anything",
+        "body": "You can check an idea without building software. Do the task yourself for three real people using an existing chatbot, and note where it fails. If they would pay or come back, you have found something. Founders call this a manual or 'concierge' test. It costs hours, not months, and it shows whether the problem matters before anyone writes any code."
+      },
+      {
+        "title": "Why 'a wrapper' is a weak position",
+        "body": "A product that just adds a pretty screen to someone else's model is easy to copy, and the model maker can add the same feature. This week Google's new Gemini Helium and Nvidia's plans show how fast the big players move. Stronger ideas use something others lack: private data, a trusted brand, a hard-to-reach customer group or deep knowledge of one industry, such as legal or dental clinics."
+      },
+      {
+        "title": "Privacy can be the product",
+        "body": "Many people and firms will pay for AI they can trust with sensitive material. Law, health, finance and schools cannot paste records into any chatbot. Tools that run on the user's own computer, hide personal details automatically or promise not to keep data answer a real worry. That makes privacy not just a rule to follow but a gap an AI startup can fill, as long as the promises are true and clearly explained."
+      }
+    ],
+    "quiz": {
+      "q": "You want a chatbot to help rewrite a customer complaint letter that contains the customer's name, address and account number. What is the safest approach?",
+      "options": [
+        "Paste the whole letter, since the chatbot is just software",
+        "Replace the personal details with placeholders, rewrite, then put them back yourself",
+        "Paste it and ask the chatbot to forget it afterwards",
+        "Email the letter to the chatbot company first"
+      ],
+      "answer": 1
+    },
+    "tryIt": "Open the privacy or data settings of the AI app you use most. Find out whether your chats are used for training, how long they are kept, and whether a temporary chat mode exists. Turn off training if you can. Then write down one repeated problem you have seen at work or home that an AI tool might solve, and name who would pay for a fix. About 15 minutes.",
+    "readMore": [
+      {
+        "title": "Information privacy (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Information_privacy"
+      },
+      {
+        "title": "Lean startup (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/Lean_startup"
+      },
+      {
+        "title": "ChatGPT (Wikipedia)",
+        "url": "https://en.wikipedia.org/wiki/ChatGPT"
+      },
+      {
+        "title": "Muse Glimmer 1.5 (Meta)",
+        "url": "https://dev.meta.ai/models/muse-glimmer"
+      }
+    ]
   }
 ]
