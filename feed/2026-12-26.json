@@ -1,0 +1,649 @@
+{
+ "version": 1,
+ "date": "2026-12-26",
+ "generatedAt": "2026-12-26T00:39:38Z",
+ "lesson": {
+  "day": 29,
+  "title": "Moats when everyone has the same models · Shipping an AI MVP in a weekend",
+  "block": "AI products and startups",
+  "topics": [
+   "Moats when everyone has the same models",
+   "Shipping an AI MVP in a weekend"
+  ],
+  "cards": [
+   {
+    "title": "What a 'moat' is, and why AI makes it harder",
+    "body": "A moat is whatever protects a business from copycats, like a castle's water barrier. With AI, almost everyone can rent the same powerful chatbot models for a few cents, so a product that simply wraps one is easy to copy. The question to ask of any AI app is therefore: if a rival used the same model tomorrow, what would still make people choose this one? If the answer is only 'nicer screens', the position is weak."
+   },
+   {
+    "title": "Moat one: data nobody else has",
+    "body": "A product can be hard to copy if it holds information rivals cannot get, such as a company's own records, years of customer history, or licensed professional data. This week OpenAI updated ChatGPT for Financial Services using data from the LSEG financial data company and others. Notice that the model is only half the offer; the licensed data is the other half. As a user, ask what an AI tool knows that a general chatbot does not."
+   },
+   {
+    "title": "Moat two: being part of daily routines",
+    "body": "Switching costs are the effort of moving to something else. If an AI tool is wired into your email, calendar, documents and team habits, leaving it means redoing all that. That is why companies race to connect their assistants to the apps you already use. It is a moat built on convenience, which can feel helpful, but it also means your history can get trapped. Before relying on a tool, check whether you can export your own data."
+   },
+   {
+    "title": "Moat three: trust, brand and rules",
+    "body": "In areas like health, law and money, people pay for an answer they can rely on, and for someone accountable if it is wrong. A trusted brand, proper approvals and clear complaint routes are hard for newcomers to copy quickly. The 2024 Air Canada chatbot case, where the airline was held responsible for its bot's wrong advice, shows accountability is real. When an AI service handles something important, ask who answers for mistakes."
+   },
+   {
+    "title": "Shipping an MVP: start with one job",
+    "body": "An MVP, or minimum viable product, is the smallest version that does one useful job for real people. For a weekend AI project, pick one narrow task, like turning messy meeting notes into a clear action list, and ignore everything else. A chatbot that tries to do ten things does none well. Write the job as one sentence with who it is for. If you cannot, the idea is still too vague to build."
+   },
+   {
+    "title": "The weekend plan: day one, do it by hand",
+    "body": "On Saturday, do the task manually for two or three real people using an ordinary chatbot, and save the instructions that worked best. These saved instructions, called a prompt, are the heart of the first version. Note every place the result went wrong or needed fixing. By the end of the day you will know whether the task is worth automating, before you have built anything."
+   },
+   {
+    "title": "The weekend plan: day two, wrap and test",
+    "body": "On Sunday, put your best instructions behind a simple form, using no-code tools that connect a text box to a chatbot, and give it to the same people. Watch them use it without helping. Count what they do, not what they say: did they come back, did they paste real work, did they ask for it again? Three people returning the next week is a stronger signal than ten compliments."
+   },
+   {
+    "title": "Guardrails before you share it",
+    "body": "Before anyone else uses your prototype, decide what it must never do. Tell users it can be wrong and show them how to check. Do not collect passwords, health details or other people's private information. Keep a human in the loop for anything with real consequences, like sending messages or spending money. Put a limit on spending with the AI provider so a mistake or a heavy day cannot create a surprising bill."
+   }
+  ],
+  "quiz": {
+   "q": "You build an app that only puts a nicer screen on a popular chatbot. Which change would most strengthen it against copycats?",
+   "options": [
+    "Choosing a more colourful logo",
+    "Adding licensed or private data that competitors cannot easily get",
+    "Raising the price",
+    "Writing longer answers"
+   ],
+   "answer": 1
+  },
+  "tryIt": "Pick one AI app you use and write down its possible moat in three lines: what data it has, how deeply it is tied into your routine, and how much you trust it. Then choose one small repeated task, such as summarising notes, and write a one-sentence job description for a tool that does it. Try it by hand in a chatbot with one real example. About 15 minutes.",
+  "readMore": [
+   {
+    "title": "Economic moat (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Economic_moat"
+   },
+   {
+    "title": "Minimum viable product (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Minimum_viable_product"
+   },
+   {
+    "title": "Switching barriers (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Switching_barriers"
+   }
+  ]
+ },
+ "hn": [
+  {
+   "id": 51052051,
+   "title": "Freenet 1.0",
+   "url": "https://freenet.org/about/news/freenet-1-0/",
+   "hnUrl": "https://news.ycombinator.com/item?id=51052051",
+   "points": 650,
+   "why": "Tech: a long-running attempt to build a web with no central servers just declared itself ready for the public.",
+   "summary": "Freenet, a project led by Ian Clarke, released version 1.0 on 25 December 2026. It aims to replace the usual web, where every site runs on servers someone owns, with apps hosted collectively by the computers of the people using them, so no company or creator controls the users. The team says the network has run for a year and lists chat, forums, games and over 180 apps and blogs built on it. It admits the system is still experimental. Commenters noted that the name once belonged to a different project, now called Hyphanet, and argued about the site's dated look and about how much of the code was written by AI."
+  },
+  {
+   "id": 51054657,
+   "title": "150 Years of the Telephone",
+   "url": "https://spectrum.ieee.org/ieee-150-years-telephone",
+   "hnUrl": "https://news.ycombinator.com/item?id=51054657",
+   "points": 35,
+   "why": "Tech: the telephone turns 150 this year and engineers are marking the anniversary.",
+   "summary": "IEEE, the world's largest group of engineers, is commemorating 150 years since the telephone. We could not read the article itself, so this summary comes from the discussion and general history. Alexander Graham Bell was granted his patent in March 1876, and his first successful call, to his assistant Thomas Watson, is said to have come days later. Commenters recalled that Elisha Gray filed a rival claim the same day, and cited Tim Wu's book The Master Switch, which argues the telephone might have arrived sooner had the telegraph giant Western Union not fought it. One reader marvelled that humanity went from the first phone to today's advanced AI in 150 years."
+  },
+  {
+   "id": 51053147,
+   "title": "Ask HN: What fiction books have you been reading in 2026?",
+   "url": "https://news.ycombinator.com/item?id=51053147",
+   "hnUrl": "https://news.ycombinator.com/item?id=51053147",
+   "points": 108,
+   "why": "Culture: at year's end the usually technical Hacker News crowd swapped novel recommendations.",
+   "summary": "This is a text post, with no article, so the summary comes from the discussion. A reader asked the Hacker News community what novels they have read in 2026, and more than 230 replies came in. Popular picks included Andy Weir's Project Hail Mary, a science-fiction story about an astronaut saving Earth, which one reader said they read only after watching the film. Others named R. F. Kuang's Babel, Christopher Ruocchio's Sun Eater series, Martha Wells' Murderbot Diaries, Haruki Murakami's Norwegian Wood and Robert Harris's Agrippa. One commenter pointed out that the question was really an Ask HN thread, meaning a call for the readers' own lists. It is a handy source of reading ideas."
+  },
+  {
+   "id": 51050669,
+   "title": "Inference Cooperative",
+   "url": "https://docs.inference.coop/",
+   "hnUrl": "https://news.ycombinator.com/item?id=51050669",
+   "points": 274,
+   "why": "AI: a member-owned group is offering chatbot access governed by its users, not by a big company.",
+   "summary": "The Inference Cooperative is a project that offers AI chat and programming access through shared infrastructure that its members govern together. Members pay dues on a sliding scale, so people who can pay less still take part. It is fiscally sponsored by Metagov, a nonprofit, and its documentation explains which models it offers, what happens to your data and its energy use. The idea is an alternative to relying on the big AI companies. On Hacker News, commenters praised the co-operative model and one offered to share spare computer capacity. Another asked why open AI advocates talk about rights but not users' responsibilities, and one disliked the AI-sounding writing on the site."
+  }
+ ],
+ "ideas": [
+  {
+   "id": "idea-d29-orwell-clear",
+   "title": "Foggy language hides foggy thinking",
+   "body": "George Orwell argued that vague, stock phrases let writers avoid thinking and let politicians avoid honesty. When words are chosen because they sound official, not because they mean something, the mind goes slack and the language decays further. His cure was simple rules: prefer short words, cut any word you can, and use plain words in place of jargon. Writing clearly is a discipline of thought, and the effort to be clear exposes what you do not actually know.",
+   "source": "George Orwell, Politics and the English Language",
+   "url": "https://en.wikipedia.org/wiki/Politics_and_the_English_Language"
+  },
+  {
+   "id": "idea-d29-seneca-short",
+   "title": "Life is long enough if you do not waste it",
+   "body": "Seneca wrote that people complain life is short, yet squander much of it on empty busyness, other people's demands and putting things off. Time is the one possession we hand over without counting. He urged readers to guard their days like money, and to ask what they actually gain from the hours they give away. The point is not to work more but to be present for what matters, since a well-used life is long enough.",
+   "source": "Seneca, On the Shortness of Life",
+   "url": "https://en.wikipedia.org/wiki/On_the_Shortness_of_Life"
+  },
+  {
+   "id": "idea-d29-jacobs-eyes",
+   "title": "Safe streets depend on neighbours watching",
+   "body": "Jane Jacobs argued that a city street is safest not because of police or fences but because many ordinary people are around at all hours: shopkeepers, residents on stoops, passers-by. She called this having eyes on the street. Mixed-use neighbourhoods, with homes, shops and cafes together, keep those eyes there. Planners who separated the city into zones of work and housing drained streets of people and, she warned, made them less safe, not more.",
+   "source": "Jane Jacobs, The Death and Life of Great American Cities",
+   "url": "https://en.wikipedia.org/wiki/The_Death_and_Life_of_Great_American_Cities"
+  },
+  {
+   "id": "idea-d29-arendt-banality",
+   "title": "Ordinary people can do terrible things by not thinking",
+   "body": "Hannah Arendt, watching the 1961 trial of Nazi official Adolf Eichmann, expected a monster and found a dull bureaucrat who followed orders and repeated clichés. She called this the banality of evil: great harm can be done by people who simply stop asking what their actions mean. Her warning is not that everyone is wicked, but that thoughtlessness, giving up your own judgement to a system, is dangerous. Thinking for yourself is a moral act.",
+   "source": "Hannah Arendt, Eichmann in Jerusalem",
+   "url": "https://en.wikipedia.org/wiki/Eichmann_in_Jerusalem"
+  },
+  {
+   "id": "idea-d29-sagan-dot",
+   "title": "Earth is a pale blue dot, so be kind",
+   "body": "In 1990 the Voyager 1 spacecraft turned its camera back and photographed Earth as a tiny speck from about six billion kilometres away. Carl Sagan used the image to reflect on how small our world is and how every human who ever lived was on that speck. He argued it underlines our responsibility to be kind to one another and to look after the only home we know. Seen from far enough, our quarrels look small.",
+   "source": "Carl Sagan, Pale Blue Dot",
+   "url": "https://en.wikipedia.org/wiki/Pale_Blue_Dot"
+  },
+  {
+   "id": "idea-d29-taleb-antifragile",
+   "title": "Some things get stronger when shaken",
+   "body": "Nassim Taleb coined antifragile for things that gain from stress and disorder, beyond merely resisting it. Muscles grow when stressed, and airlines improve through each accident investigation. Fragile things, like a glass cup, break under shocks, while robust ones just endure. He argues that over-protecting systems, from economies to children, can leave them brittle, and that small, survivable stresses make them stronger. The practical rule is to seek exposure to limited risks, not to avoid every one.",
+   "source": "Nassim Nicholas Taleb, Antifragile",
+   "url": "https://en.wikipedia.org/wiki/Antifragile"
+  },
+  {
+   "id": "idea-d29-alexander-pattern",
+   "title": "Good places repeat patterns of human need",
+   "body": "Architect Christopher Alexander proposed that good buildings and towns share a pattern language: recurring solutions to recurring needs, such as a window seat, a sunny porch or a street that is also a meeting place. Each pattern pairs a problem with an adaptable response. The idea reached software, where programmers borrowed it to describe reusable designs. Its central claim is that quality emerges from fitting human life, not from an architect's ego.",
+   "source": "Christopher Alexander, A Pattern Language",
+   "url": "https://en.wikipedia.org/wiki/A_Pattern_Language"
+  },
+  {
+   "id": "idea-d29-ricardo-advantage",
+   "title": "Trade helps even when one side is better at everything",
+   "body": "David Ricardo showed that two countries can both gain from trade even if one produces everything more cheaply. What matters is opportunity cost, what each must give up to make something. If each focuses on the goods where its sacrifice is smallest, then swaps, total output rises. His example used English cloth and Portuguese wine. The principle applies equally to people: a brilliant lawyer who types faster than her assistant still gains by handing the typing to her assistant.",
+   "source": "David Ricardo, On the Principles of Political Economy and Taxation",
+   "url": "https://en.wikipedia.org/wiki/Comparative_advantage"
+  },
+  {
+   "id": "idea-d29-montaigne-what-know",
+   "title": "Montaigne asked: what do I know?",
+   "body": "Michel de Montaigne chose the motto 'What do I know?' and wrote essays, a word he popularised, that explored his own thoughts without pretending to certainty. He distrusted dogmatic people and admired how customs differ between cultures, noting that each society calls others barbarous simply for being unfamiliar. His method was honest self-examination, written with humour. The lesson is that doubt, held lightly, makes you more curious and more tolerant.",
+   "source": "Michel de Montaigne, Essays",
+   "url": "https://en.wikipedia.org/wiki/Essays_(Montaigne)"
+  },
+  {
+   "id": "idea-d29-hardin-commons",
+   "title": "Shared resources are easily overused",
+   "body": "Garrett Hardin described a pasture open to all herders. Each gains fully from adding one more animal but shares the cost of overgrazing, so every herder adds more and the pasture is ruined. He called this the tragedy of the commons. It describes fisheries, shared water and the atmosphere. Elinor Ostrom later showed that communities can sometimes avoid the tragedy through their own rules, so the lesson is that shared resources need governance, not that sharing fails.",
+   "source": "Garrett Hardin, The Tragedy of the Commons",
+   "url": "https://en.wikipedia.org/wiki/Tragedy_of_the_commons"
+  },
+  {
+   "id": "idea-d29-borges-library",
+   "title": "Borges imagined a library holding every possible book",
+   "body": "In a short story, Jorge Luis Borges pictured the universe as an endless library of hexagonal rooms holding every possible book of a fixed length, nearly all gibberish. Inhabitants wander searching for the one volume that explains everything, and despair, since meaning drowns in noise. The tale anticipates our age of information overload. Having all knowledge available is no use without a way to find, judge and trust the few pages that matter.",
+   "source": "Jorge Luis Borges, The Library of Babel",
+   "url": "https://en.wikipedia.org/wiki/The_Library_of_Babel"
+  },
+  {
+   "id": "idea-d29-leguin-carrier",
+   "title": "The first tool may have been a bag, not a spear",
+   "body": "Ursula K. Le Guin argued that stories of human origins focus on hunters and weapons, the spear and the hero, when the earliest tool was probably a container: a bag or sling for carrying gathered food and babies. She proposed a carrier-bag theory of fiction, in which a good story gathers many things together instead of driving a single conflict to a kill. It invites us to value stories about holding, nurturing and connecting.",
+   "source": "Ursula K. Le Guin, The Carrier Bag Theory of Fiction",
+   "url": "https://en.wikipedia.org/wiki/Ursula_K._Le_Guin"
+  }
+ ],
+ "unlock": [
+  {
+   "id": "unlock-d29-chip-bill",
+   "title": "US passes AI chip export bill 331-0",
+   "subtitle": "China threatens rare-earth curbs if it becomes law.",
+   "body": "Congress passed an AI chip export bill 331 to 0 on Monday 21 December 2026, and it now awaits President Trump's signature. Reuters reported on 22 December that Beijing is weighing broad new limits on rare earth exports, possibly a full ban, if it is signed. Rare earths are metals needed in phones, electric cars and chips. China's Commerce Ministry said it would take firm countermeasures. It matters to ordinary buyers because both chips and rare earths feed into the price and supply of gadgets.",
+   "source": "Reuters, 22 Dec 2026 (via AI Weekly)",
+   "url": "https://aiweekly.co/ai-news-today/edition/2026-12-23"
+  },
+  {
+   "id": "unlock-d29-cloudflare",
+   "title": "AI hacking calls jumped 3,000%",
+   "subtitle": "Cloudflare says response requests soared since 1 Dec.",
+   "body": "Cloudflare told TechCrunch on 24 December 2026 that calls to its emergency incident response team had jumped 3,000 percent since 1 December. The company, which says it blocks about 190 billion cyber threats a day, links the rise to attackers wiring autonomous AI agents into their methods, letting one person run many campaigns at once. Separately, Microsoft estimated a single AI-driven campaign against 25 bank servers cost only about $30 in computing. For you, it is another reason to use strong, unique passwords and two-step sign-in.",
+   "source": "TechCrunch, 24 Dec 2026 (via AI Weekly)",
+   "url": "https://aiweekly.co/ai-news-today/edition/2026-12-24"
+  },
+  {
+   "id": "unlock-d29-chat-memory",
+   "title": "Chatbots only remember this chat",
+   "subtitle": "Close the chat and, by default, the context is gone.",
+   "body": "A chatbot reads your whole conversation each time it replies, but only up to a limit called its context window, measured in tokens (word pieces). When a chat grows beyond that, the oldest parts drop out. GPT-3, released in 2020, handled about 2,000 tokens; today's systems handle hundreds of thousands. Some apps add a saved memory feature, which you can usually view and delete in settings. If a long chat starts to forget your early instructions, paste a short summary into a new chat.",
+   "source": "OpenAI GPT-3 paper (Brown et al., 2020)",
+   "url": "https://arxiv.org/abs/2005.14165"
+  },
+  {
+   "id": "unlock-d29-translate",
+   "title": "Google Translate covers 243 languages",
+   "subtitle": "110 were added in one go in 2024.",
+   "body": "In June 2024 Google announced its largest ever expansion of Google Translate, adding 110 languages, bringing the total to 243. The new ones were chosen by the number of speakers, and include languages such as Cantonese, Manx and Tamazight. Google said they are spoken by more than 614 million people, about 8 percent of the world's population. It used its PaLM 2 AI model for the expansion. Quality varies for languages with little written material online, so check important translations with a native speaker.",
+   "source": "Google, 'Google Translate adds 110 languages', June 2024",
+   "url": "https://blog.google/products/translate/google-translate-new-languages-2024/"
+  },
+  {
+   "id": "unlock-d29-qr-code",
+   "title": "A QR code can hold 7,089 digits",
+   "subtitle": "Invented in 1994 by Denso Wave to track car parts.",
+   "body": "Masahiro Hara and a team at Denso Wave, a Toyota supplier, invented the QR code in 1994 to track parts in car factories. Quick Response codes can hold up to 7,089 numeric digits, or about 4,296 letters and symbols, far more than a barcode's roughly 20. Their three large corner squares let a camera find the code from any angle, and error correction lets them scan even when up to about 30 percent is damaged. Denso chose not to enforce its patent, which helped them spread.",
+   "source": "Denso Wave",
+   "url": "https://en.wikipedia.org/wiki/QR_code"
+  },
+  {
+   "id": "unlock-d29-bakhshali",
+   "title": "Written zero is ~1,700 years old",
+   "subtitle": "Carbon dating shows a mathematical text from India is far older than thought.",
+   "body": "The Bakhshali manuscript, found in 1881 in a village near Peshawar, in present-day Pakistan, contains hundreds of dots used as placeholder zeros. In 2017 Oxford University's radiocarbon dating placed some of its birch-bark leaves between 224 and 383 CE, centuries older than the earliest zero previously known. The dot there is a placeholder and not yet a true number like Brahmagupta's zero in 628 CE. The manuscript is held at the Bodleian Library, Oxford.",
+   "source": "Bodleian Libraries, Oxford, 2017",
+   "url": "https://en.wikipedia.org/wiki/Bakhshali_manuscript"
+  },
+  {
+   "id": "unlock-d29-refocus-23",
+   "title": "Refocusing takes about 23 minutes",
+   "subtitle": "Gloria Mark's work found interrupted people often switch tasks in between.",
+   "body": "Gloria Mark, a researcher at the University of California, Irvine, observed office workers and found that after an interruption it took on average about 23 minutes and 15 seconds to return to the original task. People often handled two other tasks first. In a 2008 experiment, interrupted people finished faster but reported more stress, frustration and effort. If a task needs deep concentration, silencing notifications for a fixed period can protect it from this hidden cost.",
+   "source": "Mark, Gudith & Klocke, CHI 2008",
+   "url": "https://en.wikipedia.org/wiki/Gloria_Mark"
+  },
+  {
+   "id": "unlock-d29-attention-47",
+   "title": "Screen focus fell to ~47 seconds",
+   "subtitle": "Gloria Mark tracked how long people stay on one screen.",
+   "body": "Gloria Mark's team has measured computer use since 2004. Then, people stayed on a single screen for an average of about 2.5 minutes before switching. By 2012 it was around 75 seconds, and in recent years about 47 seconds. The median is shorter than the average, since a few long stretches skew the numbers. In her book Attention Span, Mark argues that much of the switching is driven by habit and notifications, not by the work itself.",
+   "source": "Gloria Mark, Attention Span, 2023",
+   "url": "https://en.wikipedia.org/wiki/Gloria_Mark"
+  }
+ ],
+ "facts": [
+  {
+   "id": "fact-d29-ai-anthropic-nasdaq",
+   "category": "AI",
+   "title": "Anthropic joins the Nasdaq-100 a month after its IPO",
+   "body": "On 21 December 2026 Anthropic, maker of the Claude chatbot, joined the Nasdaq-100, an index of the 100 biggest non-financial companies on the Nasdaq exchange. It listed in November. Per Reuters, as cited by Daily Tribune, its shares were about 87 percent above their offering price despite a dip, valuing it near $2.07 trillion. OpenAI is reportedly aiming to list in the first half of 2027. It matters because index funds, which many pension and savings plans hold, now automatically own a slice of an AI lab.",
+   "source": "Daily Tribune (citing Reuters), 23 Dec 2026",
+   "url": "https://tribune.net.ph/2026/12/22/openai-anthropic-escalate-ai-arms-race"
+  },
+  {
+   "id": "fact-d29-ai-altman-agency",
+   "category": "AI",
+   "title": "Sam Altman asks for a US agency to cap powerful AI",
+   "body": "On 24 December 2026 OpenAI chief executive Sam Altman wrote on X that the United States should create a federal agency to set limits on the capabilities of the largest AI labs. He said it should apply only to systems reasonably capable of causing catastrophic harm. Altman added that, over time, the rules should keep AI from outranking people so humans stay in control. It matters because a leading AI company is openly asking to be regulated, while lawmakers are drafting their own oversight bills.",
+   "source": "TechCrunch, 24 Dec 2026 (via AI Weekly)",
+   "url": "https://aiweekly.co/ai-news-today/edition/2026-12-24"
+  },
+  {
+   "id": "fact-d29-ai-meta-books-suit",
+   "category": "AI",
+   "title": "Authors say Meta shared 82 TiB of pirated books online",
+   "body": "Court filings in a California lawsuit, reported on 23 December 2026, allege that Meta ran file-sharing software on about 2,000 Amazon cloud servers for 21 months. The authors say it downloaded roughly 333 TiB of books from piracy libraries and uploaded about 82 TiB to other users while doing so. These are allegations, not findings, and Meta has not been shown to have lost. It matters because courts are deciding whether books can be used to teach AI systems, and how the data was obtained may count.",
+   "source": "Tom's Hardware, 23 Dec 2026 (via AI Weekly)",
+   "url": "https://aiweekly.co/ai-news-today/edition/2026-12-23"
+  },
+  {
+   "id": "fact-d29-ai-xerox-rally",
+   "category": "AI",
+   "title": "Xerox stock doubled on bets that AI hacks bring back paper",
+   "body": "Business Insider reported on 24 December 2026 that Xerox shares rose more than 110 percent in five trading days, to about $1.16 on 23 December. Investors are betting that fear of AI-powered cyberattacks will push companies to keep printed backups of key records. Kodak gained about 20 percent in the same stretch after saying on 8 December it would restart microfilm production for the same reason. It shows how worries about AI can move markets in odd directions, and it is a bet, not proof that paper is returning.",
+   "source": "Business Insider, 24 Dec 2026 (via AI Weekly)",
+   "url": "https://aiweekly.co/ai-news-today/edition/2026-12-24"
+  },
+  {
+   "id": "fact-d29-post-it",
+   "category": "Product",
+   "title": "Post-it notes came from a glue that failed",
+   "body": "In 1968 3M chemist Spencer Silver tried to make a super-strong adhesive and made a weak one that stuck lightly and peeled off cleanly. No one knew a use for it for years. In 1974 colleague Art Fry, annoyed that paper bookmarks fell out of his church hymnal, tried the weak glue on them. After test-marketing, 3M launched Post-it notes across the United States in 1980. The lesson for makers is that a result that looks like a failure may simply be waiting for the right problem.",
+   "source": "3M company history",
+   "url": "https://en.wikipedia.org/wiki/Post-it_note"
+  },
+  {
+   "id": "fact-d29-first-digital-camera",
+   "category": "Product",
+   "title": "The first digital camera took 23 seconds a shot",
+   "body": "In 1975 Kodak engineer Steven Sasson built the first digital camera. It weighed about 3.6 kilograms, captured black-and-white images of 0.01 megapixels, and recorded each one to a cassette tape in about 23 seconds. To view a photo he needed a custom playback unit connected to a television. Kodak patented it but mostly kept film as its main business, and rivals later won the digital market. Today's phone cameras have thousands of times as many pixels.",
+   "source": "Wikipedia: Steven Sasson",
+   "url": "https://en.wikipedia.org/wiki/Steven_Sasson"
+  },
+  {
+   "id": "fact-d29-lego-compatible",
+   "category": "Product",
+   "title": "A 1958 Lego brick still clicks onto today's bricks",
+   "body": "The modern Lego brick, with tubes underneath that grip the studs on another brick, was patented in 1958 by the Danish company. It was designed with tight tolerances, around a few hundredths of a millimetre, so bricks hold together but can be pulled apart. As a result, bricks made decades ago still connect to ones made today. Keeping a product compatible for over 60 years is rare in consumer goods, and it is a big reason people keep and pass down their collections.",
+   "source": "Wikipedia: Lego",
+   "url": "https://en.wikipedia.org/wiki/Lego"
+  },
+  {
+   "id": "fact-d29-nintendo-cards",
+   "category": "Business & startups",
+   "title": "Nintendo began in 1889 making playing cards",
+   "body": "Nintendo was founded on 23 September 1889 in Kyoto by Fusajiro Yamauchi, who made handmade hanafuda, Japanese flower-themed playing cards. The company stayed in cards for decades, then tried taxis, instant rice and a hotel business in the 1960s with little success. It moved into toys and then electronic games in the 1970s, and its Famicom console arrived in 1983. It is a reminder that a firm can last well over a century by changing what it sells while keeping its craft.",
+   "source": "Nintendo corporate history (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Nintendo"
+  },
+  {
+   "id": "fact-d29-nokia-paper",
+   "category": "Business & startups",
+   "title": "Nokia started in 1865 as a paper mill",
+   "body": "Nokia was founded in 1865 by mining engineer Fredrik Idestam, who opened a wood-pulp paper mill in southern Finland and later moved it near the Nokianvirta river, which gave the firm its name. Over the next century the company made rubber boots, cables and tyres before moving into electronics. By the late 1990s it was the world's largest mobile phone maker. Its history shows that companies can reinvent themselves several times, but also that a leader in one era can still be overtaken in the next.",
+   "source": "Wikipedia: Nokia",
+   "url": "https://en.wikipedia.org/wiki/Nokia"
+  },
+  {
+   "id": "fact-d29-instagram-burbn",
+   "category": "Business & startups",
+   "title": "Instagram began as a cluttered app called Burbn",
+   "body": "Instagram's founders Kevin Systrom and Mike Krieger first built Burbn, a check-in app with many features. They noticed users mainly liked sharing photos, so they cut everything else and relaunched as Instagram in October 2010. It reached one million users in about two months. In April 2012 Facebook agreed to buy it for about $1 billion when it had only 13 employees. Founders call changing direction after watching real users a pivot, and here it was the whole story.",
+   "source": "Wikipedia: Instagram",
+   "url": "https://en.wikipedia.org/wiki/Instagram"
+  },
+  {
+   "id": "fact-d29-un-veto",
+   "category": "Geopolitics",
+   "title": "Only five countries hold a veto at the UN Security Council",
+   "body": "The UN Security Council has 15 members, but five hold permanent seats and the power to veto any substantive resolution: China, France, Russia, the United Kingdom and the United States. They are the main victors of the Second World War, and the arrangement dates from the UN Charter of 1945. The other ten seats rotate every two years among elected countries, which have no veto. A single veto from any permanent member is enough to block action, which is why the council often stalls on disputes involving them.",
+   "source": "United Nations Charter, Article 27",
+   "url": "https://en.wikipedia.org/wiki/United_Nations_Security_Council"
+  },
+  {
+   "id": "fact-d29-nato-article5",
+   "category": "Geopolitics",
+   "title": "NATO's mutual-defence clause was used once, after 9/11",
+   "body": "Article 5 of the North Atlantic Treaty, signed in 1949, says an armed attack on one member is an attack on all. It has been formally invoked only once: on 12 September 2001, the day after the attacks on New York and Washington. Allies then sent surveillance aircraft to patrol American skies and later took part in operations in Afghanistan. Each member decides for itself what action it considers necessary, so the clause does not automatically mean sending troops.",
+   "source": "North Atlantic Treaty, Article 5",
+   "url": "https://en.wikipedia.org/wiki/Article_5_of_the_North_Atlantic_Treaty"
+  },
+  {
+   "id": "fact-d29-antarctic-treaty",
+   "category": "Geopolitics",
+   "title": "Antarctica is governed by a 1959 treaty banning military use",
+   "body": "The Antarctic Treaty was signed on 1 December 1959 by 12 countries and took effect in 1961. It reserves the continent for peaceful purposes, bans military bases and weapons tests, and supports free scientific research. Existing territorial claims by seven nations were put on hold, not settled. A 1991 protocol added a ban on mining for 50 years. More than 50 countries have now joined, making it one of the longest-running pieces of cooperation between rival powers.",
+   "source": "Antarctic Treaty Secretariat",
+   "url": "https://en.wikipedia.org/wiki/Antarctic_Treaty_System"
+  },
+  {
+   "id": "fact-d29-habit-66-days",
+   "category": "Habits",
+   "title": "Forming a habit took 66 days on average in one study",
+   "body": "In a 2009 study at University College London, led by Phillippa Lally, 96 volunteers picked a daily behaviour, such as eating fruit or taking a walk, and tracked how automatic it felt. The average time to reach a plateau of automaticity was 66 days, but individuals ranged from 18 to 254 days. Simpler habits formed faster. The popular claim that it takes 21 days has no support in this research, so expect a couple of months, with wide variation from person to person.",
+   "source": "Lally et al., European Journal of Social Psychology, 2009",
+   "url": "https://en.wikipedia.org/wiki/Habit_(psychology)"
+  },
+  {
+   "id": "fact-d29-if-then-plans",
+   "category": "Habits",
+   "title": "If-then plans make people more likely to follow through",
+   "body": "In 2006 psychologists Peter Gollwitzer and Paschal Sheeran combined results from 94 studies of what they call implementation intentions: plans in the form 'If situation X happens, then I will do Y'. Across more than 8,000 participants, people who made such plans were much more likely to reach their goals than those who only set an intention, with a medium-to-large effect. An example is 'If it is 7 pm, I will put on my running shoes'. The trigger turns a vague wish into a specific cue.",
+   "source": "Gollwitzer & Sheeran, Advances in Experimental Social Psychology, 2006",
+   "url": "https://en.wikipedia.org/wiki/Implementation_intention"
+  },
+  {
+   "id": "fact-d29-habit-miss-a-day",
+   "category": "Habits",
+   "title": "Missing a single day barely hurt habit formation",
+   "body": "The same 2009 UCL habit study found that missing one opportunity to perform a new behaviour did not noticeably damage the process of forming a habit. Volunteers who skipped a day tended to pick up again with automaticity continuing to grow. What did matter was long gaps and giving up. So a slip is not evidence that a routine has failed. The more useful rule, based on this evidence, is to carry on the next day instead of restarting from zero or abandoning the habit.",
+   "source": "Lally et al., European Journal of Social Psychology, 2009",
+   "url": "https://en.wikipedia.org/wiki/Habit_(psychology)"
+  },
+  {
+   "id": "fact-d29-pomodoro",
+   "category": "Productivity",
+   "title": "The Pomodoro method is named after a tomato-shaped timer",
+   "body": "In the late 1980s Italian university student Francesco Cirillo struggled to concentrate and used a tomato-shaped kitchen timer to work in short bursts. His method splits work into 25-minute blocks, called pomodoros, separated by 5-minute breaks, with a longer break after four blocks. Pomodoro is Italian for tomato. It has been widely adopted by students and office workers. Its appeal is that a small, fixed time box makes starting easier and gives a clear end point, not that 25 minutes has a scientific basis.",
+   "source": "Francesco Cirillo, The Pomodoro Technique",
+   "url": "https://en.wikipedia.org/wiki/Pomodoro_Technique"
+  },
+  {
+   "id": "fact-d29-parkinsons-law",
+   "category": "Productivity",
+   "title": "Parkinson's law began as a joke about bureaucracy",
+   "body": "In November 1955 The Economist published an essay by historian C. Northcote Parkinson that opened with the line 'Work expands so as to fill the time available for its completion.' He used it to satirise bureaucracy, noting that the British Admiralty's staff grew even as the Royal Navy shrank. It was a joke built on real figures, and it stuck because people recognise it from their own lives: a task given a week takes a week. Setting a shorter deadline is the usual remedy.",
+   "source": "C. Northcote Parkinson, The Economist, 1955",
+   "url": "https://en.wikipedia.org/wiki/Parkinson%27s_law"
+  },
+  {
+   "id": "fact-d29-pareto-80-20",
+   "category": "Productivity",
+   "title": "The 80/20 rule started with who owned Italian land",
+   "body": "In 1896 Italian economist Vilfredo Pareto observed that about 80 percent of the land in Italy was owned by roughly 20 percent of the people. Later writers, notably management thinker Joseph Juran in the 1940s, generalised it into the Pareto principle: a minority of causes often produces a majority of results. The 80 and 20 are not exact laws of nature, and the true split varies. As a habit of mind it is useful, because it prompts you to ask which few tasks create most of the value.",
+   "source": "Vilfredo Pareto, Cours d'économie politique, 1896",
+   "url": "https://en.wikipedia.org/wiki/Pareto_principle"
+  },
+  {
+   "id": "fact-d29-helvetica",
+   "category": "Design",
+   "title": "Helvetica was first called Neue Haas Grotesk",
+   "body": "In 1957 Swiss designer Max Miedinger, working with Eduard Hoffmann at the Haas type foundry in Münchenstein, created a clean sans-serif typeface named Neue Haas Grotesk. Its German parent company renamed it Helvetica in 1960, after the Latin name for Switzerland, to help it sell abroad. It became one of the most used fonts in the world, appearing in signs, logos and transit systems. A documentary, Helvetica, was released in 2007 to mark its 50th anniversary.",
+   "source": "Wikipedia: Helvetica",
+   "url": "https://en.wikipedia.org/wiki/Helvetica"
+  },
+  {
+   "id": "fact-d29-tube-map",
+   "category": "Design",
+   "title": "The London Tube map was drawn by an electrical draughtsman",
+   "body": "In 1931 Harry Beck, a draughtsman who worked on circuit diagrams for the London Underground, realised that passengers underground care about the order of stations and connections, not the true distances. He drew lines as straight verticals, horizontals and 45-degree diagonals, like an electrical diagram. The company first rejected the design as too radical, then printed a small test run in 1933, and it proved popular. Most metro maps worldwide now follow his approach.",
+   "source": "Transport for London Museum (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Tube_map"
+  },
+  {
+   "id": "fact-d29-comic-sans",
+   "category": "Design",
+   "title": "Comic Sans was designed in 1994 for a talking cartoon dog",
+   "body": "Vincent Connare, a typographer at Microsoft, created Comic Sans in 1994 after seeing a beta version of the program Microsoft Bob, in which a cartoon dog spoke in speech bubbles set in the formal Times New Roman. He thought a casual, comic-book-style lettering would fit better. The font was drawn by hand with a mouse, and it shipped with Windows 95 Plus Pack in 1995. Though it is widely mocked, its irregular letter shapes are often said to help some readers with dyslexia.",
+   "source": "Wikipedia: Comic Sans",
+   "url": "https://en.wikipedia.org/wiki/Comic_Sans"
+  },
+  {
+   "id": "fact-d29-rule-of-72",
+   "category": "Money",
+   "title": "The rule of 72 estimates how fast money doubles",
+   "body": "To estimate how long money takes to double, divide 72 by the annual rate of growth. At 6 percent a year it takes about 12 years; at 9 percent, about 8 years. The shortcut is an approximation, but it is accurate within a small margin for rates between about 5 and 10 percent. It works for anything that compounds, including debt: a loan charging 24 percent a year on an unpaid balance doubles in about 3 years if nothing is paid.",
+   "source": "Luca Pacioli, Summa de arithmetica, 1494 (earliest known mention)",
+   "url": "https://en.wikipedia.org/wiki/Rule_of_72"
+  },
+  {
+   "id": "fact-d29-inflation-halves",
+   "category": "Money",
+   "title": "At 3% inflation, prices double in about 24 years",
+   "body": "Inflation is the rise in prices over time, so the same money buys less. Using the rule of 72, a steady rate of 3 percent a year means prices double in about 24 years, so a sum that buys a bag of groceries today would buy only about half as much then. At 7 percent, prices double in about 10 years. This is why savings that earn less interest than the inflation rate lose buying power even though the number in the account grows.",
+   "source": "Rule of 72 applied to inflation; Bureau of Labor Statistics CPI definitions",
+   "url": "https://en.wikipedia.org/wiki/Inflation"
+  },
+  {
+   "id": "fact-d29-deposit-insurance",
+   "category": "Money",
+   "title": "US bank deposits are insured up to $250,000",
+   "body": "In the United States the Federal Deposit Insurance Corporation, created in 1933 after thousands of banks failed in the Great Depression, insures deposits at member banks. Since 2008 the standard limit has been $250,000 per depositor, per insured bank, per ownership category. If a covered bank fails, the FDIC pays depositors back, usually within a few days. It was designed so people do not rush to withdraw their savings. Other countries have similar schemes with different limits, so check your own.",
+   "source": "FDIC",
+   "url": "https://en.wikipedia.org/wiki/Federal_Deposit_Insurance_Corporation"
+  },
+  {
+   "id": "fact-d29-trolley-problem",
+   "category": "Philosophy",
+   "title": "The trolley problem began in a 1967 abortion essay",
+   "body": "Philosopher Philippa Foot introduced the trolley problem in a 1967 paper on the ethics of abortion and the doctrine of double effect. A runaway trolley will kill five people unless you divert it to a track where it kills one. Most people say divert; most say not to push a man off a bridge to stop it, even though the numbers are the same. Judith Jarvis Thomson later added the bridge version. It is a thought experiment about the difference between doing and allowing harm.",
+   "source": "Philippa Foot, 'The Problem of Abortion and the Doctrine of the Double Effect', 1967",
+   "url": "https://en.wikipedia.org/wiki/Trolley_problem"
+  },
+  {
+   "id": "fact-d29-ship-of-theseus",
+   "category": "Philosophy",
+   "title": "The Ship of Theseus asks if parts change identity",
+   "body": "The Greek writer Plutarch, around 100 CE, described the ship of the hero Theseus, kept in Athens for centuries and repaired by replacing planks as they rotted. Philosophers asked whether it was still the same ship once every plank was new. Thomas Hobbes later added a twist: if someone rebuilt a ship from the discarded planks, which one is the original? The puzzle matters for people too, since nearly all cells in the body are replaced over years, yet we regard ourselves as the same person.",
+   "source": "Plutarch, Life of Theseus",
+   "url": "https://en.wikipedia.org/wiki/Ship_of_Theseus"
+  },
+  {
+   "id": "fact-d29-socrates-wrote-nothing",
+   "category": "Philosophy",
+   "title": "Socrates never wrote anything down",
+   "body": "Socrates, who taught in Athens in the 400s BCE, left no writings. What we know of him comes mainly from his student Plato's dialogues, the soldier Xenophon's memoirs, and the playwright Aristophanes, who mocked him in a comedy. He was tried and executed in 399 BCE on charges of impiety and corrupting the young. Because the sources differ, scholars debate how far Plato's Socrates is the real man, a puzzle known as the Socratic problem.",
+   "source": "Plato, Apology; Xenophon, Memorabilia",
+   "url": "https://en.wikipedia.org/wiki/Socrates"
+  },
+  {
+   "id": "fact-d29-a440",
+   "category": "Music",
+   "title": "Orchestras tune to 440 hertz because of a 1939 conference",
+   "body": "In 1939 an international conference in London recommended that the note A above middle C be set at 440 vibrations per second, and the International Organization for Standardization adopted it as ISO 16 in 1955. Before then pitch varied widely: in the 1700s some orchestras tuned well below it, and in the 1800s some tuned higher. A shared standard lets instruments from different makers play together. Many European orchestras today actually tune slightly higher, around 442, for a brighter sound.",
+   "source": "ISO 16 (1955); 1939 London conference",
+   "url": "https://en.wikipedia.org/wiki/A440_(pitch_standard)"
+  },
+  {
+   "id": "fact-d29-beethoven-ninth",
+   "category": "Music",
+   "title": "Beethoven was nearly deaf at his Ninth's premiere",
+   "body": "Ludwig van Beethoven's Ninth Symphony premiered in Vienna on 7 May 1824. By then he was almost completely deaf and could not hear the orchestra or the applause. According to accounts, a singer turned him round so he could see the audience cheering. The finale sets Friedrich Schiller's poem 'Ode to Joy' for a choir, the first time a major composer used voices in a symphony. Its theme was adopted as the anthem of the European Union in 1985.",
+   "source": "Wikipedia: Symphony No. 9 (Beethoven)",
+   "url": "https://en.wikipedia.org/wiki/Symphony_No._9_(Beethoven)"
+  },
+  {
+   "id": "fact-d29-lp-1948",
+   "category": "Music",
+   "title": "The LP launched in 1948 with ~22 minutes a side",
+   "body": "On 21 June 1948 Columbia Records unveiled the 12-inch long-playing record, spinning at 33⅓ revolutions a minute, with up to roughly 22 minutes of music per side. Earlier 78 rpm discs held only about three to five minutes, so classical works had to be split over several discs. The longer format helped create the album as an art form, as artists could now plan a whole side. The 45 rpm single, from RCA, followed in 1949.",
+   "source": "Columbia Records / Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/LP_record"
+  },
+  {
+   "id": "fact-d29-mona-lisa-theft",
+   "category": "Art",
+   "title": "The Mona Lisa became world famous after it was stolen",
+   "body": "On 21 August 1911 Vincenzo Peruggia, an Italian who had worked at the Louvre, took the Mona Lisa from the wall of the Paris museum. It was missing for over two years while newspapers around the world covered the story, turning a respected painting into a global celebrity. In late 1913 Peruggia tried to sell it to an art dealer in Florence and was arrested. The painting returned to the Louvre in 1914. Today it draws millions of visitors a year.",
+   "source": "Wikipedia: Mona Lisa",
+   "url": "https://en.wikipedia.org/wiki/Mona_Lisa"
+  },
+  {
+   "id": "fact-d29-guggenheim-bilbao",
+   "category": "Art",
+   "title": "A Frank Gehry museum revived the Spanish city of Bilbao",
+   "body": "The Guggenheim Museum Bilbao, designed by Frank Gehry, opened in October 1997. Its curving, titanium-clad forms drew visitors from around the world to a Basque port city that had been hit by the decline of heavy industry. It attracted about 1.3 million visitors in its first year, far above forecasts, and the surge in tourism inspired the phrase the Bilbao effect. Other cities have tried to copy it, with mixed results, since architecture alone rarely transforms an economy.",
+   "source": "Wikipedia: Guggenheim Museum Bilbao",
+   "url": "https://en.wikipedia.org/wiki/Guggenheim_Museum_Bilbao"
+  },
+  {
+   "id": "fact-d29-honey-never-spoils",
+   "category": "Food",
+   "title": "Honey can last for thousands of years",
+   "body": "Honey is very low in water and acidic, and bees add an enzyme that produces small amounts of hydrogen peroxide, so bacteria and mould struggle to grow in it. Archaeologists have reported edible-looking honey in ancient Egyptian tombs thousands of years old, though whether it was truly safe to eat is hard to confirm. In practice sealed honey keeps indefinitely, but it may crystallise, which is harmless and can be reversed by warming gently. Never give honey to babies under one year because of botulism risk.",
+   "source": "National Honey Board / Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Honey"
+  },
+  {
+   "id": "fact-d29-ketchup-fish-sauce",
+   "category": "Food",
+   "title": "Ketchup began as a fermented fish sauce from southern China",
+   "body": "The word ketchup is thought to come from kê-tsiap, a term in the Hokkien language of Fujian for a fermented fish sauce. British traders met it in Southeast Asia in the 1600s and brought it home, where cooks recreated it with mushrooms, walnuts and anchovies. Tomatoes were added in the early 1800s in the United States, and sugar and vinegar made it the sweet condiment of today. H. J. Heinz began selling his tomato version in 1876.",
+   "source": "Oxford English Dictionary / Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Ketchup"
+  },
+  {
+   "id": "fact-d29-marathon-26-2",
+   "category": "Sport",
+   "title": "The marathon is 26.2 miles because of a royal view in 1908",
+   "body": "Early modern Olympic marathons were about 25 miles. At the 1908 London Games, the course was set to start at Windsor Castle so the royal children could watch, and finish in front of the royal box in the Olympic stadium. That came to 26 miles 385 yards, or about 42.2 kilometres. The distance was formally standardised by the International Association of Athletics Federations in 1921. The name recalls the legend of a messenger running from Marathon to Athens in 490 BCE.",
+   "source": "IAAF / Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Marathon"
+  },
+  {
+   "id": "fact-d29-naismith",
+   "category": "Sport",
+   "title": "Basketball was invented with 13 rules and peach baskets",
+   "body": "In December 1891 James Naismith, a physical education teacher in Springfield, Massachusetts, was asked to create an indoor game for winter. He wrote 13 rules and nailed two peach baskets to the balcony railings, about 10 feet high. Players had to retrieve the ball by hand after each score, since the baskets still had bottoms. Open-bottomed nets came later. The game reached the Olympics as a medal sport in 1936, and Naismith attended.",
+   "source": "Wikipedia: James Naismith",
+   "url": "https://en.wikipedia.org/wiki/James_Naismith"
+  },
+  {
+   "id": "fact-d29-kitty-genovese",
+   "category": "Psychology",
+   "title": "The Kitty Genovese bystander story was exaggerated",
+   "body": "In 1964 a New York Times article reported that 38 witnesses watched Kitty Genovese be murdered in Queens and did nothing. It inspired research on the bystander effect, the finding that people are less likely to help when others are present. Later investigations showed the account was inflated: far fewer people saw the attack, and some did call for help. The lab studies of the bystander effect by John Darley and Bibb Latané in 1968 remain valid, but the story used to illustrate them was not accurate.",
+   "source": "Manning, Levine & Collins, American Psychologist, 2007",
+   "url": "https://en.wikipedia.org/wiki/Murder_of_Kitty_Genovese"
+  },
+  {
+   "id": "fact-d29-anchoring",
+   "category": "Psychology",
+   "title": "A random number can sway your guesses",
+   "body": "In a 1974 experiment, Amos Tversky and Daniel Kahneman spun a wheel rigged to land on either 10 or 65 and then asked people to estimate the percentage of African countries in the United Nations. Those who saw 10 gave a median guess of 25 percent, while those who saw 65 guessed 45 percent. The effect, called anchoring, shows that even irrelevant numbers pull estimates toward them. It is one reason first prices in negotiations carry so much weight.",
+   "source": "Tversky & Kahneman, Science, 1974",
+   "url": "https://en.wikipedia.org/wiki/Anchoring_effect"
+  },
+  {
+   "id": "fact-d29-venus-day",
+   "category": "Space",
+   "title": "A day on Venus is longer than its year",
+   "body": "Venus spins very slowly, and backwards compared with most planets. One full rotation takes about 243 Earth days, while it circles the Sun in about 225 Earth days. So a Venusian day lasts longer than its year. Because of the retrograde spin, the Sun there would rise in the west and set in the east, though thick clouds mean you could never see it. The surface is about 465 degrees Celsius, hot enough to melt lead.",
+   "source": "NASA Solar System Exploration",
+   "url": "https://en.wikipedia.org/wiki/Venus"
+  },
+  {
+   "id": "fact-d29-voyager-1",
+   "category": "Space",
+   "title": "Voyager 1 entered interstellar space in 2012",
+   "body": "NASA launched Voyager 1 on 5 September 1977 to study Jupiter and Saturn, and it kept going. In August 2012 its instruments detected a jump in charged particle density showing it had crossed the heliopause, the edge of the Sun's bubble of particles, and entered interstellar space. It is the farthest human-made object from Earth, at more than 24 billion kilometres in the mid-2020s. Radio signals now take over 22 hours to reach it. It carries a golden record of Earth's sounds.",
+   "source": "NASA Jet Propulsion Laboratory",
+   "url": "https://en.wikipedia.org/wiki/Voyager_1"
+  },
+  {
+   "id": "fact-d29-octopus-hearts",
+   "category": "Biology",
+   "title": "An octopus has three hearts and blue blood",
+   "body": "Octopuses have three hearts: two pump blood through the gills, and a third sends it around the rest of the body. The main heart actually stops beating when the animal swims, which may be why they prefer crawling and tire easily when swimming. Their blood contains copper-based hemocyanin instead of iron-based haemoglobin, which turns it blue and carries oxygen better in cold, low-oxygen water. They also have nine brains in a loose sense: a central brain plus a small cluster of nerve cells in each arm.",
+   "source": "Smithsonian Ocean / Wikipedia",
+   "url": "https://en.wikipedia.org/wiki/Octopus"
+  },
+  {
+   "id": "fact-d29-dna-99-9",
+   "category": "Biology",
+   "title": "Any two humans share about 99.9% of their DNA",
+   "body": "The human genome contains around three billion base pairs, the chemical letters of DNA. Comparing two people, the sequences are about 99.9 percent identical, so the differences account for only about one letter in a thousand, or a few million positions. That small fraction explains differences in traits and in disease risk. We also share around 98 to 99 percent of our DNA with chimpanzees, depending on how differences are counted. It shows how much of biology is common ground.",
+   "source": "National Human Genome Research Institute",
+   "url": "https://en.wikipedia.org/wiki/Human_genome"
+  },
+  {
+   "id": "fact-d29-brahmagupta-zero",
+   "category": "Maths",
+   "title": "Brahmagupta wrote the rules for zero in 628 CE",
+   "body": "The Indian mathematician Brahmagupta wrote the Brahmasphutasiddhanta in 628 CE, in which he treats zero as a number and sets out rules for arithmetic with it: a number plus zero is itself, and a number minus itself is zero. He also gave rules for negative numbers, treating them as debts. He struggled with dividing by zero and got it wrong. The Hindu-Arabic numerals that grew from this work reached Europe through Arabic books and replaced Roman numerals for calculation.",
+   "source": "Brahmagupta, Brahmasphutasiddhanta, 628 CE",
+   "url": "https://en.wikipedia.org/wiki/Brahmagupta"
+  },
+  {
+   "id": "fact-d29-four-colour",
+   "category": "Maths",
+   "title": "Computers first helped prove a major theorem in 1976",
+   "body": "The four colour theorem says any map can be coloured with just four colours so no touching regions share one. It was first posed in 1852. In 1976 Kenneth Appel and Wolfgang Haken at the University of Illinois proved it by having a computer check 1,936 special configurations, which took over 1,000 hours. Some mathematicians objected that no human could check the proof. A shorter computer proof in 1997, and a fully machine-verified one in 2005, settled doubts.",
+   "source": "Appel & Haken, 1976",
+   "url": "https://en.wikipedia.org/wiki/Four_color_theorem"
+  },
+  {
+   "id": "fact-d29-morris-worm",
+   "category": "Security",
+   "title": "The first big internet worm struck in 1988",
+   "body": "On 2 November 1988 Cornell graduate student Robert Tappan Morris released a self-copying program onto the early internet. A bug made it re-infect machines repeatedly, slowing them to a crawl. It hit an estimated 6,000 computers, around a tenth of the roughly 60,000 then connected. Morris was the first person convicted under the US Computer Fraud and Abuse Act and received probation and a fine. The incident led to the creation of the first computer emergency response team at Carnegie Mellon.",
+   "source": "Wikipedia: Morris worm",
+   "url": "https://en.wikipedia.org/wiki/Morris_worm"
+  },
+  {
+   "id": "fact-d29-caesar-cipher",
+   "category": "Security",
+   "title": "The Caesar cipher shifts letters by three places",
+   "body": "The Roman writer Suetonius, around 120 CE, reported that Julius Caesar protected private letters by replacing each letter with the one three places further along the alphabet, so A became D. This simple scheme is still called the Caesar cipher. It has only 25 useful keys, so anyone can crack it by trying them all, or by counting letter frequencies, a method first described by the Arab scholar Al-Kindi in the 9th century. It shows why modern encryption uses vast numbers of possible keys.",
+   "source": "Suetonius, Life of Julius Caesar",
+   "url": "https://en.wikipedia.org/wiki/Caesar_cipher"
+  },
+  {
+   "id": "fact-d29-oed-70-years",
+   "category": "Language & culture",
+   "title": "The first Oxford English Dictionary took 70 years",
+   "body": "The Philological Society of London started the project that became the Oxford English Dictionary in 1857. Editor James Murray led it from 1879, with volunteers mailing in millions of quotation slips showing how words were used. The first complete edition was finished in 1928, 71 years after the start, in 10 volumes covering over 400,000 words. Today the dictionary is online and updated several times a year, and it shows each word's history by quoting the earliest known uses.",
+   "source": "Oxford University Press",
+   "url": "https://en.wikipedia.org/wiki/Oxford_English_Dictionary"
+  }
+ ]
+}
