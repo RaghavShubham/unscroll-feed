@@ -1953,5 +1953,72 @@
     "url": "https://en.wikipedia.org/wiki/Switching_barriers"
    }
   ]
+ },
+ {
+  "day": 30,
+  "title": "Pricing AI products · Your next 30 days",
+  "topics": [
+   "Pricing AI products",
+   "Your next 30 days"
+  ],
+  "cards": [
+   {
+    "title": "Why AI apps cost money to run",
+    "body": "Every time you ask a chatbot a question, a computer in a data centre does real work, and that costs the company electricity and hardware. Unlike a normal app, where an extra user costs almost nothing, an extra question costs a little each time. This is why many AI tools cap how much you can use for free, slow down at busy times, or keep the best features for paying customers. The price tag reflects work being done, not just software."
+   },
+   {
+    "title": "The common price tags you'll meet",
+    "body": "Most AI products are priced in a few ways. Free plans with limits let you try them. A monthly subscription gives you more use for a fixed amount, with some premium plans costing far more for heavy users. Businesses often pay per use, based on how much text the AI reads and writes. Knowing which kind you have helps you spot why a tool suddenly stops working: you may have hit your plan's cap."
+   },
+   {
+    "title": "Free versus paid: what actually changes",
+    "body": "Paid plans usually give you more messages, access to the newest or strongest models, longer files, and extra features such as saving logins or running tasks while you are away. They rarely make the AI more honest. A paid chatbot can still make things up. Before paying, ask whether you hit the free limit often, and whether the extra feature saves you real time. If not, the free version may be enough."
+   },
+   {
+    "title": "Watch for the hidden costs",
+    "body": "Cheap or free can cost you in other ways. Some services use your conversations to improve their systems unless you switch that off, and some show ads. Prices can also change, and the tool you rely on may add limits later. If you build a habit or a business around one product, keep copies of your own work somewhere else, and check the privacy settings once, so a pricing change does not trap you."
+   },
+   {
+    "title": "Your next 30 days: pick two habits",
+    "body": "Learning to use AI well is mostly practice. For the next month, choose two repeatable habits. One could be asking a chatbot to explain something you read, and the other checking one of its claims against a trusted source. Small, regular use teaches you what it does well, where it slips, and how to word requests. Ten minutes a day beats an occasional long session."
+   },
+   {
+    "title": "Keep a short log of what worked",
+    "body": "Create a note where you save the requests that gave you good answers, and a line about when the AI got it wrong. After a few weeks this log becomes your personal guide: which tasks to hand over, which to double-check, and which to do yourself. Writing down mistakes is especially useful, because it trains your eye for the kinds of errors, such as invented facts or confident wrong numbers."
+   },
+   {
+    "title": "Set your safety rules now",
+    "body": "Decide in advance what you will never share with a chatbot: passwords, bank details, other people's private information, and medical or legal records you would not want stored. Be careful with tools that can act for you, like signing in to accounts. This week a Spanish bank banned customers from handing passwords to AI agents. Start with low-risk tasks and give any assistant only the access it needs."
+   },
+   {
+    "title": "Stay current without the noise",
+    "body": "AI news moves quickly, but you do not need to follow all of it. Pick one or two reliable sources, and skim them weekly. Ask of each story: does this change what I can do, what it costs, or what it risks? If not, skip it. Repeat the habits from this course monthly. Understanding the basics, such as that chatbots predict text and can be wrong, will outlast any single product or price change."
+   }
+  ],
+  "quiz": {
+   "q": "Your free chatbot suddenly stops answering for a few hours. What is the most likely reason?",
+   "options": [
+    "It was deleted",
+    "You hit the plan's usage limit",
+    "It learned your password",
+    "The internet is broken worldwide"
+   ],
+   "answer": 1
+  },
+  "tryIt": "Open the pricing page of one AI tool you use and write down three things: what the free plan limits, what the paid plan adds, and one thing you would never share with it. Then decide, in one sentence, whether upgrading would save you real time. About 10 minutes.",
+  "readMore": [
+   {
+    "title": "Freemium (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Freemium"
+   },
+   {
+    "title": "Subscription business model (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Subscription_business_model"
+   },
+   {
+    "title": "Artificial intelligence (Wikipedia)",
+    "url": "https://en.wikipedia.org/wiki/Artificial_intelligence"
+   }
+  ]
  }
 ]
