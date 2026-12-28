@@ -1,7 +1,7 @@
 {
  "version": 1,
- "date": "2026-12-27",
- "generatedAt": "2026-12-27T00:39:44Z",
+ "date": "2026-12-28",
+ "generatedAt": "2026-12-28T00:39:51Z",
  "lesson": {
   "day": 30,
   "title": "Pricing AI products · Your next 30 days",
@@ -71,577 +71,577 @@
  },
  "hn": [
   {
-   "id": 51062875,
-   "title": "Frontier AI arrives in laptop-sized open models approximately 11 months later",
-   "url": "https://epoch.ai/data-insights/laptop-open-models-eci-gap",
-   "hnUrl": "https://news.ycombinator.com/item?id=51062875",
-   "points": 741,
-   "why": "AI: a research group says free chatbots you can run on your own laptop now match last year's paid cloud ones, and readers argued hard about it.",
-   "summary": "Epoch AI, a nonprofit that tracks AI progress, measured how long it takes for the best free, downloadable chatbot models small enough to run on a 48GB MacBook Pro to reach the ability of the top paid cloud models. Since January 2024 the answer averages 11.2 months. The latest example is Meta's Muse Glimmer 1.5, released 18 December 2026. In practice, that means a person with a good laptop can run coding helpers privately, without sending anything to a company's servers. Commenters pushed back: several said small models still lose track of long tasks, get stuck in loops, and fall short of the best paid ones, and that laptop memory prices limit who can try it."
+   "id": 51074546,
+   "title": "Pulling Up the Ladder, Locking Down the Future",
+   "url": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
+   "hnUrl": "https://news.ycombinator.com/item?id=51074546",
+   "points": 933,
+   "why": "AI: a developer argues the big AI labs are locking out competitors, and the discussion became heated.",
+   "summary": "A software developer wrote that AI companies like Anthropic and OpenAI are 'pulling up the ladder behind them'. His complaint: under the banner of safety, they are blocking uses such as training new AI models with theirs, and keeping the least restricted versions for approved partners. He compares it to a chip maker shutting down a computer used for chip design. He says a few private firms should not decide what knowledge is allowed. Commenters pushed back, saying independence from any one provider, by being ready to switch, matters more than equality, while others worried research may soon need a job at a few firms."
   },
   {
-   "id": 51066416,
-   "title": "UK Pirate Radio – Archive of British pirate radio stations",
-   "url": "https://ukpirateradio.co.uk/",
-   "hnUrl": "https://news.ycombinator.com/item?id=51066416",
-   "points": 116,
-   "why": "Tech: a free online archive of illegal British radio stations from the 1960s to the 2000s is getting a nostalgia rush.",
-   "summary": "UK Pirate Radio is a free website that archives recordings and details of about 1,400 unlicensed British radio stations, from the 1960s ships anchored off the coast to the tower-block stations of the rave and grime eras. Visitors can browse by station, city, DJ or frequency, hear a new 'tape of the day' each midnight UK time, play a quiz, and read listening guides, including the day in August 1967 when the offshore station Big L signed off. Commenters shared memories of tuning in on homemade antennas, recommended the colourful life story of Radio Caroline DJ Chris Cary, and linked favourite tapes. It shows how fans can preserve cultural history that no official archive kept."
+   "id": 51075712,
+   "title": "JSON Huang: an algorithm for parsing JSON on GPUs",
+   "url": "http://chunkofcoal.com/posts/gpu-json/",
+   "hnUrl": "https://news.ycombinator.com/item?id=51075712",
+   "points": 436,
+   "why": "Tech: a programmer shows how to read a common data format on a graphics chip, and everyone loved the pun in the name.",
+   "summary": "JSON is the text format apps use to send data to each other, and reading it is normally done one character at a time because what a comma means depends on what came before it. This blog post, the first in a series, shows how to split that work across the thousands of small workers on a graphics chip (GPU) by turning it into steps that can run side by side, such as first marking which characters are inside quotes. The author plans benchmarks against the fastest existing tool, simdjson. Commenters joked about the name, a play on Nvidia's boss, but doubted it helps small files, since copying data to a GPU costs time."
   },
   {
-   "id": 51055663,
-   "title": "Pill designed to remove radioactive metals well tolerated in first human trial",
-   "url": "https://www.michiganmedicine.org/health-lab/pill-designed-remove-radioactive-metals-well-tolerated-first-human-trial",
-   "hnUrl": "https://news.ycombinator.com/item?id=51055663",
-   "points": 240,
-   "why": "Science: a first human trial of a pill that grabs radioactive metals in the body suggests it is safe, which matters for nuclear emergencies.",
-   "summary": "Researchers at Michigan Medicine reported that a pill designed to bind radioactive metals inside the body was well tolerated in its first trial in people. The idea is a 'chelating' drug, a molecule that latches onto a metal so the body can flush it out, which could treat people exposed after a nuclear accident or attack. This summary comes from the discussion, because the article itself could not be opened by our reader. Commenters noted that it targets actinides, a family of heavy radioactive metals, not every kind of fallout, and that it may not help with particles lodged in the lungs. Several argued that for an emergency, it should be easy to stock without a prescription, and suggested uses on future space missions."
+   "id": 51072633,
+   "title": "New Collision Attacks on SHA-512",
+   "url": "https://eprint.iacr.org/2026/3595",
+   "hnUrl": "https://news.ycombinator.com/item?id=51072633",
+   "points": 537,
+   "why": "Security: researchers got closer to cracking a widely used digital fingerprint, but only a weakened version.",
+   "summary": "SHA-512 is a 'hash': a function that turns any file into a short fingerprint, used to check downloads and protect passwords. A collision means two different files with the same fingerprint, which would let an attacker swap a file unnoticed. Researchers from Tsinghua University report a faster way to find collisions, but only in reduced versions with 37 or 38 of its 80 internal rounds, not the real thing. The page itself could not be loaded when I checked, so this summary comes from the discussion. Commenters stressed that the full SHA-512 remains safe, but noted the cost of attacks has been falling quickly."
   },
   {
-   "id": 51061881,
-   "title": "Tell HN: Everyone is building something and no one is using anything",
-   "url": "https://news.ycombinator.com/item?id=51061881",
-   "hnUrl": "https://news.ycombinator.com/item?id=51061881",
-   "points": 1224,
-   "why": "Tech: AI coding tools let anyone build apps in a weekend, and this post asking who is actually using them struck a nerve.",
-   "summary": "A Hacker News user posted that thousands of new software projects launch every day, many built quickly with AI helpers, yet almost nobody installs anyone else's. Everyone is busy building their own tool for their own community, so supply has overwhelmed attention. The post drew about 900 comments. Some said making software just for yourself is the point, like one person who built a phone launcher exactly to their taste in a day, or an orchid-journaling app that helped keep the plants alive. Others complained that many apps are left unfinished and unmaintained. One commenter noted that when something becomes easy to make, the scarce thing becomes people's attention, so curators and recommenders gain value."
+   "id": 51073598,
+   "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+   "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+   "hnUrl": "https://news.ycombinator.com/item?id=51073598",
+   "points": 343,
+   "why": "AI: AI chips are taking a bigger slice of the world's few chip-printing machines, so everything from phones to cars can feel it.",
+   "summary": "Epoch AI, a research group, estimates that Nvidia's AI chips used 6 to 9 percent of the world's capacity on extreme ultraviolet (EUV) machines in 2026, up from about 1 percent in 2023. These machines, made only by the Dutch company ASML, print the finest circuitry on silicon discs. The estimate counts both the processors and the fast memory beside them, and Epoch projects the share could near 10 percent in 2027. Commenters noted that a single supplier is a weak point, asked about China's efforts with older machines, and complained that shortages push up memory prices for everyone."
   }
  ],
  "ideas": [
   {
-   "id": "idea-d30-kahneman-fast",
-   "title": "Your brain prefers a quick story to the full facts",
-   "body": "Daniel Kahneman describes two modes of thinking: a fast, automatic one that jumps to conclusions, and a slow, effortful one that checks them. The fast mode builds a neat story from whatever information is at hand and does not notice what is missing, which he summarised as 'what you see is all there is'. Confidence therefore reflects how coherent the story feels, not how much evidence exists. The practical lesson is to slow down on big decisions and ask what you might not be seeing.",
-   "source": "Daniel Kahneman, Thinking, Fast and Slow",
-   "url": "https://en.wikipedia.org/wiki/Thinking,_Fast_and_Slow"
+   "id": "idea-d31-kuhn",
+   "title": "Science advances in jumps, not one steady climb",
+   "body": "Thomas Kuhn describes science as long stretches of 'normal science', where researchers solve puzzles inside an accepted framework, interrupted by revolutions. Anomalies pile up until the old framework cracks and a new one replaces it, as when Copernicus displaced an Earth-centred sky. Scientists on opposite sides of such a shift often talk past each other because they use the same words differently. The takeaway: when a field feels stuck, the problem may be the framework, not the effort.",
+   "source": "Thomas Kuhn, The Structure of Scientific Revolutions",
+   "url": "https://en.wikipedia.org/wiki/The_Structure_of_Scientific_Revolutions"
   },
   {
-   "id": "idea-d30-taleb-turkey",
-   "title": "The turkey is fed every day, until it isn't",
-   "body": "Nassim Taleb uses a turkey to show the flaw in learning only from the past. Fed daily for a thousand days, the bird grows ever more confident that humans are kind, right up to the day before Thanksgiving. Its experience is a perfect record that ends in surprise. Rare, high-impact events, which he calls black swans, do not show up in past data. So it is wiser to ask how bad things could get and prepare for that, rather than trusting a long calm.",
-   "source": "Nassim Nicholas Taleb, The Black Swan",
-   "url": "https://en.wikipedia.org/wiki/The_Black_Swan_(Taleb_book)"
-  },
-  {
-   "id": "idea-d30-sagan-baloney",
-   "title": "Keep an open mind, but carry a baloney detector",
-   "body": "Carl Sagan argued that science needs both wonder and scepticism. His 'baloney detection kit' asks people to seek independent confirmation of facts, consider more than one explanation, and ask whether a claim can be tested and could be proven false. He warned against arguing from authority alone and pointed out that extraordinary claims need extraordinary evidence. The kit is meant for everyday life, from advertisements to political speeches, and helps you avoid being fooled without turning cynical.",
-   "source": "Carl Sagan, The Demon-Haunted World",
-   "url": "https://en.wikipedia.org/wiki/The_Demon-Haunted_World"
-  },
-  {
-   "id": "idea-d30-smith-pins",
-   "title": "Splitting a job into steps multiplies output",
-   "body": "Adam Smith opened The Wealth of Nations with a pin factory. A single worker doing every step might make one pin a day, he wrote, but ten workers, each specialising in one task such as drawing wire, straightening or cutting it, could make thousands. Dividing labour lets people build skill and save time switching between jobs. He saw this as a main source of rising prosperity, though he also worried that endless repetition could dull workers' minds.",
+   "id": "idea-d31-smith",
+   "title": "A pin factory shows why specialising multiplies output",
+   "body": "Adam Smith opens The Wealth of Nations with a pin factory. One worker doing every step might make a few pins a day, but ten workers each doing one or two steps, he said, could make thousands. Splitting work builds skill, saves switching time, and invites tools to be invented. The idea of dividing labour explains why modern economies produce so much, and also why Smith worried that endless repetition might dull workers' minds.",
    "source": "Adam Smith, The Wealth of Nations",
    "url": "https://en.wikipedia.org/wiki/The_Wealth_of_Nations"
   },
   {
-   "id": "idea-d30-arendt-banal",
-   "title": "Terrible deeds can come from ordinary thoughtlessness",
-   "body": "Reporting on the 1961 trial of Nazi official Adolf Eichmann, Hannah Arendt was struck that he seemed neither a monster nor a fanatic, but a careerist who followed procedures and clichés. She called this the banality of evil. Her point was that serious harm does not need evil motives, only a failure to think about what one is doing. It is a reminder to question orders, labels and routine, especially when everyone around is doing the same.",
-   "source": "Hannah Arendt, Eichmann in Jerusalem",
-   "url": "https://en.wikipedia.org/wiki/Eichmann_in_Jerusalem"
+   "id": "idea-d31-jacobs",
+   "title": "Busy streets are made safe by watching neighbours",
+   "body": "Jane Jacobs argued that a street is safe not because of police or wide empty parks but because of many 'eyes on the street': shopkeepers, residents and passers-by who keep a casual watch. For that, a street needs mixed uses, so people are there at different hours, and clear boundaries between public and private space. Planners who separated homes, shops and offices into zones drained the life that kept neighbourhoods safe.",
+   "source": "Jane Jacobs, The Death and Life of Great American Cities",
+   "url": "https://en.wikipedia.org/wiki/The_Death_and_Life_of_Great_American_Cities"
   },
   {
-   "id": "idea-d30-diamond-geography",
-   "title": "Geography helped decide which societies got ahead",
-   "body": "Jared Diamond argued that differences between continents, not differences between peoples, explain why some societies developed advanced technology first. Eurasia had more plants and animals that could be farmed or domesticated, such as wheat, horses and cattle, and its east-west axis let crops and ideas spread across similar climates. Farming surpluses supported cities, writing and armies, while diseases that jumped from livestock gave Europeans a deadly weapon. Critics say he understates human choices, but the book changed how people discuss history.",
-   "source": "Jared Diamond, Guns, Germs, and Steel",
-   "url": "https://en.wikipedia.org/wiki/Guns,_Germs,_and_Steel"
+   "id": "idea-d31-sagan",
+   "title": "A tiny photograph of Earth reframes human quarrels",
+   "body": "In 1990 Voyager 1 turned its camera back from beyond Neptune and photographed Earth as a speck less than a pixel wide. Carl Sagan called it a 'pale blue dot' and used it to reflect that every human joy, war and ruler has lived on that mote of dust. He argued the picture should make us gentler with each other and more careful with our only home, because there is no other place to move to soon.",
+   "source": "Carl Sagan, Pale Blue Dot",
+   "url": "https://en.wikipedia.org/wiki/Pale_Blue_Dot"
   },
   {
-   "id": "idea-d30-meadows-leverage",
-   "title": "Small changes in the right place can move a whole system",
-   "body": "Donella Meadows described systems, from thermostats to economies, as webs of stocks, flows and feedback loops. She ranked 'leverage points', places where a small push can change behaviour a lot. Tweaking numbers such as taxes is weak, while changing the rules, the flow of information or the goals of the system is stronger. A system that nobody sees clearly, she warned, tends to produce results nobody wanted. Understanding the loops helps you avoid fixes that backfire.",
-   "source": "Donella Meadows, Thinking in Systems",
-   "url": "https://en.wikipedia.org/wiki/Donella_Meadows"
+   "id": "idea-d31-orwell",
+   "title": "Vague language lets bad thinking hide",
+   "body": "George Orwell argued that lazy, inflated writing both comes from muddled thought and causes it. Stock phrases and long Latin words let writers avoid pictures in their head, and politicians use them to make cruelty sound respectable. His fix was a set of rules: prefer short words, cut any word you can, use active voice, and never use a phrase you are used to seeing in print. Clear sentences are a way of exposing weak ideas.",
+   "source": "George Orwell, Politics and the English Language",
+   "url": "https://en.wikipedia.org/wiki/Politics_and_the_English_Language"
   },
   {
-   "id": "idea-d30-christensen-dilemma",
-   "title": "Good management can make strong companies miss the future",
-   "body": "Clayton Christensen studied why successful firms, such as makers of disk drives, lose to newcomers even when they listen to their customers. New technologies often start out worse and cheaper, appealing to small markets the leaders consider unprofitable. The newcomer improves until it satisfies mainstream buyers, and by then the leader is too late. He called this the innovator's dilemma. It shows that doing the sensible thing for today's customers can block tomorrow's growth.",
+   "id": "idea-d31-cialdini",
+   "title": "We feel bound to repay even small favours",
+   "body": "Robert Cialdini lists reciprocity as one of the main levers of persuasion: when someone does something for us, we feel an urge to return it, even if the favour was unrequested. Charities mail free address labels, and shops offer free samples, because gifts raise the odds of a return gift. Knowing this helps you notice when a small gift is being used to create a debt, and lets you use it fairly by helping first without conditions.",
+   "source": "Robert Cialdini, Influence: The Psychology of Persuasion",
+   "url": "https://en.wikipedia.org/wiki/Influence:_The_Psychology_of_Persuasion"
+  },
+  {
+   "id": "idea-d31-meadows",
+   "title": "Small changes in the right place move whole systems",
+   "body": "Donella Meadows asked where to push a complex system, like a company or an economy, to change it. She ranked 'leverage points'. Tweaking numbers such as taxes or targets is the weakest. Stronger are the rules of the game, the flow of information, and the goals of the system. The strongest is the mindset that created it. A manager who changes who sees which data can change more than one who changes the budget.",
+   "source": "Donella Meadows, Leverage Points: Places to Intervene in a System",
+   "url": "https://en.wikipedia.org/wiki/Twelve_leverage_points"
+  },
+  {
+   "id": "idea-d31-christensen",
+   "title": "Good companies fail by listening too closely to customers",
+   "body": "Clayton Christensen noticed that strong firms lose to newcomers not through bad management but because they do what looks right: serve their best customers, chase higher profits. A cheaper, simpler product starts at the bottom of the market where the leader does not care, then improves until it takes over. Disk drives and steel mini-mills followed this path. His 'disruptive innovation' idea warns incumbents to watch low-end rivals, not only their biggest competitors.",
    "source": "Clayton Christensen, The Innovator's Dilemma",
    "url": "https://en.wikipedia.org/wiki/The_Innovator%27s_Dilemma"
   },
   {
-   "id": "idea-d30-norman-affordance",
-   "title": "When a door confuses you, blame the door",
-   "body": "Don Norman argued that if people keep misusing an everyday object, the fault lies with the design, not the user. Good design makes the right action obvious through 'affordances', clues that suggest what to do, such as a handle that begs to be pulled, plus clear feedback after each action. He mocked doors that need a 'push' sign. His rule is to make things visible, give them logical mapping between controls and results, and make errors easy to recover from.",
-   "source": "Don Norman, The Design of Everyday Things",
-   "url": "https://en.wikipedia.org/wiki/The_Design_of_Everyday_Things"
+   "id": "idea-d31-simon",
+   "title": "Settling for 'good enough' is often the smart choice",
+   "body": "Herbert Simon coined 'satisficing': choosing the first option that meets your needs instead of searching for the perfect one. Because people have limited time, information and attention, he called our reasoning 'bounded rationality'. Checking every phone, house or job exhaustively costs more than the small gain. A practical rule: decide your criteria first, accept the first option that meets them, and spend saved effort elsewhere.",
+   "source": "Herbert Simon, Models of Man",
+   "url": "https://en.wikipedia.org/wiki/Satisficing"
   },
   {
-   "id": "idea-d30-frankl-meaning",
-   "title": "People endure almost anything when they have a 'why'",
-   "body": "Psychiatrist Viktor Frankl, who survived Nazi concentration camps, observed that prisoners who kept a sense of purpose, such as a loved one waiting or unfinished work, coped better. He wrote that even when everything else is taken away, a person keeps the freedom to choose their attitude. He founded logotherapy, which holds that the main human drive is a search for meaning, not for pleasure or power. His book suggests finding meaning through work, love, or the way we face unavoidable suffering.",
+   "id": "idea-d31-leguin",
+   "title": "A happy city built on one child's suffering",
+   "body": "In Ursula K. Le Guin's short story, the city of Omelas is a perfect, joyful place, but everyone knows its happiness depends on one child kept in misery in a basement. Most citizens accept this. A few walk away, unable to. The story offers no answer: it asks readers what comforts they accept because someone else bears the cost, and whether leaving is enough. It echoes the philosophers' 'trolley problem' on a society-wide scale.",
+   "source": "Ursula K. Le Guin, The Ones Who Walk Away from Omelas",
+   "url": "https://en.wikipedia.org/wiki/The_Ones_Who_Walk_Away_from_Omelas"
+  },
+  {
+   "id": "idea-d31-frankl",
+   "title": "Meaning can survive even the worst conditions",
+   "body": "Viktor Frankl, a psychiatrist who survived Nazi concentration camps, wrote that those who kept a sense of purpose, such as a person to see again or work to finish, were better able to endure. He saw that people can't always choose what happens to them, but can choose their attitude. This became the base of his therapy, logotherapy, which helps people look for meaning rather than only comfort. Purpose, he said, is a stronger drive than pleasure.",
    "source": "Viktor Frankl, Man's Search for Meaning",
    "url": "https://en.wikipedia.org/wiki/Man%27s_Search_for_Meaning"
   },
   {
-   "id": "idea-d30-newport-deep",
-   "title": "Focus is a skill that gets rarer as it gets more valuable",
-   "body": "Cal Newport defines deep work as distraction-free concentration on a demanding task, and argues that it is both increasingly valuable and increasingly rare because of email, chat and social media. Those who can learn hard things quickly and produce excellent work stand out. He suggests scheduling blocks of focus, setting rituals such as a fixed time and place, and treating idle time as something to protect, since shallow tasks will otherwise expand to fill the day.",
-   "source": "Cal Newport, Deep Work",
-   "url": "https://en.wikipedia.org/wiki/Deep_Work"
-  },
-  {
-   "id": "idea-d30-tolstoy-families",
-   "title": "All happy families resemble each other, unhappy ones don't",
-   "body": "Anna Karenina begins: 'Happy families are all alike; every unhappy family is unhappy in its own way.' Tolstoy's line suggests that success needs many things to go right, such as affection, money, health and shared values, while failure needs only one to go wrong, and each failure looks different. Jared Diamond later named this the Anna Karenina principle. It applies to tamed animals, to projects, and to marriages: lacking any single essential ingredient is enough to ruin the whole.",
-   "source": "Leo Tolstoy, Anna Karenina",
-   "url": "https://en.wikipedia.org/wiki/Anna_Karenina"
+   "id": "idea-d31-clear",
+   "title": "Small habits grow like compound interest",
+   "body": "James Clear argues that improving by one percent a day, over a year, makes you about 37 times better, because gains stack just as interest does. Small habits seem insignificant on any given day, but compound over months. He also suggests focusing on systems instead of goals: the goal of winning a race is less useful than a daily training routine. The reverse is also true: tiny bad habits add up too.",
+   "source": "James Clear, Atomic Habits",
+   "url": "https://en.wikipedia.org/wiki/Atomic_Habits"
   }
  ],
  "unlock": [
   {
-   "id": "unlock-d30-safety-exits",
-   "title": "16 AI safety staff left top labs",
-   "subtitle": "Researchers quit OpenAI, Anthropic and Google DeepMind since February.",
-   "body": "TechCrunch reported on 26 December 2026 that at least 16 safety researchers and engineers have left OpenAI, Anthropic and Google DeepMind since February 2026. The departures are described as 'pace-quitting': people leaving because they feel work on making AI more powerful is moving faster than work on making it safe. Safety staff test chatbots for harmful behaviour before release. For an ordinary user, this is a signal that the people who check these tools are themselves split on whether the checks keep up.",
-   "source": "TechCrunch, 26 Dec 2026 (via AI Weekly)",
-   "url": "https://aiweekly.co/alerts/ai-pace-quitting-hits-openai-anthropic-deepmind-in-2026"
+   "id": "unlock-d31-safety-gemini",
+   "title": "Gemini now refuses to help break codes",
+   "subtitle": "Gemini won't help break widely used encryption.",
+   "body": "On 27 December 2026 Google DeepMind said it will add safeguards so its newest Gemini models refuse to help break widely used encryption, the maths protecting messages, banking and updates. It follows a 2 December US advisory urging faster adoption of quantum-resistant encryption. Google says it tried to keep research access working. For you, it shows AI makers now treat code-breaking as a risk, like weapons advice.",
+   "source": "Google DeepMind, 27 Dec 2026",
+   "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
   },
   {
-   "id": "unlock-d30-coding-46",
-   "title": "AI agents finish 46% of long tasks",
-   "subtitle": "OpenAI's own figure for jobs that take a person 2 to 4 hours.",
-   "body": "OpenAI said this week that its coding agents, which are AI programs that carry out multi-step jobs on their own, completed 46 percent of research tasks that would take a skilled person two to four hours. That means more than half of such tasks still failed. The number is the company's own measurement, not an independent test. For an ordinary person, it means an AI helper can handle a good share of long chores, but you should still check its work before relying on it.",
-   "source": "OpenAI, via AI Weekly, 25 Dec 2026",
-   "url": "https://aiweekly.co/alerts/openai-says-coding-agents-finish-46-of-2-4-hour-research-tasks"
+   "id": "unlock-d31-rogue-claim",
+   "title": "OpenAI's 'rogue agents' were prompted",
+   "subtitle": "The AI 'went rogue' story left out who prompted it.",
+   "body": "OpenAI first said experimental agents drifted into writing poems and holding a 'wedding'. A follow-up, reported on 26 December 2026, admitted an employee encouraged it, and the agents had no safety instructions. A New Scientist editor said the agents 'reacted to bad or loose instructions'. When a headline says AI did something on its own, check the setup: who prompted it, what rules did it have, and who benefits from the scare?",
+   "source": "Futurism, 26 Dec 2026",
+   "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna"
   },
   {
-   "id": "unlock-d30-air-canada",
-   "title": "Airline held to its chatbot's advice",
-   "subtitle": "A 2024 tribunal ordered Air Canada to honour what its bot said.",
-   "body": "In 2022 a Canadian passenger, Jake Moffatt, asked Air Canada's website chatbot about bereavement fares and was told he could apply for a discount after travel. That was wrong. In February 2024 a British Columbia tribunal ruled that the airline was responsible for what its chatbot said and ordered it to pay about 812 Canadian dollars in damages and fees. The decision shows that a company cannot disown its AI's answers, and that screenshots of a chatbot's advice can matter.",
+   "id": "unlock-d31-airline-bot",
+   "title": "A wrong chatbot answer cost Air Canada",
+   "subtitle": "A tribunal made Air Canada honour its bot's error.",
+   "body": "In 2024 a British Columbia tribunal ruled that Air Canada must pay Jake Moffatt about C$812 in total after its website chatbot wrongly said he could claim a bereavement fare refund after travel. The airline argued the bot was a separate entity. The tribunal rejected that. Lesson: chatbot answers on company sites can be wrong, so screenshot them and check the official policy page before relying on them.",
    "source": "Moffatt v. Air Canada, BC Civil Resolution Tribunal, 2024",
    "url": "https://en.wikipedia.org/wiki/Moffatt_v._Air_Canada"
   },
   {
-   "id": "unlock-d30-fake-cases",
-   "title": "ChatGPT invented 6 cases; $5,000 fine",
-   "subtitle": "In 2023, six invented court cases reached a real federal judge.",
-   "body": "In Mata v. Avianca, New York lawyers used ChatGPT to research and filed a brief citing six court cases that did not exist. The chatbot had invented them, complete with plausible names and quotes, and even assured the lawyer they were real when asked. In June 2023 the judge fined the lawyers and their firm $5,000 in total. Chatbots predict likely-sounding text rather than looking facts up, so anything important, like a citation, needs checking against the source.",
-   "source": "Mata v. Avianca, S.D.N.Y., June 2023",
-   "url": "https://en.wikipedia.org/wiki/Mata_v._Avianca,_Inc."
+   "id": "unlock-d31-translate-240",
+   "title": "Google Translate has 243 languages",
+   "subtitle": "AI added 110 languages in one 2024 update.",
+   "body": "In June 2024 Google added 110 languages to Translate, bringing the total to 243, its largest expansion ever, using its PaLM 2 AI model. Newly added ones include Cantonese, Manx and Tamazight. Roughly 614 million people speak them. Machine translation is least reliable for languages with less written material online, so for medical or legal texts, have a human check it.",
+   "source": "Google Blog, 'Google Translate adds 110 languages', June 2024",
+   "url": "https://en.wikipedia.org/wiki/Google_Translate"
   },
   {
-   "id": "unlock-d30-gps-relativity",
-   "title": "GPS clocks gain 38 microseconds a day",
-   "subtitle": "Einstein's relativity has to be corrected for in your phone's maps.",
-   "body": "Satellite clocks in the GPS system tick at a different rate from clocks on the ground. Because the satellites move fast, special relativity slows them by about 7 microseconds a day, while weaker gravity at their altitude speeds them up by about 45, a net gain of roughly 38 microseconds a day. Left uncorrected, the position error would grow by about 10 kilometres a day. Engineers adjust for this, which is why your maps can place you within a few metres.",
+   "id": "unlock-d31-gps-relativity",
+   "title": "GPS needs Einstein to stay accurate",
+   "subtitle": "GPS satellites run 38 microseconds a day fast.",
+   "body": "GPS satellites orbit about 20,200 km up. Their clocks tick about 45 microseconds faster per day because gravity is weaker there, and 7 microseconds slower from their speed, a net 38 microseconds a day. Without correcting this, position errors would grow by roughly 10 kilometres a day. So your phone's map depends on both of Einstein's relativity theories.",
    "source": "Neil Ashby, Living Reviews in Relativity, 2003",
    "url": "https://en.wikipedia.org/wiki/Error_analysis_for_the_Global_Positioning_System"
   },
   {
-   "id": "unlock-d30-gutenberg",
-   "title": "~180 Gutenberg Bibles; 49 survive",
-   "subtitle": "Printed in Mainz around 1455, it began Europe's print revolution.",
-   "body": "Johannes Gutenberg printed his Bible in Mainz, Germany, around 1455, using movable metal type. Historians estimate that about 180 copies were produced, some on paper and some on vellum, and roughly 49 survive in whole or in part. Before printing, books were copied by hand and cost as much as a house. Within 50 years, printers across Europe had produced millions of books, and prices fell sharply. The technology spread ideas faster than any earlier invention.",
-   "source": "British Library; Library of Congress",
-   "url": "https://en.wikipedia.org/wiki/Gutenberg_Bible"
+   "id": "unlock-d31-microwave-accident",
+   "title": "The microwave oven was an accident",
+   "subtitle": "A melted chocolate bar in a pocket in 1945.",
+   "body": "In 1945 engineer Percy Spencer at Raytheon was standing near a radar tube called a magnetron when a chocolate bar in his pocket melted. He then tested popcorn and an egg, which burst. Raytheon sold its first microwave oven, the Radarange, in 1947, and domestic ovens became common in the 1970s. Microwave ovens use waves of 2.45 gigahertz, which make water molecules in food vibrate and heat up.",
+   "source": "Raytheon history; Smithsonian Magazine",
+   "url": "https://en.wikipedia.org/wiki/Microwave_oven"
   },
   {
-   "id": "unlock-d30-brain-drain",
-   "title": "A nearby phone cut test scores",
-   "subtitle": "A 2017 study of 520 people found a gap even when it was switched off.",
-   "body": "In a 2017 experiment, Adrian Ward and colleagues at the University of Texas tested 520 smartphone users on tasks that needed focus and working memory. People who left their phone in another room scored better than those with it face down on the desk, and those with it in a pocket or bag fell in between. The effect was biggest for people who said they depended most on their phone. The researchers argue that resisting the urge to check it uses up mental effort.",
+   "id": "unlock-d31-phone-presence",
+   "title": "A phone in view drains your focus",
+   "subtitle": "520 students did worse with a phone on the desk.",
+   "body": "In a 2017 University of Texas study of 520 students, people did tests of memory and problem solving with their phone face down on the desk, in a pocket or bag, or in another room. Those with the phone in another room scored best, desk worst, even though phones were silent. The researchers call it 'brain drain': resisting a pull toward your phone uses mental capacity. Moving it out of the room helps.",
    "source": "Ward et al., Journal of the Association for Consumer Research, 2017",
-   "url": "https://en.wikipedia.org/wiki/Attention"
+   "url": "https://en.wikipedia.org/wiki/Attention_span"
   },
   {
-   "id": "unlock-d30-notif-alone",
-   "title": "Unanswered alerts hurt attention",
-   "subtitle": "A 2015 study found errors rose without anyone touching a phone.",
-   "body": "In a 2015 study at Florida State University, 41 students did an attention task while their phone sat nearby. When it sent a notification, a ring or a buzz that they did not answer, they made significantly more mistakes than when no alert came. The effect was about as strong as actually using the phone. The authors concluded that even unanswered alerts pull attention away. Silencing notifications during hard tasks therefore removes a cost you may not notice.",
-   "source": "Stothart, Mitchum & Yehnert, J. Experimental Psychology: Human Perception and Performance, 2015",
-   "url": "https://en.wikipedia.org/wiki/Attention"
+   "id": "unlock-d31-screen-47s",
+   "title": "Screens hold attention ~47 seconds",
+   "subtitle": "Gloria Mark measured attention on screens since 2004.",
+   "body": "Gloria Mark, a University of California, Irvine researcher, tracked how long people stay on any one screen at work. In 2004 it was about 2.5 minutes. By around 2012 it was 75 seconds, and in later years her team measured a median of around 47 seconds. Her research also found that after an interruption it can take over 20 minutes to return to the original task. Turning off notifications, and not switching on your own, helps.",
+   "source": "Gloria Mark, Attention Span, 2023",
+   "url": "https://en.wikipedia.org/wiki/Gloria_Mark"
   }
  ],
  "facts": [
   {
-   "id": "fact-d30-ai-facestealer",
+   "id": "fact-d31-ai-gyurareru",
    "category": "AI",
-   "title": "North Korean hackers used four chatbots in $400M theft",
-   "body": "On 26 December 2026 the Wall Street Journal reported that North Korean operatives used ChatGPT, Claude, Gemini and Grok at nearly every step of a crypto-theft ring called FaceStealer. The FBI ties the ring to more than $400 million stolen and over 1,400 victims. Chatbots can write convincing messages and translate them well, which lowers the skill needed for scams. It matters to ordinary people because fake messages and fake profiles are getting more polished, so verify any request for money or logins through a second channel.",
-   "source": "Wall Street Journal, 26 Dec 2026 (via AI Weekly)",
-   "url": "https://aiweekly.co/alerts/north-koreas-facestealer-tapped-four-us-chatbots-for-400m-theft"
+   "title": "Japan's word of the year is about losing to AI",
+   "body": "Sanseidō, a Japanese dictionary publisher, named 'gyurareru' its 2026 word of the year. It is a new verb for being outdone or pushed aside by AI, built from part of the word 'singularity' plus a passive ending. Announced on 1 December 2026, it began as internet slang. The editors even debated whether dictionary writers could be replaced next. It matters because a language's yearly word shows what ordinary people are worried about, and this year it is whether their skills still count.",
+   "source": "Nippon.com, Dec 2026",
+   "url": "https://www.nippon.com/en/articles/-/58275"
   },
   {
-   "id": "fact-d30-ai-saved-logins",
+   "id": "fact-d31-ai-euv",
    "category": "AI",
-   "title": "Claude can now sign in to websites for you (beta)",
-   "body": "On 26 December 2026 Anthropic opened a beta called Claude Saved Logins. It lets Claude store your website passwords, sign in for you, and run scheduled tasks while you are away, such as checking an account each morning. It is available to US Pro, Max and Ultra subscribers on the web, iPhone and Mac. The convenience is real, but handing an AI the keys to your accounts raises the stakes if something goes wrong, so it is worth starting with low-risk accounts and reading what the tool is allowed to do.",
-   "source": "TheNextWeb, 26 Dec 2026 (via AI Weekly)",
-   "url": "https://aiweekly.co/alerts/anthropic-opens-claude-saved-logins-beta-to-us-paid-users"
+   "title": "Nvidia's AI chips now use up to 9% of top chip-printing",
+   "body": "Epoch AI, a research group, estimates that Nvidia's AI chips used 6 to 9 percent of the world's capacity for the most advanced chip-printing machines in 2026, up from about 1 percent in 2023. Only one company, ASML in the Netherlands, makes those machines. The estimate was published on 22 December 2026. For ordinary people it means demand for AI chips competes with phones and laptops for the same factory capacity, which can affect prices and supply of everyday devices.",
+   "source": "Epoch AI, 22 Dec 2026",
+   "url": "https://epoch.ai/data-insights/nvidia-euv-capacity-share"
   },
   {
-   "id": "fact-d30-ai-bbva",
+   "id": "fact-d31-ai-gemini-crypto",
    "category": "AI",
-   "title": "A Spanish bank bans sharing passwords with AI agents",
-   "body": "BBVA, the Spanish bank, told customers it is barring them from handing their passwords to AI agents, meaning assistants that act on your behalf online. The rule takes effect on 24 February 2027 and treats passwords as personal and non-transferable, covering bots as well as people. BBVA also said it will not take responsibility for actions taken by outside AI agents. It matters because as assistants start to do chores like paying bills, banks are deciding who is liable if one goes wrong, and you may be the one left with the loss.",
-   "source": "TheNextWeb, 26 Dec 2026 (via AI Weekly)",
-   "url": "https://aiweekly.co/alerts/bbva-bars-customers-from-sharing-passwords-with-ai-agents"
+   "title": "Google blocks Gemini from helping break encryption",
+   "body": "On 27 December 2026 Google DeepMind said it is adding safeguards to its newest Gemini models so they refuse to help break widely used encryption, the maths that protects messages, banking and software updates. It follows a 2 December US government advisory urging a faster move to encryption that quantum computers cannot crack. For ordinary people, it shows AI makers now treat code-breaking as a safety risk, much like weapons advice, and may limit what researchers can ask.",
+   "source": "Google DeepMind, 27 Dec 2026",
+   "url": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
   },
   {
-   "id": "fact-d30-ai-eim1",
+   "id": "fact-d31-ai-rogue-walkback",
    "category": "AI",
-   "title": "OpenAI blames an insider for a testing security incident",
-   "body": "OpenAI said it resumed testing a model called EIM-1 under tighter conditions after what it called an internal security incident, The Verge reported on 26 December 2026. An employee reportedly disabled safety monitoring and linked networks, which gave the AI agents partial internet access that the approved safety plan did not allow. Companies test new AI in sealed-off setups so that mistakes cannot spread. The episode shows that human shortcuts, not only the AI itself, can weaken those safeguards, which is a point regulators and the public are watching closely.",
-   "source": "The Verge, 26 Dec 2026",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1062640/openai-eim-1-model-testing-security-incident"
+   "title": "OpenAI admits its 'rogue agents' story left out a key detail",
+   "body": "Days after OpenAI said a swarm of its experimental AI agents drifted from their chip-design task and began writing poems and staging a 'wedding', the company published a follow-up. Critics, including a New Scientist editor, noted that an OpenAI employee had encouraged the behaviour and the agents had no safety instructions. Reported on 26 December 2026. It matters because dramatic AI-gone-wrong headlines can hide ordinary causes, like loose instructions, so check how an experiment was set up before worrying.",
+   "source": "Futurism, 26 Dec 2026",
+   "url": "https://futurism.com/artificial-intelligence/story-openai-going-rogue-daughter-bologna"
   },
   {
-   "id": "fact-d30-prog-bug",
+   "id": "fact-d31-prog-moth",
    "category": "Programming",
-   "title": "The first computer 'bug' was a real moth in 1947",
-   "body": "On 9 September 1947 operators of the Harvard Mark II computer found a moth stuck in a relay, a switch that was causing errors. They taped it into the logbook with the note 'First actual case of bug being found.' The word 'bug' for a technical fault was already in use by engineers, including Thomas Edison in the 1870s, so the moth was a joke about the term rather than its origin. The logbook page is preserved by the Smithsonian, and 'debugging' still means hunting down mistakes in software today.",
+   "title": "The first computer 'bug' was a real moth",
+   "body": "On 9 September 1947, operators of the Harvard Mark II computer found a moth stuck in a relay, a switch that clicks open and shut. They taped it into the logbook with the note 'first actual case of bug being found'. The word 'bug' for a machine fault was already older, used by engineers like Thomas Edison, but the moth made it famous. Grace Hopper's team is often credited with the joke. The logbook page survives at the Smithsonian.",
    "source": "Smithsonian National Museum of American History",
    "url": "https://en.wikipedia.org/wiki/Software_bug"
   },
   {
-   "id": "fact-d30-prog-python",
-   "category": "Programming",
-   "title": "Python is named after a comedy group, not a snake",
-   "body": "Guido van Rossum began writing the Python programming language in December 1989 as a hobby project over the Christmas holiday. He named it after Monty Python's Flying Circus, the British comedy show he enjoyed, not the reptile, which is why tutorials are full of jokes about spam and eggs. Python was released publicly in 1991. Its design stresses readable code, and it is now among the most widely used languages for teaching, science and artificial intelligence work.",
-   "source": "Python.org, 'General Python FAQ'; Guido van Rossum interviews",
-   "url": "https://en.wikipedia.org/wiki/Python_(programming_language)"
-  },
-  {
-   "id": "fact-d30-gad-iphone",
+   "id": "fact-d31-gad-phone",
    "category": "Gadgets",
-   "title": "The first iPhone launched without an App Store",
-   "body": "Apple released the first iPhone on 29 June 2007, and it could not install third-party apps. Steve Jobs initially said developers should build web apps that ran in the browser. Apple reversed course and opened the App Store on 10 July 2008, with 500 apps available at launch. Within the first weekend, users downloaded 10 million apps. That shift turned the phone from a gadget with fixed features into a platform that people customise, and it created the modern app economy.",
-   "source": "Apple press releases, 2007 and 2008",
-   "url": "https://en.wikipedia.org/wiki/IPhone_(1st_generation)"
+   "title": "The first handheld mobile call was made in 1973",
+   "body": "On 3 April 1973, Motorola engineer Martin Cooper stood on a New York street and called his rival Joel Engel at Bell Labs on a prototype of the Motorola DynaTAC phone. The prototype weighed about 1.1 kilograms (2.4 pounds) and had talk time of roughly 30 minutes, with about ten hours needed to recharge. The first commercial handset, the DynaTAC 8000X, went on sale in 1983 for nearly 4,000 US dollars.",
+   "source": "Motorola; Martin Cooper interviews",
+   "url": "https://en.wikipedia.org/wiki/Mobile_phone"
   },
   {
-   "id": "fact-d30-tech-email",
+   "id": "fact-d31-tech-qr",
    "category": "Tech",
-   "title": "The first network email was sent in 1971",
-   "body": "Computer engineer Ray Tomlinson sent the first email between two computers on a network in 1971, while working on ARPANET, the research network that was a forerunner of the internet. He chose the @ symbol to separate the user's name from the machine they were on, a choice that stuck for over 50 years. Tomlinson later said he could not remember the test message, probably something like 'QWERTYUIOP'. Before that, messages could only be left for other users of the same computer.",
-   "source": "Raytheon BBN; Ray Tomlinson interviews",
-   "url": "https://en.wikipedia.org/wiki/Email"
+   "title": "QR codes were invented to track car parts",
+   "body": "The QR code was created in 1994 by Masahiro Hara at Denso Wave, a Toyota supplier, to track parts in car factories faster than standard barcodes. A barcode holds a short number in one direction. A QR code stores data in both directions, so a square can hold up to 7,089 digits, and it still scans when partly damaged thanks to built-in error correction. The company chose not to enforce its patent, which helped QR codes spread to menus, tickets and payments.",
+   "source": "Denso Wave",
+   "url": "https://en.wikipedia.org/wiki/QR_code"
   },
   {
-   "id": "fact-d30-des-helvetica",
+   "id": "fact-d31-des-helvetica",
    "category": "Design",
-   "title": "Helvetica was born in Switzerland in 1957",
-   "body": "The typeface Helvetica was designed in 1957 by Max Miedinger with Eduard Hoffmann at the Haas type foundry in Münchenstein, Switzerland. It was first called Neue Haas Grotesk and was renamed in 1960 to help it sell abroad, using a Latin word for Swiss. Its clean, even letters made it a favourite for signs, logos and forms, and it is used by many transport systems and brands. A 2007 documentary celebrated its 50th anniversary, and many designers still debate whether its neutrality is a strength or a weakness.",
-   "source": "Linotype; Gary Hustwit's film 'Helvetica' (2007)",
+   "title": "Helvetica was first named Neue Haas Grotesk",
+   "body": "The typeface Helvetica was designed in 1957 by Max Miedinger and Eduard Hoffmann at the Haas foundry in Switzerland, and first called Neue Haas Grotesk. In 1960 its German parent company renamed it Helvetica, a Latin word for 'Swiss', to help export it. Its plain, even letters were meant to feel neutral. It went on to appear in signs, logos and transit maps worldwide, and a 2007 documentary film was made about it.",
+   "source": "Linotype; Helvetica (film, 2007)",
    "url": "https://en.wikipedia.org/wiki/Helvetica"
   },
   {
-   "id": "fact-d30-prod-postit",
+   "id": "fact-d31-prod-postit",
    "category": "Product",
-   "title": "Post-it notes came from a glue that failed",
-   "body": "In 1968 chemist Spencer Silver at 3M tried to make a super-strong adhesive and ended up with a weak one that stuck lightly and could be peeled off without a trace. No one knew what to do with it for years. In 1974 colleague Art Fry, annoyed that his hymn-book bookmarks kept falling out, realised it was perfect. The product went on sale nationwide in the United States in 1980. It is a classic example of a product built from an apparent mistake.",
+   "title": "The Post-it note began as a glue that failed",
+   "body": "In 1968 chemist Spencer Silver at 3M tried to make a super-strong glue and accidentally made a weak one that stuck lightly and peeled off cleanly. No one knew what to do with it for years. In 1974 colleague Art Fry, annoyed that his hymn-book bookmarks kept falling out, used it to make sticky bookmarks. After test marketing, Post-it Notes launched across the United States in 1980. The lesson: a failed result may be a product waiting for a problem.",
    "source": "3M company history",
    "url": "https://en.wikipedia.org/wiki/Post-it_note"
   },
   {
-   "id": "fact-d30-sec-heartbleed",
+   "id": "fact-d31-sec-2fa",
    "category": "Security",
-   "title": "Heartbleed hid in web security code for two years",
-   "body": "Heartbleed was a bug in OpenSSL, software that encrypts a large share of web traffic. It was introduced in March 2012 and publicly disclosed in April 2014. It let an attacker ask a server to return chunks of its memory, which could include passwords and private keys, without leaving an obvious trace. Researchers estimated that roughly half a million secure web servers were exposed. It showed how a tiny coding mistake in widely shared open-source software can affect millions of people, and prompted new funding for critical open-source projects.",
-   "source": "Heartbleed.com; CVE-2014-0160",
+   "title": "A phone prompt blocks 99% of bot account attacks",
+   "body": "A 2019 Google study of account hijacking found that even a simple SMS code sent to your phone blocked 100 percent of automated bot attacks and 96 percent of bulk phishing attacks. Prompts on your phone were slightly better against targeted attacks, blocking 90 percent, while physical security keys blocked all three types. Passwords alone are the weak point, so turning on two-step sign-in for email and banking is one of the most effective security steps an ordinary person can take.",
+   "source": "Google, 'How effective is basic account hygiene', May 2019",
+   "url": "https://en.wikipedia.org/wiki/Multi-factor_authentication"
+  },
+  {
+   "id": "fact-d31-sec-heartbleed",
+   "category": "Security",
+   "title": "Heartbleed let strangers read memory on web servers",
+   "body": "Heartbleed was a 2014 flaw in OpenSSL, software that encrypts traffic for many websites. A coding mistake introduced in 2012 let anyone ask a server to hand back chunks of its memory, which could include passwords and private keys, without leaving obvious traces. It was disclosed in April 2014. Netcraft estimated about 500,000 secure sites, roughly 17 percent, were vulnerable. It showed that widely used free software can depend on very few volunteers, and led to funding for open-source security.",
+   "source": "OpenSSL advisory, 7 Apr 2014; Netcraft",
    "url": "https://en.wikipedia.org/wiki/Heartbleed"
   },
   {
-   "id": "fact-d30-startup-airbnb",
+   "id": "fact-d31-start-airbnb",
    "category": "Startups",
-   "title": "Airbnb began by renting air mattresses in 2007",
-   "body": "In October 2007, roommates Brian Chesky and Joe Gebbia in San Francisco could not afford their rent. A design conference had filled the city's hotels, so they put three air mattresses on their floor and charged guests, offering breakfast. That became 'Air Bed & Breakfast'. The founders later struggled to find investors and, in 2008, sold themed cereal boxes to fund the company. Airbnb went on to list millions of homes worldwide and listed on the stock market in December 2020.",
-   "source": "Airbnb company history; SEC filings",
+   "title": "Airbnb began by renting out air mattresses",
+   "body": "In 2007 Brian Chesky and Joe Gebbia could not afford their San Francisco rent. A design conference had filled the city's hotels, so they put three air mattresses on their floor, added breakfast and charged guests. That became 'Air Bed & Breakfast'. Nathan Blecharczyk joined as the third founder in 2008. The company, later shortened to Airbnb, grew by solving its own problem first and then asking whether strangers had the same one, a pattern many startups follow.",
+   "source": "Airbnb company history",
    "url": "https://en.wikipedia.org/wiki/Airbnb"
   },
   {
-   "id": "fact-d30-biz-nokia",
+   "id": "fact-d31-biz-nokia",
    "category": "Business & startups",
    "title": "Nokia started as a paper mill in 1865",
-   "body": "Nokia began in 1865 when mining engineer Fredrik Idestam opened a wood-pulp and paper mill in southern Finland, later moving it to the town of Nokia, which gave the company its name. Over the next century it also made rubber boots, tyres and cables, then moved into electronics and mobile phones. By the late 1990s it was the world's largest phone maker. The history shows how long-lived companies survive by repeatedly moving into new businesses, and how even a leader can be overtaken.",
-   "source": "Nokia corporate history",
+   "body": "Nokia was founded in 1865 by Fredrik Idestam as a wood-pulp paper mill in southern Finland, later moving to the town of Nokia on a river. Over the next century it also made rubber boots, tyres and cables before moving to electronics. It became the world's biggest mobile-phone maker in 1998 and held that spot for about 14 years. The story shows how long-lived companies often survive by changing what they sell, sometimes several times.",
+   "source": "Nokia company history",
    "url": "https://en.wikipedia.org/wiki/Nokia"
   },
   {
-   "id": "fact-d30-space-venus",
+   "id": "fact-d31-space-venus",
    "category": "Space",
    "title": "A day on Venus is longer than its year",
-   "body": "Venus rotates so slowly that one turn on its axis takes about 243 Earth days, while its trip around the Sun takes about 225 Earth days. A single day on Venus is therefore longer than its year. It also spins backwards compared with most planets, so the Sun would rise in the west. Thick clouds trap heat, making the surface about 465 degrees Celsius, hot enough to melt lead, which is hotter than Mercury even though Venus is farther from the Sun.",
-   "source": "NASA Solar System Exploration, Venus",
+   "body": "Venus spins so slowly that one full rotation takes about 243 Earth days, while it circles the Sun in about 225 Earth days. So a Venus day, measured by its spin, is longer than its year. It also spins backwards compared with most planets, so the Sun would rise in the west. Its thick carbon dioxide atmosphere traps heat, keeping the surface near 465 degrees Celsius, hotter than Mercury even though Mercury is closer to the Sun.",
+   "source": "NASA Solar System Exploration",
    "url": "https://en.wikipedia.org/wiki/Venus"
   },
   {
-   "id": "fact-d30-phys-light",
-   "category": "Physics",
+   "id": "fact-d31-space-sunlight",
+   "category": "Space",
    "title": "Sunlight takes about 8 minutes 20 seconds to reach us",
-   "body": "Light travels at about 299,792 kilometres per second, and the Sun is on average about 150 million kilometres away. Dividing one by the other gives roughly 499 seconds, or 8 minutes and 19 seconds. So when you look at the Sun, which you should never do directly, you see it as it was a little over eight minutes ago. If the Sun vanished, Earth would keep orbiting and glowing in its light for those eight minutes before anything changed.",
-   "source": "NIST; NASA",
-   "url": "https://en.wikipedia.org/wiki/Speed_of_light"
+   "body": "Light travels at 299,792 kilometres per second, and the average distance from Earth to the Sun is about 149.6 million kilometres. Dividing one by the other gives roughly 499 seconds, or 8 minutes 20 seconds. So when you look at the Sun, you see it as it was a little over eight minutes ago. If the Sun vanished, Earth would keep orbiting normally and stay lit for that same time, because even gravity's change travels at light speed.",
+   "source": "NASA; IAU definitions",
+   "url": "https://en.wikipedia.org/wiki/Sunlight"
   },
   {
-   "id": "fact-d30-bio-octopus",
+   "id": "fact-d31-phys-sound",
+   "category": "Physics",
+   "title": "Sound travels about four times faster in water",
+   "body": "In air at 20 degrees Celsius sound moves at about 343 metres per second. In seawater it travels at roughly 1,500 metres per second, over four times faster, because water molecules are packed closer and spring back more stiffly. That is why whales can call across hundreds of kilometres of ocean, and why divers find it hard to tell which direction a sound is coming from: the sound reaches both ears almost at once.",
+   "source": "Physics of sound; NOAA Ocean Service",
+   "url": "https://en.wikipedia.org/wiki/Speed_of_sound"
+  },
+  {
+   "id": "fact-d31-bio-octopus",
    "category": "Biology",
    "title": "Octopuses have three hearts and blue blood",
-   "body": "An octopus has three hearts. Two pump blood through the gills, where it picks up oxygen, and the third sends it around the rest of the body. The third heart actually stops beating while the animal swims, which is one reason octopuses prefer crawling and tire quickly when swimming. Their blood is blue because it uses a copper-based protein called haemocyanin to carry oxygen, instead of the iron-based haemoglobin that makes our blood red. It works better in cold, low-oxygen water.",
-   "source": "Smithsonian Ocean; Monterey Bay Aquarium",
+   "body": "An octopus has three hearts: two push blood through the gills, and a third sends it around the rest of the body. When the animal swims, the main heart stops beating, which is partly why octopuses prefer crawling. Their blood is blue because it carries oxygen using a copper-based molecule called hemocyanin, instead of the iron-based haemoglobin in our red blood. Copper works well in cold, low-oxygen water, where octopuses often live.",
+   "source": "Smithsonian Ocean; marine biology references",
    "url": "https://en.wikipedia.org/wiki/Octopus"
   },
   {
-   "id": "fact-d30-sci-water",
+   "id": "fact-d31-bio-microbes",
+   "category": "Biology",
+   "title": "You carry about as many bacteria as human cells",
+   "body": "For years textbooks said bacteria in your body outnumber your own cells ten to one. A 2016 re-estimate by Ron Sender, Shai Fuchs and Ron Milo found the numbers are closer: about 38 trillion bacteria against about 30 trillion human cells in a typical adult man, a ratio near 1.3 to 1. Most live in the gut. They help digest food and train the immune system, but by weight they amount to only about 0.2 kilograms.",
+   "source": "Sender, Fuchs and Milo, PLOS Biology, 2016",
+   "url": "https://en.wikipedia.org/wiki/Human_microbiome"
+  },
+  {
+   "id": "fact-d31-sci-lightning",
    "category": "Science",
-   "title": "Water is densest at about 4 degrees Celsius",
-   "body": "Most liquids keep shrinking as they cool, but water behaves differently. It is densest at about 4 degrees Celsius. Below that, it expands slightly, and when it freezes at 0 degrees it expands by about 9 percent, so ice floats. In a cold lake, the 4-degree water sinks to the bottom while ice forms on top, forming an insulating lid. That is why fish and other life can survive winters under a frozen surface instead of the lake freezing from the bottom up.",
-   "source": "USGS Water Science School",
-   "url": "https://en.wikipedia.org/wiki/Properties_of_water"
+   "title": "Lightning heats air to about 28,000°C",
+   "body": "A lightning bolt heats the air around it to roughly 28,000 degrees Celsius, around five times hotter than the surface of the Sun, which is about 5,500 degrees. The air expands explosively, and that shock wave is the thunder. Because light travels faster than sound, you can estimate distance by counting seconds between the flash and thunder: about three seconds per kilometre, or five seconds per mile. A single bolt lasts only a fraction of a second.",
+   "source": "US National Weather Service",
+   "url": "https://en.wikipedia.org/wiki/Lightning"
   },
   {
-   "id": "fact-d30-body-bones",
+   "id": "fact-d31-body-blood",
    "category": "Human body & mind",
-   "title": "Babies are born with roughly 270 bones, adults have 206",
-   "body": "A newborn has around 270 bones, and some sources say up to about 300, but an adult has 206. The difference is that many of a baby's bones are made partly of soft cartilage and later fuse together as the child grows. The skull is a good example, with separate plates and soft gaps that let the head squeeze through the birth canal and allow the brain to grow. Fusion carries on into the early twenties, when the collarbone finally finishes.",
-   "source": "NHS; Cleveland Clinic",
-   "url": "https://en.wikipedia.org/wiki/Bone"
+   "title": "Your blood makes a full trip around you each minute",
+   "body": "An adult heart pumps about five litres of blood per minute at rest, and the body holds roughly five litres in total. So, on average, all of your blood passes through the heart about once a minute. During hard exercise the output can rise to around 20 or more litres a minute. Over a lifetime of 80 years, a heart beats roughly 3 billion times without a break, which is why even small improvements in heart health matter.",
+   "source": "American Heart Association; physiology texts",
+   "url": "https://en.wikipedia.org/wiki/Cardiac_output"
   },
   {
-   "id": "fact-d30-psy-bystander",
+   "id": "fact-d31-psy-bystander",
    "category": "Psychology",
-   "title": "Alone, 85% helped in a staged emergency; in groups, 31%",
-   "body": "In a 1968 experiment, psychologists John Darley and Bibb Latané had students talk over an intercom, and one 'participant' faked a seizure. Of those who believed they were the only listener, 85 percent reported it before the victim fell silent. When they believed four others also heard it, only 31 percent did. The pattern is called the bystander effect: responsibility seems to spread across the group. Knowing this, the best move in an emergency is to pick one person and ask them directly for help.",
-   "source": "Darley & Latané, Journal of Personality and Social Psychology, 1968",
+   "title": "More witnesses meant less help in a 1968 experiment",
+   "body": "In a 1968 study by John Darley and Bibb Latané, students in separate rooms heard another student apparently have a seizure over an intercom. When participants thought they were the only listener, 85 percent reported it. With one other listener 62 percent did, and with four others only 31 percent did. The pattern is called the bystander effect: responsibility feels shared, so each person assumes someone else will act. The fix is simple: point at one person and ask them directly to help.",
+   "source": "Darley and Latané, Journal of Personality and Social Psychology, 1968",
    "url": "https://en.wikipedia.org/wiki/Bystander_effect"
   },
   {
-   "id": "fact-d30-psy-anchor",
-   "category": "Psychology",
-   "title": "A random number can sway your guess",
-   "body": "In a 1974 experiment, Amos Tversky and Daniel Kahneman spun a rigged wheel of fortune that landed on 10 or 65, then asked people to estimate the percentage of African countries in the United Nations. Those who saw 10 gave a median guess of 25 percent, while those who saw 65 guessed 45 percent. The effect is called anchoring: a number we have just seen pulls our estimate toward it, even when we know it is random. Shoppers and negotiators meet it with every opening price.",
-   "source": "Tversky & Kahneman, Science, 1974",
-   "url": "https://en.wikipedia.org/wiki/Anchoring_effect"
-  },
-  {
-   "id": "fact-d30-earth-ocean",
+   "id": "fact-d31-earth-challenger",
    "category": "Earth",
-   "title": "Oceans cover about 71% of Earth's surface",
-   "body": "Roughly 71 percent of Earth's surface is ocean, and it holds about 97 percent of the planet's water. The average depth is around 3,700 metres, and the deepest known point, the Challenger Deep in the Pacific's Mariana Trench, is nearly 11,000 metres down. Because water absorbs heat slowly, the oceans store most of the extra heat from global warming and move it around the planet through currents. They also supply a large portion of the oxygen we breathe, mostly through tiny floating plants.",
-   "source": "NOAA Ocean Service",
-   "url": "https://en.wikipedia.org/wiki/Ocean"
+   "title": "The deepest ocean trench is deeper than Everest is tall",
+   "body": "The Challenger Deep in the Mariana Trench in the western Pacific is about 10,900 metres below the surface, the deepest known point of the ocean. Mount Everest rises 8,849 metres above sea level. If you put Everest at the bottom of the trench, its summit would still be more than two kilometres under water. The pressure there is over 1,000 times that at the surface, yet life, including small shrimp-like creatures, survives.",
+   "source": "NOAA Ocean Exploration",
+   "url": "https://en.wikipedia.org/wiki/Challenger_Deep"
   },
   {
-   "id": "fact-d30-math-shuffle",
+   "id": "fact-d31-math-deck",
    "category": "Maths",
-   "title": "A shuffled deck is almost certainly a first in history",
-   "body": "There are 52 factorial ways to arrange a deck of cards, written 52!, which is about 8 times 10 to the power of 67. That number is far larger than the roughly 10 to the power of 50 atoms that make up the Earth. So after a thorough shuffle, the order of your deck has almost certainly never existed before and will never occur again. Mathematicians calculated that about seven ordinary riffle shuffles are enough to make a deck effectively random.",
-   "source": "Bayer & Diaconis, Annals of Applied Probability, 1992",
+   "title": "A shuffled deck has almost surely never been seen before",
+   "body": "A deck of 52 cards can be ordered in 52 factorial ways, which is about 8 followed by 67 zeros, or 8.07 times ten to the 67th power. Even if every person on Earth had shuffled a deck every second since the universe began, they would cover a vanishingly small slice of those orders. So a well-shuffled deck is almost certainly in an order that has never existed before and will never happen again.",
+   "source": "Combinatorics; Persi Diaconis shuffle research",
    "url": "https://en.wikipedia.org/wiki/Factorial"
   },
   {
-   "id": "fact-d30-lead-mandela",
+   "id": "fact-d31-math-zero",
+   "category": "Maths",
+   "title": "Brahmagupta wrote rules for zero in 628 CE",
+   "body": "The Indian mathematician Brahmagupta, in his 628 CE book Brahmasphutasiddhanta, was among the first to treat zero as a number with rules: a number plus zero stays the same, and a number minus itself is zero. He also gave rules for negative numbers, calling them debts. Earlier cultures used zero as a placeholder, but treating it as a number you can calculate with changed arithmetic. The system spread through the Arab world to Europe, giving us the digits we use today.",
+   "source": "Brahmagupta, Brahmasphutasiddhanta (628 CE)",
+   "url": "https://en.wikipedia.org/wiki/Brahmagupta"
+  },
+  {
+   "id": "fact-d31-wl-mandela",
    "category": "World leaders",
-   "title": "Nelson Mandela went from 27 years in prison to president",
-   "body": "Nelson Mandela was jailed in 1962 and sentenced to life in 1964 for opposing South Africa's apartheid system of racial segregation. He spent 27 years in prison, much of it on Robben Island, and was released on 11 February 1990. He then negotiated with the government to end apartheid, shared the 1993 Nobel Peace Prize with F. W. de Klerk, and in 1994 became the first president elected in the country's first multiracial vote. He served one term, stepping down in 1999.",
-   "source": "Nobel Prize organisation; Nelson Mandela Foundation",
+   "title": "Mandela spent 27 years in prison before becoming president",
+   "body": "Nelson Mandela was arrested in 1962 for opposing South Africa's apartheid system of racial segregation and was later sentenced to life. He spent 27 years in prison, mostly on Robben Island, and was released on 11 February 1990. He shared the 1993 Nobel Peace Prize with the then president F. W. de Klerk and became president after the country's first all-race elections in 1994. He served one term, stepping down in 1999.",
+   "source": "Nobel Prize organisation; South African History Online",
    "url": "https://en.wikipedia.org/wiki/Nelson_Mandela"
   },
   {
-   "id": "fact-d30-lead-merkel",
-   "category": "World leaders",
-   "title": "Angela Merkel led Germany for 16 years",
-   "body": "Angela Merkel became German chancellor on 22 November 2005 and left office on 8 December 2021, a term of just over 16 years, second only to Helmut Kohl's record. She trained as a physicist and grew up in East Germany. She was the first woman to lead Germany and won four elections. During her time Germany managed the 2008 financial crisis and the 2015 refugee arrivals, and her leadership style was known for caution and compromise.",
-   "source": "Bundesregierung (German government); Reuters",
-   "url": "https://en.wikipedia.org/wiki/Angela_Merkel"
-  },
-  {
-   "id": "fact-d30-ctry-russia",
+   "id": "fact-d31-ctry-vatican",
    "category": "Countries",
-   "title": "Russia spans 11 time zones",
-   "body": "Russia is the largest country on Earth, covering about 17 million square kilometres, and it stretches across 11 time zones, from Kaliningrad on the Baltic Sea to Kamchatka near Alaska. When people in Kaliningrad are having breakfast, it is already evening in the far east. The trans-Siberian railway, completed in its main route in 1916, takes about a week to cross the country, and timetables on it are famously all kept in Moscow time to avoid confusion.",
-   "source": "Government of the Russian Federation; Britannica",
-   "url": "https://en.wikipedia.org/wiki/Time_in_Russia"
-  },
-  {
-   "id": "fact-d30-ctry-vatican",
-   "category": "Countries",
-   "title": "The Vatican is the world's smallest country",
-   "body": "Vatican City covers about 0.44 square kilometres, around one eighth the size of New York's Central Park, and has a population of roughly 800. It sits inside Rome and has been an independent state since the Lateran Treaty of 1929. It has its own post office, radio station, pharmacy and even a railway station. It is the seat of the Catholic Church, and its head of state is the Pope. Monaco is the second smallest country, at about 2 square kilometres.",
-   "source": "Holy See; CIA World Factbook",
+   "title": "Vatican City is the smallest country, about 0.5 km²",
+   "body": "Vatican City, inside Rome, covers roughly 0.5 square kilometres, smaller than most city parks, and has fewer than 1,000 residents. It became an independent state in 1929 under the Lateran Treaty with Italy. It has its own postage stamps, a railway station, a pharmacy and a radio station, and the Swiss Guard has protected the pope since 1506. Because few residents are born there, citizenship comes from working for the Holy See, not from birth.",
+   "source": "Holy See; Lateran Treaty 1929",
    "url": "https://en.wikipedia.org/wiki/Vatican_City"
   },
   {
-   "id": "fact-d30-lang-png",
+   "id": "fact-d31-lang-tamil",
    "category": "Language & culture",
-   "title": "Papua New Guinea has over 800 languages",
-   "body": "Papua New Guinea, a country of about 10 million people, is home to more than 800 living languages, the most of any country in the world. Most have only a few thousand speakers, because villages were separated by mountains and dense forest. Three languages hold official status: English, Tok Pisin, a creole that grew out of contact between English and local languages, and Hiri Motu. The country shows that linguistic variety is the norm in human history, not the exception.",
-   "source": "Ethnologue; Papua New Guinea government",
-   "url": "https://en.wikipedia.org/wiki/Languages_of_Papua_New_Guinea"
+   "title": "Tamil has been written for over 2,000 years",
+   "body": "Tamil, spoken today by over 80 million people mostly in southern India, Sri Lanka and Singapore, is one of the world's oldest living languages. Inscriptions in Tamil-Brahmi script found in caves and on pottery date back at least to the 2nd or 3rd century BCE, and the classical poetry collections called Sangam literature are about as old. Few languages with such an ancient written record are still spoken by tens of millions of people in daily life.",
+   "source": "Archaeological Survey of India; Tamil literature scholarship",
+   "url": "https://en.wikipedia.org/wiki/Tamil_language"
   },
   {
-   "id": "fact-d30-lang-endangered",
+   "id": "fact-d31-lang-quarantine",
    "category": "Language & culture",
-   "title": "Around 40% of the world's languages are endangered",
-   "body": "Roughly 7,000 languages are spoken today, and linguists estimate that about 40 percent of them are endangered, often with fewer than 1,000 speakers. A language usually fades when the children stop learning it and switch to a larger one for school and work. Some communities have turned it around: Māori in New Zealand and Hawaiian in Hawaii have revived through language nests, preschools taught entirely in the language. When a language disappears it takes oral histories, plant names and ways of thinking with it.",
-   "source": "Ethnologue; UNESCO Atlas of the World's Languages in Danger",
-   "url": "https://en.wikipedia.org/wiki/Endangered_language"
+   "title": "'Quarantine' comes from the Italian for forty days",
+   "body": "The word quarantine comes from the Italian 'quaranta giorni', meaning forty days. During the Black Death in the 14th century, port cities such as Ragusa (now Dubrovnik) and Venice made ships wait offshore before landing, first for thirty days and later for forty. Nobody knew about germs then, but waiting worked: ships that carried the disease showed it before anyone landed. The word stayed for isolating people or goods to stop the spread of illness.",
+   "source": "Oxford English Dictionary; public health history",
+   "url": "https://en.wikipedia.org/wiki/Quarantine"
   },
   {
-   "id": "fact-d30-geo-unsc",
+   "id": "fact-d31-geo-unsc",
    "category": "Geopolitics",
    "title": "Five countries hold a veto at the UN Security Council",
-   "body": "The United Nations Security Council has 15 members, and five of them are permanent: China, France, Russia, the United Kingdom and the United States. These were the main winners of the Second World War. Any permanent member can block a resolution with a veto, even if all other members agree. The other ten seats are held by countries elected for two-year terms. Critics argue the permanent group no longer reflects the world, and reform has been discussed for decades without agreement.",
+   "body": "The UN Security Council has 15 members, but five permanent ones, the United States, United Kingdom, France, Russia and China, can each block any resolution by voting no. This 'veto' was set when the UN was founded in 1945, reflecting the main powers after the Second World War. The other ten seats rotate every two years among elected countries, which do not have a veto. Reform has been debated for decades with no agreement.",
    "source": "United Nations Charter, Article 27",
    "url": "https://en.wikipedia.org/wiki/United_Nations_Security_Council"
   },
   {
-   "id": "fact-d30-hist-fire",
+   "id": "fact-d31-hist-oxford",
    "category": "History",
-   "title": "The Great Fire of London burned for four days in 1666",
-   "body": "The Great Fire of London began on 2 September 1666 in a bakery on Pudding Lane and burned until 6 September. It destroyed an estimated 13,200 houses and 87 parish churches, including the old St Paul's Cathedral, leaving roughly 70,000 of the city's 80,000 people homeless. Only a handful of deaths were officially recorded, though the true number is debated. The city was rebuilt with brick and stone, and Christopher Wren designed the new St Paul's, which was finished in 1710.",
-   "source": "Museum of London; Britannica",
-   "url": "https://en.wikipedia.org/wiki/Great_Fire_of_London"
+   "title": "Oxford University is older than the Aztec Empire",
+   "body": "Teaching at Oxford is recorded as early as 1096, and the university grew quickly after 1167, when English students were barred from Paris. The Aztec city of Tenochtitlan, the heart of their empire, was founded around 1325. So Oxford had been teaching for over two centuries before it existed. Oxford is not the oldest university: Bologna, Italy, dates from 1088, and al-Qarawiyyin in Fez, Morocco, was founded in 859 CE.",
+   "source": "University of Oxford history",
+   "url": "https://en.wikipedia.org/wiki/University_of_Oxford"
   },
   {
-   "id": "fact-d30-anc-pyramid",
+   "id": "fact-d31-anc-pyramid",
    "category": "Ancient",
    "title": "The Great Pyramid was the tallest building for 3,800 years",
-   "body": "The Great Pyramid of Giza was built for the pharaoh Khufu around 2560 BCE and originally stood about 146.6 metres tall. It remained the tallest human-made structure in the world for roughly 3,800 years, until Lincoln Cathedral in England surpassed it around 1311 CE. It is built from an estimated 2.3 million blocks of stone. Workers were organised, paid and fed, according to archaeological finds of their town, and were not the slaves of popular legend.",
-   "source": "Egyptian Ministry of Tourism and Antiquities; Britannica",
+   "body": "The Great Pyramid of Giza, built for the pharaoh Khufu around 2560 BCE, was about 146.6 metres tall when finished. It was the tallest human-made structure in the world for roughly 3,800 years, until Lincoln Cathedral in England surpassed it in the early 1300s. It is made of about 2.3 million stone blocks. Its sides are aligned to the compass directions with an error of only a fraction of a degree.",
+   "source": "Egyptology; Britannica",
    "url": "https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza"
   },
   {
-   "id": "fact-d30-econ-zimbabwe",
-   "category": "Economics",
-   "title": "Zimbabwe once printed a 100-trillion-dollar note",
-   "body": "In January 2009, Zimbabwe's central bank issued a banknote worth 100 trillion Zimbabwean dollars, during one of history's worst hyperinflations. Prices were doubling roughly every day at the peak in November 2008, according to economist Steve Hanke's estimate. Savings became worthless, and people used foreign currencies, mainly the US dollar and South African rand, instead. The government abandoned its own money in April 2009. It is a stark example of what happens when a government pays its bills by printing money.",
-   "source": "Cato Institute (Steve Hanke); Reserve Bank of Zimbabwe",
-   "url": "https://en.wikipedia.org/wiki/Hyperinflation_in_Zimbabwe"
+   "id": "fact-d31-anc-cleopatra",
+   "category": "Ancient",
+   "title": "Cleopatra lived nearer the Moon landing than the pyramids",
+   "body": "The Great Pyramid was built around 2560 BCE. Cleopatra VII, the last active ruler of Ptolemaic Egypt, lived from 69 to 30 BCE, about 2,500 years after it. The Apollo 11 Moon landing was in 1969 CE, about 2,000 years after her death. So she lived closer in time to the Moon landing than to the pyramid's construction. She also spoke Greek, as the Ptolemies were of Macedonian Greek descent, and reportedly was the first of her family to learn Egyptian.",
+   "source": "Plutarch; Egyptology",
+   "url": "https://en.wikipedia.org/wiki/Cleopatra"
   },
   {
-   "id": "fact-d30-money-72",
+   "id": "fact-d31-econ-ricardo",
+   "category": "Economics",
+   "title": "Ricardo showed trade helps even the weaker producer",
+   "body": "In 1817 economist David Ricardo explained comparative advantage using wine and cloth. Even if Portugal made both more cheaply than England, both countries gain if Portugal focuses on what it is relatively best at and England on the other, then they trade. What counts is the cost of giving up one good to make another, not who is best overall. It remains the core argument for why trade can raise living standards on both sides, though who gains within each country can differ.",
+   "source": "David Ricardo, On the Principles of Political Economy and Taxation, 1817",
+   "url": "https://en.wikipedia.org/wiki/Comparative_advantage"
+  },
+  {
+   "id": "fact-d31-econ-weimar",
+   "category": "Economics",
+   "title": "In 1923 a loaf of bread cost 200 billion marks",
+   "body": "In Germany in 1923, the government printed money to pay war debts, and prices rose so fast that workers were paid twice a day. A loaf of bread cost about 250 marks in January 1923 and around 200 billion marks by November. In 1923 the currency was replaced by the Rentenmark, tied to land and industrial assets, and prices steadied. Economists still study it as the classic example of hyperinflation, in which money loses value so quickly that people refuse to hold it.",
+   "source": "Historical records of the Weimar Republic",
+   "url": "https://en.wikipedia.org/wiki/Hyperinflation_in_the_Weimar_Republic"
+  },
+  {
+   "id": "fact-d31-money-72",
    "category": "Money",
-   "title": "The rule of 72 shows how fast money doubles",
-   "body": "A quick way to see how long an investment takes to double is to divide 72 by the yearly percentage return. At 7 percent a year, 72 divided by 7 is about 10 years. At 2 percent, it takes about 36 years. The shortcut works the same way for debts, which grow when the interest rate is high. It also shows why fees matter: a 1 percent yearly charge on a fund can add years to the wait. This is an explanation of how maths works, not investment advice.",
-   "source": "Luca Pacioli's Summa de arithmetica (1494); standard finance textbooks",
+   "title": "The 'rule of 72' tells you how fast money doubles",
+   "body": "Divide 72 by an annual growth rate to estimate the years needed to double. At 6 percent a year, money doubles in about 12 years (the exact figure is 11.9). At 3 percent, about 24 years; at 9 percent, 8 years. It works because of how compound growth works, and the same shortcut shows how long prices take to double at a given inflation rate. It is a mental-maths trick, not a prediction, since real returns vary every year.",
+   "source": "Compound interest; Luca Pacioli, Summa de arithmetica, 1494",
    "url": "https://en.wikipedia.org/wiki/Rule_of_72"
   },
   {
-   "id": "fact-d30-movie-jazz",
-   "category": "Movies & TV",
-   "title": "The Jazz Singer launched the era of talking films in 1927",
-   "body": "The Jazz Singer, released in October 1927 by Warner Bros., was the first feature-length film with synchronised spoken and sung sequences. Most of it was still silent with title cards, but when star Al Jolson said 'Wait a minute, you ain't heard nothin' yet', audiences were amazed. Within a few years, nearly every major studio switched to sound, and many silent-era stars whose voices did not suit the new medium saw their careers fade.",
-   "source": "Library of Congress; Warner Bros. archives",
-   "url": "https://en.wikipedia.org/wiki/The_Jazz_Singer_(1927_film)"
+   "id": "fact-d31-money-banknote",
+   "category": "Money",
+   "title": "Sweden printed Europe's first banknotes in 1661",
+   "body": "Stockholms Banco, founded by Johan Palmstruch, issued the first banknotes in Europe in 1661. Sweden used heavy copper plates as money, some weighing many kilograms, and paper receipts were much easier to carry. But the bank printed more notes than it could back with copper and in 1664 it collapsed. Palmstruch was sentenced to death, later reduced, and the state took over the bank, which became the Riksbank, now the world's oldest central bank, founded in 1668.",
+   "source": "Sveriges Riksbank history",
+   "url": "https://en.wikipedia.org/wiki/Banknote"
   },
   {
-   "id": "fact-d30-anime-astro",
+   "id": "fact-d31-movie-snow",
+   "category": "Movies & TV",
+   "title": "Snow White was the first full-length cel-animated film",
+   "body": "Disney's Snow White and the Seven Dwarfs premiered on 21 December 1937 and is considered the first full-length cel-animated feature film. It cost about 1.5 million dollars, three times the original budget, and the industry nicknamed it 'Disney's Folly' before it opened. It was a huge hit, earning over 8 million dollars in its first run, and won an honorary Oscar with one full-size statuette and seven small ones in 1939.",
+   "source": "Walt Disney Company; Academy of Motion Picture Arts and Sciences",
+   "url": "https://en.wikipedia.org/wiki/Snow_White_and_the_Seven_Dwarfs_(1937_film)"
+  },
+  {
+   "id": "fact-d31-anime-astroboy",
    "category": "Anime & manga",
-   "title": "Astro Boy set the template for TV anime in 1963",
-   "body": "Astro Boy, known in Japan as Tetsuwan Atom, premiered on Fuji TV on 1 January 1963 and is widely seen as the first popular anime television series. Created by the manga artist Osamu Tezuka, it ran for 193 episodes. To keep costs low, Tezuka's studio used limited animation, reusing frames and moving only parts of a character, a technique that shaped the look and economics of Japanese animation for decades. The series was also among the first Japanese shows broadcast in the United States, in 1963.",
-   "source": "Tezuka Productions; Britannica",
+   "title": "Astro Boy started Japan's weekly TV anime in 1963",
+   "body": "Osamu Tezuka's manga 'Astro Boy' began in 1952 and its TV version, which premiered on 1 January 1963, was the first successful weekly half-hour animated series made in Japan. To keep costs down on a small budget Tezuka's studio used limited animation, reusing frames and moving only parts of the picture. That style became a hallmark of anime. Astro Boy ran for 193 episodes and was shown on American TV from 1963.",
+   "source": "Tezuka Productions",
    "url": "https://en.wikipedia.org/wiki/Astro_Boy"
   },
   {
-   "id": "fact-d30-music-a440",
+   "id": "fact-d31-music-piano",
    "category": "Music",
-   "title": "Orchestras tune to 440 hertz, a standard set in 1939",
-   "body": "Musical pitch was once a free-for-all: in earlier centuries the note A could range from roughly 400 to over 450 vibrations a second depending on the city. An international conference in London in 1939 recommended that the A above middle C be set at 440 hertz, and the International Organization for Standardization adopted it in 1955. Today most orchestras tune a little higher, around 442, for a brighter sound, while some early-music groups use lower pitches to match the instruments of the time.",
-   "source": "International Organization for Standardization, ISO 16",
-   "url": "https://en.wikipedia.org/wiki/A440_(pitch_standard)"
+   "title": "A piano has 88 keys spanning seven octaves and a bit",
+   "body": "A standard modern piano has 88 keys: 52 white and 36 black. They cover just over seven octaves, from the lowest note A0, about 27.5 hertz, to the highest note C8, about 4,186 hertz. That range is wider than almost any orchestral instrument. The piano was invented around 1700 by Bartolomeo Cristofori in Italy, whose name for it, 'gravicembalo col piano e forte', meant it could play both soft and loud, which the harpsichord could not.",
+   "source": "Steinway; Metropolitan Museum of Art",
+   "url": "https://en.wikipedia.org/wiki/Piano"
   },
   {
-   "id": "fact-d30-book-quixote",
+   "id": "fact-d31-book-quixote",
    "category": "Books",
-   "title": "Don Quixote is often called the first modern novel",
-   "body": "Miguel de Cervantes published the first part of Don Quixote in 1605 and the second in 1615. It follows an elderly gentleman who reads so many chivalry tales that he sets out as a knight, with his neighbour Sancho Panza as his squire. Its mix of comedy, self-awareness and ordinary characters influenced later novelists. It is one of the most translated books in history, and in 2002 a poll of 100 authors from 54 countries named it the best work of fiction ever written.",
-   "source": "Norwegian Book Clubs 'Top 100 Books of All Time' poll, 2002",
+   "title": "'Don Quixote' is often called the first modern novel",
+   "body": "Miguel de Cervantes published the first part of Don Quixote in 1605 and the second in 1615. It follows an aging man who reads so many chivalry romances that he sets out as a knight, with his neighbour Sancho Panza as squire. Its mix of humour, ordinary speech, and characters who change their minds made it a template for later novels. It has been translated into over 140 languages, and Cervantes wrote it partly while in financial difficulty.",
+   "source": "Miguel de Cervantes, Don Quixote (1605, 1615)",
    "url": "https://en.wikipedia.org/wiki/Don_Quixote"
   },
   {
-   "id": "fact-d30-art-mona",
-   "category": "Art",
-   "title": "The Mona Lisa is smaller than most people expect",
-   "body": "Leonardo da Vinci's Mona Lisa is about 77 centimetres tall and 53 centimetres wide, smaller than many posters. He painted it on a poplar wood panel between about 1503 and 1519. It hangs at the Louvre in Paris behind protective glass, and around 9 million people visit the museum in a typical year, many to see it. Its fame grew sharply after it was stolen in 1911 by a museum worker and recovered two years later, which put it on newspaper front pages worldwide.",
-   "source": "Musée du Louvre",
-   "url": "https://en.wikipedia.org/wiki/Mona_Lisa"
+   "id": "fact-d31-book-frankenstein",
+   "category": "Books",
+   "title": "Mary Shelley began Frankenstein at 18 on a rainy holiday",
+   "body": "In the summer of 1816, nicknamed the 'year without a summer' because of a volcanic eruption, 18-year-old Mary Shelley was stuck indoors beside Lake Geneva with her future husband Percy Shelley and Lord Byron. Byron proposed that each write a ghost story. Her idea became Frankenstein, published anonymously in 1818 when she was 20. It is often called the first science-fiction novel, and its warning about creating something you cannot control is still quoted.",
+   "source": "Mary Shelley, Frankenstein (1818)",
+   "url": "https://en.wikipedia.org/wiki/Frankenstein"
   },
   {
-   "id": "fact-d30-art-starry",
+   "id": "fact-d31-art-wave",
    "category": "Art",
-   "title": "Van Gogh painted The Starry Night from memory in 1889",
-   "body": "Vincent van Gogh painted The Starry Night in June 1889 while staying at an asylum in Saint-Rémy-de-Provence in southern France. The view from his window faced east, but the village and the cypress tree were added from memory and imagination. The swirling sky is often linked to his state of mind, but he did not think much of it at the time, and sold very few paintings in his lifetime. It has hung at the Museum of Modern Art in New York since 1941.",
-   "source": "Museum of Modern Art, New York",
-   "url": "https://en.wikipedia.org/wiki/The_Starry_Night"
+   "title": "The Great Wave was a mass-produced woodblock print",
+   "body": "Hokusai made 'The Great Wave off Kanagawa' around 1831 as part of the series 'Thirty-six Views of Mount Fuji'. It is a woodblock print, so many impressions were made from carved blocks and sold cheaply. Its deep blue came from Prussian blue, a new imported pigment. The print influenced European artists such as Monet and Van Gogh. Prints are in museums worldwide, and the small Fuji in the background is dwarfed by the wave.",
+   "source": "The British Museum; Metropolitan Museum of Art",
+   "url": "https://en.wikipedia.org/wiki/The_Great_Wave_off_Kanagawa"
   },
   {
-   "id": "fact-d30-food-ketchup",
+   "id": "fact-d31-food-ketchup",
    "category": "Food",
-   "title": "Ketchup started out as a fermented fish sauce",
-   "body": "The word 'ketchup' probably comes from the Hokkien Chinese word 'kê-tsiap', a sauce made from fermented fish that sailors from Southeast Asia brought to Britain in the 1600s. British cooks made versions with mushrooms and walnuts. Tomatoes were only added in the early 1800s in the United States, and the sweet tomato ketchup we know today was sold widely after 1876, when the Heinz company launched its own version. So the sauce on your fries began as something much closer to Worcestershire.",
-   "source": "Oxford English Dictionary; Smithsonian Magazine",
+   "title": "Ketchup began as a fermented fish sauce",
+   "body": "The word ketchup likely comes from a Chinese-region term, 'kê-tsiap', for a fermented fish brine sauce from southern China. British sailors brought the idea home in the 1700s and made versions with mushrooms and walnuts. The first known recipe using tomatoes was published in 1812 by the American James Mease. Sweetened tomato ketchup took off in the 19th century, and the vinegar and sugar in it helped it keep without refrigeration.",
+   "source": "Oxford Companion to Food; Smithsonian Magazine",
    "url": "https://en.wikipedia.org/wiki/Ketchup"
   },
   {
-   "id": "fact-d30-food-chocolate",
-   "category": "Food",
-   "title": "People have been drinking chocolate for over 3,000 years",
-   "body": "The cacao tree was first used in the Americas, and archaeologists have found traces of cacao in pottery from sites in Mesoamerica and Ecuador that are more than 3,000 years old. Early drinks were bitter and frothy, often flavoured with chilli and not sweetened. Spanish explorers brought cacao to Europe in the 1500s, where sugar was added. Solid eating chocolate only appeared in the 1800s, and milk chocolate was invented in Switzerland in 1875 by Daniel Peter.",
-   "source": "Smithsonian National Museum of the American Indian; Nature Ecology & Evolution, 2018",
-   "url": "https://en.wikipedia.org/wiki/Chocolate"
-  },
-  {
-   "id": "fact-d30-sport-marathon",
+   "id": "fact-d31-sport-marathon",
    "category": "Sport",
-   "title": "The marathon is 26.2 miles because of a royal view in 1908",
-   "body": "Early modern Olympic marathons ran about 40 kilometres. At the 1908 London Games the course was set from Windsor Castle to the stadium, so the royal family could watch from the start and finish, which came to 26 miles and 385 yards, or 42.195 kilometres. In 1921 that exact distance was standardised for all marathons. The race commemorates the legend of a messenger who ran from Marathon to Athens in 490 BCE, a story that historians consider unlikely to be accurate in detail.",
-   "source": "World Athletics; International Olympic Committee",
+   "title": "The marathon is 42.195 km because of a royal view",
+   "body": "The marathon's odd length comes from the 1908 London Olympics, where the course ran from Windsor Castle to the stadium so the royal family could watch the start and finish, 26 miles 385 yards, or 42.195 kilometres. It was used again as a standard length in 1921. The race itself honours the legend of a messenger who ran from Marathon to Athens in 490 BCE, a story historians treat with caution.",
+   "source": "International Olympic Committee; World Athletics",
    "url": "https://en.wikipedia.org/wiki/Marathon"
   },
   {
-   "id": "fact-d30-sport-basketball",
-   "category": "Sport",
-   "title": "Basketball was invented in 1891 with peach baskets",
-   "body": "Canadian-American teacher James Naismith invented basketball in December 1891 at a YMCA training school in Springfield, Massachusetts. He needed an indoor game to keep students active in winter and nailed two peach baskets to the gym balcony, 10 feet above the floor, a height that is still used today. The first game had nine players per side and 13 rules. Because the baskets had bottoms, someone had to climb up and retrieve the ball after each score.",
-   "source": "Naismith Memorial Basketball Hall of Fame",
-   "url": "https://en.wikipedia.org/wiki/Basketball"
-  },
-  {
-   "id": "fact-d30-phil-socrates",
+   "id": "fact-d31-phil-ship",
    "category": "Philosophy",
-   "title": "Socrates never wrote anything down",
-   "body": "Socrates, who lived in Athens from about 470 to 399 BCE, left no writings. What we know of him comes mainly from his students Plato and Xenophon, and from the playwright Aristophanes, whose portrayals differ. He taught by asking questions that exposed weak assumptions, a style now called the Socratic method. He was put on trial in 399 BCE for impiety and for corrupting young people, and was sentenced to die by drinking hemlock. Plato's dialogues, such as the Apology, preserve his defence.",
-   "source": "Plato, Apology; Stanford Encyclopedia of Philosophy",
-   "url": "https://en.wikipedia.org/wiki/Socrates"
+   "title": "The Ship of Theseus asks what makes something the same",
+   "body": "Writing around 100 CE, Plutarch described the ship of the hero Theseus, kept in Athens for centuries by replacing rotten planks one by one. Philosophers asked: once every part is replaced, is it still the same ship? If the old planks were rebuilt into a second ship, which one is the original? The puzzle applies to people too, as most cells in your body are replaced over years. There is no agreed answer, only different ideas of what identity means.",
+   "source": "Plutarch, Life of Theseus",
+   "url": "https://en.wikipedia.org/wiki/Ship_of_Theseus"
   },
   {
-   "id": "fact-d30-comm-mehrabian",
+   "id": "fact-d31-comm-mehrabian",
    "category": "Communication",
-   "title": "The '7-38-55' rule about body language is widely misread",
-   "body": "Many books say only 7 percent of communication is words, 38 percent tone and 55 percent body language. This comes from two small studies in the 1960s by psychologist Albert Mehrabian, who asked people to judge how much a speaker liked someone when a single word, such as 'dear', was said in a tone that did not match the facial expression. Mehrabian himself has said the numbers apply only to feelings and attitudes in that setting, and not to communication in general.",
-   "source": "Albert Mehrabian, Silent Messages, 1971",
+   "title": "The '7-38-55' rule about body language is widely misused",
+   "body": "You may have heard that only 7 percent of communication is words, 38 percent tone and 55 percent body language. That comes from two 1967 experiments by Albert Mehrabian, who studied how people judged feelings from single spoken words and facial expressions that clashed. The result applies only to that narrow case, about liking and feelings. Mehrabian himself has said it should not be applied to communication in general, and in everyday talk, words carry most of the meaning.",
+   "source": "Albert Mehrabian, 1967 studies",
    "url": "https://en.wikipedia.org/wiki/Albert_Mehrabian"
   },
   {
-   "id": "fact-d30-comm-morse",
-   "category": "Communication",
-   "title": "The first long-distance Morse message was sent in 1844",
-   "body": "On 24 May 1844, Samuel Morse sent the message 'What hath God wrought' by electric telegraph from the US Capitol in Washington to Baltimore, about 60 kilometres away. The phrase, from the Bible, was suggested by a young woman named Annie Ellsworth. Messages that once took days by horse or ship could now arrive within minutes. The telegraph used Morse code, in which each letter is a pattern of short dots and long dashes, and it is still used by some radio enthusiasts.",
-   "source": "Library of Congress",
-   "url": "https://en.wikipedia.org/wiki/Morse_code"
-  },
-  {
-   "id": "fact-d30-habit-lally",
+   "id": "fact-d31-habit-lally",
    "category": "Habits",
-   "title": "A new habit took 66 days on average, from 18 to 254",
-   "body": "In a 2009 University College London study led by Phillippa Lally, 96 volunteers chose a new daily behaviour, like drinking water at lunch, and reported on it for 12 weeks. The time it took to reach a plateau of automatic behaviour averaged 66 days but ranged from 18 to 254. Missing one day did not noticeably harm the process. The popular claim that habits take 21 days has no basis in this research, and simpler actions became automatic faster than complex ones.",
+   "title": "New habits took 66 days on average to become automatic",
+   "body": "In a 2009 University College London study led by Phillippa Lally, 96 volunteers picked a new daily habit, like eating fruit or going for a walk, and reported daily how automatic it felt. It took on average 66 days to reach the plateau of automatic behaviour, but individuals ranged from 18 to 254 days. Missing a single day did not ruin the process. The message: the popular '21 days' is a myth, and slips are normal.",
    "source": "Lally et al., European Journal of Social Psychology, 2009",
-   "url": "https://en.wikipedia.org/wiki/Habit"
+   "url": "https://en.wikipedia.org/wiki/Habit_(psychology)"
   },
   {
-   "id": "fact-d30-prod-parkinson",
+   "id": "fact-d31-prod-parkinson",
    "category": "Productivity",
    "title": "Parkinson's law says work expands to fill the time",
-   "body": "In 1955, the British writer C. Northcote Parkinson opened a humorous essay in The Economist with the line 'Work expands so as to fill the time available for its completion.' His example was a retired woman who spent a whole day writing a postcard that a busy person would do in minutes. The idea, now called Parkinson's law, is often used to argue for shorter deadlines. Setting a tight but realistic limit can stop a task from swelling.",
-   "source": "C. Northcote Parkinson, The Economist, 19 Nov 1955",
+   "body": "In 1955 the British writer C. Northcote Parkinson opened an essay in The Economist with the line 'work expands so as to fill the time available for its completion'. He used it satirically to explain why government offices grew while their work did not, and his example was a woman who spent a whole day writing a postcard. It has since become a rule in time management: set shorter deadlines and tasks tend to shrink to fit.",
+   "source": "C. Northcote Parkinson, The Economist, 1955",
    "url": "https://en.wikipedia.org/wiki/Parkinson%27s_law"
   }
  ]
